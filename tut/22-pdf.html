@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BentoPDF 中文教學｜118 種 PDF 工具免費用，連 PDF 裡的字都能改</title>
+<meta name="description" content="BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。不用註冊、不用付錢。網站寫：檔案都在你的裝置上處理，不會…">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="ETH_77777｜每天一支免費工具">
+<meta property="og:title" content="BentoPDF 中文教學｜118 種 PDF 工具免費用，連 PDF 裡的字都能改">
+<meta property="og:description" content="BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。不用註冊、不用付錢。網站寫：檔案都在你的裝置上處理，不會…">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/22-pdf.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261222" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>免費的 PDF 工具箱：<b>BentoPDF</b> 中文教學</h1>
+  <p class="lead">BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。不用註冊、不用付錢。網站寫：檔案都在你的裝置上處理，不會上傳。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站，找你要的工具</h2>
+    <p>開下面這個網址（已經是繁體中文介面）。往下滑是全部的工具，也可以在上方的搜尋框打關鍵字，例如「合併」「浮水印」「簽署」。點一個工具就進入那個工具的頁面。</p>
+    <div class="copy"><code>https://www.bentopdf.com/zh-TW</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>合併 PDF：兩份變一份</h2>
+    <p>點「<b>合併 PDF</b>」，在虛線框裡點一下選檔（可以一次選好幾份），或直接把檔案拖進去。檔案會列在下面，按住右邊的點點可以上下拖、換順序；每份檔案的「頁面」欄可以只填要的頁數（例如 1-3, 5）。最後按「<b>合併 PDF</b>」，跳出「PDF 合併成功！」，合併好的檔案會存到你的電腦（片子裡沒有實際存檔）。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>加浮水印：打你要的字</h2>
+    <p>點「<b>新增浮水印</b>」，選好檔案以後，上面是預覽。往下找「<b>文字</b>」欄，打你要的字（例如「內部文件」），預覽會馬上跟著變。下面可以調字型大小、顏色、<b>不透明度</b>（片子裡從 0.3 調到 0.6，比較看得清楚）、角度和位置，也可以選「並排鋪滿」整頁重複。最後按「新增浮水印」下載。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>改 PDF 裡的字</h2>
+    <p>點「<b>編輯 PDF 文字</b>」，選好檔案，每一段字外面會有虛線框。點一下那段字就會出現游標，可以直接刪、直接打。改完按左下的打勾；存檔用右上角的按鈕（片子裡沒有實際存檔這一步）。<br><b>注意：</b>改字是用 PDF 裡原本的字型重畫，如果你打的字原本的檔案裡沒有出現過，可能會變成方框。12-04 實測：用微軟正黑體做的 PDF，改字後同一行有的字會跑掉；用細明體做的就正常。改完一定要放大檢查。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>還有哪些工具</h2>
+    <p>頁碼、簽署 PDF、壓縮、分割、刪除頁面、裁切、JPG／PNG 轉 PDF 等等，首頁往下滑都看得到。網站是開源的（GitHub：alam00000/bentopdf，AGPL-3.0 授權）。</p>
+  </section>
+
+  <a class="link" href="https://www.bentopdf.com/zh-TW" target="_blank" rel="noopener">打開 BentoPDF</a>
+  <a class="link alt" href="https://github.com/alam00000/bentopdf" target="_blank" rel="noopener">原始碼（GitHub：alam00000/bentopdf）</a>
+  <p class="note">BentoPDF 是 alam00000 做的開源網站（AGPL-3.0 授權），不是我們做的。影片裡的數字是 2026-12-04 讀的：繁體中文首頁的工具 118 種（不重複）、GitHub 16,611 顆星（會變）。「檔案不會離開你的裝置」是網站自己寫的。片子裡的 PDF 是我們自己做的範例檔，內容不是真的資料。改報帳單、收據的金額或日期是造假，不要這樣用。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>ETH_77777｜每天一支免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

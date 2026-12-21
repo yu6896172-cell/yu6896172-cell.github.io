@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Roads 中文教學｜把你住的城市每一條路畫成海報</title>
+<meta name="description" content="City Roads 是一個開源網站：打一個城市的名字，它就把那個城市裡的每一條路一次畫出來。可以換顏色，存成圖片或向量檔，拿去印海報。不用註冊、不用付錢。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="ETH_77777｜每天一支免費工具">
+<meta property="og:title" content="City Roads 中文教學｜把你住的城市每一條路畫成海報">
+<meta property="og:description" content="City Roads 是一個開源網站：打一個城市的名字，它就把那個城市裡的每一條路一次畫出來。可以換顏色，存成圖片或向量檔，拿去印海報。不用註冊、不用付錢。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/20-city-roads.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261222" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>把城市的每一條路畫成海報：<b>City Roads</b> 中文教學</h1>
+  <p class="lead">City Roads 是一個開源網站：打一個城市的名字，它就把那個城市裡的每一條路一次畫出來。可以換顏色，存成圖片或向量檔，拿去印海報。不用註冊、不用付錢。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站，打城市名字</h2>
+    <p>開下面這個網址，在「Enter a city name to start」的框裡打城市名字，中文、英文都可以（例如「台北」「臺南市」「臺中市」）。按「<b>Find City Bounds</b>」，會列出找到的地方，點後面寫「<b>(administrative)</b>」的那一行，那是城市的行政區界。</p>
+    <div class="copy"><code>https://anvaka.github.io/city-roads/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>等它把路載完</h2>
+    <p>上面會顯示「Loaded …%」，載完整張圖就出來了。網站自己寫：大城市可能要下載 200MB 以上的資料，也比較吃電腦，<b>建議用電腦開</b>，手機可能會卡。有些城市網站沒有現成的資料，要即時跟 OpenStreetMap 要，伺服器忙的時候會一直顯示「Trying a different server」，過一陣子再試。載完以後，用滑鼠滾輪或兩隻手指縮放，按住拖曳可以移動。有些城市的行政區很大（包含山區或外島），整張圖會變很小，放大到你要的範圍再存就好。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>換顏色</h2>
+    <p>按左上「<b>Customize...</b>」，Colors 那一排有三格：<b>lines</b> 是路的顏色、<b>background</b> 是底色、<b>labels</b> 是右下城市名字的顏色。點色塊會跳出選色器，可以直接打色碼。片裡的深藍底金線：background 打 <b>0B1D33</b>，lines 打 <b>F2C46D</b>，labels 也打 <b>F2C46D</b>。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>存成圖片或向量檔</h2>
+    <p>同一個 Customize 面板往下看 Export：<br>「<b>As an image (.png)</b>」：把現在螢幕上看到的範圍存成圖片，發社群、當桌布用這個。<br>「<b>As a vector (.svg)</b>」：存成向量檔，放大不會糊，要印大張海報用這個。整個城市的 SVG 檔會很大，用電腦開比較順。<br>「Onto a mug」是印在馬克杯上的付費服務，不用也可以存圖。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>拿去印海報</h2>
+    <p>存好的 SVG 或 PNG 可以拿去影印店或線上印刷印。路的資料來自 OpenStreetMap（開放街圖），印出來或分享的時候，記得在角落寫「<b>data © OpenStreetMap contributors</b>」。</p>
+  </section>
+
+  <a class="link" href="https://anvaka.github.io/city-roads/" target="_blank" rel="noopener">打開 City Roads</a>
+  <a class="link alt" href="https://github.com/anvaka/city-roads" target="_blank" rel="noopener">原始碼（GitHub：anvaka/city-roads）</a>
+  <a class="link alt" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 的資料授權說明</a>
+  <p class="note">City Roads 是 Andrei Kashcha（GitHub @anvaka）做的開源網站（MIT 授權），不是我們做的；路的資料來自 OpenStreetMap。影片裡的數字是 2026-12-04 讀的：GitHub 9,857 顆星（會變）。片裡的城市是臺北市、臺南市、臺中市。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>ETH_77777｜每天一支免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ETH_77777｜每天一支免費工具</title>
+<meta name="description" content="玉米 @eth_77777：1 分鐘學會一個免費工具。看過哪支片，打影片裡講的關鍵字，就能直接打開中文教學頁。">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://yu6896172-cell.github.io/">
+<meta property="og:title" content="ETH_77777｜每天一支免費工具">
+<meta property="og:description" content="1 分鐘學會一個免費工具。看過哪支片，輸入關鍵字就能打開中文教學頁。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/avatar.webp?v=20261222" type="image/webp">
+<link rel="apple-touch-icon" href="assets/img/avatar.webp?v=20261222">
+<style>
+/* 配色照玉米 IG 封面（YT發片\封面提案_1217\make_cover_2.mjs）：黑底、橘 #ff7a1f、深字 #140b05、米色副字 #e9dcc4 */
+:root{
+  --bg:#000;--card:#140b05;--line:rgba(233,220,196,.16);--line2:rgba(233,220,196,.3);
+  --text:#fff;--cream:#e9dcc4;--dim:rgba(233,220,196,.8);--accent:#ff7a1f;--ink:#140b05;
+  --r:16px;--pad:16px;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--font);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent)}
+img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;z-index:9}
+.skip:focus{top:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad) 40px}
+
+/* IG 內建瀏覽器提示 */
+.inapp{background:var(--card);border-bottom:1px solid rgba(255,122,31,.45);color:var(--cream);font-size:16px;line-height:1.5;padding:10px var(--pad);text-align:center}
+.inapp a{color:var(--text);font-weight:700;display:inline-block;min-height:44px;line-height:44px;padding:0 6px}
+
+/* 頁首 */
+.hero{text-align:center;padding:40px 0 8px}
+.avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;object-fit:cover;
+  border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(255,122,31,.14),0 8px 30px rgba(255,122,31,.28)}
+.hero h1{margin:0;font-size:34px;line-height:1.15;letter-spacing:.04em;font-weight:800}
+.who{margin:6px 0 0;color:var(--dim);font-size:16px}
+.tagline{margin:14px auto 4px;font-size:22px;font-weight:700;line-height:1.4}
+.tagline b{color:var(--text);padding:0 2px;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%)}
+.promise{margin:0 0 22px;color:var(--dim);font-size:16px}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;border-radius:14px;
+  font:700 16px/1.2 var(--font);text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line2);cursor:pointer;
+  transition:transform .15s,border-color .15s,filter .15s}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-ig{grid-column:1/-1;background:var(--accent);color:var(--ink);border-color:var(--accent);font-size:18px;min-height:54px}
+.btn-ig:hover,.btn-go:hover{filter:brightness(1.08)}
+.btn-ig small{font-weight:600;opacity:.8;font-size:15px}
+.socials .btn{flex-direction:column;gap:4px;font-size:16px}
+.socials .btn-ig{flex-direction:row;font-size:18px}
+
+/* 主要行動區 */
+.action{margin:26px auto 0;max-width:520px;background:var(--card);border:1px solid rgba(255,122,31,.38);border-radius:var(--r);padding:18px;text-align:left}
+.action h2{margin:0 0 4px;font-size:19px}
+.action p{margin:0 0 14px;color:var(--dim);font-size:16px}
+.btn-go{background:var(--accent);color:var(--ink);border-color:var(--accent);width:100%}
+
+/* 區塊 */
+section{margin-top:48px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.sec-h h2{margin:0;font-size:25px;line-height:1.3}
+.sec-h h2 b{color:var(--accent)}
+.sub{margin:0 0 18px;color:var(--dim);font-size:16px}
+
+/* 工具片 IG 觀看數前 6 名 */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.card{display:grid;grid-template-columns:132px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;
+  animation:up .5s ease-out both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.media{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;align-self:start}
+.media video{width:100%;height:100%;object-fit:cover}
+.media .play{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer}
+.play i{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.74);border:1px solid rgba(255,122,31,.6);color:var(--accent)}
+.play i::before{content:"";width:0;height:0;margin-left:3px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor}
+.play[aria-pressed="true"] i::before{width:3px;height:12px;margin:0;border:0;background:currentColor;box-shadow:6px 0 0 currentColor;transform:translateX(-3px)}
+.rank{position:absolute;left:8px;top:8px;min-width:30px;height:30px;padding:0 8px;border-radius:9px;background:rgba(0,0,0,.78);
+  color:var(--accent);font-weight:800;font-size:16px;line-height:30px;text-align:center;border:1px solid rgba(255,122,31,.5);pointer-events:none}
+.cbody{display:flex;flex-direction:column;gap:6px;min-width:0;padding:2px 4px 2px 0}
+.tool{align-self:flex-start;font-size:14px;color:var(--accent);background:rgba(255,122,31,.1);border:1px solid rgba(255,122,31,.32);border-radius:999px;padding:1px 10px;line-height:1.6}
+.card h3{margin:0;font-size:17px;line-height:1.45}
+.views{margin:0;font-size:16px;color:var(--text)}
+.views b{font-size:18px;font-variant-numeric:tabular-nums}
+.views small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
+.nsrc{margin:0;color:var(--dim);font-size:14px;line-height:1.45}
+.card .btn-go{margin-top:auto}
+.old{margin:0;font-size:14px;color:var(--accent);line-height:1.45}
+
+/* 找工具 */
+.search{position:relative}
+.search input{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--text);
+  font:17px/1.3 var(--font);padding:12px 16px 12px 46px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:rgba(233,220,196,.55)}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,122,31,.28)}
+.search svg{position:absolute;left:15px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--dim);font:600 16px/1 var(--font);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.count{margin:6px 0 10px;color:var(--dim);font-size:15px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px}
+.row .info{flex:1;min-width:0}
+.row .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:2px}
+.kw{font-size:14px;line-height:1.6;padding:0 9px;border-radius:999px;background:rgba(255,122,31,.12);color:var(--accent);border:1px solid rgba(255,122,31,.32)}
+.row strong{font-size:16px}
+.row .t{display:block;color:var(--dim);font-size:16px;line-height:1.45}
+.row .nsrc{display:block;margin-top:2px}
+.tag{font-size:14px;color:var(--accent);border:1px solid rgba(255,122,31,.45);border-radius:6px;padding:0 6px;line-height:1.6}
+.btn-sm{flex:none;width:auto;min-height:44px;min-width:76px;padding:8px 12px;border-radius:12px;font-size:16px}
+.empty{color:var(--dim);background:var(--card);border:1px dashed var(--line2);border-radius:14px;padding:16px;margin:0}
+
+/* 備用說明 */
+.help{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.help h2{margin:0 0 10px;font-size:22px}
+.steps{margin:0 0 14px;padding-left:1.4em}
+.steps li{margin:4px 0}
+.steps b{color:var(--accent)}
+.url{display:block;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin:0 0 10px;
+  font:15px/1.5 ui-monospace,Consolas,Menlo,monospace;color:var(--text);word-break:break-all;-webkit-user-select:all;user-select:all}
+.help .note{margin:12px 0 0;color:var(--dim);font-size:16px}
+
+/* 頁尾 */
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;line-height:1.7;text-align:center}
+footer p{margin:0 0 4px}
+footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
+
+@media (min-width:640px){
+  .wrap{--pad:24px}
+  .hero{padding-top:56px}
+  .hero h1{font-size:42px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{grid-template-columns:1fr;padding:12px}
+  .cbody{padding:4px 4px 2px}
+  .list{grid-template-columns:1fr 1fr}
+  .help .btn-go{width:auto;padding:12px 28px}
+}
+@media (min-width:980px){
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:0 40px;text-align:left;align-items:center;padding-top:64px}
+  .avatar{width:168px;height:168px;margin:0;grid-row:1/5}
+  .tagline{margin:10px 0 2px}
+  .promise{margin-bottom:0}
+  .hero .socials,.hero .action{grid-column:1/-1;max-width:none;width:100%}
+  .hero .socials{grid-template-columns:2fr 1fr 1fr 1fr;margin-top:30px}
+  .socials .btn-ig{grid-column:auto}
+  .action{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center}
+  .action p{margin:0}
+  .action .btn-go{grid-row:1/3;grid-column:2;width:auto;padding:12px 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#find">跳到找工具</a>
+<div class="inapp" id="inapp" hidden>你是在 IG 裡打開這一頁。連結點了沒反應的話，按右上角「⋯」改用瀏覽器開。<a href="#help">怎麼做</a></div>
+
+<div class="wrap">
+<header class="hero">
+  <img class="avatar" src="assets/img/avatar.webp?v=20261222" width="168" height="168" alt="玉米的頭像">
+  <h1>ETH_77777</h1>
+  <p class="who">玉米｜@eth_77777</p>
+  <p class="tagline" id="tagline">1 分鐘學會一個<b>免費工具</b></p>
+  <p class="promise">不賣課程、不報明牌、不帶單</p>
+  <nav class="socials" aria-label="追蹤玉米">
+    <a class="btn btn-ig" href="https://www.instagram.com/eth_77777/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+      追蹤 Instagram <small>@eth_77777</small></a>
+    <a class="btn" href="https://www.youtube.com/@eth_77777" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#140b05"/></svg>
+      YouTube</a>
+    <a class="btn" href="https://www.tiktok.com/@btc_66666" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5v11.2a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 3.6c.5 2.5 2.3 4.2 5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      TikTok</a>
+    <a class="btn" href="https://www.facebook.com/1412476835293286" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M13.3 22v-7.6h2.4l.4-2.9h-2.8V9.8c0-.8.3-1.4 1.5-1.4h1.4V5.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3v2.9h2.3V22z" fill="#140b05"/></svg>
+      Facebook</a>
+  </nav>
+  <div class="action">
+    <h2>看完片想照著做？</h2>
+    <p>打影片裡講的關鍵字，就能打開那支片的中文教學。</p>
+    <a class="btn btn-go" href="#find" id="go-find">找工具教學</a>
+  </div>
+</header>
+
+<main>
+<section id="top" aria-labelledby="top-h">
+  <div class="sec-h"><h2 id="top-h">工具片 IG 觀看數前 <b>6</b> 名</h2></div>
+  <p class="sub" id="top-sub">只算有中文教學的工具片（試用版不算），依 IG 觀看數排，觀看數是 Instagram 的數字。</p>
+  <ol class="cards" id="cards"></ol>
+  <noscript><p class="empty">這一頁要開啟 JavaScript 才會顯示影片和清單。</p></noscript>
+</section>
+
+<section id="find" aria-labelledby="find-h">
+  <div class="sec-h"><h2 id="find-h">找工具</h2></div>
+  <p class="sub">看過哪支片？打片名、工具名，或片裡說的關鍵字，教學頁就在下面。</p>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <label class="sr" for="q">搜尋工具、片名或關鍵字</label>
+    <input id="q" type="search" placeholder="例如：火車、PDF、請假" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="分類"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="list" id="list"></ul>
+  <p class="empty" id="empty" hidden>沒有找到。試試工具名稱，或片名裡的其中兩個字。</p>
+</section>
+
+<section id="help" aria-labelledby="help-h">
+  <div class="help">
+    <h2 id="help-h">連結打不開？</h2>
+    <ol class="steps">
+      <li>在 IG 裡打開這頁時，點右上角的 <b>⋯</b></li>
+      <li>選<b>「在外部瀏覽器開啟」</b>（iPhone 會用 Safari，Android 會用 Chrome）</li>
+      <li>還是不行的話，複製下面的網址，貼到 Safari 或 Chrome</li>
+    </ol>
+    <code class="url" id="url">ETH_77777 這一頁的網址</code>
+    <button class="btn btn-go" type="button" id="copy">複製這一頁的網址</button>
+    <p class="note">教學頁都是中文、不用登入；工具網站是別人做的，打開後以對方網站為準。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>影片旁白為 AI 配音</p>
+  <p>工具網站不是我們做的，也沒有合作；工具示範，不是投資建議</p>
+  <p>© 2026 ETH_77777</p>
+  <p class="src" id="src">觀看數：Instagram 每支 Reels 的觀看數，IG 官方數據，2026-12-21 讀。片名、封面和預覽裡的數字出自各支片，來源和讀取日期寫在卡片和清單的小字，也寫在那支片的中文教學頁。這一頁 2026-12-22 更新。</p>
+</footer>
+</div>
+
+<script type="application/json" id="data">
+{"updated":"2026-12-22","views_date":"2026-12-21","ver":"20261222",
+"items":[
+{"k":"05_火車地圖","s":"v05","rank":1,"title":"全台火車在哪，誤點直接標出來","short":"火車地圖","tool":"軌島","pl":"地圖與時事","kw":"火車","alias":"台鐵 高鐵 誤點 列車 鐵路 railisland","tut":"tut/05-train.html","views":2945,"num_src":null,"scr_src":"軌島網站，2026-12-04 查","old":null},
+{"k":"20_城市海報","s":"v20","rank":2,"title":"你住的城市，每一條路畫成一張海報","short":"城市海報","tool":"City Roads","pl":"地圖與時事","kw":"海報","alias":"城市 道路 地圖 街道 cityroads","tut":"tut/20-city-roads.html","views":2092,"num_src":null,"scr_src":"City Roads 網站（不用註冊、不用付錢），2026-12-04 讀","old":null},
+{"k":"01_台灣地圖","s":"v01","rank":3,"title":"整個台灣在動，捷運公車航班全在一張地圖上","short":"台灣地圖","tool":"Mini Taiwan Pulse","pl":"地圖與時事","kw":"台灣","alias":"捷運 公車 航班 飛機 交通 即時地圖","tut":"tut/01-taiwan-pulse.html","views":2053,"num_src":null,"scr_src":"Mini Taiwan Pulse 網站，2026-12-04 查","old":null},
+{"k":"09_衛星看你家","s":"v09","rank":4,"title":"衛星看過你家幾次，輸入地址就查得到","short":"衛星看你家","tool":"Watched","pl":"地圖與時事","kw":"衛星","alias":"地址 空拍 太空 衛星照片","tut":"tut/09-satellite.html","views":1443,"num_src":null,"scr_src":"Watched（台北 101，過去 7 天），2026-12-04 讀","old":null},
+{"k":"22_PDF工具","s":"v22","rank":5,"title":"118 種 PDF 工具免費用，連 PDF 裡的字都能改","short":"PDF工具","tool":"BentoPDF","pl":"免費實用網站","kw":"PDF","alias":"合併 浮水印 轉檔 編輯 文件","tut":"tut/22-pdf.html","views":1382,"num_src":"BentoPDF 繁體中文首頁，2026-12-04 數的","scr_src":"BentoPDF 繁體中文首頁，2026-12-04 數的","old":null},
+{"k":"33_除息行事曆","s":"v33","rank":6,"title":"台積電 12/10 除息？證交所這張表一頁看完誰要除息","short":"除息行事曆","tool":"除權除息預告表","pl":"投資工具","kw":"除息","alias":"除權 股利 證交所 台積電 預告表","tut":"tut/33-ex-dividend.html","views":597,"num_src":"證交所除權除息預告表，2026-12-05 讀","scr_src":"證交所除權除息預告表，2026-12-05 讀","old":"片裡講的日期已經過了，這張表一樣能查之後的除息"},
+{"k":"03_請假攻略","s":"v03","rank":7,"title":"2027 過年請 2 天休 11 天，這個網站幫你算好","short":"請假攻略","tool":"Taiwan Holidays","pl":"免費實用網站","kw":"請假","alias":"連假 過年 放假 行事曆 春節","tut":"tut/03-holidays.html","views":573,"num_src":"Taiwan Holidays 網站（照人事總處 116 年辦公日曆），2026-12-04 讀","scr_src":null,"old":null},
+{"k":"23_薪水排名","s":"v23","rank":8,"title":"打你的年薪，馬上知道贏過幾成的台灣人","short":"薪水排名","tool":"薪情平臺","pl":"免費實用網站","kw":"薪水","alias":"年薪 薪資 主計總處 收入","tut":"tut/23-salary.html","views":517,"num_src":null,"scr_src":null,"old":null},
+{"k":"36_停水地圖","s":"v36","rank":9,"title":"台中 12/15 起 7 個區停水？台水這張地圖連臨時供水站都標好了","short":"停水地圖","tool":"台水停水資訊查詢系統","pl":"地圖與時事","kw":"停水","alias":"台水 自來水 供水站 台中","tut":"tut/36-water-off.html","views":516,"num_src":"台水停水資訊查詢系統，案件 202612020045，2026-12-05 讀","scr_src":null,"old":"片裡講的日期已經過了，停水地圖一樣能查"},
+{"k":"43_流星雨","s":"v43","rank":10,"title":"雙子座流星雨 12/14 晚上高峰，幾點往哪看一頁查完","short":"流星雨","tool":"timeanddate 雙子座流星雨","pl":"地圖與時事","kw":"流星雨","alias":"雙子座 天文 星空 timeanddate","tut":"tut/43-meteor.html","views":444,"num_src":"timeanddate 雙子座流星雨頁，2026-12-05 讀","scr_src":null,"old":"片裡講的日期已經過了，網頁一樣能查"},
+{"k":"27_股東信","s":"v27","rank":11,"title":"巴菲特親手寫的股東信，1977 到 2024 全部免費讀","short":"股東信","tool":"巴菲特股東信","pl":"投資工具","kw":"股東信","alias":"巴菲特 波克夏 價值投資","tut":"tut/27-buffett-letters.html","views":425,"num_src":"波克夏官網股東信頁，2026-12-05 讀","scr_src":null,"old":null},
+{"k":"16_台股熱力圖","s":"v16","rank":12,"title":"一張圖看完整個台股，一格就是一家公司","short":"台股熱力圖","tool":"股票市場熱圖","pl":"投資工具","kw":"熱力圖","alias":"熱圖 大盤 TradingView 類股","tut":"tut/16-heatmap.html","views":381,"num_src":null,"scr_src":null,"old":null},
+{"k":"04_台股篩選","s":"v04","rank":null,"title":"台股一次掃完，28 種選股法每天自動跑","short":"台股篩選","tool":"Stock Screener","pl":"投資工具","kw":"篩股","alias":"選股 篩選 screener","tut":"tut/04-screener.html","views":null,"num_src":"Stock Screener 每日版，2026-12-04 讀","scr_src":null,"old":null}
+]}
+</script>
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var V = "?v=" + D.ver;
+
+  function el(tag, cls, text){
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function outLink(href, cls, text){
+    var a = el("a", cls, text);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    return a;
+  }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  function byId(id){ return document.getElementById(id); }
+  function on(target, type, fn){ target.addEventListener(type, fn); }
+
+  /* 1. 工具片 IG 觀看數前 6 名 */
+  var ranked = D.items.filter(function(v){ return v.rank && v.rank <= 6 && v.views; })
+                      .sort(function(a, b){ return a.rank - b.rank; });
+  var cardList = byId("cards");
+  var nowPlaying = null;
+
+  function markPreview(pv, active){
+    pv.button.setAttribute("aria-pressed", active ? "true" : "false");
+    pv.button.setAttribute("aria-label", (active ? "暫停預覽：" : "播放預覽：") + pv.name);
+  }
+  function stopPreview(pv){
+    if (!pv) return;
+    pv.clip.pause();
+    markPreview(pv, false);
+    if (nowPlaying === pv) nowPlaying = null;
+  }
+  function startPreview(pv){
+    if (nowPlaying && nowPlaying !== pv) stopPreview(nowPlaying);
+    if (!pv.clip.getAttribute("src")) pv.clip.setAttribute("src", pv.file);
+    nowPlaying = pv;
+    markPreview(pv, true);
+    var attempt = pv.attempt = (pv.attempt || 0) + 1;
+    var started = pv.clip.play();
+    if (started && typeof started.then === "function") {
+      started.then(null, function(){ if (pv.attempt === attempt && nowPlaying === pv) stopPreview(pv); });
+    }
+  }
+
+  ranked.forEach(function(v, i){
+    var li = el("li", "card"); li.style.setProperty("--i", i);
+    var box = el("div", "media");
+    var clip = el("video");
+    clip.muted = true; clip.loop = true; clip.playsInline = true; clip.preload = "none";
+    clip.setAttribute("muted", ""); clip.setAttribute("playsinline", ""); clip.setAttribute("aria-hidden", "true");
+    clip.setAttribute("disablepictureinpicture", ""); clip.setAttribute("disableremoteplayback", "");
+    clip.poster = "assets/img/" + v.s + ".webp" + V;
+    clip.width = 360; clip.height = 640;
+    box.appendChild(clip);
+    var button = el("button", "play"); button.type = "button";
+    button.appendChild(el("i"));
+    box.appendChild(button);
+    var badge = el("span", "rank", String(v.rank)); badge.setAttribute("aria-label", "第 " + v.rank + " 名");
+    box.appendChild(badge);
+    li.appendChild(box);
+    var pv = { clip: clip, button: button, name: v.tool, file: "assets/ep/" + v.s + ".mp4" + V };
+    markPreview(pv, false);
+    on(button, "click", function(){ if (nowPlaying === pv) stopPreview(pv); else startPreview(pv); });
+
+    var side = el("div", "cbody");
+    side.appendChild(el("span", "tool", v.tool));
+    side.appendChild(el("h3", null, v.title));
+    var same = v.num_src && v.scr_src && v.num_src === v.scr_src;
+    if (v.num_src) side.appendChild(el("p", "nsrc", (same ? "片名數字和畫面：" : "片名數字：") + v.num_src));
+    var views = el("p", "views");
+    views.appendChild(el("b", null, fmt(v.views)));
+    views.appendChild(document.createTextNode(" 次觀看"));
+    views.appendChild(el("small", null, "IG 觀看，" + D.views_date + " 讀"));
+    side.appendChild(views);
+    if (v.scr_src && !same) side.appendChild(el("p", "nsrc", "畫面：" + v.scr_src));
+    if (v.old) side.appendChild(el("p", "old", v.old));
+    side.appendChild(outLink(v.tut, "btn btn-go", "看中文教學"));
+    li.appendChild(side);
+    cardList.appendChild(li);
+  });
+  on(document, "visibilitychange", function(){ if (document.hidden) stopPreview(nowPlaying); });
+
+  /* 2. 找工具 */
+  var list = byId("list");
+  var rows = [];
+  var all = D.items.filter(function(v){ return v.tut; });
+  function norm(s){ return String(s || "").toLowerCase().replace(/臺/g, "台").replace(/\s+/g, ""); }
+  all.forEach(function(v){
+    var li = el("li", "row");
+    var info = el("div", "info");
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "kw", v.kw));
+    meta.appendChild(el("strong", null, v.tool));
+    if (v.old) meta.appendChild(el("span", "tag", "日期已過"));
+    info.appendChild(meta);
+    info.appendChild(el("span", "t", v.title));
+    if (v.num_src) info.appendChild(el("span", "nsrc", "片名數字：" + v.num_src));
+    li.appendChild(info);
+    var a = outLink(v.tut, "btn btn-go btn-sm", "看教學");
+    a.setAttribute("aria-label", "看教學：" + v.tool);
+    li.appendChild(a);
+    list.appendChild(li);
+    rows.push({ li: li, pl: v.pl, hay: norm([v.title, v.short, v.tool, v.kw, v.alias, v.pl].join(" ")) });
+  });
+
+  var chipsBox = byId("chips");
+  var cats = ["全部"];
+  all.forEach(function(v){ if (cats.indexOf(v.pl) < 0) cats.push(v.pl); });
+  var cat = "全部";
+  function pickCat(c){
+    cat = c;
+    each(chipsBox.querySelectorAll(".chip"), function(x){ x.setAttribute("aria-pressed", x.textContent === c ? "true" : "false"); });
+  }
+  cats.forEach(function(c){
+    var bt = el("button", "chip", c);
+    bt.type = "button";
+    bt.setAttribute("aria-pressed", c === cat ? "true" : "false");
+    bt.addEventListener("click", function(){ pickCat(c); filter(); });
+    chipsBox.appendChild(bt);
+  });
+
+  var q = byId("q");
+  var count = byId("count");
+  var empty = byId("empty");
+  var findBox = byId("find");
+  function filter(){
+    var terms = String(q.value || "").toLowerCase().replace(/臺/g, "台").split(/\s+/).filter(Boolean);
+    var n = 0;
+    rows.forEach(function(r){
+      var ok = (cat === "全部" || r.pl === cat) && terms.every(function(t){ return r.hay.indexOf(t) >= 0; });
+      r.li.hidden = !ok;
+      if (ok) n++;
+    });
+    count.textContent = (terms.length || cat !== "全部") ? "找到 " + n + " 支" : "全部 " + n + " 支";
+    empty.hidden = n > 0;
+  }
+  q.addEventListener("input", filter);
+  q.addEventListener("keydown", function(e){
+    if (e.key === "Enter") { var first = list.querySelector(".row:not([hidden]) a"); if (first) first.focus(); }
+  });
+
+  /* 網址後面加 #q=火車：打開時直接搜尋好、捲到結果；頁面開著時改 # 也會重搜 */
+  function searchFromHash(){
+    var hit = location.hash.match(/[#&]q=([^&]*)/);
+    if (!hit) return false;
+    var word = hit[1].replace(/\+/g, " ");
+    try { word = decodeURIComponent(word); } catch (err) {}
+    q.value = word;
+    pickCat("全部");
+    filter();
+    findBox.scrollIntoView({ block: "start" });
+    return true;
+  }
+  if (!searchFromHash()) filter();
+  window.addEventListener("hashchange", searchFromHash);
+
+  byId("go-find").addEventListener("click", function(){
+    setTimeout(function(){ try { q.focus({ preventScroll: true }); } catch (err) { q.focus(); } }, 350);
+  });
+
+  /* 3. 社群 App 內建瀏覽器：頂端提示 */
+  var ua = navigator.userAgent || "";
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) byId("inapp").hidden = false;
+
+  /* 4. 複製網址 */
+  var urlBox = byId("url");
+  var here = location.href.split("#")[0];
+  try { urlBox.textContent = decodeURI(here); } catch (err) { urlBox.textContent = here; }
+  var copyBtn = byId("copy");
+  function copied(ok){
+    copyBtn.textContent = ok ? "已複製，貼到瀏覽器打開" : "請長按上面的網址複製";
+    setTimeout(function(){ copyBtn.textContent = "複製這一頁的網址"; }, 2200);
+  }
+  function copyOld(){
+    var t = document.createElement("textarea");
+    t.value = here; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(t); copied(ok);
+  }
+  copyBtn.addEventListener("click", function(){
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(here).then(function(){ copied(true); }, copyOld);
+    else copyOld();
+  });
+})();
+</script>
+</body>
+</html>

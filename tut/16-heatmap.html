@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股票市場熱圖 中文教學｜一張圖看完整個台股</title>
+<meta name="description" content="TradingView 的「股票市場熱圖」把一整個市場畫成一張圖：一格是一家公司，格子越大市值越大，顏色是漲跌。手機瀏覽器直接打開就能看，不用登入、不用下載，介面有中文。這份教學帶你切到台股、看懂顏色、換成今年以來的表…">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="ETH_77777｜每天一支免費工具">
+<meta property="og:title" content="股票市場熱圖 中文教學｜一張圖看完整個台股">
+<meta property="og:description" content="TradingView 的「股票市場熱圖」把一整個市場畫成一張圖：一格是一家公司，格子越大市值越大，顏色是漲跌。手機瀏覽器直接打開就能看，不用登入、不用下載，介面有中文。這份教學帶你切到台股、看懂顏色、換成今年以來的表…">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/16-heatmap.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261222" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>一張圖看完整個台股：<b>TradingView 股票市場熱圖</b> 中文教學</h1>
+  <p class="lead">TradingView 的「股票市場熱圖」把一整個市場畫成一張圖：一格是一家公司，格子越大市值越大，顏色是漲跌。手機瀏覽器直接打開就能看，不用登入、不用下載，介面有中文。這份教學帶你切到台股、看懂顏色、換成今年以來的表現。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，切到台股</h2>
+    <p>開下面這個網址，會直接是「所有台灣公司」。只開 tw.tradingview.com/heatmap/stock 的話，預設是美股 S&P 500，要自己點左上的資料來源選單，在「台灣」底下選「所有台灣公司」（也可以選 FTSE TWSE Taiwan 50 或 GreTai 50）。</p>
+    <div class="copy"><code>https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>看懂這張圖</h2>
+    <p><b>一格是一家公司</b>，上面寫股票代號和漲跌幅。預設<b>格子大小是市值</b>，所以台積電（2330）一家就占了一大塊。格子按類股分區：電子科技、金融、生產製造……，區塊左上角有類股名稱。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>顏色：綠漲紅跌</h2>
+    <p><b>TradingView 是綠色漲、紅色跌，跟台灣的看盤軟體剛好相反</b>，第一次看很容易看反。最下面的色條寫了每個顏色代表多少 %，顏色越深漲跌越多。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>換成今年以來、換成成交量</h2>
+    <p>工具列上的<b>四色方塊</b>是「顏色來自」：可以換成漲跌 1h、4h、1D，或績效 1W、1月、3月、6月、YTD（今年以來）、1年。旁邊的<b>箭頭方框</b>是「大小來自」：可以換成成交量 1D、1W、1月，或讓每格一樣大。圓形那個是「群組由」，可以取消按類股分區。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>換別的市場</h2>
+    <p>左上的資料來源選單可以切到美股（S&P 500）、日股（Japan 225）、港股（恆生指數）等等，選單裡有六十多個「所有某某公司」的選項。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>要注意的地方</h2>
+    <p>左下角的「D」點下去會寫「數據延遲：15分鐘」，所以盤中看到的不是即時價。工具列最右邊的「在篩選器中開啟」要免費註冊才能用；右上角「立即開始」是付費方案，看熱力圖都不需要。</p>
+  </section>
+
+  <a class="link" href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">打開台股熱力圖（所有台灣公司）</a>
+  <a class="link alt" href="https://tw.tradingview.com/heatmap/stock/" target="_blank" rel="noopener">股票市場熱圖首頁（預設美股 S&amp;P 500）</a>
+  <p class="note">股票市場熱圖是 TradingView 的網站，不是我們做的。影片裡的數字是 2026-12-04 台股收盤後讀的：當天漲跌 台積電（2330）−2.38%、聯發科（2454）−3.63%。你打開時會是當下的數字。這是看公開行情的工具，不是投資建議，也不代表之後會怎麼走。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>ETH_77777｜每天一支免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

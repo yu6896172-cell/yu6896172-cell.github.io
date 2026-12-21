@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Screener 中文教學｜每天收盤後幫你把台股掃一遍</title>
+<meta name="description" content="Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。台股、美股、日股、港股等 12 個市場都有，裡面有 28…">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="ETH_77777｜每天一支免費工具">
+<meta property="og:title" content="Stock Screener 中文教學｜每天收盤後幫你把台股掃一遍">
+<meta property="og:description" content="Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。台股、美股、日股、港股等 12 個市場都有，裡面有 28…">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/04-screener.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261222" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>每天收盤後把台股掃一遍：<b>Stock Screener</b> 中文教學</h1>
+  <p class="lead">Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。台股、美股、日股、港股等 12 個市場都有，裡面有 28 種現成的選股法、大盤健康分數和族群排名。也可以接上 Claude，用講的問它。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開每日版，切到台灣</h2>
+    <p>手機、電腦都能開，不用登入，網站是英文介面。左上角的市場選單選 <b>Taiwan</b>，或直接開下面這個網址（已經切好台灣）。</p>
+    <div class="copy"><code>https://xang1234.github.io/stock-screener/#/?market=TW</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>看懂下面五個分頁</h2>
+    <p><b>Daily</b>：加權指數、0050、台積電這幾張卡，往下有大盤健康分數（Market Health）。<b>Scan</b>：選股。<b>Breadth</b>：市場寬度（漲跌家數、創新高家數）。<b>Groups</b>：族群排名和輪動圖。<b>More</b>：其他頁面。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>用現成的選股法篩</h2>
+    <p>進 <b>Scan</b>，上面那排是 28 種選股法，例如 <b>Minervini</b>（趨勢樣板）、<b>CANSLIM</b>（歐尼爾的選股法）、<b>New Highs</b>（創新高）。點一個就套用它的條件，括號裡是今天符合的檔數。<b>Filters</b> 可以自己加條件（基本面、技術面、評分）。點股票代號會打開線圖和均線。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看哪個族群最強</h2>
+    <p>進 <b>Groups</b>：<b>Table</b> 看這週排名上升最多（TOP GAINERS）和下降最多（TOP LOSERS）的族群，往下是完整排名；<b>RRG</b> 是相對輪動圖，看族群在領先、轉弱、落後、改善哪一區。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>接上 Claude，用講的問</h2>
+    <p>有 Claude Code 的話，先裝好 <b>uv</b>（README 寫要用 uvx），再在終端機打下面這行。README 寫不用任何金鑰、也不用架伺服器。裝好之後直接問，例如「今天台股有哪幾檔符合 Minervini 的條件？」。</p>
+    <div class="copy"><code>claude mcp add stockscreen -- uvx stockscreen-mcp</code><button type="button">複製</button></div>
+  </section>
+
+  <a class="link" href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">打開 Stock Screener 每日版（台灣）</a>
+  <a class="link alt" href="https://github.com/xang1234/stock-screener" target="_blank" rel="noopener">原始專案（GitHub）</a>
+  <p class="note">Stock Screener 不是我們做的，是 xang1234 的開源專案（Apache-2.0）。這是工具介紹，不是投資建議：篩出來的股票不是推薦；大盤健康分數是作者訂的規則算出來的，只是參考。每日版是收盤後更新的靜態網站，影片錄的時候（2026-12-04）資料日是 2026-12-03；GitHub 435 顆星（2026-12-04 讀）。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>ETH_77777｜每天一支免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
