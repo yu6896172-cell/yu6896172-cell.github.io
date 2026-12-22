@@ -472,7 +472,7 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
   var vid = byId("hero-vid");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var wide = window.matchMedia && window.matchMedia("(min-width:980px)").matches;
-  if (vid && !still && !wide) {
+  if (vid && !still) {
     var base = "assets/c4d/" + (wide ? "v6-d" : "v6-m");
     [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function(x){
       var s = document.createElement("source"); s.src = base + "." + x[0] + V; s.type = x[1]; vid.appendChild(s);
