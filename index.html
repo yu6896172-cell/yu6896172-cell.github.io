@@ -332,9 +332,6 @@ h1{filter:none}
 @media (min-width:980px){.o-line{width:calc(340*var(--u));right:calc(110*var(--u));top:-70px}.o-top{width:calc(330*var(--u));right:calc(50*var(--u));top:-88px}.o-find{width:calc(310*var(--u));right:calc(-10*var(--u));top:-88px}.o-help{width:calc(172*var(--u));right:calc(230*var(--u));top:-84px}}
 @media (min-width:2400px) and (min-height:850px){.o-top{width:calc(330*var(--u));right:calc(50*var(--u));top:-130px}.o-line,.o-find,.o-help{top:-120px}}
 @media (max-width:599.98px){.hero::after{background:linear-gradient(180deg,rgba(7,7,10,.30) 0%,rgba(7,7,10,0) 10%,rgba(7,7,10,0) 43%,rgba(7,7,10,.58) 54%,rgba(7,7,10,.86) 66%,var(--bg) 94%)}}
-@media (max-width:599.98px){.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090808,rgba(9,8,8,0) 8%,rgba(9,8,8,0) 92%,#090808)}}
-@media (min-width:600px) and (max-width:979px){.hero-bg::after{background:linear-gradient(90deg,#090808,rgba(9,8,8,0) 9%,rgba(9,8,8,0) 93%,#090808),linear-gradient(180deg,rgba(9,8,8,0) 76%,#090808 100%)}}
-@media (min-width:980px) and (max-width:1180px){.hero-bg::after{background:linear-gradient(90deg,#090808,rgba(9,8,8,0) 9%,rgba(9,8,8,0) 93%,#090808),linear-gradient(180deg,rgba(9,8,8,0) 80%,#090808 100%)}}
 </style>
 </head>
 <body>
@@ -344,7 +341,7 @@ h1{filter:none}
 <div class="page">
 <header class="hero">
   <div class="hero-bg" id="hero-bg" aria-hidden="true">
-    <picture><source media="(min-width:600px)" srcset="assets/c4d/v6-d.webp?v=20261223" width="1600" height="800"><img src="assets/c4d/v6-m.webp?v=20261223" width="864" height="1296" alt="" fetchpriority="high"></picture>
+    <picture><source media="(min-width:600px)" srcset="assets/c4d/v6-d.webp?v=20261223&amp;h=3" width="1600" height="800"><img src="assets/c4d/v6-m.webp?v=20261223&amp;h=3" width="864" height="1296" alt="" fetchpriority="high"></picture>
     <video id="hero-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
   </div>
   <div class="hero-in">
@@ -503,7 +500,7 @@ h1{filter:none}
       var kind = mq.matches ? "d" : "m";
       if (vid.getAttribute("data-kind") === kind) return;
       vid.pause(); vid.className = ""; vid.setAttribute("data-kind", kind);
-      vid.src = "assets/c4d/v6-" + kind + ".mp4" + V;   
+      vid.src = "assets/c4d/v6-" + kind + ".mp4" + V + "&h=3";   
       vid.load(); playHero();
     };
     vid.muted = true; vid.setAttribute("muted", "");
