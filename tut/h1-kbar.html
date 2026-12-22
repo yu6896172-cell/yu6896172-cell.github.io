@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K 線、成交量、五檔怎麼看：看盤先看這 3 格｜看盤教學講義</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h1-kbar.html">
+<meta name="description" content="看盤教學講義，給台股新手：一根 K 棒是哪 4 個價格、紅 K 為什麼可能是跌的、成交量怎麼比、五檔在排什麼、跳一檔是多少錢。7 張圖，附小考 3 題。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="K 線、成交量、五檔怎麼看：看盤先看這 3 格">
+<meta property="og:description" content="看盤教學講義，給台股新手：一根 K 棒是哪 4 個價格、紅 K 為什麼可能是跌的、成交量怎麼比、五檔在排什麼、跳一檔是多少錢。7 張圖，附小考 3 題。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff6a5e; --down:#35c983; --cream:#f3e6cc; }
+  .cell { display:flex; align-items:center; gap:10px; margin:26px 0 10px; color:var(--hi); font-weight:700; font-size:16px; }
+  .cell::after { content:""; flex:1; height:1px; background:rgba(255,177,92,.35); }
+  figure { margin:12px 0 14px; padding:14px 0 10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  figure svg { display:block; width:100%; max-width:440px; height:auto; margin:0 auto; font-family:inherit; }
+  figcaption { max-width:440px; margin:8px auto 0; color:var(--dim); font-size:14px; line-height:1.6; }
+  figcaption b { color:var(--text); }
+  svg text { fill:var(--text); font-size:15px; }
+  svg .d { fill:var(--dim); font-size:14px; }
+  svg .s { font-size:14px; }
+  svg .b { font-weight:700; }
+  svg .a { fill:var(--hi); }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--down); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  .step p .up { color:var(--up); } .step p .down { color:var(--down); }
+  .nw { white-space:nowrap; }
+  .tick { width:100%; max-width:440px; margin:0 auto; border-collapse:collapse; font-size:16px; line-height:1.5; }
+  .tick th, .tick td { padding:7px 6px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .tick th:first-child, .tick td:first-child { text-align:left; }
+  .tick thead th { color:var(--dim); font-size:14px; font-weight:400; }
+  .tick tbody th { font-weight:400; }
+  .tick .on th, .tick .on td { color:var(--hi); font-weight:700; border-bottom:0; background:rgba(255,177,92,.1); }
+  .step > figure:last-child { margin-bottom:0; padding-bottom:0; border-bottom:0; }
+  @media (max-width:350px) { .tick { font-size:14px; } .tick th, .tick td { padding:7px 1px; } }
+  .wrong { list-style:none; margin:0; padding:0; }
+  .wrong li { padding:9px 0; border-top:1px solid var(--line); color:var(--dim); text-wrap:pretty; }
+  .wrong li:first-child { border-top:0; }
+  .wrong b { display:block; color:var(--text); }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:12px 0; color:var(--text); cursor:pointer; text-wrap:pretty; }
+  summary::marker { color:var(--hi); }
+  details p { padding-left:14px; border-left:3px solid var(--hi); }
+  .src { margin:0; padding-left:20px; color:var(--dim); font-size:14px; line-height:1.65; }
+  .src li { margin:0 0 8px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>K 線、成交量、五檔怎麼看：<b>看盤先看這 3 格</b></h1>
+  <p class="lead">看盤就是看股票的行情，先看 3 格就好：K 線看價格走過哪裡，成交量看今天多不多，五檔看現在誰在排隊。沒看過影片也看得懂。</p>
+
+  <figure>
+    <svg viewBox="0 0 320 226" role="img" aria-label="看盤畫面示意圖。左上是第 1 格 K 線圖，一根一根排起來；左下是第 2 格成交量，一排柱子；右邊是第 3 格五檔，上下各五列。">
+      <g fill="rgba(255,255,255,.05)" stroke="rgba(255,177,92,.55)" stroke-width="1.5"><rect x="4" y="4" width="196" height="132" rx="10"/><rect x="4" y="144" width="196" height="78" rx="10"/><rect x="208" y="4" width="108" height="218" rx="10"/></g>
+      <g fill="#ff6a5e" stroke="#ff6a5e"><line x1="24.0" y1="94.4" x2="24.0" y2="112.3" stroke-width="1.6"/><rect x="19.5" y="97.8" width="9" height="7.8" stroke="none"/><line x1="38.6" y1="87.7" x2="38.6" y2="101.1" stroke-width="1.6"/><rect x="34.1" y="91.0" width="9" height="6.7" stroke="none"/><line x1="82.4" y1="96.6" x2="82.4" y2="113.4" stroke-width="1.6"/><rect x="77.9" y="98.9" width="9" height="11.2" stroke="none"/><line x1="97.0" y1="82.1" x2="97.0" y2="100.0" stroke-width="1.6"/><rect x="92.5" y="84.3" width="9" height="14.6" stroke="none"/><line x1="111.6" y1="75.4" x2="111.6" y2="89.9" stroke-width="1.6"/><rect x="107.1" y="78.7" width="9" height="5.6" stroke="none"/><line x1="140.8" y1="69.8" x2="140.8" y2="88.8" stroke-width="1.6"/><rect x="136.3" y="72.0" width="9" height="15.7" stroke="none"/><line x1="155.4" y1="57.4" x2="155.4" y2="75.4" stroke-width="1.6"/><rect x="150.9" y="60.8" width="9" height="11.2" stroke="none"/><line x1="184.6" y1="45.1" x2="184.6" y2="69.8" stroke-width="1.6"/><rect x="180.1" y="49.6" width="9" height="19.0" stroke="none"/></g>
+      <g fill="#35c983" stroke="#35c983"><line x1="53.2" y1="88.8" x2="53.2" y2="103.4" stroke-width="1.6"/><rect x="48.7" y="91.0" width="9" height="9.0" stroke="none"/><line x1="67.8" y1="95.5" x2="67.8" y2="114.6" stroke-width="1.6"/><rect x="63.3" y="100.0" width="9" height="10.1" stroke="none"/><line x1="126.2" y1="76.5" x2="126.2" y2="91.0" stroke-width="1.6"/><rect x="121.7" y="78.7" width="9" height="9.0" stroke="none"/><line x1="170.0" y1="54.1" x2="170.0" y2="72.0" stroke-width="1.6"/><rect x="165.5" y="60.8" width="9" height="7.8" stroke="none"/></g>
+      <g fill="#ff6a5e"><rect x="19.5" y="202.0" width="9" height="14"/><rect x="34.1" y="198.0" width="9" height="18"/><rect x="77.9" y="196.0" width="9" height="20"/><rect x="92.5" y="186.0" width="9" height="30"/><rect x="107.1" y="192.0" width="9" height="24"/><rect x="136.3" y="183.0" width="9" height="33"/><rect x="150.9" y="176.0" width="9" height="40"/><rect x="180.1" y="172.0" width="9" height="44"/></g><g fill="#35c983"><rect x="48.7" y="200.0" width="9" height="16"/><rect x="63.3" y="194.0" width="9" height="22"/><rect x="121.7" y="199.0" width="9" height="17"/><rect x="165.5" y="188.0" width="9" height="28"/></g>
+      <rect x="216" y="45.0" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="45.0" width="30" height="8" rx="2" fill="#35c983"/><rect x="216" y="61.5" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="61.5" width="44" height="8" rx="2" fill="#35c983"/><rect x="216" y="78.0" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="78.0" width="22" height="8" rx="2" fill="#35c983"/><rect x="216" y="94.5" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="94.5" width="36" height="8" rx="2" fill="#35c983"/><rect x="216" y="111.0" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="111.0" width="14" height="8" rx="2" fill="#35c983"/><rect x="216" y="134.0" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="134.0" width="20" height="8" rx="2" fill="#ff6a5e"/><rect x="216" y="150.5" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="150.5" width="38" height="8" rx="2" fill="#ff6a5e"/><rect x="216" y="167.0" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="167.0" width="52" height="8" rx="2" fill="#ff6a5e"/><rect x="216" y="183.5" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="183.5" width="28" height="8" rx="2" fill="#ff6a5e"/><rect x="216" y="200.0" width="26" height="8" rx="2" fill="#8d8a93"/><rect x="248" y="200.0" width="46" height="8" rx="2" fill="#ff6a5e"/>
+      <line x1="216" y1="125.5" x2="308" y2="125.5" stroke="#ffb15c" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text class="b a" x="13" y="24">第 1 格</text><text class="b" x="66" y="24">K 線圖</text>
+      <text class="b a" x="13" y="164">第 2 格</text><text class="b" x="66" y="164">成交量</text>
+      <text class="b a" x="216" y="24">第 3 格</text><text class="b" x="269" y="24">五檔</text>
+    </svg>
+    <figcaption><b>一根叫 K 棒，很多根排起來叫 K 線圖。</b>這是示意圖。每個 App 擺的位置不一樣，五檔有時要另外點開。</figcaption>
+  </figure>
+
+  <p class="cell">第 1 格｜K 線</p>
+  <section class="step">
+    <h2><span>1</span>一根 K 棒，就是 4 個價格</h2>
+    <p>開盤（當天第一次成交的價格）、最高、最低、收盤（最後一次成交的價格），全畫在一根上。<b>粗的那段叫「實體」</b>，從開盤畫到收盤。<b>上下的細線叫「影線」</b>，畫到當天最高和最低。日 K 一根是一天，週 K 一根是一週。</p>
+    <figure>
+      <svg viewBox="0 0 320 248" role="img" aria-label="紅 K 和綠 K 並排。紅 K 的實體下緣是開盤、上緣是收盤；綠 K 的實體上緣是開盤、下緣是收盤。兩根的上影線都畫到最高，下影線都畫到最低。">
+        <text class="m b u" x="96" y="20" style="font-size:17px">紅 K</text>
+        <text class="m b g" x="224" y="20" style="font-size:17px">綠 K</text>
+        <g stroke="#ff6a5e" stroke-width="3"><line x1="96" y1="36" x2="96" y2="210"/></g>
+        <rect x="74" y="78" width="44" height="90" rx="2" fill="#ff6a5e"/>
+        <g stroke="#35c983" stroke-width="3"><line x1="224" y1="36" x2="224" y2="210"/></g>
+        <rect x="202" y="78" width="44" height="90" rx="2" fill="#35c983"/>
+        <g stroke="#8b8892" stroke-width="1">
+          <line x1="66" y1="37" x2="92" y2="37"/><line x1="66" y1="79" x2="74" y2="79"/><line x1="66" y1="167" x2="74" y2="167"/><line x1="66" y1="209" x2="92" y2="209"/>
+          <line x1="228" y1="37" x2="254" y2="37"/><line x1="246" y1="79" x2="254" y2="79"/><line x1="246" y1="167" x2="254" y2="167"/><line x1="228" y1="209" x2="254" y2="209"/>
+          <line x1="101" y1="57" x2="135" y2="57"/><line x1="185" y1="57" x2="219" y2="57"/>
+          <line x1="122" y1="123" x2="142" y2="123"/><line x1="178" y1="123" x2="198" y2="123"/>
+          <line x1="101" y1="189" x2="135" y2="189"/><line x1="185" y1="189" x2="219" y2="189"/>
+        </g>
+        <text class="e" x="62" y="42">最高</text><text class="e b u" x="62" y="84">收盤</text><text class="e b" x="62" y="172">開盤</text><text class="e" x="62" y="214">最低</text>
+        <text x="258" y="42">最高</text><text class="b" x="258" y="84">開盤</text><text class="b g" x="258" y="172">收盤</text><text x="258" y="214">最低</text>
+        <text class="m d" x="160" y="62">上影線</text><text class="m d" x="160" y="128">實體</text><text class="m d" x="160" y="194">下影線</text>
+        <text class="m s" x="96" y="238">收盤比開盤高</text><text class="m s" x="224" y="238">收盤比開盤低</text>
+      </svg>
+      <figcaption>圖 1｜<b>紅綠只差在開盤和收盤誰在上面。</b>綠 K 有些書叫「黑 K」。示意圖，台灣習慣的顏色。</figcaption>
+    </figure>
+  </section>
+
+  <section class="step">
+    <h2><span>2</span>紅 K 那天，也可能是跌的</h2>
+    <p><b>K 棒的顏色，比的是今天開盤</b>；<b>新聞說的漲跌，比的是前一天收盤</b>。比的對象不一樣，結果就可能相反。</p>
+    <figure>
+      <svg viewBox="0 14 320 288" role="img" aria-label="台積電 2026 年 11 月 6 日的紅 K：開盤 2,020、最高 2,195、最低 2,020、收盤 2,135。上方虛線是前一天收盤 2,240，整根 K 棒都在虛線下面，收盤比前一天低 105 元。">
+        <text class="b a" x="10" y="34" style="font-size:16px">前一天（11/05）收盤 2,240</text>
+        <line x1="6" y1="46" x2="314" y2="46" stroke="#ffb15c" stroke-width="2" stroke-dasharray="7 5"/>
+        <line x1="156" y1="84" x2="156" y2="233" stroke="#ff6a5e" stroke-width="3"/>
+        <rect x="130" y="135" width="52" height="98" rx="2" fill="#ff6a5e"/>
+        <line x1="84" y1="135" x2="128" y2="135" stroke="#8b8892" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="92" y1="50" x2="92" y2="126" stroke="#35c983" stroke-width="2.5"/>
+        <path d="M85 122 L92 134 L99 122 Z" fill="#35c983"/>
+        <text class="e b g" x="82" y="86">比前一天</text><text class="e b g" x="82" y="106">低 105 元</text>
+        <text x="194" y="90">最高 2,195</text>
+        <text class="b" x="194" y="141">收盤 2,135</text>
+        <text class="b" x="194" y="222">開盤 2,020</text><text class="d" x="194" y="241">（也是最低）</text>
+        <text class="d" x="10" y="276">台積電（2330）2026/11/06 日 K</text>
+        <text class="d" x="10" y="296">紅＝收盤比開盤高（台灣習慣）</text>
+      </svg>
+      <figcaption>圖 2｜<b>K 棒是紅的，但整根都在前一天收盤的下面，所以那天是跌的。</b>下面沒有影線，代表開盤就是當天最低。價格來自 StockAnalysis（看股票資料的網站），<span class="nw">2026-12-19 讀</span>，跟證交所（管上市股票買賣的地方）公布的一樣。</figcaption>
+    </figure>
+    <p>台灣的 K 棒，<b class="up">紅</b>是收盤比開盤高，<b class="down">綠</b>是收盤比開盤低。<b>看圖網站 TradingView 的預設剛好相反。</b>換一個網站，先弄清楚顏色代表什麼，再看圖。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>3</span>K 棒不會告訴你先後順序</h2>
+    <p>同一根 K 棒，可能先衝高再下殺，也可能先下殺再衝高。<b>光看一根，看不出是哪一種。</b>想看順序，要切到當天的走勢圖。</p>
+    <figure>
+      <svg viewBox="0 0 320 330" role="img" aria-label="兩種走法畫出同一根 K 棒。左邊從開盤先漲到最高，再跌到最低，最後拉回收盤。右邊從開盤先跌到最低，再漲到最高，最後回到收盤。兩邊的箭頭都指到下方同一根紅 K。">
+        <rect x="3" y="3" width="151" height="170" rx="12" fill="rgba(255,255,255,.05)"/>
+        <rect x="166" y="3" width="151" height="170" rx="12" fill="rgba(255,255,255,.05)"/>
+        <text class="m b" x="78" y="25">先衝高，再下殺</text><text class="m b" x="242" y="25">先下殺，再衝高</text>
+        <g fill="none" stroke="#f3e6cc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="22,120 58,60 100,150 138,90"/><polyline points="184,120 214,150 262,60 298,90"/>
+        </g>
+        <g fill="#ffb15c"><circle cx="22" cy="120" r="4"/><circle cx="58" cy="60" r="4"/><circle cx="100" cy="150" r="4"/><circle cx="138" cy="90" r="4"/><circle cx="184" cy="120" r="4"/><circle cx="214" cy="150" r="4"/><circle cx="262" cy="60" r="4"/><circle cx="298" cy="90" r="4"/></g>
+        <text class="m s" x="22" y="141">開</text><text class="m s" x="58" y="51">高</text><text class="m s" x="100" y="169">低</text><text class="m s" x="138" y="81">收</text>
+        <text class="m s" x="184" y="111">開</text><text class="m s" x="214" y="169">低</text><text class="m s" x="262" y="51">高</text><text class="m s" x="300" y="111">收</text>
+        <g stroke="#ffb15c" stroke-width="2.5" fill="none"><line x1="70" y1="180" x2="116" y2="232"/><line x1="250" y1="180" x2="212" y2="232"/></g>
+        <path d="M124 241 L109 234 L119 225 Z" fill="#ffb15c"/><path d="M205 242 L207 225 L218 233 Z" fill="#ffb15c"/>
+        <line x1="160" y1="202" x2="160" y2="296" stroke="#ff6a5e" stroke-width="3"/>
+        <rect x="142" y="233" width="36" height="31" rx="2" fill="#ff6a5e"/>
+        <text class="s" x="167" y="210">高</text><text class="s" x="183" y="241">收</text><text class="s" x="183" y="268">開</text><text class="s" x="167" y="298">低</text>
+        <text class="m b a" x="160" y="322" style="font-size:16px">畫出來是同一根 K 棒</text>
+      </svg>
+      <figcaption>圖 3｜<b>走法不同，開、高、低、收一樣，K 棒就一樣。</b>示意圖，不是真的股票。</figcaption>
+    </figure>
+  </section>
+
+  <p class="cell">第 2 格｜成交量</p>
+  <section class="step">
+    <h2><span>4</span>成交量，要跟前幾天比</h2>
+    <p>成交量就是那一天成交了多少股。<b>只看一天的數字，看不出是多還是少。</b>跟前幾天排在一起，才看得出來。</p>
+    <figure>
+      <svg viewBox="0 26 320 208" role="img" aria-label="台積電連續五天的成交量長條，單位是股。2026 年 11 月 2 日 3,903 萬、3 日 4,483 萬、4 日 5,355 萬、5 日 4,159 萬、6 日 1 億 889 萬。6 日約為前一天的 2.6 倍。">
+        <rect x="11" y="151.2" width="46" height="53.8" rx="2" fill="#8d8a93"/><rect x="71" y="143.3" width="46" height="61.7" rx="2" fill="#8d8a93"/><rect x="131" y="131.2" width="46" height="73.8" rx="2" fill="#8d8a93"/><rect x="191" y="147.7" width="46" height="57.3" rx="2" fill="#8d8a93"/><rect x="255" y="55.0" width="46" height="150.0" rx="2" fill="#ffb15c"/>
+        <line x1="6" y1="206" x2="314" y2="206" stroke="#8b8892" stroke-width="2"/>
+        <text class="m s" x="34" y="143.2">3,903 萬</text><text class="m d" x="34" y="228">11/02</text><text class="m s" x="94" y="135.3">4,483 萬</text><text class="m d" x="94" y="228">11/03</text><text class="m s" x="154" y="123.2">5,355 萬</text><text class="m d" x="154" y="228">11/04</text><text class="m s" x="214" y="139.7">4,159 萬</text><text class="m d" x="214" y="228">11/05</text><text class="e b a" x="314" y="46" style="font-size:16px">1 億 889 萬</text><text class="m d" x="278" y="228">11/06</text>
+        <text class="d" x="8" y="46">單位：股</text>
+        <text class="e b a" x="240" y="84">約是前一天的 2.6 倍</text><line x1="244" y1="79" x2="253" y2="79" stroke="#ffb15c" stroke-width="2"/>
+      </svg>
+      <figcaption>圖 4｜<b>量大量小，是比出來的。</b>台積電（2330）2026 年連續 5 個交易日，柱高照比例。成交量來自 StockAnalysis，<span class="nw">2026-12-19 讀</span>；倍數是我們算的（108,891,587 ÷ 41,586,145）。</figcaption>
+    </figure>
+    <p><b>量大，只代表那天換手的股數多</b>，不代表漲，也不代表跌。11/06 是這 5 天量最大的，收盤卻比前一天低。</p>
+    <p><b>單位也要看。</b>有的網站寫「股」，有的寫「張」。台股一般交易 1 張是 1,000 股，所以 1 億 889 萬股約 10.9 萬張（我們換算）。</p>
+    <p><b>要比，就用同一個網站比。</b>每個網站算法不同。證交所的 11/06 是 1 億 1,071 萬股，約是前一天的 2.5 倍。它註明零股（不到 1 張的單）、盤後、大筆交易都算進去。</p>
+  </section>
+
+  <p class="cell">第 3 格｜五檔</p>
+  <section class="step">
+    <h2><span>5</span>五檔，是還沒成交的排隊單</h2>
+    <p><b>買方出價最高的 5 個價，加上賣方開價最低的 5 個價</b>，就是五檔。旁邊的數字是排隊的張數。</p>
+    <figure>
+      <svg viewBox="0 0 320 350" role="img" aria-label="五檔示意。上面五列是賣價，由上到下 202.5、202.0、201.5、201.0、200.5。下面五列是買價，由上到下 200.0、199.5、199.0、198.5、198.0。中間圈起來的 200.5 和 200.0 最接近成交，中間差 0.5 元。">
+        <text class="b g" x="10" y="18">想賣的 5 個價</text><text class="e d" x="310" y="18">橫條＝排隊張數</text>
+        <g fill="#35c983" opacity=".45"><rect x="114" y="33" width="76" height="17" rx="2"/><rect x="114" y="60" width="104" height="17" rx="2"/><rect x="114" y="87" width="54" height="17" rx="2"/><rect x="114" y="114" width="82" height="17" rx="2"/><rect x="114" y="141" width="32" height="17" rx="2"/></g>
+        <g fill="#ff6a5e" opacity=".45"><rect x="114" y="194" width="46" height="17" rx="2"/><rect x="114" y="221" width="90" height="17" rx="2"/><rect x="114" y="248" width="120" height="17" rx="2"/><rect x="114" y="275" width="68" height="17" rx="2"/><rect x="114" y="302" width="142" height="17" rx="2"/></g>
+        <text class="d" x="12" y="47">賣 5</text><text class="d" x="12" y="74">賣 4</text><text class="d" x="12" y="101">賣 3</text><text class="d" x="12" y="128">賣 2</text><text class="d" x="12" y="155">賣 1</text>
+        <text class="d" x="12" y="208">買 1</text><text class="d" x="12" y="235">買 2</text><text class="d" x="12" y="262">買 3</text><text class="d" x="12" y="289">買 4</text><text class="d" x="12" y="316">買 5</text>
+        <g style="font-size:17px"><text class="e b g" x="102" y="48" style="font-size:17px">202.5</text><text class="e b g" x="102" y="75" style="font-size:17px">202.0</text><text class="e b g" x="102" y="102" style="font-size:17px">201.5</text><text class="e b g" x="102" y="129" style="font-size:17px">201.0</text><text class="e b g" x="102" y="156" style="font-size:17px">200.5</text>
+        <text class="e b u" x="102" y="209" style="font-size:17px">200.0</text><text class="e b u" x="102" y="236" style="font-size:17px">199.5</text><text class="e b u" x="102" y="263" style="font-size:17px">199.0</text><text class="e b u" x="102" y="290" style="font-size:17px">198.5</text><text class="e b u" x="102" y="317" style="font-size:17px">198.0</text></g>
+        <text class="s" x="196" y="47">38</text><text class="s" x="224" y="74">52</text><text class="s" x="174" y="101">27</text><text class="s" x="202" y="128">41</text><text class="s" x="152" y="155">16</text>
+        <text class="s" x="166" y="208">23</text><text class="s" x="210" y="235">45</text><text class="s" x="240" y="262">60</text><text class="s" x="188" y="289">34</text><text class="s" x="262" y="316">71</text>
+        <rect x="3" y="135" width="314" height="82" rx="10" fill="none" stroke="#ffb15c" stroke-width="2.5"/>
+        <text class="m b a" x="160" y="182">最接近成交，中間差 0.5 元</text>
+        <text class="e s" x="308" y="155">最低的賣價</text><text class="e s" x="308" y="208">最高的買價</text>
+        <text class="b u" x="10" y="342">想買的 5 個價</text>
+      </svg>
+      <figcaption>圖 5｜<b>賣最低和買最高，貼在中間。</b>數字是假的，只教你怎麼看。顏色只用來分買和賣，不是漲跌。</figcaption>
+    </figure>
+    <p><b>怎樣才會馬上成交？</b>想馬上買到，就要接受賣 1 的價（200.5）；想馬上賣掉，就要接受買 1 的價（200.0）。</p>
+    <p>用圖 5 算一次：有人要馬上買 20 張，賣 1 只有 16 張。剩下 4 張會買到賣 2 的 201.0，前提是他的出價有到 201.0。</p>
+    <p><b>五檔只代表那一刻。</b>還沒成交的單可以取消、可以改價。證交所的看盤網頁，隔 5 秒更新一次。</p>
+    <p><b>8:30 到 9:00、13:25 到 13:30，看到的是「試算」</b>：先算給你看，還沒真的成交。要到 9:00 開盤、13:30 收盤，才一次把買單和賣單配在一起。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>6</span>跳一檔多少錢，一天最多跳多遠</h2>
+    <p>圖 5 中間差的 0.5 元，就是<b>一檔</b>。五檔的「檔」是價位，這裡的「檔」是股價跳一格。現在是股價越高，一格越大。</p>
+    <figure>
+      <table class="tick">
+        <thead><tr><th scope="col">股價</th><th scope="col">現在一檔</th><th scope="col">2027/7/5 起</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">未滿 10 元</th><td>0.01 元</td><td>0.01 元</td></tr>
+          <tr><th scope="row">10～未滿 50</th><td>0.05 元</td><td>0.05 元</td></tr>
+          <tr><th scope="row">50～未滿 100</th><td>0.1 元</td><td>0.1 元</td></tr>
+          <tr><th scope="row">100～未滿 500</th><td>0.5 元</td><td>0.5 元</td></tr>
+          <tr><th scope="row">500～未滿 1,000</th><td>1 元</td><td>1 元</td></tr>
+          <tr class="on"><th scope="row">1,000 元以上</th><td>5 元</td><td>1 元</td></tr>
+        </tbody>
+      </table>
+      <figcaption>圖 6｜<b>只有 1,000 元以上的股票會變。</b>上市（在證交所買賣）和上櫃（在櫃買中心買賣）的股票都看這張，同一天改。ETF（一籃子股票的基金）不看這張。證交所、櫃買中心，<span class="nw">2026-12-23 讀</span>。</figcaption>
+    </figure>
+    <p><b>股票平常一天最多漲 10% 或跌 10%</b>，從前一天收盤價算起。到頂叫漲停，到底叫跌停。</p>
+    <p>算出來不是整格，就取 10% 以內最近的一格。像圖 2，前一天收 2,240，跌 10% 是 2,016；一檔 5 元，所以跌停價是 2,020（我們算的），就是那天的開盤價。</p>
+  </section>
+
+  <p class="cell">最常看錯的 3 件事</p>
+  <section class="step">
+    <ul class="wrong">
+      <li><b>看到紅 K，就說「今天漲」</b>紅 K 只代表收盤比開盤高。漲跌要跟前一天收盤比。</li>
+      <li><b>買方排很多張，就以為一定會漲</b>五檔是還沒成交的單，隨時可以取消。</li>
+      <li><b>只看一天，就說爆量（量突然變大）</b>先說跟哪幾天比，再說是幾倍。</li>
+    </ul>
+  </section>
+
+  <p class="cell">小考 3 題，點一下看答案</p>
+  <section class="step">
+    <details>
+      <summary>第 1 題：前一天收 100，今天開 94、高 98、低 94、收 97。台灣習慣是紅 K 還是綠 K？有下影線嗎？今天漲還是跌？</summary>
+      <p><b>紅 K，沒有下影線，今天是跌的。</b>收盤比開盤高，所以是紅 K；開盤就是最低，所以下面沒有影線；收盤比前一天低，所以是跌。</p>
+    </details>
+    <details>
+      <summary>第 2 題：網站寫成交量 41,586,145，單位是股。換成張大約是多少？</summary>
+      <p><b>大約 41,586 張。</b>1 張是 1,000 股，除以 1,000 就好。</p>
+    </details>
+    <details>
+      <summary>第 3 題：一支 80 元的股票，最低賣價 80.3、最高買價 80.0。中間差幾檔？</summary>
+      <p><b>差 3 檔。</b>50 元以上、未滿 100 元的股票，跳一檔是 0.1 元（圖 6），0.3 元就是 3 檔。</p>
+    </details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+  <a class="link alt" href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">打開證交所，看台積電的五檔</a>
+
+  <p class="cell">資料出處</p>
+  <section class="step">
+    <p class="note">台積電的價格和成交量是 <span class="nw">2026-12-19 讀的</span>（證交所的數字是 <span class="nw">2026-12-23</span>），制度和定義是 <span class="nw">2026-12-23 讀的</span>。小考第 1、3 題的股票是假的。</p>
+    <details>
+      <summary>點開看每一筆（10 筆）</summary>
+      <ol class="src">
+        <li>證交所<a href="https://www.twse.com.tw/zh/products/system/trading.html" target="_blank" rel="noopener">「集中市場交易制度介紹」</a>：交易時間、1,000 股、漲跌 10%、漲跌停怎麼算、現在的一檔（正式名稱是「升降單位」）、五檔、成交順序、開盤和收盤前的試算。漲跌 10% 有例外：新上市的股票前 5 個交易日沒有限制（上櫃轉上市的不算）。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證交所<a href="https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL007304&amp;FLNO=62" target="_blank" rel="noopener">營業細則第 62 條</a>和<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6a19afd9c01a1edd070c8053b.pdf" target="_blank" rel="noopener">2026-11-18 新聞稿</a>：2027/7/5 起，1,000 元以上改成跳 1 元。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>櫃買中心<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/rules/system.html" target="_blank" rel="noopener">「交易制度」</a>（上櫃股票現在的一檔）和<a href="https://www.tpex.org.tw/storage/about_otc_news/2026/11/1795424630169_753168_news.pdf" target="_blank" rel="noopener">2026-11-23 新聞稿</a>（2027/7/5 起，1,000 元以上改成跳 1 元）。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證交所<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">「個股日成交資訊」</a>（查 2330、2026 年 11 月）：11/05 是 45,175,145 股，11/06 是 110,714,587 股、比前一天低 105 元，圖 2 的價格也對過。網頁註明含一般、零股、盤後定價、鉅額交易。2.5 倍是我們算的。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證交所<a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" target="_blank" rel="noopener">「每日收盤行情」</a>：漲的「+」用紅色、跌的「-」用綠色。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證基會<a href="https://webline.sfi.org.tw/download/lib_ftp/INServiceEdu/04_TwBasis.pdf" target="_blank" rel="noopener">技術分析講義</a>第 8、11 頁：4 個價格、實體、影線、紅 K 和黑 K、日 K 和週 K。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>StockCharts<a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/introduction-to-candlesticks" target="_blank" rel="noopener">「Introduction to Candlesticks」</a>：K 棒看不出高低點誰先到。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>TradingView<a href="https://www.tradingview.com/support/solutions/43000745269-introduction-to-candlestick-charts-and-patterns/" target="_blank" rel="noopener">說明中心</a>：綠和紅各代表什麼，<span class="nw">2026-12-23 讀</span>。預設顏色是 2026-12-21 自己開圖對過的。</li>
+        <li>台積電的價格和成交量：<a href="https://stockanalysis.com/quote/tpe/2330/history/" target="_blank" rel="noopener">StockAnalysis</a>，<span class="nw">2026-12-19 讀</span>，資料日寫在各張圖。</li>
+        <li>證交所<a href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">基本市況報導</a>：「隔 5 秒自動更新」。<span class="nw">2026-12-23 讀</span>。</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<br>教學示範，不是投資建議</footer>
+</main>
+</body>
+</html>

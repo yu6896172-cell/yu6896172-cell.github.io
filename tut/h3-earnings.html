@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>財報怎麼看 圖解講義｜先看 3 個數字：營收、毛利率、EPS</title>
+<meta name="description" content="財報表很長，新手先看 3 個數字：營收、毛利率、EPS。用 6 張圖講清楚月增和年增、單季和累計、基本和稀釋，還有財報去哪裡查。例子用台積電（2330）。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="財報怎麼看 圖解講義｜先看 3 個數字：營收、毛利率、EPS">
+<meta property="og:description" content="財報表很長，新手先看 3 個數字：營收、毛利率、EPS。用 6 張圖講清楚月增和年增、單季和累計、基本和稀釋，還有財報去哪裡查。例子用台積電（2330）。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/h3-earnings.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  .fig { margin:12px 0 12px; padding:12px 8px 10px; background:#0a0a0d; border:1px solid var(--line); border-radius:14px; }
+  .fig svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  .fig figcaption { margin:8px 6px 0; color:var(--dim); font-size:14px; line-height:1.6; text-wrap:pretty; }
+  .step p.rule { margin:4px 0 12px; padding:10px 12px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-weight:700; text-align:center; }
+  .step .miss { list-style:none; margin:4px 0 4px; padding:0; }
+  .step .miss li { padding:9px 0; border-top:1px solid var(--line); color:var(--dim); line-height:1.6; }
+  .step .miss li:first-child { border-top:0; padding-top:2px; }
+  .step .miss b { display:block; color:var(--text); }
+  .step details { border-top:1px solid var(--line); }
+  .step details:first-of-type { border-top:0; }
+  .step summary { padding:11px 0; min-height:48px; color:var(--text); cursor:pointer; line-height:1.55; }
+  .step summary::marker { color:var(--hi); }
+  .step details p { padding:0 0 4px 18px; }
+  .step details p b { color:#ffcf98; }
+  .nw { white-space:nowrap; }
+  .src { margin:0 0 10px; padding:0 0 0 20px; color:var(--dim); font-size:14px; line-height:1.65; }
+  .src li { margin:0 0 8px; overflow-wrap:anywhere; }
+  .src a, .step p a, .step .miss a { color:#ffcf98; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>財報先看 3 個數字：<b>營收、毛利率、EPS</b></h1>
+  <p class="lead">財報是公司定期公布的帳。表很長，新手先找這 3 個數字就好。看數字之前，先看它寫的是哪一段期間。例子用台積電（2330），數字是 <span class="nw">2026-12-18 讀的</span>。</p>
+
+  <section class="step">
+    <h2><span>1</span>三個數字，就是把一杯飲料拆開看</h2>
+    <p><b>營收</b>：賣了多少錢。<br><b>毛利率</b>：每賣 100 元，扣掉做東西的成本，還剩幾元。<br><b>EPS</b>（每股盈餘）：扣完費用和稅，公司最後賺的錢，平均到每一股是幾元。股數就是公司總共切成幾股。EPS 是算出來的平均，不是發給你的現金。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 282" role="img" aria-label="一杯賣 50 元的飲料，由上往下切成三段：成本 20 元、其他費用和稅 15 元、最後留下 15 元。整杯是營收，下面兩段加起來是毛利 30 元，毛利率 60%。假設公司分成 10 股，最後留下的 15 元除以 10，EPS 就是 1.5 元。">
+        <path d="M112 32 L122 4 L136 4" fill="none" stroke="#8d8792" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="52" y="24" width="116" height="9" rx="4.5" fill="#8d8792"/>
+        <path d="M57 36 H163 L160.6 106 H59.4 Z" fill="#57515c"/>
+        <path d="M59.5 108 H160.5 L158.6 160 H61.4 Z" fill="#7a727f"/>
+        <path d="M61.5 162 H158.5 L156.8 209 Q156.6 214 151.6 214 H68.4 Q63.4 214 63.2 209 Z" fill="#ffb15c"/>
+        <text x="110" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#f4f2ee">成本 20</text>
+        <text x="110" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">其他費用</text>
+        <text x="110" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">和稅 15</text>
+        <text x="110" y="194" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1206">留下 15</text>
+        <path d="M50 37 H44 V213 H50" fill="none" stroke="#f3e6cc" stroke-width="2"/>
+        <text x="19" y="121" text-anchor="middle" font-size="16" font-weight="700" fill="#f3e6cc">營收</text>
+        <text x="19" y="141" text-anchor="middle" font-size="15" fill="#f3e6cc">50 元</text>
+        <path d="M170 109 H176 V213 H170" fill="none" stroke="#f3e6cc" stroke-width="2"/>
+        <text x="186" y="137" font-size="16" font-weight="700" fill="#f3e6cc">毛利 30 元</text>
+        <text x="186" y="159" font-size="15" fill="#f3e6cc">30 ÷ 50</text>
+        <text x="186" y="181" font-size="16" font-weight="700" fill="#ffb15c">毛利率 60%</text>
+        <path d="M110 218 V232 M105 227 L110 233 L115 227" fill="none" stroke="#ffb15c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="110" y="251" text-anchor="middle" font-size="15" fill="#f4f2ee">假設公司分成 10 股</text>
+        <text x="110" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="#ffb15c">15 ÷ 10 ＝ EPS 1.5 元</text>
+      </svg>
+      <figcaption>圖 1　這杯飲料是舉例，數字是假的。</figcaption>
+    </figure>
+  </section>
+
+  <section class="step">
+    <h2><span>2</span>營收最快，每個月都有</h2>
+    <p>一般公司每月 10 日以前，要公布上個月的營收。通常看兩個百分比：<b>月增</b>是跟上個月比，<b>年增</b>是跟去年同一個月比。</p>
+    <p class="note">例外：保險公司、有保險子公司的公司，2026 年起可以延到 15 日。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 276" role="img" aria-label="台積電三個月的營收：2025 年 11 月 3,436 億元、2026 年 10 月 5,869 億元、2026 年 11 月 5,619 億元。11 月跟 10 月比，月增負 4.25%；跟去年 11 月比，年增正 63.52%。">
+        <path d="M50 134 V28 H266 V84" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M260 77 L266 86 L272 77" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="158" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="#ff8a7f">年增 ＋63.52%</text>
+        <path d="M150 82 V62 H234 V84" fill="none" stroke="#35b97c" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M228 77 L234 86 L240 77" fill="none" stroke="#35b97c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="192" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#4fd39a">月增 −4.25%</text>
+        <path d="M22 232 V160 Q22 156 26 156 H74 Q78 156 78 160 V232 Z" fill="#6b6570"/>
+        <path d="M122 232 V106 Q122 102 126 102 H174 Q178 102 178 106 V232 Z" fill="#6b6570"/>
+        <path d="M222 232 V111.5 Q222 107.5 226 107.5 H274 Q278 107.5 278 111.5 V232 Z" fill="#f3e6cc"/>
+        <text x="50" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">3,436 億</text>
+        <text x="150" y="97" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">5,869 億</text>
+        <text x="250" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">5,619 億</text>
+        <path d="M8 232.5 H292" stroke="#5a5560" stroke-width="1"/>
+        <text x="50" y="251" text-anchor="middle" font-size="14" fill="#c9c5cd">2025 年</text>
+        <text x="50" y="269" text-anchor="middle" font-size="14" fill="#c9c5cd">11 月</text>
+        <text x="150" y="251" text-anchor="middle" font-size="14" fill="#c9c5cd">2026 年</text>
+        <text x="150" y="269" text-anchor="middle" font-size="14" fill="#c9c5cd">10 月</text>
+        <text x="250" y="251" text-anchor="middle" font-size="14" font-weight="700" fill="#f4f2ee">2026 年</text>
+        <text x="250" y="269" text-anchor="middle" font-size="14" font-weight="700" fill="#f4f2ee">11 月</text>
+      </svg>
+      <figcaption>圖 2　台積電的月營收，單位是新台幣。講的是公司賣了多少，不是股價。出處是公開資訊觀測站（上市櫃公司公布財報的官方網站），<span class="nw">2026-12-18 讀</span>。</figcaption>
+    </figure>
+    <p>同一個月，<b>一個負、一個正，兩個都對</b>，因為比的對象不同。很多公司有淡旺季，所以兩個要一起看。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>3</span>毛利率，跟自己的前幾季比</h2>
+    <p class="rule">毛利率 ＝（營收 − 營業成本）÷ 營收<br><span style="font-weight:400">圖 1：（50 − 20）÷ 50 ＝ 60%</span></p>
+    <p>同一杯飲料，成本從 20 元漲到 25 元，還是賣 50 元，會變這樣：</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 194" role="img" aria-label="兩杯都賣 50 元的飲料。左邊成本 20 元、毛利 30 元，毛利率 60%。右邊成本漲到 25 元、毛利剩 25 元，毛利率 50%。">
+        <text x="75" y="16" text-anchor="middle" font-size="15" fill="#f4f2ee">賣 50 元</text>
+        <text x="225" y="16" text-anchor="middle" font-size="15" fill="#f4f2ee">一樣賣 50 元</text>
+        <rect x="22" y="28" width="106" height="8" rx="4" fill="#8d8792"/>
+        <rect x="172" y="28" width="106" height="8" rx="4" fill="#8d8792"/>
+        <path d="M27 40 H123 L119.9 88 H30.1 Z" fill="#57515c"/>
+        <path d="M30.3 90 H119.7 L115.3 157 Q115 162 110 162 H40 Q35 162 34.7 157 Z" fill="#f3e6cc"/>
+        <path d="M177 40 H273 L269.1 100 H180.9 Z" fill="#57515c"/>
+        <path d="M181.1 102 H268.9 L265.3 157 Q265 162 260 162 H190 Q185 162 184.7 157 Z" fill="#f3e6cc"/>
+        <g font-size="16" font-weight="700" text-anchor="middle">
+          <text x="75" y="70" fill="#f4f2ee">成本 20</text>
+          <text x="75" y="132" fill="#1b1206">毛利 30</text>
+          <text x="225" y="76" fill="#f4f2ee">成本 25</text>
+          <text x="225" y="138" fill="#1b1206">毛利 25</text>
+          <text x="75" y="185" fill="#ffb15c">毛利率 60%</text>
+          <text x="225" y="185" fill="#ffb15c">毛利率 50%</text>
+        </g>
+        <path d="M137 100 H161 M154 93 L161 100 L154 107" fill="none" stroke="#c9c5cd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <figcaption>圖 3　一樣是舉例，數字是假的。賣的錢沒變，但每賣 100 元，少留 10 元。</figcaption>
+    </figure>
+    <p>所以<b>先跟同一家公司的前幾季比</b>，看它變高還是變低。變低，可能是成本漲了，或賣得比較便宜。不同行業本來就不一樣，要比別家，就挑相似的同業。</p>
+    <p>毛利還沒扣店租、廣告和稅。毛利率高，不代表最後留下的也多。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>4</span>看 EPS 之前，先看期間</h2>
+    <p><b>單季</b>是這 3 個月，<b>累計</b>是從 1 月加到這一季底。台積電第三季的財報，兩種寫在同一張表：</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 172" role="img" aria-label="財報表頭的四個欄位。單季：2026 年 7 到 9 月 29.43 元、2025 年 7 到 9 月 17.44 元。累計：2026 年 1 到 9 月 78.75 元、2025 年 1 到 9 月 46.75 元。">
+        <text x="73" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="#ffb15c">單季：3 個月</text>
+        <text x="227" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="#f3e6cc">累計：從 1 月加起</text>
+        <rect x="1.5" y="27" width="143" height="143" rx="10" fill="rgba(255,177,92,.10)" stroke="#ffb15c" stroke-width="2.5"/>
+        <rect x="155.5" y="27" width="143" height="143" rx="10" fill="rgba(243,230,204,.06)" stroke="#f3e6cc" stroke-width="2" stroke-dasharray="6 4"/>
+        <g font-size="15" text-anchor="middle" fill="#f4f2ee">
+          <text x="38" y="51">2026 年</text><text x="38" y="71" font-weight="700">7–9 月</text>
+          <text x="108" y="51" fill="#c9c5cd">2025 年</text><text x="108" y="71" fill="#c9c5cd">7–9 月</text>
+          <text x="192" y="51">2026 年</text><text x="192" y="71" font-weight="700">1–9 月</text>
+          <text x="262" y="51" fill="#c9c5cd">2025 年</text><text x="262" y="71" fill="#c9c5cd">1–9 月</text>
+        </g>
+        <path d="M10 84 H136 M164 84 H290" stroke="#5a5560" stroke-width="1"/>
+        <text x="12" y="107" font-size="14" fill="#c9c5cd">基本 EPS（元）</text>
+        <text x="166" y="107" font-size="14" fill="#c9c5cd">基本 EPS（元）</text>
+        <g font-size="21" font-weight="700" text-anchor="middle">
+          <text x="38" y="146" fill="#ffb15c">29.43</text>
+          <text x="108" y="146" fill="#c9c5cd" font-size="18" font-weight="400">17.44</text>
+          <text x="192" y="146" fill="#f3e6cc">78.75</text>
+          <text x="262" y="146" fill="#c9c5cd" font-size="18" font-weight="400">46.75</text>
+        </g>
+      </svg>
+      <figcaption>圖 4　照官方損益表（記錄賣多少、花多少、剩多少的那張表）的 4 個欄位重畫。官方表頭寫得比較長，像「2026年7月1日至9月30日」。公開資訊觀測站，<span class="nw">2026-12-18 讀</span>。</figcaption>
+    </figure>
+    <p>29.43 和 78.75 <b>兩個都對</b>，一個算 3 個月，一個算 9 個月。要比，就拿同一段期間：29.43 比去年的 17.44，78.75 比去年的 46.75。</p>
+    <p>還有一種容易看錯：有的網站會寫一整年的「總計」，但 2026 年到 12/18 為止，只公布了 3 季。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 264" role="img" aria-label="台積電 EPS 積木圖。左邊 2026 年只有三季：22.08、27.25、29.43，加起來 78.76 元，第四季還沒公布。右邊 2025 年是四季，總計 66.26 元。">
+        <rect x="23" y="15" width="114" height="39" rx="5" fill="none" stroke="#a7a2ac" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="80" y="40" text-anchor="middle" font-size="14" fill="#c9c5cd">第四季 還沒公布</text>
+        <rect x="22" y="57" width="116" height="57" rx="4" fill="#ffb15c"/>
+        <rect x="22" y="116" width="116" height="52.5" rx="4" fill="#ffb15c"/>
+        <rect x="22" y="170.5" width="116" height="43.5" rx="4" fill="#ffb15c"/>
+        <g font-size="15" font-weight="700" text-anchor="middle" fill="#1b1206">
+          <text x="80" y="91">第三季 29.43</text>
+          <text x="80" y="148">第二季 27.25</text>
+          <text x="80" y="198">第一季 22.08</text>
+        </g>
+        <rect x="162" y="81.5" width="116" height="37" rx="4" fill="#6b6570"/>
+        <rect x="162" y="120.5" width="116" height="33" rx="4" fill="#6b6570"/>
+        <rect x="162" y="155.5" width="116" height="28.7" rx="4" fill="#6b6570"/>
+        <rect x="162" y="186.2" width="116" height="27.8" rx="4" fill="#6b6570"/>
+        <g font-size="14" text-anchor="middle" fill="#fff">
+          <text x="220" y="105">第四季</text><text x="220" y="142">第三季</text><text x="220" y="175">第二季</text><text x="220" y="205">第一季</text>
+        </g>
+        <path d="M8 216 H292" stroke="#5a5560" stroke-width="1"/>
+        <text x="80" y="236" text-anchor="middle" font-size="15" fill="#f4f2ee">2026 年，3 季</text>
+        <text x="80" y="257" text-anchor="middle" font-size="17" font-weight="700" fill="#ffb15c">78.76 元</text>
+        <text x="220" y="236" text-anchor="middle" font-size="15" fill="#f4f2ee">2025 年，4 季</text>
+        <text x="220" y="257" text-anchor="middle" font-size="17" font-weight="700" fill="#f4f2ee">66.26 元</text>
+      </svg>
+      <figcaption>圖 5　3 季和 4 季不能直接比，<b>先數有幾季</b>。78.76 是網站把三季四捨五入後的數字相加，所以和官方累計 78.75 差 0.01。HiStock 嗨投資，<span class="nw">2026-12-18 讀</span>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="step">
+    <h2><span>5</span>EPS 有兩列：基本和稀釋</h2>
+    <p><b>基本 EPS</b>：用這段期間在外面流通的股數（取平均）來算。<br><b>稀釋 EPS</b>：把以後可能變成股票的，也先算進股數，例如員工認股權（員工照約定價買公司股票的權利）。所以它不會比基本 EPS 高。</p>
+    <p>台積電 2025 全年，基本是 66.26 元，稀釋是 66.25 元。要比較時，<b>兩邊拿同一列</b>就好。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>6</span>財報講的是過去，要記得時間差</h2>
+    <p>財報一年公布 4 次。一般公司，第一到第三季的財報在季底後 45 天內公布，全年的在年底後 3 個月內。</p>
+    <p class="note">例外：資本額 100 億元以上的公司和金融保險業，全年財報要更早（2025 全年的，最晚 2026/3/16）。金控的第三季財報可以更晚（2026 年最晚 11/30）。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 214" role="img" aria-label="從 2026 年 9 月 30 日起算：9 月營收最晚 10 月 12 日公布，12 天；台積電第三季財報，10 月 15 日先發新聞稿，15 天，11 月 10 日董事會通過正式財報，41 天；一般公司的第三季財報最晚 11 月 16 日，47 天。">
+        <text x="6" y="15" font-size="14" fill="#c9c5cd">從 2026/9/30 開始數</text>
+        <path d="M6.5 24 V209" stroke="#8d8792" stroke-width="1.5"/>
+        <text x="14" y="42" font-size="15" font-weight="700" fill="#f4f2ee">9 月營收</text>
+        <path d="M8 50 H70 Q74 50 74 54 V70 Q74 74 70 74 H8 Z" fill="#ffb15c"/>
+        <text x="82" y="67.5" font-size="15" fill="#ffb15c" font-weight="700">最晚 10/12（12 天）</text>
+        <text x="14" y="98" font-size="15" font-weight="700" fill="#f4f2ee">第三季財報：台積電</text>
+        <path d="M90.5 107 V121 M85.5 116 L90.5 122 L95.5 116" fill="none" stroke="#c9c5cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="102" y="118" font-size="14" fill="#c9c5cd">10/15 先發新聞稿（15 天）</text>
+        <path d="M8 126 H229.5 Q233.5 126 233.5 130 V146 Q233.5 150 229.5 150 H8 Z" fill="#f3e6cc"/>
+        <text x="18" y="143.5" font-size="15" font-weight="700" fill="#1b1206">11/10 董事會通過（41 天）</text>
+        <text x="14" y="174" font-size="15" font-weight="700" fill="#f4f2ee">第三季財報：一般公司的期限</text>
+        <path d="M8 183 H262.5 Q266.5 183 266.5 187 V201 Q266.5 205 262.5 205 H8" fill="none" stroke="#f3e6cc" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="18" y="199.5" font-size="15" fill="#f4f2ee">最晚 11/16（47 天）</text>
+      </svg>
+      <figcaption>圖 6　長度照天數畫，天數是我們數的。規定是隔月 10 日和季底後 45 天（11/14）。2026 年這兩天都是星期六，所以延到星期一的 10/12 和 11/16。</figcaption>
+    </figure>
+    <p><b>那落後的財報怎麼用？</b>想知道最近賣得怎樣，先看月營收。等財報出來，再看毛利率和 EPS 有沒有跟著營收一起變。毛利率變低，可能就像圖 3，成本漲了。</p>
+  </section>
+
+  <section class="step">
+    <h2>財報去哪裡拿？</h2>
+    <p>原始數字以<b>公開資訊觀測站</b>為準，免費、不用登入。首頁找「財務資訊/公司營運」這一格：</p>
+    <ul class="miss">
+      <li><b>查 EPS、看毛利率</b>點「合併/個別報表」，選「綜合損益表」，輸入公司代號（台積電是 2330），按「查詢」。用手機看，表格在一個小框裡：往右滑看數字，往下滑到底就是 EPS。</li>
+      <li><b>毛利率不用自己算</b>找「營業毛利」那一列，「%」那一欄就是毛利率。想自己驗，就用營業收入減營業成本，再除以營業收入。</li>
+      <li><b>查每月營收</b>點「月營業收入」，一樣輸入代號。這一頁只有年增，寫成「增減百分比」（台積電 63.53%，和圖 2 只差在尾數進位）。要連月增一起看，打開<a href="https://mops.twse.com.tw/mops/#/web/t21sc04_ifrs" target="_blank" rel="noopener">每月營業收入彙總表</a>，選「國內上市」，年度填民國年（2026 年是 115），再選月份。</li>
+      <li><b>看單位</b>表上的單位是千元，去掉最後 5 位就是億元。561,906,541 千元，大約 5,619 億元。</li>
+    </ul>
+    <a class="link alt" style="margin-top:14px" href="https://mops.twse.com.tw/mops/#/web/home" target="_blank" rel="noopener">打開公開資訊觀測站</a>
+  </section>
+
+  <section class="step">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details>
+      <summary>一杯飲料賣 80 元，成本 48 元，毛利率是多少？</summary>
+      <p><b>40%。</b>（80 − 48）÷ 80 ＝ 40%。</p>
+    </details>
+    <details>
+      <summary>朋友說：「台積電 2026 年 EPS 已經 78.75，超過 2025 年的 66.26。」你先問哪一句？</summary>
+      <p><b>「2026 年算了幾季？」</b>78.75 是 3 季，66.26 是 4 季，期間不同。要比就都用 1–9 月：78.75 比 46.75。</p>
+    </details>
+    <details>
+      <summary>今天是 2026 年 11 月 12 日，想知道一家公司最近賣得怎樣，先看第三季財報還是月營收？</summary>
+      <p><b>月營收。</b>一般公司 10 月的營收，最晚 11/10 就公布了。第三季財報只算到 9 月底，而且最晚可以到 11/16 才出。</p>
+    </details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/watch?v=YXTYhvIg_Nw" target="_blank" rel="noopener">看影片版：財報怎麼看（YouTube）</a>
+  <a class="link alt" href="../tut/161-pe-yield.html">接著看：本益比、殖利率、股價淨值比</a>
+  <a class="link alt" href="../tut/33-ex-dividend.html">接著看：除權除息預告表</a>
+
+  <section class="step" style="margin-top:22px">
+    <h2>資料出處</h2>
+    <p class="note">台積電的數字是 <span class="nw">2026-12-18 讀的</span>，規定、定義和查詢步驟是 <span class="nw">2026-12-23 讀的</span>，另外寫日期的除外。網站之後可能更新，以網站為準。</p>
+    <details>
+      <summary>點開看每一筆</summary>
+      <ol class="src">
+        <li>公布期限（每月 10 日、45 天、3 個月）：<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&amp;flno=36" target="_blank" rel="noopener">證券交易法第 36 條</a>。保險相關公司的月營收可以延到 15 日：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152" target="_blank" rel="noopener">公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法</a>第 3 條第 5 款。</li>
+        <li>2026 年的實際日期，證交所公告：<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6a19afd9c01a19ba971cf0328.pdf" target="_blank" rel="noopener">第三季財報期限</a>（11/16，金控 11/30）、<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69c37647f019cb6fca5710119.pdf" target="_blank" rel="noopener">2025 全年財報期限</a>（大公司和金融保險業 3/16，其他 3/31）、<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6a0fa351b01a1341155ea011d.pdf" target="_blank" rel="noopener">9 月營收</a>（金融保險業以外的上市公司，都在 10/12 前申報完）。</li>
+        <li>第三季 EPS、期間、董事會通過日：<a href="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&amp;CO_ID=2330&amp;SYEAR=2026&amp;SSEASON=3&amp;REPORT_ID=C" target="_blank" rel="noopener">公開資訊觀測站，台積電 2026 年第三季合併財報</a>。10/15 先公布：<a href="https://pr.tsmc.com/chinese/news/3346" target="_blank" rel="noopener">台積電新聞稿</a>，<span class="nw">2026-12-23 讀</span>。</li>
+        <li>月營收：<a href="https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_11_0.html" target="_blank" rel="noopener">公開資訊觀測站，上市公司 115 年 11 月營收統計表</a>。原值 343,613,802、586,890,319、561,906,541 千元。−4.25% 和 63.52% 照這張表的寫法，自己算四捨五入會是 −4.26% 和 63.53%。</li>
+        <li>其他期間的官方 EPS，<span class="nw">2026-12-23 讀</span>：<a href="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&amp;CO_ID=2330&amp;SYEAR=2026&amp;SSEASON=1&amp;REPORT_ID=C" target="_blank" rel="noopener">2026 年第一季</a>、<a href="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&amp;CO_ID=2330&amp;SYEAR=2026&amp;SSEASON=2&amp;REPORT_ID=C" target="_blank" rel="noopener">第二季</a>、<a href="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&amp;CO_ID=2330&amp;SYEAR=2025&amp;SSEASON=4&amp;REPORT_ID=C" target="_blank" rel="noopener">2025 全年</a>（基本 66.26 元、稀釋 66.25 元）。</li>
+        <li>圖 5 的「總計」78.76 和 66.26：HiStock 嗨投資，台積電每股盈餘。</li>
+        <li>基本和稀釋的定義：<a href="https://wwwc.twse.com.tw/staticFiles/listed/ifrsCriteria/%7BF47070B5-2640-6C06-C9B0-8981B7EE2396%7D.pdf" target="_blank" rel="noopener">證交所，國際會計準則第 33 號「每股盈餘」簡介</a>。完整算法：歸屬母公司股東的淨利，先扣特別股股利，再除以這段期間的加權平均股數。</li>
+        <li>毛利率：<a href="https://mops.twse.com.tw/mops/#/web/t164sb04" target="_blank" rel="noopener">公開資訊觀測站綜合損益表</a>，「營業毛利」的 % 欄。算法用<a href="https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%88%A9%E7%8E%87" target="_blank" rel="noopener">維基百科「毛利率」</a>對過。跟自己比、跟相似的同業比：<a href="https://webline.sfi.org.tw/download/lib_ftp/INServiceEdu/112-O-1-03.pdf" target="_blank" rel="noopener">證交所「如何解讀分析財務報表」</a>第 6 頁（2023 年版）。</li>
+        <li>查詢步驟：公開資訊觀測站新版，<span class="nw">2026-12-23</span> 用手機畫面大小查過 2330。</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<br>教學示範，不是投資建議</footer>
+</main>
+</body>
+</html>
