@@ -331,7 +331,7 @@ h1{filter:none}
 @media (min-width:600px) and (max-width:979px){.o-line{width:calc(210*var(--u));right:calc(60*var(--u));top:-46px}.o-top{width:calc(210*var(--u));right:calc(20*var(--u));top:-50px}.o-find{width:calc(200*var(--u));right:calc(20*var(--u));top:-50px}.o-help{width:calc(108*var(--u));right:calc(120*var(--u));top:-50px}}
 @media (min-width:980px){.o-line{width:calc(340*var(--u));right:calc(110*var(--u));top:-70px}.o-top{width:calc(330*var(--u));right:calc(50*var(--u));top:-88px}.o-find{width:calc(310*var(--u));right:calc(-10*var(--u));top:-88px}.o-help{width:calc(172*var(--u));right:calc(230*var(--u));top:-84px}}
 @media (min-width:2400px) and (min-height:850px){.o-top{width:calc(330*var(--u));right:calc(50*var(--u));top:-130px}.o-line,.o-find,.o-help{top:-120px}}
-@media (max-width:599.98px){.hero::after{background:linear-gradient(180deg,rgba(7,7,10,.30) 0%,rgba(7,7,10,0) 10%,rgba(7,7,10,0) 43%,rgba(7,7,10,.60) 53%,rgba(7,7,10,.84) 61%,rgba(7,7,10,.95) 70%,var(--bg) 92%)}}
+@media (max-width:599.98px){.hero::after{background:linear-gradient(180deg,rgba(7,7,10,.30) 0%,rgba(7,7,10,0) 10%,rgba(7,7,10,0) 43%,rgba(7,7,10,.58) 54%,rgba(7,7,10,.86) 66%,var(--bg) 94%)}}
 </style>
 </head>
 <body>
@@ -341,7 +341,7 @@ h1{filter:none}
 <div class="page">
 <header class="hero">
   <div class="hero-bg" id="hero-bg" aria-hidden="true">
-    <picture><source media="(min-width:600px)" srcset="assets/c4d/v7-d.webp?v=20261222" width="1920" height="960"><img src="assets/c4d/v7-m.webp?v=20261222" width="864" height="1296" alt="" fetchpriority="high"></picture>
+    <picture><source media="(min-width:600px)" srcset="assets/c4d/v6-d.webp?v=20261222" width="1600" height="800"><img src="assets/c4d/v6-m.webp?v=20261222" width="864" height="1296" alt="" fetchpriority="high"></picture>
     <video id="hero-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
   </div>
   <div class="hero-in">
@@ -493,14 +493,14 @@ h1{filter:none}
   });
   var vid = byId("hero-vid");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (vid && !still && window.matchMedia && false) {
+  if (vid && !still && window.matchMedia && true) {
     var mq = window.matchMedia("(min-width:600px)"), seen = true;
     var playHero = function(){ if (!seen) return; var p = vid.play(); if (p && p.catch) p.catch(function(){}); };
     var pick = function(){
       var kind = mq.matches ? "d" : "m";
       if (vid.getAttribute("data-kind") === kind) return;
       vid.pause(); vid.className = ""; vid.setAttribute("data-kind", kind);
-      vid.src = "assets/c4d/v7-" + kind + ".mp4" + V;   
+      vid.src = "assets/c4d/v6-" + kind + ".mp4" + V;   
       vid.load(); playHero();
     };
     vid.muted = true; vid.setAttribute("muted", "");
