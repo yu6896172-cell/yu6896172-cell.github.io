@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://yu6896172-cell.github.io/">
 <meta property="og:title" content="ETH_77777｜每天一支免費工具">
 <meta property="og:description" content="1 分鐘學會一個免費工具。看過哪支片，輸入關鍵字就能打開中文教學頁。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og5.jpg?v=20261222">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og6.jpg?v=20261222">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -198,20 +198,12 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
   background:#f4efe6;color:#111;font-weight:800;font-size:14px;transition:opacity .25s ease,transform .25s ease;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* 裝飾位置 */
-.d-rib1{width:420px;right:-210px;top:40px}
-.d-cr1{width:120px;left:-46px;bottom:-34px}
-.d-cr2{width:200px;left:-120px;top:250px}
-.d-rib2{width:360px;right:-205px;top:-92px;transform:scaleY(-1)}
-.d-cr3{width:170px;right:-70px;top:0}
 
 @media (max-height:660px){h1{font-size:44px}.tagline{font-size:19px}.promise{font-size:13.5px}}
 @media (max-width:350px){.socials{gap:10px}.oa-txt b{font-size:18px}}
 
 /* 平板以上 */
 @media (min-width:760px){
-  .d-rib1{right:calc(50% - 50vw - 150px)}
-  .d-rib2{right:calc(50% - 50vw - 150px)}
   .wrap{padding:0 28px}
   .grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .list{grid-template-columns:1fr 1fr}
@@ -237,13 +229,81 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
   .gift-go{grid-column:auto;justify-content:center}
   section{padding-top:64px}
   #line{padding-top:44px}
-  .d-rib1{width:640px;right:calc(50% - 50vw - 110px);top:-40px}   /* 貼著視窗右邊出血，大螢幕才不會露出圖的直邊 */
-  .d-cr1{width:170px;left:-90px;bottom:-40px}
-  .d-cr2{width:300px;left:-200px;top:180px}
-  .d-rib2{width:680px;right:calc(50% - 50vw - 160px);top:-110px}
-  .d-cr3{width:240px;right:calc(50% - 480px);top:-10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 12-22 v6：他給 5 張參考圖（液態金屬、色散玻璃、酸性海報），說球很醜、色調不變、設計可以更好 =====
+   首屏：黑鉻環繞過人的前後＋琥珀玻璃帶（_build/liquid.html 用顯示卡算的，人像已經合進同一張圖）
+   各區標題：海報式大字，液態造型壓在字上。以下蓋掉 v5 的對應規則。 */
+.hero{background:#090808;min-height:620px}
+@media (max-width:375px){.oa-txt small{font-size:12.5px}}
+.hero-bg{left:50%;right:auto;height:100%;width:auto;aspect-ratio:2/3;transform:translateX(-50%)}
+.hero-bg img,.hero-bg video{object-position:50% 0}
+.hero::after{background:linear-gradient(180deg,rgba(7,7,10,.30) 0%,rgba(7,7,10,0) 10%,rgba(7,7,10,0) 44%,rgba(7,7,10,.62) 57%,rgba(7,7,10,.90) 69%,var(--bg) 96%)}
+.top span{font-size:14px;letter-spacing:.02em}
+.hero-in{justify-content:flex-end}
+.hero-txt{margin:0;padding:0 18px 34px;text-align:left}
+.h1row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:68px;line-height:.98;letter-spacing:.02em}
+.cap{font-size:12px;line-height:1.55;letter-spacing:.03em;color:#e9dfcd;text-align:right;padding-bottom:5px;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
+.tagline{margin-top:10px;padding-top:10px;border-top:1px solid rgba(243,230,204,.34);font-size:22px;letter-spacing:.02em}
+.promise{margin-top:4px;font-size:14.5px}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:13px}
+.socials a{width:auto;height:46px}
+.cta{margin:10px 0 0;max-width:none}
+
+/* 海報式標題 */
+section{padding-top:58px}
+#line{padding-top:34px}
+.ph{position:relative;margin-bottom:16px}
+.ph-big{display:block;font:800 clamp(92px,29vw,132px)/.80 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;letter-spacing:-.065em;margin-left:-.05em;white-space:nowrap;width:max-content;-webkit-user-select:none;user-select:none;
+  background:linear-gradient(180deg,#fffaf0 0%,#f3e6cc 52%,#c9ae80 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .08em .10em .05em}
+.ph-obj{position:absolute;z-index:1;height:auto;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ph-row{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(243,230,204,.28)}
+.ph h2{font-size:clamp(23px,5.8vw,32px);line-height:1.25;font-weight:800;text-wrap:balance}
+.ph h2 b{color:var(--amber)}
+.ph .sub{position:relative;z-index:2;margin:4px 0 0}
+.o-line{width:250px;right:-64px;top:-34px}
+.o-top{width:176px;right:-52px;top:-72px}
+.o-find{width:158px;right:-22px;top:-66px}
+.o-help{width:150px;right:-8px;top:-52px}
+#find .ph-big{font-size:clamp(80px,25.5vw,132px)}
+#help .ph{max-width:680px;margin-left:auto;margin-right:auto}
+.glass{background:radial-gradient(300px 230px at 100% 0,rgba(255,132,40,.30),rgba(255,126,36,.21) 20%,rgba(255,120,32,.12) 42%,rgba(255,114,28,.05) 64%,rgba(255,110,24,.015) 84%,transparent),
+    linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),#131114}
+footer .end{width:150px;height:auto;margin-bottom:10px}
+
+@media (max-height:660px){h1{font-size:58px}.tagline{font-size:20px}}
+@media (max-width:350px){h1{font-size:58px}.cap{font-size:11px}.tagline{font-size:20px}.promise{font-size:13.5px}}
+@media (min-width:600px) and (max-width:979px){.hero-txt{width:100%;max-width:600px;margin:0 auto}.socials .lb{display:inline;font-size:14px;font-weight:700}
+  .o-line{width:380px;right:0;top:-60px}.o-top{width:270px;right:20px;top:-90px}.o-find{width:220px;right:30px;top:-100px}.o-help{width:200px;right:30px;top:-80px}}
+@media (min-width:980px) and (max-width:1180px){.hero-bg{margin-left:4vw}}
+@media (min-width:980px){
+  .hero{min-height:0}
+  .hero-bg{aspect-ratio:2/1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent)}
+  .hero::after{background:linear-gradient(90deg,rgba(7,7,10,.35) 0%,rgba(7,7,10,0) 45%),linear-gradient(180deg,rgba(7,7,10,.25) 0%,rgba(7,7,10,0) 12%,rgba(7,7,10,0) 80%,var(--bg) 100%)}
+  .hero-in{display:flex;min-height:min(86vh,740px);justify-content:center}
+  .hero-txt{width:470px;padding:96px 0 72px;align-self:flex-start}
+  .hero-in{padding:0 28px}
+  h1{font-size:148px;letter-spacing:0}
+  .cap{font-size:13.5px;padding-bottom:16px}
+  .tagline{font-size:32px;margin-top:16px;padding-top:16px}
+  .promise{font-size:17px;margin-top:8px}
+  .socials{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .socials a{height:48px}
+  .cta{margin:12px 0 0}
+  section{padding-top:96px}
+  #line{padding-top:60px}
+  .ph{margin-bottom:24px}
+  .ph-big,#find .ph-big{font-size:236px}
+  .ph-row{margin-top:18px;padding-top:16px}
+  .ph h2{font-size:34px}
+  .o-line{width:600px;right:0;top:-92px}
+  .o-top{width:400px;right:40px;top:-120px}
+  .o-find{width:330px;right:110px;top:-130px}
+  .o-help{width:270px;right:-40px;top:-70px}
+  #help .ph-big{font-size:200px}
+}
+
 </style>
 </head>
 <body>
@@ -253,14 +313,13 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
 <div class="page">
 <header class="hero">
   <div class="hero-bg" id="hero-bg" aria-hidden="true">
-    <picture><source media="(min-width:980px)" srcset="assets/c4d/v5-d.webp?v=20261222" width="1600" height="800"><img src="assets/c4d/v5-m.webp?v=20261222" width="720" height="1080" alt="" fetchpriority="high"></picture>
+    <picture><source media="(min-width:980px)" srcset="assets/c4d/v6-d.webp?v=20261222" width="1600" height="800"><img src="assets/c4d/v6-m.webp?v=20261222" width="864" height="1296" alt="" fetchpriority="high"></picture>
     <video id="hero-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
   </div>
   <div class="hero-in">
     <div class="top"><img src="assets/img/avatar.webp?v=20261222" width="36" height="36" alt=""><span>@eth_77777</span></div>
-    <div class="stage" aria-hidden="true"><img class="photo" src="assets/img/photo-w.webp?v=20261222" width="876" height="860" alt="" fetchpriority="high"></div>
     <div class="hero-txt">
-      <h1>玉米</h1>
+      <div class="h1row"><h1>玉米</h1><p class="cap" id="cap">[ 免費工具 ]<br>[ 中文教學 ]</p></div>
       <p class="tagline">1 分鐘學會一個免費工具</p>
       <p class="promise">看盤、選股、查資料的免費工具<br>每一個都附<b>中文教學</b>，不賣課、不報明牌</p>
       <nav class="socials" aria-label="追蹤玉米">
@@ -280,10 +339,12 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
 <div class="wrap">
 <main>
 <section id="line" aria-labelledby="line-h">
-  <img class="deco d-rib1" src="assets/c4d/ribbon.webp?v=20261222" width="1000" height="620" alt="" aria-hidden="true" loading="lazy">
-  <img class="deco d-cr1" src="assets/c4d/crystal.webp?v=20261222" width="560" height="560" alt="" aria-hidden="true" loading="lazy">
-  <div class="sec-h"><img class="orb" src="assets/c4d/orb.webp?v=20261222" width="176" height="176" alt="" aria-hidden="true" loading="lazy"><h2 id="line-h">加玉米官方 LINE，免費領</h2></div>
-  <p class="sub">加好友後傳「<b>工具包</b>」，我把整理好的清單傳給你。</p>
+  <div class="ph">
+    <img class="ph-obj o-line" src="assets/c4d/liq-rings.webp?v=20261222" width="1000" height="571" alt="" aria-hidden="true" loading="lazy">
+    <span class="ph-big" aria-hidden="true">LINE</span>
+    <div class="ph-row"><h2 id="line-h">加玉米官方 LINE，免費領</h2></div>
+    <p class="sub">加好友後傳「<b>工具包</b>」，我把整理好的清單傳給你。</p>
+  </div>
   <div class="gift-card glass">
     <div class="tier"><em>一階</em><strong>免費交易工具包</strong><span>看盤、選股、查鏈上的免費工具，每個都附中文教學</span></div>
     <div class="tier"><em>二階</em><strong>看盤教學長片</strong><span>KD、MACD、RSI、K 線怎麼看，YouTube 每週更新</span></div>
@@ -297,17 +358,23 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
 </section>
 
 <section id="top" aria-labelledby="top-h">
-  <img class="deco d-cr2" src="assets/c4d/crystal.webp?v=20261222" width="560" height="560" alt="" aria-hidden="true" loading="lazy">
-  <div class="sec-h"><img class="orb" src="assets/c4d/orb.webp?v=20261222" width="176" height="176" alt="" aria-hidden="true" loading="lazy"><h2 id="top-h">工具片 IG 觀看數前 <b>6</b> 名</h2></div>
-  <p class="sub" id="top-sub">只算有中文教學的工具片，依 Instagram 觀看數排，點了就是那支片的中文教學頁。</p>
+  <div class="ph">
+    <img class="ph-obj o-top" src="assets/c4d/liq-knot.webp?v=20261222" width="760" height="792" alt="" aria-hidden="true" loading="lazy">
+    <span class="ph-big" aria-hidden="true">TOP 6</span>
+    <div class="ph-row"><h2 id="top-h">工具片 IG 觀看數前 <b>6</b> 名</h2></div>
+    <p class="sub" id="top-sub">只算有中文教學的工具片，依 Instagram 觀看數排，點了就是那支片的中文教學頁。</p>
+  </div>
   <div class="grid" id="cards"></div>
   <noscript><p class="empty">這一頁要開啟 JavaScript 才會顯示影片和清單。</p></noscript>
 </section>
 
 <section id="find" aria-labelledby="find-h">
-  <img class="deco d-rib2" src="assets/c4d/ribbon.webp?v=20261222" width="1000" height="620" alt="" aria-hidden="true" loading="lazy">
-  <div class="sec-h"><img class="orb" src="assets/c4d/orb.webp?v=20261222" width="176" height="176" alt="" aria-hidden="true" loading="lazy"><h2 id="find-h">全部工具教學</h2></div>
-  <p class="sub">看過哪支片？打片名、工具名，或片裡說的關鍵字，教學頁就在下面。</p>
+  <div class="ph">
+    <img class="ph-obj o-find" src="assets/c4d/liq-amber.webp?v=20261222" width="760" height="904" alt="" aria-hidden="true" loading="lazy">
+    <span class="ph-big" aria-hidden="true">TOOLS</span>
+    <div class="ph-row"><h2 id="find-h">全部工具教學</h2></div>
+    <p class="sub">看過哪支片？打片名、工具名，或片裡說的關鍵字，教學頁就在下面。</p>
+  </div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <label class="sr" for="q">搜尋工具、片名或關鍵字</label>
@@ -320,9 +387,12 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
 </section>
 
 <section id="help" aria-labelledby="help-h">
-  <img class="deco d-cr3" src="assets/c4d/crystal.webp?v=20261222" width="560" height="560" alt="" aria-hidden="true" loading="lazy">
+  <div class="ph">
+    <img class="ph-obj o-help" src="assets/c4d/liq-eight.webp?v=20261222" width="760" height="893" alt="" aria-hidden="true" loading="lazy">
+    <span class="ph-big" aria-hidden="true">HELP</span>
+    <div class="ph-row"><h2 id="help-h">連結打不開？</h2></div>
+  </div>
   <div class="glass help">
-    <h2 id="help-h">連結打不開？</h2>
     <ol class="steps">
       <li>在 IG 裡打開這頁時，點右上角的 <b>⋯</b></li>
       <li>選<b>「在外部瀏覽器開啟」</b>（iPhone 會用 Safari，Android 會用 Chrome）</li>
@@ -338,7 +408,7 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
 </main>
 
 <footer>
-  <img class="orb" src="assets/c4d/orb.webp?v=20261222" width="176" height="176" alt="" aria-hidden="true" loading="lazy">
+  <img class="end" src="assets/c4d/liq-loop.webp?v=20261222" width="560" height="449" alt="" aria-hidden="true" loading="lazy">
   <p>影片旁白為 AI 配音</p>
   <p>工具網站不是我們做的，也沒有合作；工具示範，不是投資建議</p>
   <p>© 2026 ETH_77777</p>
@@ -392,12 +462,18 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
   }
   if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) byId("inapp").hidden = false;
 
+  byId("cap").innerHTML = "";
+  ["[ " + D.items.filter(function(v){ return v.tut; }).length + " 個免費工具 ]", "[ " + D.updated.replace(/-/g, ".") + " 更新 ]"].forEach(function(t, i){
+    if (i) byId("cap").appendChild(document.createElement("br"));
+    byId("cap").appendChild(document.createTextNode(t));
+  });
+
   /* 2. 首屏背景短片：電腦用橫式、手機用直式；淡入蓋在同一格的靜態圖上，離開畫面就停。減少動態時不播 */
   var vid = byId("hero-vid");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (vid && !still) {
-    var wide = window.matchMedia && window.matchMedia("(min-width:980px)").matches;
-    var base = "assets/c4d/" + (wide ? "v5-d" : "v5-m");
+  var wide = window.matchMedia && window.matchMedia("(min-width:980px)").matches;
+  if (vid && !still && false) {
+    var base = "assets/c4d/" + (wide ? "v6-d" : "v6-m");
     [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function(x){
       var s = document.createElement("source"); s.src = base + "." + x[0] + V; s.type = x[1]; vid.appendChild(s);
     });
