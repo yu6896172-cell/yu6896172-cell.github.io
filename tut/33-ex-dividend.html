@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>除權除息預告表 中文教學｜證交所一頁看完誰要除息、試算參考價</title>
-<meta name="description" content="臺灣證券交易所官網的「除權除息預告表」列出接下來要除權、除息的上市股票和 ETF：日期、代號、名稱、現金股利。旁邊的「試算」可以算除權除息參考價。免費、不用登入。 這是工具示範，不是推薦任何一檔。">
+<meta name="description" content="臺灣證券交易所官網的「除權除息預告表」列出接下來要除權、除息的上市股票和 ETF：日期、代號、名稱、現金股利。旁邊的「試算」可以算除權除息參考價。免費、不用登入。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="ETH_77777｜每天一支免費工具">
+<meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="除權除息預告表 中文教學｜證交所一頁看完誰要除息、試算參考價">
-<meta property="og:description" content="臺灣證券交易所官網的「除權除息預告表」列出接下來要除權、除息的上市股票和 ETF：日期、代號、名稱、現金股利。旁邊的「試算」可以算除權除息參考價。免費、不用登入。 這是工具示範，不是推薦任何一檔。">
+<meta property="og:description" content="臺灣證券交易所官網的「除權除息預告表」列出接下來要除權、除息的上市股票和 ETF：日期、代號、名稱、現金股利。旁邊的「試算」可以算除權除息參考價。免費、不用登入。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og6.jpg?v=20261222">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,14 +41,17 @@
   main > .back:first-child { margin:-12px 0 6px -12px; }
   :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
-  body { background:var(--bg) url(../assets/c4d/liq-loop.webp) no-repeat right -62px top -34px/190px auto; -webkit-font-smoothing:antialiased; }
+  body { background:var(--bg) url(../assets/c4d/liq-loop.webp) no-repeat right -54px top -58px/160px auto; -webkit-font-smoothing:antialiased; }
   main { max-width:720px; }
   h1 { color:#f3e6cc; text-wrap:balance; }
   .lead, .step p, .note { text-wrap:pretty; }
   .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
-  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#d98b3c,#a85a1d); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
   .link { border-radius:16px; }
   .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
   @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:300px auto; } h1 { font-size:32px; } }
 </style>
 </head>
@@ -57,6 +60,7 @@
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>誰要除息、配多少：<b>證交所除權除息預告表</b>怎麼看</h1>
   <p class="lead">臺灣證券交易所官網的「除權除息預告表」列出接下來要除權、除息的上市股票和 ETF：日期、代號、名稱、現金股利。旁邊的「試算」可以算除權除息參考價。免費、不用登入。<b>這是工具示範，不是推薦任何一檔。</b></p>
+  <p class="oldnote">影片裡的日期已經過了，這張表一樣能查之後的除息。</p>
 
   <section class="step">
     <h2><span>1</span>打開預告表</h2>
@@ -69,19 +73,19 @@
   </section>
   <section class="step">
     <h2><span>3</span>照日期排</h2>
-    <p>點表頭的「<b>除權除息日期</b>」，表格就照日期排。片子裡：115 年 12 月 16 日（2026-12-16）那天有 28 筆，代號都是 00 開頭，現金股利欄都寫「待公告實際收益分配金額」（2026-12-05 我們照表數的）。</p>
+    <p>點表頭的「<b>除權除息日期</b>」，表格就照日期排。影片裡：115 年 12 月 16 日（2026-12-16）那天有 28 筆，代號都是 00 開頭，現金股利欄都寫「待公告實際收益分配金額」（2026-12-05 我們照表數的）。</p>
   </section>
   <section class="step">
     <h2><span>4</span>看懂每一欄</h2>
     <p><b>除權除息日期</b>是民國年（115年12月10日＝2026-12-10）。<b>現金股利</b>單位是「元／股」。還沒定的 ETF 會寫「待公告實際收益分配金額」。表下面的說明寫：配股率或現金股利僅供參考，實際以發行公司公告為準（公開資訊觀測站）。手機上表格比較寬，可以左右滑。</p>
   </section>
   <section class="step">
-    <h2><span>5</span>片子裡的台積電</h2>
+    <h2><span>5</span>影片裡的台積電</h2>
     <p>2330 台積電：除權除息日期 115年12月10日，現金股利欄寫 7.00000100（詳細資料頁寫 7.000001 元／股），2026-12-05 讀。</p>
   </section>
   <section class="step">
     <h2><span>6</span>試算參考價</h2>
-    <p>點那一筆的「<b>試算</b>」（會開新視窗），現金股利會自動帶進去。在「除權除息前股價」打股價、按「試算」。片子裡打的是 115/12/04 台積電收盤價 2,260 元（證交所個股日成交資訊，2026-12-05 讀），結果是 2,252.99 元（網頁寫「小數2位以下捨去」）。實際的參考價是用除權除息前一天的收盤價算。</p>
+    <p>點那一筆的「<b>試算</b>」（會開新視窗），現金股利會自動帶進去。在「除權除息前股價」打股價、按「試算」。影片裡打的是 115/12/04 台積電收盤價 2,260 元（證交所個股日成交資訊，2026-12-05 讀），結果是 2,252.99 元（網頁寫「小數2位以下捨去」）。實際的參考價是用除權除息前一天的收盤價算。</p>
     <div class="copy"><code>https://www.twse.com.tw/zh/announcement/ex-right/cal.html</code><button type="button">複製</button></div>
   </section>
   <section class="step">
@@ -92,9 +96,9 @@
   <a class="link" href="https://www.twse.com.tw/zh/announcement/ex-right/twt48u.html" target="_blank" rel="noopener">打開證交所除權除息預告表</a>
   <a class="link alt" href="https://www.twse.com.tw/zh/announcement/ex-right/cal.html" target="_blank" rel="noopener">除權除息參考價格試算</a>
   <a class="link alt" href="https://mops.twse.com.tw/" target="_blank" rel="noopener">公開資訊觀測站（以公司公告為準）</a>
-  <p class="note">這是臺灣證券交易所的網站，不是我們做的。片子和這頁的內容是 2026-12-05 在網站上實際操作、讀到的；預告表每天會更新，之後打開看到的筆數和金額會不一樣。這是工具示範，不是投資建議。</p>
+  <p class="note">這是臺灣證券交易所的網站，不是我們做的。影片和這頁的內容是 2026-12-05 在網站上實際操作、讀到的；預告表每天會更新，之後打開看到的筆數和金額會不一樣。這是工具示範，不是投資建議。</p>
 
-  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>ETH_77777｜每天一支免費工具</footer>
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>
 <script>
 (function () {

@@ -6,6 +6,16 @@
 <title>玉米的免費交易工具包</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="看盤、選股、查鏈上的免費工具，每個都附中文教學。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:url" content="https://yu6896172-cell.github.io/kit.html">
+<meta property="og:title" content="玉米的免費交易工具包">
+<meta property="og:description" content="看盤、選股、查除息、看鏈上手續費的免費工具，每個都附中文教學。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og6.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="assets/img/avatar.webp" type="image/webp">
 <style>
@@ -14,11 +24,11 @@
 html{overflow-x:clip;background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:var(--text);font:17px/1.65 var(--font);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:64px 16px 48px;position:relative}
-.big{position:relative;margin-bottom:16px}
+.big{position:relative;margin-bottom:14px;padding-bottom:16px;border-bottom:1px solid rgba(243,230,204,.28)}
 .big span{display:block;width:max-content;font:800 clamp(120px,38vw,170px)/.80 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;letter-spacing:-.06em;margin-left:-.05em;padding:.06em .08em .10em .05em;-webkit-user-select:none;user-select:none;
   background:linear-gradient(180deg,#fffaf0 0%,#f3e6cc 52%,#c9ae80 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .big img{position:absolute;right:-58px;top:-52px;width:196px;height:auto;max-width:none;pointer-events:none}
-h1{position:relative;z-index:1;margin:0 0 8px;padding-top:14px;border-top:1px solid rgba(243,230,204,.28);font-size:31px;line-height:1.25;font-weight:900;color:#f3e6cc;text-wrap:balance}
+h1{position:relative;z-index:2;margin:0 0 8px;font-size:31px;line-height:1.25;font-weight:900;color:#f3e6cc;text-wrap:balance}
 .lead{position:relative;z-index:1;margin:0 0 22px;color:var(--dim);text-wrap:pretty}
 .glass{position:relative;z-index:1;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 45%),#131114;
   border:1px solid rgba(255,255,255,.13);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 12px 30px rgba(0,0,0,.35)}
@@ -33,12 +43,12 @@ h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:14px;
   text-decoration:none;font:700 16px/1.2 var(--font);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .2s ease;
   color:#ffcf98;background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)),#17130f;border:1px solid rgba(255,177,92,.5);box-shadow:inset 0 1px 0 rgba(255,225,185,.2)}
-.btn.amber{color:#fff;background:linear-gradient(180deg,#d98b3c,#a85a1d);border-color:rgba(255,210,160,.55);box-shadow:inset 0 1px 0 rgba(255,235,205,.5)}
+.btn.amber{color:#fff;background:linear-gradient(180deg,#bd7026,#92501a);border-color:rgba(255,210,160,.55);box-shadow:inset 0 1px 0 rgba(255,235,205,.5)}
 @media (hover:hover){.btn:hover{border-color:rgba(255,215,170,.85)}}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .note{position:relative;z-index:1;color:var(--dim);font-size:14px;line-height:1.7;margin-top:30px;text-align:center}
-@media (min-width:900px){.wrap{padding-top:120px}h1{font-size:40px;padding-top:20px}.big span{font-size:230px}.big img{width:360px;right:10px;top:-90px}}
+@media (min-width:900px){.wrap{padding-top:120px}h1{font-size:40px;padding-top:20px}.big span{font-size:230px}.big img{width:340px;right:20px;top:-80px}}
 </style>
 </head>
 <body>
@@ -52,23 +62,18 @@ h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:8px}
   <h2>台股<small>選股、看大盤、查除息</small></h2>
   <div class="glass tool">
     <h3>Stock Screener：台股一次掃完</h3>
-    <p>28 種選股條件每天收盤後自動跑，不用登入。（Stock Screener 每日版，2026-12-04 讀）</p>
+    <p>28 種選股法每天收盤後自動跑，不用登入。（Stock Screener 每日版，2026-12-04 讀）</p>
     <div class="row"><a class="btn amber" href="tut/04-screener.html">看中文教學</a><a class="btn" href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">打開工具</a></div>
   </div>
   <div class="glass tool">
     <h3>股票市場熱圖：一張圖看完整個台股</h3>
-    <p>一格是一家公司，顏色看漲跌、大小看市值。</p>
+    <p>一格是一家公司，大小看市值；顏色是綠漲紅跌，跟台灣看盤軟體相反。</p>
     <div class="row"><a class="btn amber" href="tut/16-heatmap.html">看中文教學</a><a class="btn" href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">打開工具</a></div>
   </div>
   <div class="glass tool">
     <h3>證交所除權除息預告表</h3>
     <p>誰要除息、哪一天、配多少，一頁查完。</p>
     <div class="row"><a class="btn amber" href="tut/33-ex-dividend.html">看中文教學</a><a class="btn" href="https://www.twse.com.tw/zh/announcement/ex-right/twt48u.html" target="_blank" rel="noopener">打開工具</a></div>
-  </div>
-  <div class="glass tool">
-    <h3>巴菲特股東信：1977 到 2024 全部免費讀</h3>
-    <p>波克夏官網原文，一年一封。（波克夏官網股東信頁，2026-12-05 讀）</p>
-    <div class="row"><a class="btn amber" href="tut/27-buffett-letters.html">看中文教學</a><a class="btn" href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">打開工具</a></div>
   </div>
 </section>
 
@@ -87,10 +92,19 @@ h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:8px}
 </section>
 
 <section>
+  <h2>投資閱讀<small>巴菲特股東信</small></h2>
+  <div class="glass tool">
+    <h3>巴菲特股東信：1977 到 2024 全部免費讀</h3>
+    <p>波克夏官網原文，一年一封。（波克夏官網股東信頁，2026-12-05 讀）</p>
+    <div class="row"><a class="btn amber" href="tut/27-buffett-letters.html">看中文教學</a><a class="btn" href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+</section>
+
+<section>
   <h2>看盤教學長片<small>YouTube</small></h2>
   <div class="glass tool">
     <h3>技術指標教學：KD、MACD、RSI、均線怎麼看</h3>
-    <p>常見的誤用一次講清楚。之後每週會有新的看盤長片，都放在 YouTube。</p>
+    <p>常見的誤用一次講清楚。之後的看盤長片也都放在 YouTube。</p>
     <div class="row"><a class="btn amber" href="https://www.youtube.com/watch?v=tZOqWKWOZpM" target="_blank" rel="noopener">看這支</a><a class="btn" href="https://www.youtube.com/@eth_77777/videos" target="_blank" rel="noopener">看全部長片</a></div>
   </div>
 </section>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BentoPDF 中文教學｜118 種 PDF 工具免費用，連 PDF 裡的字都能改</title>
-<meta name="description" content="BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。不用註冊、不用付錢。網站寫：檔案都在你的裝置上處理，不會…">
+<meta name="description" content="BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="ETH_77777｜每天一支免費工具">
+<meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="BentoPDF 中文教學｜118 種 PDF 工具免費用，連 PDF 裡的字都能改">
-<meta property="og:description" content="BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。不用註冊、不用付錢。網站寫：檔案都在你的裝置上處理，不會…">
+<meta property="og:description" content="BentoPDF 是一個開源的網站，裡面有合併、分割、壓縮、加浮水印、簽名、改字等一百多種 PDF 工具（2026-12-04 在繁體中文首頁數到 118 種）。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og6.jpg?v=20261222">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,14 +41,17 @@
   main > .back:first-child { margin:-12px 0 6px -12px; }
   :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
-  body { background:var(--bg) url(../assets/c4d/liq-loop.webp) no-repeat right -62px top -34px/190px auto; -webkit-font-smoothing:antialiased; }
+  body { background:var(--bg) url(../assets/c4d/liq-loop.webp) no-repeat right -54px top -58px/160px auto; -webkit-font-smoothing:antialiased; }
   main { max-width:720px; }
   h1 { color:#f3e6cc; text-wrap:balance; }
   .lead, .step p, .note { text-wrap:pretty; }
   .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
-  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#d98b3c,#a85a1d); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
   .link { border-radius:16px; }
   .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
   @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:300px auto; } h1 { font-size:32px; } }
 </style>
 </head>
@@ -65,15 +68,15 @@
   </section>
   <section class="step">
     <h2><span>2</span>合併 PDF：兩份變一份</h2>
-    <p>點「<b>合併 PDF</b>」，在虛線框裡點一下選檔（可以一次選好幾份），或直接把檔案拖進去。檔案會列在下面，按住右邊的點點可以上下拖、換順序；每份檔案的「頁面」欄可以只填要的頁數（例如 1-3, 5）。最後按「<b>合併 PDF</b>」，跳出「PDF 合併成功！」，合併好的檔案會存到你的電腦（片子裡沒有實際存檔）。</p>
+    <p>點「<b>合併 PDF</b>」，在虛線框裡點一下選檔（可以一次選好幾份），或直接把檔案拖進去。檔案會列在下面，按住右邊的點點可以上下拖、換順序；每份檔案的「頁面」欄可以只填要的頁數（例如 1-3, 5）。最後按「<b>合併 PDF</b>」，跳出「PDF 合併成功！」，合併好的檔案會存到你的電腦（影片裡沒有實際存檔）。</p>
   </section>
   <section class="step">
     <h2><span>3</span>加浮水印：打你要的字</h2>
-    <p>點「<b>新增浮水印</b>」，選好檔案以後，上面是預覽。往下找「<b>文字</b>」欄，打你要的字（例如「內部文件」），預覽會馬上跟著變。下面可以調字型大小、顏色、<b>不透明度</b>（片子裡從 0.3 調到 0.6，比較看得清楚）、角度和位置，也可以選「並排鋪滿」整頁重複。最後按「新增浮水印」下載。</p>
+    <p>點「<b>新增浮水印</b>」，選好檔案以後，上面是預覽。往下找「<b>文字</b>」欄，打你要的字（例如「內部文件」），預覽會馬上跟著變。下面可以調字型大小、顏色、<b>不透明度</b>（影片裡從 0.3 調到 0.6，比較看得清楚）、角度和位置，也可以選「並排鋪滿」整頁重複。最後按「新增浮水印」下載。</p>
   </section>
   <section class="step">
     <h2><span>4</span>改 PDF 裡的字</h2>
-    <p>點「<b>編輯 PDF 文字</b>」，選好檔案，每一段字外面會有虛線框。點一下那段字就會出現游標，可以直接刪、直接打。改完按左下的打勾；存檔用右上角的按鈕（片子裡沒有實際存檔這一步）。<br><b>注意：</b>改字是用 PDF 裡原本的字型重畫，如果你打的字原本的檔案裡沒有出現過，可能會變成方框。12-04 實測：用微軟正黑體做的 PDF，改字後同一行有的字會跑掉；用細明體做的就正常。改完一定要放大檢查。</p>
+    <p>點「<b>編輯 PDF 文字</b>」，選好檔案，每一段字外面會有虛線框。點一下那段字就會出現游標，可以直接刪、直接打。改完按左下的打勾；存檔用右上角的按鈕（影片裡沒有實際存檔這一步）。<br><b>注意：</b>改字是用 PDF 裡原本的字型重畫，如果你打的字原本的檔案裡沒有出現過，可能會變成方框。12-04 實測：用微軟正黑體做的 PDF，改字後同一行有的字會跑掉；用細明體做的就正常。改完一定要放大檢查。</p>
   </section>
   <section class="step">
     <h2><span>5</span>還有哪些工具</h2>
@@ -82,9 +85,9 @@
 
   <a class="link" href="https://www.bentopdf.com/zh-TW" target="_blank" rel="noopener">打開 BentoPDF</a>
   <a class="link alt" href="https://github.com/alam00000/bentopdf" target="_blank" rel="noopener">原始碼（GitHub：alam00000/bentopdf）</a>
-  <p class="note">BentoPDF 是 alam00000 做的開源網站（AGPL-3.0 授權），不是我們做的。影片裡的數字是 2026-12-04 讀的：繁體中文首頁的工具 118 種（不重複）、GitHub 16,611 顆星（會變）。「檔案不會離開你的裝置」是網站自己寫的。片子裡的 PDF 是我們自己做的範例檔，內容不是真的資料。改報帳單、收據的金額或日期是造假，不要這樣用。</p>
+  <p class="note">BentoPDF 是 alam00000 做的開源網站（AGPL-3.0 授權），不是我們做的。影片裡的數字是 2026-12-04 讀的：繁體中文首頁的工具 118 種（不重複）、GitHub 16,611 顆星（會變）。「檔案不會離開你的裝置」是網站自己寫的。影片裡的 PDF 是我們自己做的範例檔，內容不是真的資料。改報帳單、收據的金額或日期是造假，不要這樣用。</p>
 
-  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>ETH_77777｜每天一支免費工具</footer>
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>
 <script>
 (function () {

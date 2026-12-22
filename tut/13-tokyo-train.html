@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Tokyo 3D 中文教學｜東京每一台電車即時在地圖上跑</title>
+<meta name="description" content="Mini Tokyo 3D 是草薙昭彥（Akihiko Kusanagi）做的開源專案（MIT 授權）。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="Mini Tokyo 3D 中文教學｜東京每一台電車即時在地圖上跑">
+<meta property="og:description" content="Mini Tokyo 3D 是草薙昭彥（Akihiko Kusanagi）做的開源專案（MIT 授權）。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og6.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/13-tokyo-train.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261222" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/liq-loop.webp) no-repeat right -54px top -58px/160px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; }
+  .lead, .step p, .note { text-wrap:pretty; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:300px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>去東京前先看這張地圖：<b>Mini Tokyo 3D</b> 中文教學</h1>
+  <p class="lead">Mini Tokyo 3D 是草薙昭彥（Akihiko Kusanagi）做的開源專案（MIT 授權），把東京的電車、地鐵和羽田、成田的飛機，照真的時刻表和即時誤點資訊畫在 3D 地圖上。免費、不用註冊，手機電腦都能開，有繁體中文介面。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站</h2>
+    <p>手機或電腦的瀏覽器開下面這個網址，等它載入幾秒。介面會跟著瀏覽器的語言，瀏覽器是繁體中文就會顯示繁體中文。左上角的時間是東京時間（比台灣快 1 小時）。</p>
+    <div class="copy"><code>https://minitokyo3d.com</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>移動地圖</h2>
+    <p>手指拖曳是移動，兩指捏合是放大縮小，兩指一起拖是轉方向和傾斜。電腦上用滑鼠拖曳、滾輪縮放，按住 Ctrl 再拖曳可以轉方向。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>跟著一台電車</h2>
+    <p>點地圖上的任何一台電車（或飛機），鏡頭就會跟著它走，下面會列出路線、終點站和每一站的時間。時間是<b>橘色</b>代表那台車誤點了，白色是準點。再點一下地圖的空白處就停止跟隨。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>右邊那排按鈕</h2>
+    <p><b>放大鏡</b>：搜尋車站。<b>＋／－</b>：縮放。<b>指南針</b>：點一下轉回正北。<b>眼睛</b>：地下模式，地鐵會亮起來。<b>播放鍵</b>：播放模式，可以改日期時間，用左上的 ＋ 加快速度。另外還有全螢幕、省電模式、<b>圖層</b>（下雨、即時攝影機等）、跟隨電車時的鏡頭角度（後方、直升機、無人機等 8 種），和說明。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>查車站、查轉乘</h2>
+    <p>點地圖上的車站（或用放大鏡搜尋站名，打英文也可以），下面會出現這一站接下來幾班車的發車時間（誤點一樣是橘色），站名下面的切換鈕還可以查路線：輸入出發站或目的地、選時間，就會列出怎麼轉乘。地鐵站還能看出口在哪。官方說明寫轉乘查詢目前只能查當天的車。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>看哪條線出狀況</h2>
+    <p>左上角的「列車狀態」有數字的時候，點開會列出現在有誤點、停駛的路線和原因（原因多半是日文）。出門前先看一眼，就知道要不要改搭別條線。</p>
+  </section>
+
+  <a class="link" href="https://minitokyo3d.com" target="_blank" rel="noopener">打開 Mini Tokyo 3D</a>
+  <a class="link alt" href="https://github.com/nagix/mini-tokyo-3d" target="_blank" rel="noopener">原始專案（GitHub）</a>
+  <a class="link alt" href="https://minitokyo3d.com/docs/master/zh-Hans/" target="_blank" rel="noopener">官方使用說明（簡體中文）</a>
+  <p class="note">Mini Tokyo 3D 不是我們做的，是草薙昭彥的開源專案（MIT）。資料來自日本的公共交通開放資料中心，網站上寫「不能保證資料的準確性和完整性」，搭車還是以車站和官方公告為準。GitHub 4,267 顆星、使用說明寫「同時超過 2,200 台電車」，都是 2026-12-04 讀的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
