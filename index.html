@@ -18,10 +18,6 @@
 <link rel="icon" href="assets/img/avatar.webp?v=20261222" type="image/webp">
 <link rel="apple-touch-icon" href="assets/img/avatar.webp?v=20261222">
 <style>
-/* 12-22 v5：他給了 GPT 做的參考圖（黑色多面水晶＋金色稜線、琥珀玻璃絲帶、暗底暖光）說很喜歡，首屏要回到 v3 那樣「點開就是整個人」。
-   → 首屏：整個人＋ _build/crystal.html 算的背景短片（絲帶流動、水晶球慢轉，10 秒無縫）；下面各區沿用 v4 寬版，裝飾換成同風格的水晶球、絲帶。
-   他說有些按鈕會閃：按鈕一律不放循環動畫（掃光、呼吸、跳動都拿掉）、整頁不用毛玻璃（backdrop-filter 在手機和 IG 內建瀏覽器捲動時會閃），
-   大卡片的透光感用暖色漸層畫；首屏短片用淡入，第一格就是靜態圖那張（同一個檔解出來的），換過去看不出來。 */
 :root{--bg:#07070a;--tx:#f4f2ee;--mut:#a9a8b2;--amber:#ffb15c;--cream:#f3e6cc;--green:#06c755;
   --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,18 +35,13 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .inapp a{color:#fff;font-weight:700;padding:0 4px}
 .page{position:relative;overflow-x:clip}
 .wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 18px}
-
-/* 玻璃大卡片（加 LINE、連結打不開）：右上、左下的暖光是畫的，看起來像後面的絲帶和水晶球透過來 */
 .glass{position:relative;z-index:1;border:1px solid rgba(255,255,255,.17);
   background:radial-gradient(300px 230px at 100% 0,rgba(255,132,40,.46),rgba(255,126,36,.34) 20%,rgba(255,120,32,.20) 42%,rgba(255,114,28,.09) 64%,rgba(255,110,24,.025) 84%,transparent),
     radial-gradient(220px 170px at 0 100%,rgba(233,170,96,.20),rgba(233,170,96,.11) 38%,rgba(233,170,96,.035) 72%,transparent),
     linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025)),#131114;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 16px 40px rgba(0,0,0,.42)}
-/* 深色卡（影片卡） */
 .card{position:relative;z-index:1;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02) 40%),#121013;border:1px solid rgba(255,255,255,.12);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.45)}
-
-/* 按鈕：靜態，不放循環動畫 */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:16px;
   font:700 16px/1.2 var(--font);color:var(--tx);cursor:pointer;text-align:center;
   background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),#17151a;border:1px solid rgba(255,255,255,.22);
@@ -64,11 +55,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 16px rgba(0,60,25,.22),0 10px 28px rgba(6,199,85,.28)}
 .btn-line small{font-weight:600;opacity:.92;font-size:15px}
 .btn-xs{min-height:34px;padding:4px 12px;font-size:14px;border-radius:11px}
-
-/* 裝飾（透明底，直接疊；放在大玻璃卡後面會被模糊；不會動） */
 .deco{position:absolute;height:auto;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;z-index:0}
-
-/* ===== 首屏：整個人＋水晶絲帶背景 ===== */
 .hero{position:relative;display:flex;flex-direction:column;height:78vh;height:78svh;min-height:560px;max-height:840px;overflow:hidden;isolation:isolate;background:#0b0908}
 .hero-bg{position:absolute;inset:0;z-index:-3}
 .hero-bg img,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
@@ -110,8 +97,6 @@ h1{font-size:52px;line-height:1.02;font-weight:900;letter-spacing:.08em;
 .oa-txt small{display:block;font-size:13.5px;line-height:1.35;margin-top:2px;color:rgba(255,255,255,.95)}
 .oa-go{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.24)}
 .oa-go svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-
-/* ===== 區塊 ===== */
 section{position:relative;padding:46px 0 6px}
 #line{padding-top:26px}
 .sec-h{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-bottom:4px}
@@ -122,8 +107,6 @@ section{position:relative;padding:46px 0 6px}
 .sub{position:relative;z-index:1;font-size:14.5px;color:var(--mut);margin:0 0 16px}
 .sub b{color:var(--tx)}
 .sub,.tier span,.note,.steps li,.row .tt,.ep .t,footer p{text-wrap:pretty}
-
-/* 加 LINE 領資料 */
 .gift-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border-radius:24px;border-color:rgba(255,205,150,.32)}
 .tier{display:flex;flex-direction:column;padding:14px 13px;border-radius:17px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.11)}
 .tier em{align-self:flex-start;font-style:normal;font-size:12px;font-weight:800;color:#2a1a08;padding:1px 10px;border-radius:999px;background:linear-gradient(135deg,#fff3dc,#e2b877 55%,#fbe6c2)}
@@ -133,8 +116,6 @@ section{position:relative;padding:46px 0 6px}
 .gift-go .btn-line{width:100%}
 .line-id{font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .line-id b{color:var(--tx);letter-spacing:.02em}
-
-/* 熱門 6 支 */
 .grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ep{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
 @media (hover:hover){.ep:hover{transform:translateY(-3px);border-color:rgba(255,205,150,.45)}}
@@ -151,8 +132,6 @@ section{position:relative;padding:46px 0 6px}
 .ep .kw em{font-style:normal;color:var(--amber);font-weight:700}
 .ep .src{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#918f99}
 .ep .btn{margin:auto 12px 12px;min-height:42px;font-size:14.5px;border-radius:13px}
-
-/* 全部工具教學 */
 .search{position:relative;z-index:1}
 .search input{width:100%;min-height:52px;border-radius:16px;color:var(--tx);font:16px/1.3 var(--font);padding:12px 14px 12px 44px;-webkit-appearance:none;appearance:none;
   background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),#141216;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
@@ -178,8 +157,6 @@ section{position:relative;padding:46px 0 6px}
 .row .btn{flex:none;min-height:42px;padding:8px 13px;font-size:14px;border-radius:13px;color:#ffcf98;border-color:rgba(255,177,92,.5);
   background:linear-gradient(180deg,rgba(255,177,92,.16),rgba(255,177,92,.05)),#17130f;box-shadow:inset 0 1px 0 rgba(255,225,185,.22)}
 .empty{position:relative;z-index:1;color:var(--mut);border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:14px;font-size:14px}
-
-/* 連結打不開 */
 .help{max-width:680px;margin:0 auto;padding:24px 20px 22px;border-radius:26px}
 .help h2{font-size:24px;font-weight:800;margin-bottom:10px}
 .steps{padding-left:22px;color:#ddd8cf;font-size:15px;display:grid;gap:6px}
@@ -190,25 +167,19 @@ section{position:relative;padding:46px 0 6px}
 .help hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:18px 0 12px}
 .note{font-size:14px;color:var(--mut);margin-top:6px}
 .note b{color:var(--tx)}
-
 footer{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 16px calc(36px + env(safe-area-inset-bottom));font-size:12.5px;color:#918f99;text-align:center}
 footer .orb{width:60px;height:60px;margin-bottom:4px}
 footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:999px;
   background:#f4efe6;color:#111;font-weight:800;font-size:14px;transition:opacity .25s ease,transform .25s ease;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-
-
 @media (max-height:660px){h1{font-size:44px}.tagline{font-size:19px}.promise{font-size:13.5px}}
 @media (max-width:350px){.socials{gap:10px}.oa-txt b{font-size:18px}}
-
-/* 平板以上 */
 @media (min-width:760px){
   .wrap{padding:0 28px}
   .grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .list{grid-template-columns:1fr 1fr}
 }
-/* 電腦：首屏左字右人，背景換橫式 */
 @media (min-width:980px){
   .hero{height:auto;min-height:0;max-height:none}
   .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch;min-height:min(86vh,740px);padding:0 28px}
@@ -231,9 +202,6 @@ footer .src{max-width:620px;font-size:11.5px;line-height:1.6}
   #line{padding-top:44px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* ===== 12-22 v6：他給 5 張參考圖（液態金屬、色散玻璃、酸性海報），說球很醜、色調不變、設計可以更好 =====
-   首屏：黑鉻環繞過人的前後＋琥珀玻璃帶（_build/liquid.html 用顯示卡算的，人像已經合進同一張圖）
-   各區標題：海報式大字，液態造型壓在字上。以下蓋掉 v5 的對應規則。 */
 .hero{background:#090808;min-height:620px}
 @media (max-width:375px){.oa-txt small{font-size:12.5px}}
 .hero-bg{left:50%;right:auto;height:100%;width:auto;aspect-ratio:2/3;transform:translateX(-50%)}
@@ -250,8 +218,6 @@ h1{font-size:68px;line-height:.98;letter-spacing:.02em}
 .socials{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:13px}
 .socials a{width:auto;height:46px}
 .cta{margin:10px 0 0;max-width:none}
-
-/* 海報式標題 */
 section{padding-top:58px}
 #line{padding-top:34px}
 .ph{position:relative;margin-bottom:16px}
@@ -271,7 +237,6 @@ section{padding-top:58px}
 .glass{background:radial-gradient(300px 230px at 100% 0,rgba(255,132,40,.30),rgba(255,126,36,.21) 20%,rgba(255,120,32,.12) 42%,rgba(255,114,28,.05) 64%,rgba(255,110,24,.015) 84%,transparent),
     linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),#131114}
 footer .end{width:150px;height:auto;margin-bottom:10px}
-
 @media (max-height:660px){h1{font-size:58px}.tagline{font-size:20px}}
 @media (max-width:350px){h1{font-size:58px}.cap{font-size:11px}.tagline{font-size:20px}.promise{font-size:13.5px}}
 @media (min-width:600px) and (max-width:979px){.hero-txt{width:100%;max-width:600px;margin:0 auto}.socials .lb{display:inline;font-size:14px;font-weight:700}
@@ -303,7 +268,28 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
   .o-help{width:270px;right:-40px;top:-70px}
   #help .ph-big{font-size:200px}
 }
-
+@media (min-width:600px){.hero-bg video.m{opacity:0!important}}
+@media (max-width:599.98px){.hero-bg video.d{opacity:0!important}}
+@media (min-width:600px) and (max-width:979px){
+  .hero-bg{aspect-ratio:2/1;height:70%;transform:translateX(-68.6%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent)}
+  .wrap{padding:0 28px}.top{padding-left:28px}.hero-txt{max-width:none;margin:0;padding:0 28px 34px}
+  .ph{--u:min(1px,calc((100vw - 56px)/712))}
+  .ph-big,#find .ph-big{font-size:calc(132*var(--u))}
+  .o-line{width:calc(372*var(--u));right:0;top:-44px}
+  .o-top{width:calc(232*var(--u));right:0;top:-52px}
+  .o-find{width:calc(196*var(--u));right:10px;top:-52px}
+  .o-help{width:calc(180*var(--u));right:10px;top:-50px}
+}
+@media (min-width:980px){
+  .ph{--u:min(1px,calc((100vw - 56px)/1064))}
+  .ph-big,#find .ph-big{font-size:calc(236*var(--u))}
+  .o-line{width:calc(536*var(--u));right:0;top:-56px}
+  .o-top{width:calc(400*var(--u));right:0;top:-90px}
+  .o-find{width:calc(300*var(--u));right:0;top:-84px}
+}
+@media (min-width:980px) and (max-width:1180px){.hero-bg{height:90%}.hero-txt{width:440px}}
+@media (min-width:1181px){.hero-bg{margin-left:28px}}
+.ph-row{z-index:auto}.ph h2,.ph .sub{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -313,7 +299,7 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
 <div class="page">
 <header class="hero">
   <div class="hero-bg" id="hero-bg" aria-hidden="true">
-    <picture><source media="(min-width:980px)" srcset="assets/c4d/v6-d.webp?v=20261222" width="1600" height="800"><img src="assets/c4d/v6-m.webp?v=20261222" width="864" height="1296" alt="" fetchpriority="high"></picture>
+    <picture><source media="(min-width:600px)" srcset="assets/c4d/v6-d.webp?v=20261222" width="1600" height="800"><img src="assets/c4d/v6-m.webp?v=20261222" width="864" height="1296" alt="" fetchpriority="high"></picture>
     <video id="hero-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
   </div>
   <div class="hero-in">
@@ -441,7 +427,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
   "use strict";
   var D = JSON.parse(document.getElementById("data").textContent);
   var V = "?v=" + D.ver;
-
   function el(tag, cls, text){
     var node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -451,8 +436,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function each(list, fn){ Array.prototype.forEach.call(list, fn); }
   function byId(id){ return document.getElementById(id); }
-
-  /* 0. IG 內建瀏覽器在 Android 上點 line.me 常常開不了 App：改用 intent://，開不了再退回原網址 */
   var ua = navigator.userAgent || "";
   if (/Android/i.test(ua)) {
     each(document.querySelectorAll("[data-line]"), function(a){
@@ -461,32 +444,34 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
     });
   }
   if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) byId("inapp").hidden = false;
-
   byId("cap").innerHTML = "";
   ["[ " + D.items.filter(function(v){ return v.tut; }).length + " 個免費工具 ]", "[ " + D.updated.replace(/-/g, ".") + " 更新 ]"].forEach(function(t, i){
     if (i) byId("cap").appendChild(document.createElement("br"));
     byId("cap").appendChild(document.createTextNode(t));
   });
-
-  /* 2. 首屏背景短片：電腦用橫式、手機用直式；淡入蓋在同一格的靜態圖上，離開畫面就停。減少動態時不播 */
   var vid = byId("hero-vid");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var wide = window.matchMedia && window.matchMedia("(min-width:980px)").matches;
-  if (vid && !still) {
-    var base = "assets/c4d/" + (wide ? "v6-d" : "v6-m");
-    [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function(x){
-      var s = document.createElement("source"); s.src = base + "." + x[0] + V; s.type = x[1]; vid.appendChild(s);
-    });
+  if (vid && !still && window.matchMedia) {
+    var mq = window.matchMedia("(min-width:600px)"), seen = true;
+    var playHero = function(){ if (!seen) return; var p = vid.play(); if (p && p.catch) p.catch(function(){}); };
+    var pick = function(){
+      var kind = mq.matches ? "d" : "m";
+      if (vid.getAttribute("data-kind") === kind) return;
+      vid.pause(); vid.className = ""; vid.setAttribute("data-kind", kind);
+      while (vid.firstChild) vid.removeChild(vid.firstChild);
+      [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function(x){
+        var s = document.createElement("source"); s.src = "assets/c4d/v6-" + kind + "." + x[0] + V; s.type = x[1]; vid.appendChild(s);
+      });
+      vid.load(); playHero();
+    };
     vid.muted = true; vid.setAttribute("muted", "");
-    vid.addEventListener("playing", function(){ vid.classList.add("on"); }, { once: true });
-    var playHero = function(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); };
-    vid.load(); playHero();
+    vid.addEventListener("playing", function(){ vid.className = "on " + vid.getAttribute("data-kind"); });
+    if (mq.addEventListener) mq.addEventListener("change", pick); else if (mq.addListener) mq.addListener(pick);
+    pick();
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) playHero(); else vid.pause(); }); }, { threshold: .05 }).observe(vid);
+      new IntersectionObserver(function(es){ es.forEach(function(e){ seen = e.isIntersecting; if (seen) playHero(); else vid.pause(); }); }, { threshold: .05 }).observe(vid);
     }
   }
-
-  /* 3. 最多人看的 6 支：封面當底，滑到畫面裡才播開頭（無聲循環） */
   var ranked = D.items.filter(function(v){ return v.rank && v.rank <= 6 && v.views; })
                       .sort(function(a, b){ return a.rank - b.rank; });
   var grid = byId("cards");
@@ -539,8 +524,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
     clips.forEach(function(c){ io.observe(c); });
   }
   document.addEventListener("visibilitychange", function(){ if (document.hidden) clips.forEach(function(c){ c.pause(); }); });
-
-  /* 4. 全部工具教學：搜尋＋分類 */
   var list = byId("list");
   var rows = [];
   var all = D.items.filter(function(v){ return v.tut; });
@@ -563,7 +546,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
     list.appendChild(li);
     rows.push({ li: li, pl: v.pl, hay: norm([v.title, v.short, v.tool, v.kw, v.alias, v.pl].join(" ")) });
   });
-
   var chipsBox = byId("chips");
   var cats = ["全部"];
   all.forEach(function(v){ if (cats.indexOf(v.pl) < 0) cats.push(v.pl); });
@@ -579,7 +561,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
     bt.addEventListener("click", function(){ pickCat(c); filter(); });
     chipsBox.appendChild(bt);
   });
-
   var q = byId("q"), count = byId("count"), empty = byId("empty"), findBox = byId("find");
   function filter(){
     var terms = String(q.value || "").toLowerCase().replace(/臺/g, "台").split(/\s+/).filter(Boolean);
@@ -596,7 +577,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
   q.addEventListener("keydown", function(e){
     if (e.key === "Enter") { var first = list.querySelector(".row:not([hidden]) a"); if (first) first.focus(); }
   });
-  /* 網址後面加 #q=火車：打開時直接搜尋好、捲到結果 */
   function searchFromHash(){
     var hit = location.hash.match(/[#&]q=([^&]*)/);
     if (!hit) return false;
@@ -608,8 +588,6 @@ footer .end{width:150px;height:auto;margin-bottom:10px}
   }
   if (!searchFromHash()) filter();
   window.addEventListener("hashchange", searchFromHash);
-
-  /* 5. 複製（LINE ID、這一頁網址） */
   var toast = byId("toast"), tt = 0;
   function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("on"); }, 1800); }
   function copyText(text, okMsg){
