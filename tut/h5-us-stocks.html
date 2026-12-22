@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股怎麼看 圖解講義｜台灣時間幾點開、跟台股差在哪、財報和大戶去哪查</title>
+<meta name="description" content="台灣時間，美股平常晚上 10:30 開，3 月中到 11 月初提早到 9:30。用 5 張圖講清楚：幾點開、跟台股差在哪、Apple 的財年、大戶持股的時間差，還有 3 個不用登入的網站。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="美股怎麼看 圖解講義｜台灣時間幾點開、跟台股差在哪、財報和大戶去哪查">
+<meta property="og:description" content="台灣時間，美股平常晚上 10:30 開，3 月中到 11 月初提早到 9:30。用 5 張圖講清楚：幾點開、跟台股差在哪、Apple 的財年、大戶持股的時間差，還有 3 個不用登入的網站。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/h5-us-stocks.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  .fig { margin:12px 0 12px; padding:12px 8px 10px; background:#0a0a0d; border:1px solid var(--line); border-radius:14px; }
+  .fig svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  .fig figcaption { margin:8px 6px 0; color:var(--dim); font-size:14px; line-height:1.6; text-wrap:pretty; }
+  .step p.rule { margin:4px 0 12px; padding:10px 12px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-weight:700; text-align:center; }
+  .step .miss { list-style:none; margin:4px 0 4px; padding:0; }
+  .step .miss li { padding:9px 0; border-top:1px solid var(--line); color:var(--dim); line-height:1.6; }
+  .step .miss li:first-child { border-top:0; padding-top:2px; }
+  .step .miss b { display:block; color:var(--text); }
+  .step details { border-top:1px solid var(--line); }
+  .step details:first-of-type { border-top:0; }
+  .step summary { padding:11px 0; min-height:48px; color:var(--text); cursor:pointer; line-height:1.55; }
+  .step summary::marker { color:var(--hi); }
+  .step details p { padding:0 0 4px 18px; }
+  .step details p b { color:#ffcf98; }
+  .nw { white-space:nowrap; }
+  .src { margin:0 0 10px; padding:0 0 0 20px; color:var(--dim); font-size:14px; line-height:1.65; }
+  .src li { margin:0 0 8px; overflow-wrap:anywhere; }
+  .src a, .step p a, .step .miss a { color:#ffcf98; }
+  .step summary { margin-left:18px; list-style-position:outside; }
+  .step p .oops { color:#ffcf98; font-weight:700; }
+  .step .miss b.in { display:inline; }
+  .step .go a { display:inline-flex; align-items:center; min-height:44px; margin:-8px 0 -6px; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>美股怎麼看：<b>幾點開、差在哪、去哪查</b></h1>
+  <p class="lead">台灣時間，美股平常<span class="nw">晚上 10:30 開</span>，3 月中到 11 月初提早到 9:30。還沒開戶也能先看，沒看過影片也看得懂。</p>
+
+  <section class="step">
+    <h2><span>1</span>主場是台灣的晚上到清晨</h2>
+    <p><b>正常盤</b>就是平常說的開盤到收盤，美東時間（紐約用的時間）9:30 到 16:00。美國 3 月把時鐘撥快 1 小時（<b>夏令</b>），11 月撥回來（<b>冬令</b>），台灣看到的開盤時間也跟著變。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 206" role="img" aria-label="台灣時間 24 小時帶。冬令：夜盤 10:00 到 17:00、盤前 17:00 到 22:30、正常盤 22:30 到隔天 05:00、盤後 05:00 到 09:00。夏令全部早一小時：夜盤 09:00 到 16:00、盤前 16:00 到 21:30、正常盤 21:30 到隔天 04:00、盤後 04:00 到 08:00。">
+        <text x="179" y="15" text-anchor="end" font-size="14" fill="#c9c5cd">今天</text>
+        <text x="193" y="15" font-size="14" fill="#c9c5cd">隔天</text>
+        <text x="6" y="42" font-size="16" font-weight="700" fill="#f4f2ee">冬令 <tspan fill="#ffb15c">22:30–05:00</tspan></text>
+        <rect x="19" y="52" width="82" height="34" rx="5" fill="#4a4550"/>
+        <text x="60" y="74" text-anchor="middle" font-size="14" fill="#f4f2ee">夜盤</text>
+        <rect x="103" y="52" width="64" height="34" rx="5" fill="#4a4550"/>
+        <text x="135" y="74" text-anchor="middle" font-size="14" fill="#f4f2ee">盤前</text>
+        <rect x="169" y="52" width="76" height="34" rx="5" fill="#ffb15c"/>
+        <text x="215" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b1206">正常盤</text>
+        <rect x="247" y="52" width="46" height="34" rx="5" fill="#4a4550"/>
+        <text x="270" y="74" text-anchor="middle" font-size="14" fill="#f4f2ee">盤後</text>
+        <text x="18" y="103" text-anchor="middle" font-size="13.5" fill="#c9c5cd">10:00</text>
+        <text x="102" y="103" text-anchor="middle" font-size="13.5" fill="#c9c5cd">17:00</text>
+        <text x="166" y="103" text-anchor="middle" font-size="13.5" fill="#ffb15c" font-weight="700">22:30</text>
+        <text x="243" y="103" text-anchor="middle" font-size="13.5" fill="#ffb15c" font-weight="700">05:00</text>
+        <text x="300" y="103" text-anchor="end" font-size="13.5" fill="#c9c5cd">09:00</text>
+        <text x="6" y="140" font-size="16" font-weight="700" fill="#f4f2ee">夏令 <tspan fill="#ffb15c">21:30–04:00</tspan></text>
+        <rect x="7" y="150" width="82" height="34" rx="5" fill="#4a4550"/>
+        <text x="48" y="172" text-anchor="middle" font-size="14" fill="#f4f2ee">夜盤</text>
+        <rect x="91" y="150" width="64" height="34" rx="5" fill="#4a4550"/>
+        <text x="123" y="172" text-anchor="middle" font-size="14" fill="#f4f2ee">盤前</text>
+        <rect x="157" y="150" width="76" height="34" rx="5" fill="#ffb15c"/>
+        <text x="209.5" y="172" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b1206">正常盤</text>
+        <rect x="235" y="150" width="46" height="34" rx="5" fill="#4a4550"/>
+        <text x="258" y="172" text-anchor="middle" font-size="14" fill="#f4f2ee">盤後</text>
+        <text x="1" y="201" text-anchor="start" font-size="13.5" fill="#c9c5cd">09:00</text>
+        <text x="90" y="201" text-anchor="middle" font-size="13.5" fill="#c9c5cd">16:00</text>
+        <text x="154" y="201" text-anchor="middle" font-size="13.5" fill="#ffb15c" font-weight="700">21:30</text>
+        <text x="232" y="201" text-anchor="middle" font-size="13.5" fill="#ffb15c" font-weight="700">04:00</text>
+        <text x="282" y="201" text-anchor="middle" font-size="13.5" fill="#c9c5cd">08:00</text>
+        <path d="M186 4 V88 M186 108 V186" stroke="#f3e6cc" stroke-width="1.5" stroke-dasharray="4 3"/>
+      </svg>
+      <figcaption>圖 1　台灣時間。虛線是半夜 12 點。夜盤只有星期一到五的白天有。盤前、盤後、夜盤以 NYSE Arca（紐約證交所旗下的交易所）為例。</figcaption>
+    </figure>
+    <p>2027 年：<b>3/15（一）晚上起改 9:30 開</b>，<b>11/8（一）晚上起改回 10:30</b>。</p>
+    <p><span class="oops">容易看錯：</span>台灣星期六凌晨那段，是美國的星期五。</p>
+    <details>
+      <summary>美股哪幾天不開？</summary>
+      <p>下面是美國日期。到了那天，台灣白天的夜盤、晚上的正常盤都不開：2026/12/25。2027 年是 1/1、1/18、2/15、3/26、5/31、6/18、7/5、9/6、11/25、12/24。</p>
+      <p>2026/12/24 和 2027/11/26 提早收，台灣時間隔天凌晨 2 點就收盤。</p>
+    </details>
+  </section>
+
+  <section class="step">
+    <h2><span>2</span>收盤價，只看正常盤</h2>
+    <p>正常盤以外也有人交易。開盤前叫<b>盤前</b>，收盤後叫<b>盤後</b>，美國半夜那段叫<b>夜盤</b>，剛好是台灣的白天。</p>
+    <p><b>官方收盤價，是正常盤收盤時定的</b>，盤後的價格不會改它。同一檔看到兩個價格，先看旁邊寫哪一段：Pre-market 是盤前，After-hours 是盤後，Overnight 是夜盤。</p>
+    <p>正常盤的漲跌 %，是跟<b>前一天收盤</b>比：</p>
+    <p class="rule"><span class="nw">（現在的價 − 前一天收盤）</span><br>÷ 前一天收盤<br><span style="font-weight:400">例：前一天收 200，現在 204<br>4 ÷ 200 ＝ 2%</span></p>
+    <p><span class="oops">容易看錯：</span>盤後旁邊那個 % 不一樣，是跟<b>當天剛收的收盤價</b>比。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>3</span>跟台股差在 5 個地方</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 300 332" role="img" aria-label="台股和美股對照。顏色：台股紅漲綠跌，美股網站綠漲紅跌。代號：台股用數字，例如 2330；美股用英文字母，例如 AAPL。漲跌限制：台股一天最多漲跌 10%；美股沒有每日上限，漲跌太快，那一檔先停 5 分鐘。交割：台股是成交後第 2 個營業日，美股是第 1 個營業日。單位：台股 1 張是 1,000 股，美股用股數算，報價是 1 股多少美元。">
+        <text x="113" y="18" text-anchor="middle" font-size="16" font-weight="700" fill="#f4f2ee">台股</text><text x="239" y="18" text-anchor="middle" font-size="16" font-weight="700" fill="#ffb15c">美股</text>
+        <rect x="54" y="28" width="118" height="52" rx="8" fill="rgba(255,255,255,.07)"/><rect x="180" y="28" width="118" height="52" rx="8" fill="rgba(255,177,92,.16)"/>
+        <rect x="54" y="86" width="118" height="52" rx="8" fill="rgba(255,255,255,.07)"/><rect x="180" y="86" width="118" height="52" rx="8" fill="rgba(255,177,92,.16)"/>
+        <rect x="54" y="144" width="118" height="70" rx="8" fill="rgba(255,255,255,.07)"/><rect x="180" y="144" width="118" height="70" rx="8" fill="rgba(255,177,92,.16)"/>
+        <rect x="54" y="220" width="118" height="52" rx="8" fill="rgba(255,255,255,.07)"/><rect x="180" y="220" width="118" height="52" rx="8" fill="rgba(255,177,92,.16)"/>
+        <rect x="54" y="278" width="118" height="52" rx="8" fill="rgba(255,255,255,.07)"/><rect x="180" y="278" width="118" height="52" rx="8" fill="rgba(255,177,92,.16)"/>
+        <text x="24" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e6cc">顏色</text>
+        <text x="24" y="117" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e6cc">代號</text>
+        <text x="24" y="251" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e6cc">交割</text>
+        <text x="24" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e6cc">單位</text>
+        <text x="24" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e6cc">漲跌</text><text x="24" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#f3e6cc">限制</text>
+        <path d="M69 62 L79 45 L89 62 Z" fill="#ff6a5e"/><text x="93" y="60" font-size="16" font-weight="700" fill="#ff6a5e">漲</text><path d="M117 45 L137 45 L127 62 Z" fill="#35c983"/><text x="141" y="60" font-size="16" font-weight="700" fill="#35c983">跌</text>
+        <path d="M195 62 L205 45 L215 62 Z" fill="#35c983"/><text x="219" y="60" font-size="16" font-weight="700" fill="#35c983">漲</text><path d="M243 45 L263 45 L253 62 Z" fill="#ff6a5e"/><text x="267" y="60" font-size="16" font-weight="700" fill="#ff6a5e">跌</text>
+        <text x="113" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">2330</text><text x="113" y="129" text-anchor="middle" font-size="13.5" fill="#c9c5cd">台積電</text><text x="239" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">AAPL</text><text x="239" y="129" text-anchor="middle" font-size="13.5" fill="#c9c5cd">Apple</text>
+        <text x="113" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">一天最多 10%</text><text x="113" y="196" text-anchor="middle" font-size="13.5" fill="#c9c5cd">漲和跌都是</text><text x="239" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">沒有每日上限</text><text x="239" y="185" text-anchor="middle" font-size="13.5" fill="#c9c5cd">漲跌太快，</text><text x="239" y="203" text-anchor="middle" font-size="13.5" fill="#c9c5cd">那一檔先停 5 分鐘</text>
+        <text x="113" y="244" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">第 2 個營業日</text><text x="113" y="263" text-anchor="middle" font-size="13.5" fill="#c9c5cd">從成交隔天算</text><text x="239" y="244" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">第 1 個營業日</text><text x="239" y="263" text-anchor="middle" font-size="13.5" fill="#c9c5cd">從成交隔天算</text>
+        <text x="113" y="302" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">1 張＝1,000 股</text><text x="113" y="321" text-anchor="middle" font-size="13.5" fill="#c9c5cd">報價是 1 股幾元</text><text x="239" y="302" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">用股數算</text><text x="239" y="321" text-anchor="middle" font-size="13.5" fill="#c9c5cd">報價是 1 股幾美元</text>
+      </svg>
+      <figcaption>圖 2　代號，是查股票用的編號。交割，是錢和股票真正換手。例：星期五成交，美股下星期一換手，台股下星期二（週末和假日不算）。</figcaption>
+    </figure>
+    <p><span class="oops">容易看錯：</span>把美股網站的綠色當成跌。StockAnalysis 和 TradingView（兩個看盤網站）都是<b>綠漲紅跌</b>，跟台股相反。</p>
+    <details>
+    <summary>整個市場跌太多，會怎樣？</summary>
+    <p>全部的股票<b>一起暫停</b>，分三級：</p>
+    <figure class="fig">
+      <svg viewBox="0 38 300 194" role="img" aria-label="往下的階梯，代表標普 500 跟前一天收盤比。跌 7%，全市場停 15 分鐘；跌 13%，再停 15 分鐘；跌 20%，當天收工。">
+        <path d="M4 44 H76 V230 H4 Z" fill="#2b2830"/><path d="M78 86 H150 V230 H78 Z" fill="#5b4632"/><path d="M152 122 H224 V230 H152 Z" fill="#8a5a28"/><path d="M226 164 H298 V230 H226 Z" fill="#ffb15c"/>
+        <path d="M4 44 H77 V86 H151 V122 H225 V164 H298" fill="none" stroke="#f3e6cc" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="40" y="66" text-anchor="middle" font-size="14" fill="#f4f2ee">前一天</text><text x="40" y="84" text-anchor="middle" font-size="14" fill="#f4f2ee">收盤</text>
+        <text x="114" y="109" text-anchor="middle" font-size="17" font-weight="700" fill="#f4f2ee">跌 7%</text><text x="114" y="130" text-anchor="middle" font-size="14" fill="#f4f2ee">全市場停</text><text x="114" y="148" text-anchor="middle" font-size="14" fill="#f4f2ee">15 分鐘</text>
+        <text x="188" y="145" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">跌 13%</text><text x="188" y="166" text-anchor="middle" font-size="14" fill="#fff">再停</text><text x="188" y="184" text-anchor="middle" font-size="14" fill="#fff">15 分鐘</text>
+        <text x="262" y="187" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1206">跌 20%</text><text x="262" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1206">當天收工</text>
+      </svg>
+      <figcaption>圖 3　看的是標普 500（美國大型股的指數），跟前一天收盤比。前兩級要在美東 15:25 以前碰到才會停，也就是台灣凌晨 4:25（夏令 3:25）。</figcaption>
+    </figure>
+    </details>
+  </section>
+
+  <section class="step">
+    <h2><span>4</span>看財報，先看財年從幾月開始</h2>
+    <p><b>財年</b>是公司自己算的一年，不一定從 1 月開始。Apple 就是從 10 月開始：</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 142" role="img" aria-label="兩條時間對照。上面是日曆上的 2026 年，1 月到 12 月。下面是 Apple 的 2026 財年，從 2025 年 10 月到 2026 年 9 月，第一季是 10 到 12 月。">
+        <text x="34.8" y="26" text-anchor="middle" font-size="14" fill="#c9c5cd">2025 年</text>
+        <rect x="64.6" y="6" width="228.4" height="30" rx="5" fill="#f3e6cc"/><text x="178.8" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1206">日曆上的 2026 年</text>
+        <path d="M6.0 52 V74 M25.2 52 V74 M44.4 52 V74 M63.6 52 V74 M82.8 52 V74 M102.0 52 V74 M121.2 52 V74 M140.4 52 V74 M159.6 52 V74 M178.8 52 V74 M198.0 52 V74 M217.2 52 V74 M236.4 52 V74 M255.6 52 V74 M274.8 52 V74 M294.0 52 V74" stroke="#4a4550" stroke-width="1"/>
+        <text x="15.6" y="67" text-anchor="middle" font-size="13.5" fill="#c9c5cd">10</text><text x="34.8" y="67" text-anchor="middle" font-size="13.5" fill="#c9c5cd">11</text><text x="54.0" y="67" text-anchor="middle" font-size="13.5" fill="#c9c5cd">12</text><text x="73.2" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">1</text><text x="92.4" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">2</text><text x="111.6" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">3</text><text x="130.8" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">4</text><text x="150.0" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">5</text><text x="169.2" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">6</text><text x="188.4" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">7</text><text x="207.6" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">8</text><text x="226.8" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">9</text><text x="246.0" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">10</text><text x="265.2" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">11</text><text x="284.4" y="67" text-anchor="middle" font-size="13.5" fill="#f4f2ee">12</text>
+        <rect x="7.0" y="82" width="55.6" height="32" rx="5" fill="#ffb15c"/><text x="34.8" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1206">第一季</text><rect x="64.6" y="82" width="55.6" height="32" rx="5" fill="#c98a48"/><text x="92.4" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1206">第二季</text><rect x="122.2" y="82" width="55.6" height="32" rx="5" fill="#c98a48"/><text x="150.0" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1206">第三季</text><rect x="179.8" y="82" width="55.6" height="32" rx="5" fill="#c98a48"/><text x="207.6" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1206">第四季</text><rect x="237.4" y="82" width="55.6" height="32" rx="5" fill="none" stroke="#8d8792" stroke-width="1.5" stroke-dasharray="4 3"/><text x="265.2" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#c9c5cd">第一季</text>
+        <text x="6" y="135" font-size="15" font-weight="700" fill="#ffb15c">Apple 的 2026 財年</text><text x="265.2" y="135" text-anchor="middle" font-size="13.5" fill="#c9c5cd">2027 財年</text>
+      </svg>
+      <figcaption>圖 4　照月份畫。實際上，Apple 的 2026 財年到 2026/9/26 結束。</figcaption>
+    </figure>
+    <p><span class="oops">容易看錯：</span>拿 Apple 的第一季，去比別家的 1 到 3 月。<b>Apple 的第一季是 10 到 12 月。</b>先看期間，再看數字。</p>
+    <p>季報叫 <b class="nw">10-Q</b>，只有前三季有。年報叫 <b class="nw">10-K</b>，講一整年，有會計師查核。想看第四季的數字，到重點 6 的 ② 按 Quarterly。</p>
+    <p>數字的單位常常是<b>百萬美元</b>，去掉最後 2 位就是億。Apple 2026 財年的營收（賣了多少錢）寫 478,834，就是 4,788 億美元。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>5</span>大戶買了什麼，看到的是舊資料</h2>
+    <p>管理美股滿 1 億美元的機構（像基金公司），每一季要交一次持股清單，叫 <b>13F</b>。期限是季底後 45 天內。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 162" role="img" aria-label="大戶持股的時間差。9 月 30 日季底是持股的日期，11 月 16 日是最晚申報日，12 月 23 日你在網站上看到。看到的是 84 天前的持股。">
+        <path d="M32 66 H268" stroke="#8d8792" stroke-width="2"/>
+        <text x="98" y="58" text-anchor="middle" font-size="13.5" fill="#c9c5cd">47 天</text><text x="216" y="58" text-anchor="middle" font-size="13.5" fill="#c9c5cd">37 天</text>
+        <circle cx="32" cy="66" r="8" fill="#ffb15c"/><circle cx="164" cy="66" r="7" fill="#0a0a0d" stroke="#f3e6cc" stroke-width="2.5"/><circle cx="268" cy="66" r="7" fill="#0a0a0d" stroke="#f3e6cc" stroke-width="2.5"/>
+        <text x="32" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#ffb15c">9/30</text><text x="164" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#f4f2ee">11/16</text><text x="268" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#f4f2ee">12/23</text>
+        <text x="32" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#ffb15c">季底</text><text x="164" y="96" text-anchor="middle" font-size="15" fill="#f4f2ee">最晚申報日</text><text x="268" y="96" text-anchor="middle" font-size="15" fill="#f4f2ee">你在看</text>
+        <path d="M268 106 V124 H32 V108" fill="none" stroke="#ffb15c" stroke-width="2" stroke-linejoin="round"/><path d="M26 115 L32 106 L38 115" fill="none" stroke="#ffb15c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="150" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#ffb15c">看到的是 84 天前的持股</text>
+      </svg>
+      <figcaption>圖 5　2026 年第三季的例子，天數是我們數的。45 天本來到 11/14，那天是星期六，所以順延到星期一。</figcaption>
+    </figure>
+    <p><span class="oops">容易看錯：</span>看到網站寫某位名人加碼，以為是這幾天買的。<b>Add</b>（加碼，多買了）和 <b>Reduce</b>（減碼，賣掉一部分）講的是上一季，拿兩個季底的持股比出來的。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>6</span>照這個順序看：4 件事，3 個網站</h2>
+    <p>都不用登入，也不用開戶。介面預設是英文。</p>
+    <ul class="miss go">
+      <li><b>① 先看全市場</b><a href="https://stockanalysis.com/markets/heatmap/" target="_blank" rel="noopener">StockAnalysis 熱力圖</a><br>這張圖放的是標普 500 的公司（美國 500 家大公司）。一格一家，綠是漲、紅是跌。格子越大，市值越大（市值是公司所有股票的總值）。大格子上的英文就是代號，例如 MSFT 是微軟。</li>
+      <li><b>② 再看公司財報</b><a href="https://stockanalysis.com/stocks/aapl/financials/" target="_blank" rel="noopener">StockAnalysis 財報頁</a><br>不登入可以一次看 5 年。Annual 是看整年，Quarterly 是看每一季。點開是 Apple，把網址裡的 aapl 改成別的代號，就換一家。</li>
+      <li><b>③ 看它在全世界排第幾</b><a href="https://companiesmarketcap.com/" target="_blank" rel="noopener">CompaniesMarketCap</a><br>可以照市值排，也可以改成照營收排。公司名字下面的小字也是代號。</li>
+      <li><b>④ 最後看誰持有</b><a href="https://www.dataroma.com/m/stock.php?sym=AAPL" target="_blank" rel="noopener">Dataroma</a><br>知名投資人的季底持股。這頁沒寫持股是哪一天的：點投資人的名字進去，<b class="in">Portfolio date</b> 就是資料日。網址最後的 AAPL 也能改成別的代號。</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details>
+      <summary>今天是 1 月，美股正常盤台灣時間幾點開？</summary>
+      <p><b>晚上 10 點半。</b>1 月是冬令，夏令才是 9 點半。</p>
+    </details>
+    <details>
+      <summary>12 月 23 日看到網站寫某位投資人 Add（加碼）AAPL，資料日是 9/30。他是這幾天買的嗎？</summary>
+      <p><b>不是。</b>是 7 到 9 月之間買的，拿 6/30 和 9/30 的持股比出來的。之後有沒有賣掉，從這份資料看不出來。</p>
+    </details>
+    <details>
+      <summary>美股一檔股票，可不可能一天跌超過 10%？</summary>
+      <p><b>可能。</b>美股正常盤沒有一天 10% 的限制。漲跌太快，那一檔會先暫停 5 分鐘再繼續。</p>
+    </details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+  <a class="link alt" href="../tut/16-heatmap.html">接著看：股票市場熱圖（也能切到台股）</a>
+
+  <section class="step" style="margin-top:22px">
+    <h2>資料出處</h2>
+    <p class="note">沒有另外寫日期的，都是 <span class="nw">2026-12-23 讀的</span>。時間和規定之後可能會改，以官方網站為準。</p>
+    <details>
+      <summary>點開看每一筆</summary>
+      <ol class="src">
+        <li>開盤時間、休市日、提早收盤：<a href="https://www.nyse.com/trade/hours-calendars" target="_blank" rel="noopener">紐約證交所 Holidays &amp; Trading Hours</a>。盤前 4:00–9:30、盤後 16:00–20:00、夜盤 21:00–隔天 4:00（都是美東）是 NYSE Arca 的時間。夜盤只有美東星期日到星期四的晚上有，假日的前一晚不開。</li>
+        <li>正常盤、盤前、盤後、夜盤是什麼，官方收盤價不受盤後影響：<a href="https://www.finra.org/investors/insights/extended-hours-trading" target="_blank" rel="noopener">FINRA Extended-Hours Trading</a>（FINRA 是美國管券商的自律組織）。</li>
+        <li>夏令從 3 月第二個星期日到 11 月第一個星期日：<a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst" target="_blank" rel="noopener">美國國家標準與技術研究院（NIST）</a>。這頁只列 2026 年的日期，2027 年的 3/14、11/7 是我們照規則算的。美東和世界標準時間差 5 小時（冬令）、4 小時（夏令）：<a href="https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs" target="_blank" rel="noopener">NIST 時區表</a>。台灣時間是我們換算的。</li>
+        <li>單一股票暫停 5 分鐘、全市場 7%／13%／20%：<a href="https://www.finra.org/investors/insights/guardrails-market-volatility" target="_blank" rel="noopener">FINRA Guardrails for Market Volatility</a>。像 Apple 這種標普 500 的公司，正常盤大部分時間，價格離前 5 分鐘平均差到 5%、15 秒內沒回來，就暫停。夜盤另外有上下 20% 的價格範圍。</li>
+        <li>美股交割是成交後第 1 個營業日：<a href="https://www.finra.org/investors/insights/understanding-settlement-cycles" target="_blank" rel="noopener">FINRA Understanding Settlement Cycles</a>。美東晚上 8 點以後的成交，一般算下一個交易日。</li>
+        <li>台股 10%、第 2 個營業日交割、1,000 股：<a href="https://www.twse.com.tw/zh/products/system/trading.html" target="_blank" rel="noopener">證交所 集中市場交易制度介紹</a>。例外：第一次上市的股票，前 5 個交易日沒有漲跌限制；零股可以只買 1 股。</li>
+        <li>顏色：StockAnalysis 熱力圖（<span class="nw">2026-12-18 讀</span>）、TradingView 熱圖（<span class="nw">2026-12-04 讀</span>）都是綠漲紅跌。台股的紅漲綠跌看<a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" target="_blank" rel="noopener">證交所每日收盤行情</a>的漲跌欄。</li>
+        <li>漲跌 % 的算法：用 <a href="https://stockanalysis.com/stocks/aapl/" target="_blank" rel="noopener">StockAnalysis 的 AAPL 頁</a>對過。正常盤用前一天收盤價算：2026-12-22 收 341.54，前一天收 342.01，網站寫 −0.47（−0.14%）。盤後用當天收盤價算：盤後 342.00，網站寫 +0.46（0.13%）。盤前和夜盤跟誰比，這次沒查到。</li>
+        <li>Apple 的財年和第一季：<a href="https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/" target="_blank" rel="noopener">2026 財年第四季新聞稿</a>（到 2026/9/26；全年營收寫 4,790 億美元，是四捨五入）、<a href="https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/" target="_blank" rel="noopener">2026 財年第一季新聞稿</a>（到 2025/12/27）。478,834 百萬美元、5 年、10Y 和 Max 要註冊：<a href="https://stockanalysis.com/stocks/aapl/financials/" target="_blank" rel="noopener">StockAnalysis</a>，<span class="nw">2026-12-18 讀</span>。</li>
+        <li>10-Q 和 10-K：<a href="https://www.finra.org/investors/investing/investment-products/stocks/evaluating-stocks" target="_blank" rel="noopener">FINRA Evaluating Stocks</a>。10-Q 只有前三季：<a href="https://www.law.cornell.edu/cfr/text/17/240.13a-13" target="_blank" rel="noopener">美國聯邦法規 17 CFR 240.13a-13</a>。第四季的數字：<a href="https://stockanalysis.com/stocks/aapl/financials/?p=quarterly" target="_blank" rel="noopener">StockAnalysis 的 Quarterly</a>，有 Q4 2026 那一欄。</li>
+        <li>13F 的 1 億美元和 45 天：<a href="https://www.law.cornell.edu/cfr/text/17/240.13f-1" target="_blank" rel="noopener">17 CFR 240.13f-1</a>。期限遇到週六、週日或假日，順延到下一個營業日：<a href="https://www.law.cornell.edu/cfr/text/17/240.0-3" target="_blank" rel="noopener">17 CFR 240.0-3</a>。1 億美元只算清單上的股票，主要是在美國交易所買賣的。Add 和 Reduce 是比兩個季底：拿 <a href="https://www.dataroma.com/m/hist/hist.php?f=HH&amp;s=AAPL" target="_blank" rel="noopener">Dataroma 的一筆 AAPL 紀錄</a>算過，27,098,707 股變成 21,202,403 股，網站寫 Reduce 21.76%，對得上。</li>
+        <li>重點 6 的 3 個網站：長片 L05 錄影時不登入用過，<span class="nw">2026-12-18 到 12-19 讀</span>。改網址換公司、Portfolio date 在哪，是 <span class="nw">2026-12-23 讀的</span>。不是我們做的，也沒有合作。</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<br>教學示範，不是投資建議</footer>
+</main>
+</body>
+</html>

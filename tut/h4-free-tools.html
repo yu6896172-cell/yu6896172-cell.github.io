@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費看盤網站怎麼選：想看什麼，去哪裡，要不要登入｜看盤教學講義</title>
+<meta name="description" content="免費看盤網站怎麼選？先問自己要看什麼：K 線、整個市場、KD、五檔、三大法人、財報、選股，各去一個網站。4 張圖講清楚資料有多新、哪些要登入、去哪裡補，附小考 3 題。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="免費看盤網站怎麼選：想看什麼，去哪裡，要不要登入">
+<meta property="og:description" content="免費看盤網站怎麼選？先問自己要看什麼：K 線、整個市場、KD、五檔、三大法人、財報、選股，各去一個網站。4 張圖講清楚資料有多新、哪些要登入、去哪裡補，附小考 3 題。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/h4-free-tools.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff6a5e; --down:#35c983; --cream:#f3e6cc; }
+  .cell { display:flex; align-items:center; gap:10px; margin:26px 0 10px; color:var(--hi); font-weight:700; font-size:16px; }
+  .cell::after { content:""; flex:1; height:1px; background:rgba(255,177,92,.35); }
+  figure { margin:12px 0 14px; padding:14px 0 10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  figure svg { display:block; width:100%; max-width:440px; height:auto; margin:0 auto; font-family:inherit; }
+  figcaption { max-width:440px; margin:8px auto 0; color:var(--dim); font-size:14px; line-height:1.6; text-wrap:pretty; }
+  figcaption b { color:var(--text); }
+  svg text { fill:var(--text); font-size:15px; }
+  svg .d { fill:#c4c0c8; font-size:14px; }
+  svg .b { font-weight:700; }
+  svg .a { fill:var(--hi); }
+  svg .k { fill:#1b1206; }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  .nw { white-space:nowrap; }
+  .step > figure:last-child { margin-bottom:0; padding-bottom:0; border-bottom:0; }
+  .wrong, .pick { list-style:none; margin:0; padding:0; }
+  .wrong li, .pick li { padding:11px 0; border-top:1px solid var(--line); color:var(--dim); text-wrap:pretty; }
+  .wrong li:first-child, .pick li:first-child { border-top:0; }
+  .wrong b, .pick b { display:block; color:var(--text); }
+  .pick b i { color:var(--hi); font-style:normal; font-weight:400; margin:0 4px; }
+  .pick b a { display:inline-block; padding:5px 0; margin:-5px 0; color:#ffcf98; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .go { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 2px; }
+  .go a { display:inline-flex; align-items:center; min-height:44px; padding:0 14px; color:#ffcf98; font-size:16px; line-height:1.3; text-decoration:none; border:1px solid rgba(255,177,92,.45); border-radius:12px; background:rgba(255,177,92,.07); }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:12px 0; color:var(--text); cursor:pointer; text-wrap:pretty; }
+  summary::marker { color:var(--hi); }
+  details p { padding-left:14px; border-left:3px solid var(--hi); }
+  .src { margin:0; padding-left:20px; color:var(--dim); font-size:14px; line-height:1.65; }
+  .src li { margin:0 0 8px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>免費看盤網站怎麼選：<b>想看什麼，去哪裡</b></h1>
+  <p class="lead">不用全部收藏。先問自己「我要看什麼」，答案就是一個網站。都免費，用瀏覽器就能開。</p>
+
+  <figure>
+    <svg viewBox="0 0 320 432" role="group" aria-label="想看什麼去哪裡。K 線去 TradingView 圖表頁，看圖不用登入，部分功能要免費帳號。整個市場去 TradingView 熱力圖。KD、MACD 去 Yahoo股市技術分析頁。五檔去證交所基本市況報導。法人買賣去證交所三大法人買賣超日報。原始財報去公開資訊觀測站。條件選股去 Stock Scanner。後面六個都不用登入。">
+      <text class="b a" x="8" y="17">我想看</text><text class="b a" x="168" y="17">去這裡（點得開）</text>
+      <g fill="rgba(255,177,92,.12)" stroke="rgba(255,177,92,.6)" stroke-width="1.5">
+        <rect x="2" y="27" width="138" height="47" rx="11"/><rect x="2" y="81" width="138" height="47" rx="11"/><rect x="2" y="135" width="138" height="47" rx="11"/><rect x="2" y="189" width="138" height="47" rx="11"/><rect x="2" y="243" width="138" height="47" rx="11"/><rect x="2" y="297" width="138" height="47" rx="11"/><rect x="2" y="351" width="138" height="47" rx="11"/>
+      </g>
+      <g stroke="#ffb15c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M143 50.5H157M153 46.5L157.500 50.5L153 54.5"/><path d="M143 104.500H157M153 100.500L157.500 104.500L153 108.500"/><path d="M143 158.500H157M153 154.500L157.500 158.500L153 162.500"/><path d="M143 212.500H157M153 208.500L157.500 212.500L153 216.500"/><path d="M143 266.500H157M153 262.500L157.500 266.500L153 270.500"/><path d="M143 320.500H157M153 316.500L157.500 320.500L153 324.500"/><path d="M143 374.500H157M153 370.500L157.500 374.500L153 378.500"/>
+      </g>
+      
+      <g><path d="M18 34V66M31 36V67" stroke="#f3e6cc" stroke-width="1.6"/><rect x="13.500" y="41" width="9" height="17" rx="1" fill="#ff6a5e"/><rect x="26.500" y="44" width="9" height="16" rx="1" fill="#35c983"/></g>
+      <g><rect x="11" y="91" width="15" height="17" rx="2" fill="#ff6a5e"/><rect x="28" y="91" width="10" height="10" rx="2" fill="#35c983"/><rect x="28" y="103" width="10" height="15" rx="2" fill="#ff6a5e" opacity=".6"/><rect x="11" y="110" width="15" height="8" rx="2" fill="#35c983" opacity=".7"/></g>
+      <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 166C16 166 18 148 24 148S32 166 38 164" stroke="#ffb15c"/><path d="M11 157C17 162 21 164 26 158S33 151 38 153" stroke="#f3e6cc"/></g>
+      <g fill="#35c983"><rect x="11" y="198" width="14" height="4" rx="1"/><rect x="11" y="204.500" width="22" height="4" rx="1"/></g><g fill="#ff6a5e"><rect x="11" y="216" width="26" height="4" rx="1"/><rect x="11" y="222.500" width="17" height="4" rx="1"/></g><path d="M11 212.500H38" stroke="#ffb15c" stroke-width="1.500" stroke-dasharray="3 2"/>
+      <g><rect x="12" y="252" width="6.500" height="14" rx="1" fill="#ff6a5e"/><rect x="21" y="268" width="6.500" height="12" rx="1" fill="#35c983"/><rect x="30" y="257" width="6.500" height="9" rx="1" fill="#ff6a5e"/><path d="M10 267H39" stroke="#f3e6cc" stroke-width="1.600"/></g>
+      <g fill="none" stroke="#f3e6cc" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round"><path d="M14 306H29L35 312V335H14Z"/><path d="M19 316H30M19 322H30M19 328H26" stroke="#ffb15c"/></g>
+      <path d="M11 362H38L28 375V387L21 383V375Z" fill="rgba(255,177,92,.25)" stroke="#ffb15c" stroke-width="1.800" stroke-linejoin="round"/>
+      <g class="q"><text class="b" x="47" y="56">K 線</text><text class="b" x="47" y="110">整個市場</text><text class="b" x="47" y="164">KD、MACD</text><text class="b" x="47" y="218">五檔</text><text class="b" x="47" y="272">法人買賣</text><text class="b" x="47" y="326">原始財報</text><text class="b" x="47" y="380">條件選股</text></g>
+      <g>
+        <a href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener"><rect x="161" y="27" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="47">TradingView</text><text class="d" x="171" y="66">圖表頁</text></a>
+        <a href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener"><rect x="161" y="81" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="101">TradingView</text><text class="d" x="171" y="120">熱力圖</text></a>
+        <a href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener"><rect x="161" y="135" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="155">Yahoo股市</text><text class="d" x="171" y="174">技術分析頁</text></a>
+        <a href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener"><rect x="161" y="189" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="209">證交所</text><text class="d" x="171" y="228">基本市況報導</text></a>
+        <a href="https://www.twse.com.tw/zh/trading/foreign/t86.html" target="_blank" rel="noopener"><rect x="161" y="243" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="263">證交所</text><text class="d" x="171" y="282">三大法人買賣超日報</text></a>
+        <a href="https://mops.twse.com.tw/mops/#/web/home" target="_blank" rel="noopener"><rect x="161" y="297" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="317">公開資訊觀測站</text><text class="d" x="171" y="336">財報、月營收</text></a>
+        <a href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener"><rect x="161" y="351" width="157" height="47" rx="11" fill="#211d21" stroke="rgba(255,255,255,.22)"/><text class="b" x="171" y="371">Stock Scanner</text><text class="d" x="171" y="390">英文介面</text></a>
+      </g>
+      <g fill="#f3e6cc"><circle cx="304" cy="96" r="5.500"/><circle cx="304" cy="150" r="5.500"/><circle cx="304" cy="204" r="5.500"/><circle cx="304" cy="258" r="5.500"/><circle cx="304" cy="312" r="5.500"/><circle cx="304" cy="366" r="5.500"/></g>
+      <circle cx="304" cy="42" r="5" fill="none" stroke="#ffb15c" stroke-width="2"/><path d="M304 37A5 5 0 0 0 304 47Z" fill="#ffb15c"/>
+      <circle cx="11" cy="419" r="5.500" fill="#f3e6cc"/><text class="d" x="22" y="424">不用登入</text>
+      <circle cx="107" cy="419" r="5" fill="none" stroke="#ffb15c" stroke-width="2"/><path d="M107 414A5 5 0 0 0 107 424Z" fill="#ffb15c"/><text class="d" x="118" y="424">看圖不用，部分功能要免費帳號</text>
+    </svg>
+    <figcaption>圖 1｜<b>先找左邊的問題，再開右邊的網站。這張可以截圖存起來。</b>TradingView 和 Stock Scanner 是綠漲紅跌，和台灣相反。這些網站都不是我們做的，也沒有合作。</figcaption>
+  </figure>
+
+  <section class="step">
+    <h2><span>1</span>先問要看什麼，再挑網站</h2>
+    <p>K 線、KD、五檔的連結，打開都是台積電（2330）。<b>換別檔：在網站的搜尋框打代號，跳出清單就點公司。</b>手機上，證交所那頁要先往右滑才看得到搜尋框；Yahoo股市先點右上角的放大鏡；TradingView 點左上角的「2330」。</p>
+    <ul class="pick">
+      <li><b>K 線<i>→</i><a href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">TradingView</a></b>把每天的開盤、最高、最低、收盤，畫成一根棒子。TradingView 是綠漲紅跌，和台灣相反：收盤比開盤高，是綠色。
+        <span class="go"><a href="../tut/317-chart-no-login.html">換週期、換圖形</a><a href="../tut/h1-kbar.html">K 線怎麼看</a></span></li>
+      <li><b>整個市場<i>→</i><a href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">TradingView 熱力圖</a></b>一格是一家公司，格子越大，市值（整家公司值多少錢）越大。也是綠漲紅跌。
+        <span class="go"><a href="../tut/16-heatmap.html">切到台股、看懂顏色</a></span></li>
+      <li><b>KD、MACD、RSI<i>→</i><a href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener">Yahoo股市</a></b>這些叫技術指標，是用過去的價格算出來的數字。打開「技術分析」頁，點圖下面的選單，選「KD,J」，KD 就出來了。
+        <span class="go"><a href="../tut/h2-indicators.html">KD、MACD、RSI 怎麼看</a></span></li>
+      <li><b>五檔<i>→</i><a href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">證交所 基本市況報導</a></b>現在排隊的單：想買的 5 個價，和想賣的 5 個價。打開後往下滑，手機再往右滑，找「買進價格」那張表。</li>
+      <li><b>法人買賣<i>→</i><a href="https://www.twse.com.tw/zh/trading/foreign/t86.html" target="_blank" rel="noopener">三大法人買賣超日報</a></b>三大法人是外資、投信（國內的基金）、自營商（券商自己的錢）。<b style="display:inline">買賣超＝買進減賣出</b>，正的是買得多，負的是賣得多。找台積電：分類選「半導體業」，按「查詢」，「每頁」改成「全部」，往下找 2330，手機往右滑看「買賣超」那幾欄。這頁只有上市股票（在證交所買賣的），上櫃看第 4 點。</li>
+      <li><b>原始財報<i>→</i><a href="https://mops.twse.com.tw/mops/#/web/home" target="_blank" rel="noopener">公開資訊觀測站</a></b>公司自己申報的財報（賺多少、欠多少的成績單）和月營收（一個月賣了多少錢）。點下面的鈕，打代號、點公司、按「查詢」。
+        <span class="go"><a href="https://mops.twse.com.tw/mops/#/web/t164sb00" target="_blank" rel="noopener">查財報</a><a href="https://mops.twse.com.tw/mops/#/web/t05st10_ifrs" target="_blank" rel="noopener">查月營收</a><a href="../tut/h3-earnings.html">財報怎麼看</a></span></li>
+      <li><b>條件選股<i>→</i><a href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">Stock Scanner</a></b>先設條件，把名單縮小。點「Scan」（手機在最下面），再點「Minervini」這組現成的趨勢條件。我們試的那次，1,988 檔變 44 檔（資料日 <span class="nw">2026-12-16</span>）。
+        <span class="go"><a href="../tut/04-screener.html">切到台灣、用現成條件</a></span></li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <h2><span>2</span>資料有多新，比漂不漂亮重要</h2>
+    <p>台股早上 9:00 到下午 1:30 交易，這段叫<b>盤中</b>，過了 1:30 叫<b>收盤後</b>。同樣是看盤，有的數字是 5 秒前的，有的是上一季的。</p>
+    <figure>
+      <svg viewBox="0 0 320 226" role="img" aria-label="資料有多新的橫軸，由新到舊：五檔每 5 秒、TradingView 台股晚 15 分鐘、三大法人當天收盤後、大戶散戶人數每週一次、月營收隔月 10 日前、第一到第三季季報，季底後 45 天內。">
+        <defs><linearGradient id="age" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffb15c"/><stop offset=".5" stop-color="#a87b50"/><stop offset="1" stop-color="#57525c"/></linearGradient></defs>
+        <text class="b a" x="8" y="17">越新</text><text class="b e" x="312" y="17" style="fill:#c4c0c8">越舊</text>
+        <path d="M48 12H262M256 7L263 12L256 17" fill="none" stroke="#8b8892" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#8b8892" stroke-width="1.500"><path d="M30 86V112M134 86V112M238 86V112M82 124V148M186 124V148M290 124V148"/></g>
+        <rect x="8" y="112" width="304" height="12" rx="6" fill="url(#age)"/>
+        <g fill="#f4f2ee" stroke="#07070a" stroke-width="2"><circle cx="30" cy="118" r="7"/><circle cx="82" cy="118" r="7"/><circle cx="134" cy="118" r="7"/><circle cx="186" cy="118" r="7"/><circle cx="238" cy="118" r="7"/><circle cx="290" cy="118" r="7"/></g>
+        <text class="b" x="10" y="56">五檔</text><text class="b a" x="10" y="78">5 秒</text>
+        <text class="b m" x="134" y="56">三大法人</text><text class="b a m" x="134" y="78">當天收盤後</text>
+        <text class="b m" x="238" y="56">月營收</text><text class="b a m" x="238" y="78">隔月 10 日前</text>
+        <text class="b m" x="82" y="166">TradingView</text><text class="b m" x="82" y="186">的台股</text><text class="b a m" x="82" y="208">晚 15 分鐘</text>
+        <text class="b m" x="186" y="166">大戶散戶</text><text class="b m" x="186" y="186">人數</text><text class="b a m" x="186" y="208">每週一次</text>
+        <text class="b e" x="312" y="166">季報</text><text class="b a e" x="312" y="188">季底後</text><text class="b a e" x="312" y="208">45 天內</text>
+      </svg>
+      <figcaption>圖 2｜<b>越往右，看到的越是以前的事。</b>間距不照比例。月營收和季報（每季的財報）寫的是最晚期限；第四季看全年財報，年底後 3 個月內。</figcaption>
+    </figure>
+    <p><b>台股為什麼晚 15 分鐘？</b>TradingView 的說明頁寫，多數交易所的即時資料要另外收費（沒有點名台灣）。看圖前先找「15 min delayed」，就是晚 15 分鐘。</p>
+    <p><b>要緊嗎？</b>1:30 收盤，過了 1:45 再看圖，就沒有影響。盤中想看現在的價，去看證交所的基本市況報導，隔 5 秒更新。</p>
+  </section>
+
+  <section class="step">
+    <h2><span>3</span>TradingView：看圖不用登入</h2>
+    <p>留言有人問：這是不是要付費？<b>看圖不用錢，也不用登入</b>，換圖形、換週期都可以（日 K 一根是一天，週 K 一根是一週）。動手的功能才會跳「免費加入」，關掉就好，圖還是能看。我們試到這 4 個：</p>
+    <figure>
+      <svg viewBox="0 0 320 336" role="img" aria-label="TradingView 不登入會跳免費加入的 4 個功能，和不用登入的替代。畫線：Yahoo Finance。加指標：Yahoo Finance、Yahoo股市。比較兩檔：Yahoo Finance。K 線重播：沒找到。">
+        <g fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.2)" stroke-width="1.500"><rect x="2" y="2" width="154" height="162" rx="13"/><rect x="164" y="2" width="154" height="162" rx="13"/><rect x="2" y="172" width="154" height="162" rx="13"/></g>
+        <rect x="164" y="172" width="154" height="162" rx="13" fill="none" stroke="#8b8892" stroke-width="1.500" stroke-dasharray="6 5"/>
+        
+        <g><path d="M20 24V44M31 18V38M42 14V32" stroke="#8b8892" stroke-width="5"/><path d="M13 45L49 15" stroke="#ffb15c" stroke-width="2.500" stroke-linecap="round"/><circle cx="13" cy="45" r="3" fill="#ffb15c"/><circle cx="49" cy="15" r="3" fill="#ffb15c"/></g>
+        <g fill="none" stroke-width="2.500" stroke-linecap="round"><path d="M175 20H211M175 41H211" stroke="#8b8892" stroke-width="1.500" stroke-dasharray="3 3"/><path d="M175 36C181 36 183 16 190 16S199 45 205 42L211 30" stroke="#ffb15c"/></g>
+        <g fill="none" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M13 212L23 202L32 206L49 186" stroke="#f3e6cc"/><path d="M13 200L24 207L35 194L49 199" stroke="#ffb15c"/></g>
+        <g><path d="M181 187V211" stroke="#ffb15c" stroke-width="3" stroke-linecap="round"/><path d="M199 187L184 199L199 211ZM212 187L199 199L212 211Z" fill="#ffb15c"/></g>
+        <text class="b" x="58" y="36" style="font-size:17px">畫線</text><text class="b" x="220" y="36" style="font-size:17px">加指標</text><text class="b" x="58" y="206" style="font-size:17px">比較兩檔</text><text class="b" x="220" y="206" style="font-size:17px">K 線重播</text>
+        
+        <g fill="#c4c0c8"><rect x="14" y="62" width="12" height="9" rx="2"/><rect x="176" y="62" width="12" height="9" rx="2"/><rect x="14" y="232" width="12" height="9" rx="2"/><rect x="176" y="232" width="12" height="9" rx="2"/></g>
+        <g fill="none" stroke="#c4c0c8" stroke-width="2"><path d="M16.500 62V59A3.500 3.500 0 0 1 23.500 59V62M178.500 62V59A3.500 3.500 0 0 1 185.500 59V62M16.500 232V229A3.500 3.500 0 0 1 23.500 229V232M178.500 232V229A3.500 3.500 0 0 1 185.500 229V232"/></g>
+        <text class="d" x="32" y="71">跳「免費加入」</text><text class="d" x="194" y="71">跳「免費加入」</text><text class="d" x="32" y="241">跳「免費加入」</text><text class="d" x="194" y="241">跳「免費加入」</text>
+        
+        <g fill="none" stroke="#ffb15c" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M79 82V108M73 102L79 109L85 102"/><path d="M241 82V92M235 87L241 94L247 87"/><path d="M79 252V278M73 272L79 279L85 272"/></g>
+        <path d="M241 252V278" stroke="#8b8892" stroke-width="2" stroke-dasharray="4 4"/>
+        <g fill="#f3e6cc"><rect x="12" y="116" width="134" height="34" rx="9"/><rect x="174" y="99" width="134" height="27" rx="8"/><rect x="174" y="131" width="134" height="27" rx="8"/><rect x="12" y="286" width="134" height="34" rx="9"/></g>
+        <text class="b k m" x="79" y="138">Yahoo Finance</text><text class="b k m" x="241" y="118">Yahoo Finance</text><text class="b k m" x="241" y="150">Yahoo股市</text><text class="b k m" x="79" y="308">Yahoo Finance</text>
+        <text class="b m" x="241" y="308" style="fill:#c4c0c8">沒找到</text>
+      </svg>
+      <figcaption>圖 3｜<b>4 個被擋，3 個補得回來。</b>亮色的是不用登入的替代。<span class="nw">2026-12-18</span> 用電腦實測，手機沒測，畫線、比較建議用電腦。網站之後可能會改。K 線重播，就是把過去的走勢重新跑一次。</figcaption>
+    </figure>
+    <p><b>Yahoo Finance</b> 是美國 Yahoo 的英文網站，和台灣的 Yahoo股市是兩個網站。它也是綠漲紅跌，台股晚 20 分鐘。</p>
+    <p><b>代號：</b>上市加 .TW，例如 2330.TW；上櫃加 .TWO。不知道是哪一種，去第 1 點的基本市況報導打代號（手機先往右滑找搜尋框），名字前面就寫著。</p>
+    <p><b>畫水平線：</b>點右上角的鉛筆（Draw），左邊會跳出一排工具，點橫線「—」，再點圖上你要的價位。</p>
+    <span class="go"><a href="https://finance.yahoo.com/chart/2330.TW" target="_blank" rel="noopener">打開 Yahoo Finance（2330.TW）</a></span>
+  </section>
+
+  <section class="step">
+    <h2><span>4</span>數字對不起來，看官方網站</h2>
+    <p>先比日期和單位。還是不一樣，<b>以官方為準</b>。財報和月營收看第 1 點的公開資訊觀測站，其他看這裡：</p>
+    <ul class="pick">
+      <li><b>證交所（上市）、櫃買中心（上櫃）</b>都有每日成交、法人買賣、本益比（股價 ÷ 每股一年賺的錢）。
+        <span class="go"><a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">證交所</a><a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/major-institutional/detail/day.html" target="_blank" rel="noopener">櫃買中心（法人）</a><a href="../tut/161-pe-yield.html">本益比怎麼看</a></span></li>
+      <li><b>集保</b>集中保管股票的公司。它的「股權分散表」把股東照持股多少分級，寫每一級有幾人。持股多的常叫大戶，少的叫散戶。每週一次，網頁只留一年。
+        <span class="go"><a href="https://www.tdcc.com.tw/portal/zh/smWeb/qryStock" target="_blank" rel="noopener">查股權分散表</a></span></li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <h2><span>5</span>看任何數字，先找 3 個小字</h2>
+    <figure>
+      <svg viewBox="0 0 320 332" role="img" aria-label="一張假的看盤網頁，圈出三個地方。第一，資料日期，看是哪一天的。第二，單位，看是股還是張。表格的欄名是買賣超，外資 1,200,000，投信負 300,000，自營商 45,000。第三，色條，看哪個顏色是漲。">
+        <rect x="2" y="2" width="316" height="328" rx="14" fill="#1a171b" stroke="rgba(255,255,255,.25)" stroke-width="1.500"/>
+        <path d="M2 34H318" stroke="rgba(255,255,255,.2)"/>
+        <g fill="#8b8892"><circle cx="17" cy="18" r="4"/><circle cx="30" cy="18" r="4"/><circle cx="43" cy="18" r="4"/></g>
+        <text class="d" x="60" y="23">示意：假的看盤網頁</text>
+        
+        <rect x="10" y="46" width="176" height="32" rx="16" fill="rgba(255,177,92,.12)" stroke="#ffb15c" stroke-width="2.500"/>
+        <text x="22" y="67">資料日期 2026/12/22</text>
+        <circle cx="206" cy="62" r="11" fill="#ffb15c"/><text class="b k m" x="206" y="67.500">1</text><text class="b a" x="223" y="67.500">哪一天的？</text>
+        
+        <rect x="222" y="96" width="88" height="32" rx="16" fill="rgba(255,177,92,.12)" stroke="#ffb15c" stroke-width="2.500"/>
+        <text class="m" x="266" y="117">單位：股</text>
+        <circle cx="25" cy="112" r="11" fill="#ffb15c"/><text class="b k m" x="25" y="117.500">2</text><text class="b a" x="42" y="117.500">股還是張？元還是億？</text>
+        <g stroke="rgba(255,255,255,.16)"><path d="M14 160H306M14 188H306M14 216H306"/></g>
+        <g class="t"><text class="d" x="16" y="152">三大法人</text><text class="d e" x="304" y="152">買賣超</text><text class="d" x="16" y="180">外資</text><text class="e" x="304" y="180">1,200,000</text><text class="d" x="16" y="208">投信</text><text class="e" x="304" y="208">-300,000</text><text class="d" x="16" y="236">自營商</text><text class="e" x="304" y="236">45,000</text></g>
+        
+        <g><rect x="14" y="250" width="92" height="30" rx="4" fill="#d84a40"/><rect x="110" y="250" width="58" height="30" rx="4" fill="#1f8f5b"/><rect x="172" y="250" width="76" height="30" rx="4" fill="#8f3a36"/><rect x="252" y="250" width="54" height="30" rx="4" fill="#2c6b4c"/></g>
+        <rect x="10" y="288" width="176" height="32" rx="16" fill="rgba(255,177,92,.12)" stroke="#ffb15c" stroke-width="2.500"/>
+        <text x="21" y="309">跌</text><text class="e" x="176" y="309">漲</text>
+        <g><rect x="42" y="298" width="22" height="12" fill="#1f8f5b"/><rect x="64" y="298" width="22" height="12" fill="#2c6b4c"/><rect x="86" y="298" width="24" height="12" fill="#57525c"/><rect x="110" y="298" width="22" height="12" fill="#8f3a36"/><rect x="132" y="298" width="22" height="12" fill="#d84a40"/></g>
+        <circle cx="206" cy="304" r="11" fill="#ffb15c"/><text class="b k m" x="206" y="309.500">3</text><text class="b a" x="223" y="309.500">哪邊是漲？</text>
+      </svg>
+      <figcaption>圖 4｜<b>日期、單位、顏色，換個網站就可能不一樣。</b>網頁和數字都是假的。</figcaption>
+    </figure>
+    <p><b>單位</b>：1 張是 1,000 股，圖上外資 1,200,000 股，就是 1,200 張。證交所寫股，有的網站寫張，數字差 1,000 倍。金額也要看是元、千元還是億。</p>
+    <p><b>顏色</b>：台灣是紅漲綠跌，這頁的 TradingView、Yahoo Finance、Stock Scanner 相反。</p>
+  </section>
+
+  <p class="cell">還有 2 件事常看錯</p>
+  <section class="step">
+    <ul class="wrong">
+      <li><b>盤中找今天的三大法人</b>收盤後才公布。它只寫買賣了多少，沒有寫原因。</li>
+      <li><b>把篩選結果當成推薦名單</b>篩選只是縮小範圍，之後還是要自己查。</li>
+    </ul>
+  </section>
+
+  <p class="cell">小考 3 題，點一下看答案</p>
+  <section class="step">
+    <details>
+      <summary>第 1 題：你收盤後才看台積電的日 K，圖晚 15 分鐘，有沒有關係？</summary>
+      <p><b>過了下午 1:45 就沒有關係。</b>1:30 收盤，圖晚 15 分鐘，1:45 之後看到的就是今天完整的一根 K 棒。</p>
+    </details>
+    <details>
+      <summary>第 2 題：不想註冊，又想在圖上畫一條水平線，用哪一個？</summary>
+      <p><b>Yahoo Finance，代號打 2330.TW。</b>點右上角的鉛筆，選橫線，再點圖。TradingView 不登入會跳「免費加入」。</p>
+    </details>
+    <details>
+      <summary>第 3 題：兩個網站的法人買賣數字差 1,000 倍，最可能是什麼原因？</summary>
+      <p><b>單位不同。</b>一個寫股，一個寫張。1 張是 1,000 股。</p>
+    </details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+  <a class="link alt" href="../tut/317-chart-no-login.html">接著看：不登入能做的 3 件事</a>
+
+  <p class="cell">資料出處</p>
+  <section class="step">
+    <p class="note">TradingView、Yahoo股市、Yahoo Finance 的畫面是 <span class="nw">2026-12-18</span> 用電腦、不登入實測。官方網站和說明頁是 <span class="nw">2026-12-23</span> 讀的。網站會改，以網站為準。</p>
+    <details>
+      <summary>點開看每一筆（11 筆）</summary>
+      <ol class="src">
+        <li>證交所<a href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">基本市況報導</a>：「隔 5 秒自動更新」、五檔、搜尋框打代號、名字前面寫「上市」或「上櫃」。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證交所<a href="https://www.twse.com.tw/zh/trading/foreign/t86.html" target="_blank" rel="noopener">三大法人買賣超日報</a>：「單位：股」、買賣超是買進減賣出、投信和自營商的說明。這頁沒寫幾點公布；它把盤後定價交易也算進去，那種交易下午 2:30 才成交，所以盤中看不到當天的。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證交所<a href="https://www.twse.com.tw/zh/products/system/trading.html" target="_blank" rel="noopener">集中市場交易制度介紹</a>：交易時間 9:00 到 13:30，13:30 收盤（收盤前波動較大的個股，會延到 13:33）；1 張 1,000 股、五檔、5 秒行情快照、盤後定價交易 14:30 成交。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>證交所<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">個股日成交資訊</a>和<a href="https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html" target="_blank" rel="noopener">個股日本益比、殖利率及股價淨值比</a>：本益比用近 4 季的獲利算。<a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" target="_blank" rel="noopener">每日收盤行情</a>：漲用紅色、跌用綠色。<span class="nw">2026-12-23 讀</span>。</li>
+        <li><a href="https://mops.twse.com.tw/mops/#/web/home" target="_blank" rel="noopener">公開資訊觀測站</a>首頁、<a href="https://mops.twse.com.tw/mops/#/web/t164sb00" target="_blank" rel="noopener">合併/個別報表</a>、<a href="https://mops.twse.com.tw/mops/#/web/t05st10_ifrs" target="_blank" rel="noopener">月營業收入資訊</a>（兩頁都打 2330 查過），和證交所的<a href="https://academy.twse.com.tw/page/library/tips/2.html" target="_blank" rel="noopener">「公開資訊觀測站是什麼？」</a>。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>集保<a href="https://www.tdcc.com.tw/portal/zh/smWeb/qryStock" target="_blank" rel="noopener">股權分散表</a>：每週最後一個營業日的資料、保存一年。讀的時候最新是 <span class="nw">2026-12-18</span>。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>櫃買中心<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/major-institutional/detail/day.html" target="_blank" rel="noopener">三大法人買賣明細資訊</a>。<span class="nw">2026-12-23 讀</span>。</li>
+        <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&amp;flno=36" target="_blank" rel="noopener">證券交易法第 36 條</a>：上個月營收每月 10 日以前公布；第一到第三季財報，季底後 45 天內。全年財報是年底後 3 個月內。<span class="nw">2026-12-23 讀</span>。</li>
+        <li>TradingView 說明中心：<a href="https://www.tradingview.com/support/solutions/43000471705-how-to-purchase-additional-market-data/" target="_blank" rel="noopener">多數交易所的即時資料要另外收費</a>（這頁沒有點名台灣，也沒有直接說這就是晚 15 分鐘的原因）、<a href="https://www.tradingview.com/support/solutions/43000712747-bar-replay-how-and-why-to-test-a-strategy-in-the-past/" target="_blank" rel="noopener">K 線重播</a>。<span class="nw">2026-12-23 讀</span>。「15 min delayed」、4 個跳「免費加入」、綠漲紅跌，是 <span class="nw">2026-12-18</span> 實測。</li>
+        <li>Yahoo <a href="https://help.yahoo.com/kb/SLN2310.html" target="_blank" rel="noopener">各交易所延遲時間表</a>：上市 .TW、上櫃 .TWO，都是 20 分鐘，<span class="nw">2026-12-23 讀</span>。Yahoo Finance 畫線、指標、比較、綠漲紅跌，和 Yahoo股市的指標選單，是 <span class="nw">2026-12-18</span> 實測。</li>
+        <li><a href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">Stock Scanner Daily</a>（xang1234 的開源專案）：1,988 檔變 44 檔，是 <span class="nw">2026-12-18</span> 在 Scan 按「Minervini」這組現成條件看到的。漲的數字是綠色、跌的是紅色，<span class="nw">2026-12-23 讀</span>。每天收盤後更新，資料日看頁面上「As of」後面的日期；<span class="nw">2026-12-23</span> 打開時是 <span class="nw">2026-12-22</span>。</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<br>教學示範，不是投資建議</footer>
+</main>
+</body>
+</html>
