@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ETH_77777｜每天一支免費工具</title>
 <meta name="description" content="玉米 @eth_77777：1 分鐘學會一個免費工具。看過哪支片，打影片裡講的關鍵字，就能直接打開中文教學頁。">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#07070a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://yu6896172-cell.github.io/">
@@ -18,202 +18,263 @@
 <link rel="icon" href="assets/img/avatar.webp?v=20261222" type="image/webp">
 <link rel="apple-touch-icon" href="assets/img/avatar.webp?v=20261222">
 <style>
-/* 配色照玉米 IG 封面（YT發片\封面提案_1217\make_cover_2.mjs）：黑底、橘 #ff7a1f、深字 #140b05、米色副字 #e9dcc4 */
-:root{
-  --bg:#000;--card:#140b05;--line:rgba(233,220,196,.16);--line2:rgba(233,220,196,.3);
-  --text:#fff;--cream:#e9dcc4;--dim:rgba(233,220,196,.8);--accent:#ff7a1f;--ink:#140b05;
-  --r:16px;--pad:16px;
-  --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--font);
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-a{color:var(--accent)}
+/* 12-22 v3：版面照 racolab（手機一欄、頁首一屏內就看到加 LINE 大按鈕、福利卡、熱門 6 支兩欄、LINE 打不開的說明），
+   風格換成我們的：液態金屬（網站_v3 著色器算的圖和短片）＋玻璃按鈕。文字、圖、程式都是自己做的。 */
+:root{--bg:#07070a;--tx:#f4f2ee;--mut:#a9a8b2;--amber:#ffb15c;--amber2:#ff8a2a;--green:#06c755;
+  --g1:rgba(255,255,255,.14);--g2:rgba(255,255,255,.035);--gb:rgba(255,255,255,.18);--gh:rgba(255,255,255,.36);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:12px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;z-index:9}
-.skip:focus{top:12px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad) 40px}
+.wrap{max-width:480px;margin:0 auto;position:relative}
+@media (min-width:600px){body{background:radial-gradient(circle at 50% 0,#2a1a0a 0,#07070a 55%)}
+  .wrap{background:var(--bg);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 90px rgba(0,0,0,.7)}}
+
+/* 玻璃 */
+.glass{background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--gb);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 var(--gh),0 12px 34px rgba(0,0,0,.4)}
+.sheen{position:relative;overflow:hidden}
+.sheen::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:32%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-45%}85%,100%{left:125%}}
 
 /* IG 內建瀏覽器提示 */
-.inapp{background:var(--card);border-bottom:1px solid rgba(255,122,31,.45);color:var(--cream);font-size:16px;line-height:1.5;padding:10px var(--pad);text-align:center}
-.inapp a{color:var(--text);font-weight:700;display:inline-block;min-height:44px;line-height:44px;padding:0 6px}
+.inapp{position:relative;z-index:5;background:rgba(20,12,6,.9);border-bottom:1px solid rgba(255,177,92,.45);color:#ddd6cb;font-size:14px;line-height:1.5;padding:9px 14px;text-align:center}
+.inapp a{color:#fff;font-weight:700;padding:0 4px}
 
-/* 頁首 */
-.hero{text-align:center;padding:40px 0 8px}
-.avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;object-fit:cover;
-  border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(255,122,31,.14),0 8px 30px rgba(255,122,31,.28)}
-.hero h1{margin:0;font-size:34px;line-height:1.15;letter-spacing:.04em;font-weight:800}
-.who{margin:6px 0 0;color:var(--dim);font-size:16px}
-.tagline{margin:14px auto 4px;font-size:22px;font-weight:700;line-height:1.4}
-.tagline b{color:var(--text);padding:0 2px;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%)}
-.promise{margin:0 0 22px;color:var(--dim);font-size:16px}
-.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;border-radius:14px;
-  font:700 16px/1.2 var(--font);text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line2);cursor:pointer;
-  transition:transform .15s,border-color .15s,filter .15s}
-.btn:hover{border-color:var(--accent)}
-.btn:active{transform:scale(.98)}
-.btn svg{width:22px;height:22px;flex:none}
-.btn-ig{grid-column:1/-1;background:var(--accent);color:var(--ink);border-color:var(--accent);font-size:18px;min-height:54px}
-.btn-ig:hover,.btn-go:hover{filter:brightness(1.08)}
-.btn-ig small{font-weight:600;opacity:.8;font-size:15px}
-.socials .btn{flex-direction:column;gap:4px;font-size:16px}
-.socials .btn-ig{flex-direction:row;font-size:18px}
+/* 頁首：一屏內看到「名字 → 社群 → 加 LINE 大按鈕」 */
+.hero{position:relative;display:flex;flex-direction:column;height:72vh;height:72svh;min-height:430px;max-height:780px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-6%;z-index:-3;animation:kb 24s ease-in-out infinite alternate}
+.hero-bg img,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-bg.on img{visibility:hidden}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,7,10,.55) 0%,rgba(7,7,10,0) 18%,rgba(7,7,10,0) 52%,rgba(7,7,10,.78) 78%,var(--bg) 100%)}
+.sparks{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.sparks i{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0,#ffe2b8 40%,rgba(255,177,92,0) 70%);box-shadow:0 0 10px 2px rgba(255,190,120,.55);animation:rise var(--d) linear var(--dl) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}80%{opacity:.45}100%{transform:translate(var(--dx),-90vh);opacity:0}}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+.top img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 14px rgba(255,177,92,.55)}
+.top span{font-size:14px;color:#e6e2da;text-shadow:0 1px 6px #000}
+.stage{position:relative;flex:1;min-height:0}
+.photo{position:absolute;left:50%;bottom:0;height:min(93%,108vw);width:auto;max-width:none;transform:translateX(-50%);z-index:0;animation:glow 4.5s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 97%);mask-image:linear-gradient(180deg,#000 70%,transparent 97%)}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,220,170,.8)) drop-shadow(0 0 18px rgba(255,138,42,.45))}50%{filter:drop-shadow(0 0 3px rgba(255,230,190,1)) drop-shadow(0 0 36px rgba(255,138,42,.8))}}
+.fig{position:absolute;right:-2%;bottom:46px;width:min(36%,160px);height:auto;z-index:1;mix-blend-mode:screen;transform-origin:50% 100%;animation:hop 3.6s ease-in-out infinite}
+@keyframes hop{0%,58%,100%{transform:translateY(0) rotate(0)}66%{transform:translateY(-20px) rotate(-6deg)}74%{transform:translateY(0) rotate(3deg)}80%{transform:translateY(-6px)}86%{transform:translateY(0)}}
+.intro{position:relative;margin-top:-104px;padding:0 20px;text-align:center;z-index:2}
+.intro h1{font-size:50px;line-height:1;font-weight:900;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff 0%,#e9ebef 38%,#9aa0aa 52%,#fff 68%,#c9ccd3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,160,70,.45)) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.intro .tag{display:inline-block;margin-top:8px;font-size:21px;font-weight:700;letter-spacing:.04em;
+  background:linear-gradient(90deg,#ffd9a8,var(--amber),#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{margin-top:4px;font-size:14.5px;line-height:1.5;color:#e8e4dc;text-shadow:0 1px 8px #000}
+.intro p b{color:var(--amber)}
 
-/* 主要行動區 */
-.action{margin:26px auto 0;max-width:520px;background:var(--card);border:1px solid rgba(255,122,31,.38);border-radius:var(--r);padding:18px;text-align:left}
-.action h2{margin:0 0 4px;font-size:19px}
-.action p{margin:0 0 14px;color:var(--dim);font-size:16px}
-.btn-go{background:var(--accent);color:var(--ink);border-color:var(--accent);width:100%}
+/* 社群：玻璃小方塊 */
+.socials{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;margin-top:12px}
+.socials a{display:block;transition:transform .15s ease}
+.socials a:active{transform:scale(.92)}
+.socials .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.45)}
+.socials svg{width:22px;height:22px;fill:#fff}
 
-/* 區塊 */
-section{margin-top:48px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px}
-.sec-h h2{margin:0;font-size:25px;line-height:1.3}
-.sec-h h2 b{color:var(--accent)}
-.sub{margin:0 0 18px;color:var(--dim);font-size:16px}
+/* 加 LINE 大按鈕：綠色玻璃 */
+.cta{position:relative;z-index:2;padding:14px 16px 10px}
+.cta .blob{position:absolute;right:6px;top:-62px;width:84px;mix-blend-mode:screen;animation:bob 2.6s ease-in-out infinite}
+.oa{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:20px;color:#fff;
+  background:linear-gradient(135deg,rgba(6,199,85,.92),rgba(6,170,72,.62) 55%,rgba(6,199,85,.78));border:1px solid rgba(170,255,205,.6);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 18px rgba(0,60,25,.25),0 10px 30px rgba(6,199,85,.4);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+.oa:active{animation:none;transform:scale(.97)}
+.oa-ico{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.95);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.oa-ico svg{width:30px;height:30px;fill:var(--green)}
+.oa-txt{min-width:0}
+.oa-txt b{display:block;font-size:20px;line-height:1.2;font-weight:800}
+.oa-txt small{display:block;font-size:13.5px;line-height:1.35;margin-top:2px;color:rgba(255,255,255,.95)}
+.oa-go{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.24);animation:nudge 1.2s ease-in-out infinite}
+.oa-go svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
-/* 工具片 IG 觀看數前 6 名 */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.card{display:grid;grid-template-columns:132px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;
-  animation:up .5s ease-out both;animation-delay:calc(var(--i,0) * 70ms)}
-@keyframes up{from{opacity:0;transform:translateY(10px)}}
-.media{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;align-self:start}
-.media video{width:100%;height:100%;object-fit:cover}
-.media .play{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer}
-.play i{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.74);border:1px solid rgba(255,122,31,.6);color:var(--accent)}
-.play i::before{content:"";width:0;height:0;margin-left:3px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor}
-.play[aria-pressed="true"] i::before{width:3px;height:12px;margin:0;border:0;background:currentColor;box-shadow:6px 0 0 currentColor;transform:translateX(-3px)}
-.rank{position:absolute;left:8px;top:8px;min-width:30px;height:30px;padding:0 8px;border-radius:9px;background:rgba(0,0,0,.78);
-  color:var(--accent);font-weight:800;font-size:16px;line-height:30px;text-align:center;border:1px solid rgba(255,122,31,.5);pointer-events:none}
-.cbody{display:flex;flex-direction:column;gap:6px;min-width:0;padding:2px 4px 2px 0}
-.tool{align-self:flex-start;font-size:14px;color:var(--accent);background:rgba(255,122,31,.1);border:1px solid rgba(255,122,31,.32);border-radius:999px;padding:1px 10px;line-height:1.6}
-.card h3{margin:0;font-size:17px;line-height:1.45}
-.views{margin:0;font-size:16px;color:var(--text)}
-.views b{font-size:18px;font-variant-numeric:tabular-nums}
-.views small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
-.nsrc{margin:0;color:var(--dim);font-size:14px;line-height:1.45}
-.card .btn-go{margin-top:auto}
-.old{margin:0;font-size:14px;color:var(--accent);line-height:1.45}
+/* 區塊標題：旁邊放一顆會飄的液態金屬 */
+section{position:relative;padding:30px 16px 6px}
+.sec{display:flex;align-items:flex-end;gap:8px;font-size:26px;line-height:1.2;font-weight:800;margin-bottom:4px}
+.sec .orb{flex:none;width:74px;margin:-14px -4px -10px -8px;mix-blend-mode:screen;animation:bob 2.8s ease-in-out infinite}
+.sub{font-size:13.5px;color:var(--mut);margin-bottom:14px}
 
-/* 找工具 */
+/* 福利卡 */
+.gift-card{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border-radius:22px;transition:transform .15s ease;
+  border-color:rgba(255,200,140,.42)!important;box-shadow:inset 0 1px 0 var(--gh),0 0 30px rgba(255,138,42,.14),0 12px 34px rgba(0,0,0,.4)!important}
+.gift-card:active{transform:scale(.98)}
+.gi{display:flex;flex-direction:column;padding:14px 12px 13px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
+.gi .gtop{display:flex;align-items:center;justify-content:space-between}
+.gi .lv{padding:1px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#111;background:linear-gradient(135deg,#fff,#c9ccd3 55%,#fff)}
+.gi svg{width:26px;height:26px;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gi b{font-size:18px;line-height:1.3;margin-top:10px}
+.gi small{font-size:13px;color:var(--mut);line-height:1.45;margin-top:3px}
+.gift-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:15px;font-weight:800;font-size:15.5px;color:#fff;
+  background:linear-gradient(135deg,rgba(6,199,85,.9),rgba(6,170,72,.6));border:1px solid rgba(170,255,205,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(6,199,85,.3)}
+.gift-btn svg{width:20px;height:20px;fill:#fff}
+
+/* 熱門 6 支：兩欄，封面當底，滑到才播開頭 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ep{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;transition:transform .15s ease}
+.ep:active{transform:scale(.97)}
+.vid{position:relative;aspect-ratio:3/4;background:#000 center/cover no-repeat}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.vid video.on{opacity:1}
+.rank{position:absolute;left:8px;top:8px;min-width:32px;height:32px;padding:0 8px;border-radius:16px;font-size:18px;font-weight:900;line-height:32px;text-align:center;color:#111;
+  background:linear-gradient(135deg,#fff,#c9ccd3 50%,#fff);box-shadow:0 0 14px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.5)}
+.views{position:absolute;right:8px;top:10px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ep .t{padding:10px 12px 0;font-size:15px;line-height:1.38;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ep .kw{display:block;padding:5px 12px 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.ep .kw em{font-style:normal;color:var(--amber);font-weight:700}
+.ep .src{display:block;padding:4px 12px 0;font-size:10.5px;line-height:1.4;color:#77767f}
+.ep .body{padding-bottom:10px}
+.ep .btn{margin:auto 12px 12px;padding:9px 0;border-radius:13px;text-align:center;font-weight:800;font-size:14px;color:#fff;
+  background:linear-gradient(135deg,rgba(255,177,92,.62),rgba(255,122,31,.22));border:1px solid rgba(255,210,160,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+
+/* 全部教學 */
 .search{position:relative}
-.search input{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--text);
-  font:17px/1.3 var(--font);padding:12px 16px 12px 46px;-webkit-appearance:none;appearance:none}
-.search input::placeholder{color:rgba(233,220,196,.55)}
-.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,122,31,.28)}
-.search svg{position:absolute;left:15px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--dim);pointer-events:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
-.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--dim);font:600 16px/1 var(--font);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.count{margin:6px 0 10px;color:var(--dim);font-size:15px}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px}
+.search input{width:100%;min-height:50px;border-radius:15px;color:var(--tx);font:16px/1.3 var(--font);padding:12px 14px 12px 42px;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.search input::placeholder{color:#8d8b95}
+.search input:focus{outline:none;border-color:rgba(255,205,150,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 4px rgba(255,177,92,.2)}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;color:#cfccd4;font-weight:600;font-size:14.5px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.chip[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,rgba(255,177,92,.62),rgba(255,122,31,.22));border-color:rgba(255,210,160,.65)}
+.count{margin:6px 0 8px;color:var(--mut);font-size:13px}
+.list{list-style:none;display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .row .info{flex:1;min-width:0}
-.row .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:2px}
-.kw{font-size:14px;line-height:1.6;padding:0 9px;border-radius:999px;background:rgba(255,122,31,.12);color:var(--accent);border:1px solid rgba(255,122,31,.32)}
-.row strong{font-size:16px}
-.row .t{display:block;color:var(--dim);font-size:16px;line-height:1.45}
-.row .nsrc{display:block;margin-top:2px}
-.tag{font-size:14px;color:var(--accent);border:1px solid rgba(255,122,31,.45);border-radius:6px;padding:0 6px;line-height:1.6}
-.btn-sm{flex:none;width:auto;min-height:44px;min-width:76px;padding:8px 12px;border-radius:12px;font-size:16px}
-.empty{color:var(--dim);background:var(--card);border:1px dashed var(--line2);border-radius:14px;padding:16px;margin:0}
+.row .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .kwc{font-size:12.5px;line-height:1.6;padding:0 8px;border-radius:999px;background:rgba(255,177,92,.14);color:var(--amber);border:1px solid rgba(255,177,92,.35)}
+.row strong{font-size:15px}
+.row .tt{display:block;color:#cfccd4;font-size:14px;line-height:1.4;margin-top:2px}
+.row .nsrc{display:block;color:#7f7e88;font-size:11px;margin-top:2px}
+.row .tag{font-size:12px;color:var(--amber);border:1px solid rgba(255,177,92,.45);border-radius:6px;padding:0 5px}
+.row .go{flex:none;padding:9px 12px;border-radius:13px;font-weight:800;font-size:14px;color:#fff;
+  background:linear-gradient(135deg,rgba(255,177,92,.62),rgba(255,122,31,.22));border:1px solid rgba(255,210,160,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.empty{color:var(--mut);border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:14px;font-size:14px}
 
-/* 備用說明 */
-.help{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.help h2{margin:0 0 10px;font-size:22px}
-.steps{margin:0 0 14px;padding-left:1.4em}
-.steps li{margin:4px 0}
-.steps b{color:var(--accent)}
-.url{display:block;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin:0 0 10px;
-  font:15px/1.5 ui-monospace,Consolas,Menlo,monospace;color:var(--text);word-break:break-all;-webkit-user-select:all;user-select:all}
-.help .note{margin:12px 0 0;color:var(--dim);font-size:16px}
+/* LINE 打不開的話 */
+.help{position:relative;margin:34px 16px 0;padding:24px 18px 20px;border-radius:24px;text-align:center}
+.help .orb{position:absolute;right:8px;top:-54px;width:96px;mix-blend-mode:screen;animation:bob 3s ease-in-out infinite}
+.help h3{font-size:23px;font-weight:800}
+.help p{font-size:14.5px;color:#ddd8cf;margin-top:6px}
+.help .id{font-size:34px;font-weight:900;letter-spacing:.03em;margin:4px 0 2px;
+  background:linear-gradient(90deg,#ffd9a8,var(--amber),#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy{display:block;width:100%;margin-top:14px;padding:13px;border-radius:15px;font-weight:800;font-size:16px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,rgba(255,177,92,.66),rgba(255,122,31,.24));border:1px solid rgba(255,210,160,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.alt{display:block;margin-top:10px;padding:12px;border-radius:15px;font-weight:700;font-size:15px;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.tip{margin-top:12px;font-size:12.5px;color:var(--mut)}
+.urlbox{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
+.urlbox p{font-size:13px;color:var(--mut);margin:0 0 6px}
+.url{display:block;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 11px;font:13px/1.5 ui-monospace,Consolas,Menlo,monospace;color:#fff;word-break:break-all;-webkit-user-select:all;user-select:all}
+.urlbox .alt{margin-top:8px;width:100%;cursor:pointer}
 
-/* 頁尾 */
-footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;line-height:1.7;text-align:center}
-footer p{margin:0 0 4px}
-footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
+footer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 16px calc(36px + env(safe-area-inset-bottom));font-size:12px;color:#77757f;text-align:center}
+footer .orb{width:76px;mix-blend-mode:screen;animation:bob 2.6s ease-in-out infinite}
+footer .src{max-width:420px;font-size:11.5px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:#111;font-weight:800;font-size:14px;transition:.25s;z-index:9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-height:640px){.intro h1{font-size:42px}.intro .tag{font-size:19px}.intro p{font-size:13.5px}}
+@media (max-width:370px){.cta .blob{width:66px;top:-50px}}
+@media (max-width:340px){.cta .blob{display:none}.socials{gap:10px}.oa-txt b{font-size:18px}}
+/* 系統開了「減少動態」：停掉大範圍推近和粒子，其他小動畫照播 */
+@media (prefers-reduced-motion:reduce){.hero-bg{animation:none}.sparks{display:none}}
 
-@media (min-width:640px){
-  .wrap{--pad:24px}
-  .hero{padding-top:56px}
-  .hero h1{font-size:42px}
-  .cards{grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{grid-template-columns:1fr;padding:12px}
-  .cbody{padding:4px 4px 2px}
-  .list{grid-template-columns:1fr 1fr}
-  .help .btn-go{width:auto;padding:12px 28px}
-}
-@media (min-width:980px){
-  .hero{display:grid;grid-template-columns:auto 1fr;gap:0 40px;text-align:left;align-items:center;padding-top:64px}
-  .avatar{width:168px;height:168px;margin:0;grid-row:1/5}
-  .tagline{margin:10px 0 2px}
-  .promise{margin-bottom:0}
-  .hero .socials,.hero .action{grid-column:1/-1;max-width:none;width:100%}
-  .hero .socials{grid-template-columns:2fr 1fr 1fr 1fr;margin-top:30px}
-  .socials .btn-ig{grid-column:auto}
-  .action{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center}
-  .action p{margin:0}
-  .action .btn-go{grid-row:1/3;grid-column:2;width:auto;padding:12px 28px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
+/* v3 補充 */
+.skip{position:absolute;left:-999px;top:8px;z-index:20;padding:8px 12px;border-radius:10px;background:#fff;color:#111;font-weight:700}
+.skip:focus{left:12px}
+.wrap{overflow-x:clip}
+.gift{isolation:isolate}
+.gbg{position:absolute;left:50%;top:70px;width:150%;max-width:none;height:auto;transform:translateX(-50%);z-index:-1;opacity:.85;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);mask-image:radial-gradient(closest-side,#000 35%,transparent 100%)}
+.orb,.fig,.gbg{-webkit-user-select:none;user-select:none}
+.sec .orb,.help .orb,footer .orb,.fig{height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.sub b{color:var(--tx)}
 </style>
 </head>
 <body>
-<a class="skip" href="#find">跳到找工具</a>
+<a class="skip" href="#find">跳到全部工具教學</a>
 <div class="inapp" id="inapp" hidden>你是在 IG 裡打開這一頁。連結點了沒反應的話，按右上角「⋯」改用瀏覽器開。<a href="#help">怎麼做</a></div>
 
 <div class="wrap">
 <header class="hero">
-  <img class="avatar" src="assets/img/avatar.webp?v=20261222" width="168" height="168" alt="玉米的頭像">
-  <h1>ETH_77777</h1>
-  <p class="who">玉米｜@eth_77777</p>
-  <p class="tagline" id="tagline">1 分鐘學會一個<b>免費工具</b></p>
-  <p class="promise">不賣課程、不報明牌、不帶單</p>
+  <div class="hero-bg" id="hero-bg" aria-hidden="true">
+    <img src="assets/metal/hero-m.webp" width="720" height="900" alt="">
+    <video id="hero-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+  </div>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="top"><img src="assets/img/avatar.webp?v=20261222" width="36" height="36" alt=""><span>@eth_77777</span></div>
+  <div class="stage" aria-hidden="true">
+    <img class="photo" src="assets/img/photo.webp?v=20261222" width="876" height="860" alt="">
+    <img class="fig" src="assets/metal/m2.webp" width="480" height="480" alt="">
+  </div>
+  <div class="intro">
+    <h1>玉米</h1>
+    <span class="tag">1 分鐘學會一個免費工具</span>
+    <p>看盤、選股、查資料的免費工具<br>每一個都附<b>中文教學</b>，不賣課、不報明牌</p>
+  </div>
   <nav class="socials" aria-label="追蹤玉米">
-    <a class="btn btn-ig" href="https://www.instagram.com/eth_77777/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
-      追蹤 Instagram <small>@eth_77777</small></a>
-    <a class="btn" href="https://www.youtube.com/@eth_77777" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="currentColor"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#140b05"/></svg>
-      YouTube</a>
-    <a class="btn" href="https://www.tiktok.com/@btc_66666" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5v11.2a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 3.6c.5 2.5 2.3 4.2 5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      TikTok</a>
-    <a class="btn" href="https://www.facebook.com/1412476835293286" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M13.3 22v-7.6h2.4l.4-2.9h-2.8V9.8c0-.8.3-1.4 1.5-1.4h1.4V5.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3v2.9h2.3V22z" fill="#140b05"/></svg>
-      Facebook</a>
+    <a href="https://www.instagram.com/eth_77777/" target="_blank" rel="noopener" aria-label="Instagram @eth_77777"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg></span></a>
+    <a href="https://www.youtube.com/@eth_77777" target="_blank" rel="noopener" aria-label="YouTube"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5"/><path d="M10 9.2v5.6l4.9-2.8z" fill="#2a2a2a"/></svg></span></a>
+    <a href="https://www.tiktok.com/@btc_66666" target="_blank" rel="noopener" aria-label="TikTok"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5v11.2a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 3.6c.5 2.5 2.3 4.2 5 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></a>
+    <a href="https://www.facebook.com/1412476835293286" target="_blank" rel="noopener" aria-label="Facebook"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M13.3 22v-7.6h2.4l.4-2.9h-2.8V9.8c0-.8.3-1.4 1.5-1.4h1.4V5.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3v2.9h2.3V22z" fill="#2a2a2a"/></svg></span></a>
   </nav>
-  <div class="action">
-    <h2>看完片想照著做？</h2>
-    <p>打影片裡講的關鍵字，就能打開那支片的中文教學。</p>
-    <a class="btn btn-go" href="#find" id="go-find">找工具教學</a>
+  <div class="cta">
+    <a class="oa sheen" href="https://line.me/R/ti/p/@662vkzls" target="_blank" rel="noopener" data-line="ti/p/@662vkzls">
+      <span class="oa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg></span>
+      <span class="oa-txt"><b>加玉米官方 LINE</b><small>免費領 交易工具包＋看盤教學長片</small></span>
+      <span class="oa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
   </div>
 </header>
 
 <main>
+<section class="gift" id="line" aria-labelledby="gift-h">
+  <img class="gbg" src="assets/metal/band.webp" width="1280" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <h2 class="sec" id="gift-h"><img class="orb" src="assets/metal/m1.webp" width="480" height="480" alt="" aria-hidden="true">加官方 LINE 免費領</h2>
+  <p class="sub">加好友傳「<b>工具包</b>」，就會收到整理好的清單</p>
+  <a class="gift-card glass" href="https://line.me/R/ti/p/@662vkzls" target="_blank" rel="noopener" data-line="ti/p/@662vkzls" aria-label="加官方 LINE，領免費交易工具包和看盤教學長片">
+    <div class="gi"><span class="gtop"><span class="lv">一階</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18M10.5 12.5v2h3v-2"/></svg></span><b>免費交易工具包</b><small>看盤、選股、查鏈上的免費工具，每個都附中文教學</small></div>
+    <div class="gi"><span class="gtop"><span class="lv">二階</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v4M6 17v4M18 3v6M18 15v6"/><rect x="4" y="7" width="4" height="10" rx="1"/><rect x="16" y="9" width="4" height="6" rx="1"/><path d="M12 5v14"/></svg></span><b>看盤教學長片</b><small>KD、MACD、RSI、K 線怎麼看，YouTube 每週更新</small></div>
+    <span class="gift-btn sheen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg>加官方 LINE 領取</span>
+  </a>
+</section>
+
 <section id="top" aria-labelledby="top-h">
-  <div class="sec-h"><h2 id="top-h">工具片 IG 觀看數前 <b>6</b> 名</h2></div>
-  <p class="sub" id="top-sub">只算有中文教學的工具片（試用版不算），依 IG 觀看數排，觀看數是 Instagram 的數字。</p>
-  <ol class="cards" id="cards"></ol>
+  <h2 class="sec" id="top-h"><img class="orb" src="assets/metal/m3.webp" width="480" height="480" alt="" aria-hidden="true" loading="lazy">最多人看的 6 支</h2>
+  <p class="sub" id="top-sub">工具片依 Instagram 觀看數排，點了就是那支片的中文教學頁</p>
+  <div class="grid" id="cards"></div>
   <noscript><p class="empty">這一頁要開啟 JavaScript 才會顯示影片和清單。</p></noscript>
 </section>
 
 <section id="find" aria-labelledby="find-h">
-  <div class="sec-h"><h2 id="find-h">找工具</h2></div>
-  <p class="sub">看過哪支片？打片名、工具名，或片裡說的關鍵字，教學頁就在下面。</p>
+  <h2 class="sec" id="find-h"><img class="orb" src="assets/metal/m4.webp" width="640" height="640" alt="" aria-hidden="true" loading="lazy">全部工具教學</h2>
+  <p class="sub">看過哪支片？打片名、工具名，或片裡說的關鍵字</p>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <label class="sr" for="q">搜尋工具、片名或關鍵字</label>
-    <input id="q" type="search" placeholder="例如：火車、PDF、請假" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <input id="q" type="search" placeholder="例如：篩股、火車、PDF" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
   </div>
   <div class="chips" id="chips" role="group" aria-label="分類"></div>
   <p class="count" id="count" aria-live="polite"></p>
@@ -221,28 +282,31 @@ footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
   <p class="empty" id="empty" hidden>沒有找到。試試工具名稱，或片名裡的其中兩個字。</p>
 </section>
 
-<section id="help" aria-labelledby="help-h">
-  <div class="help">
-    <h2 id="help-h">連結打不開？</h2>
-    <ol class="steps">
-      <li>在 IG 裡打開這頁時，點右上角的 <b>⋯</b></li>
-      <li>選<b>「在外部瀏覽器開啟」</b>（iPhone 會用 Safari，Android 會用 Chrome）</li>
-      <li>還是不行的話，複製下面的網址，貼到 Safari 或 Chrome</li>
-    </ol>
+<div class="help glass" id="help">
+  <img class="orb" src="assets/metal/m5.webp" width="640" height="640" alt="" aria-hidden="true" loading="lazy">
+  <h3>LINE 打不開的話</h3>
+  <p>在 LINE 搜尋</p>
+  <div class="id">@662vkzls</div>
+  <p>加好友後傳「工具包」</p>
+  <button class="copy" type="button" data-copy="@662vkzls">複製 ID</button>
+  <p class="tip">在 IG 裡打開的話，點右上角 ⋯，改用 Safari／Chrome 開這一頁</p>
+  <div class="urlbox">
+    <p>教學頁也打不開？複製這一頁的網址，貼到瀏覽器</p>
     <code class="url" id="url">ETH_77777 這一頁的網址</code>
-    <button class="btn btn-go" type="button" id="copy">複製這一頁的網址</button>
-    <p class="note">教學頁都是中文、不用登入；工具網站是別人做的，打開後以對方網站為準。</p>
+    <button class="alt" type="button" id="copy-url">複製這一頁的網址</button>
   </div>
-</section>
+</div>
 </main>
 
 <footer>
+  <img class="orb" src="assets/metal/m2.webp" width="480" height="480" alt="" aria-hidden="true" loading="lazy">
   <p>影片旁白為 AI 配音</p>
   <p>工具網站不是我們做的，也沒有合作；工具示範，不是投資建議</p>
-  <p>© 2026 ETH_77777</p>
+  <p>© 2026 玉米 · @eth_77777</p>
   <p class="src" id="src">觀看數：Instagram 每支 Reels 的觀看數，IG 官方數據，2026-12-22 讀。片名、封面和預覽裡的數字出自各支片，來源和讀取日期寫在卡片和清單的小字，也寫在那支片的中文教學頁。這一頁 2026-12-22 更新。</p>
 </footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite">已複製</div>
 
 <script type="application/json" id="data">
 {"updated":"2026-12-22","views_date":"2026-12-22","ver":"20261222",
@@ -274,83 +338,95 @@ footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
     if (text != null) node.textContent = text;
     return node;
   }
-  function outLink(href, cls, text){
-    var a = el("a", cls, text);
-    a.href = href; a.target = "_blank"; a.rel = "noopener";
-    return a;
-  }
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function each(list, fn){ Array.prototype.forEach.call(list, fn); }
   function byId(id){ return document.getElementById(id); }
-  function on(target, type, fn){ target.addEventListener(type, fn); }
 
-  /* 1. 工具片 IG 觀看數前 6 名 */
+  /* 0. IG 內建瀏覽器在 Android 上點 line.me 常常開不了 App：改用 intent://，開不了再退回原網址 */
+  var ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) {
+    each(document.querySelectorAll("[data-line]"), function(a){
+      a.href = "intent://" + a.getAttribute("data-line") + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(a.href) + ";end";
+      a.removeAttribute("target");
+    });
+  }
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) byId("inapp").hidden = false;
+
+  /* 1. 頁首的金屬亮點 */
+  var sp = byId("sparks");
+  for (var k = 0; k < 18; k++) {
+    var i = document.createElement("i");
+    var r = function(n){ var x = Math.sin(k * 12.9898 + n * 78.233) * 43758.5453; return Math.abs(x - Math.floor(x)); };
+    i.style.cssText = "--x:" + (r(1) * 100).toFixed(1) + "%;--s:" + (2 + r(2) * 4).toFixed(1) + "px;--d:" + (7 + r(3) * 7).toFixed(1) + "s;--dl:-" + (r(4) * 12).toFixed(1) + "s;--dx:" + ((r(5) - .5) * 60).toFixed(0) + "px";
+    sp.appendChild(i);
+  }
+
+  /* 2. 頁首液態金屬短片（減少動態時不播，只留靜態圖） */
+  var vid = byId("hero-vid");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (vid && !still) {
+    var webm = document.createElement("source"); webm.src = "assets/metal/hero-m.webm"; webm.type = "video/webm";
+    var mp4 = document.createElement("source"); mp4.src = "assets/metal/hero-m.mp4"; mp4.type = "video/mp4";
+    vid.appendChild(webm); vid.appendChild(mp4);
+    vid.muted = true; vid.setAttribute("muted", "");
+    vid.addEventListener("playing", function(){ byId("hero-bg").classList.add("on"); });
+    vid.load();
+    var p = vid.play(); if (p && p.catch) p.catch(function(){});
+  }
+
+  /* 3. 最多人看的 6 支：封面當底，滑到畫面裡才播開頭（無聲循環） */
   var ranked = D.items.filter(function(v){ return v.rank && v.rank <= 6 && v.views; })
                       .sort(function(a, b){ return a.rank - b.rank; });
-  var cardList = byId("cards");
-  var nowPlaying = null;
-
-  function markPreview(pv, active){
-    pv.button.setAttribute("aria-pressed", active ? "true" : "false");
-    pv.button.setAttribute("aria-label", (active ? "暫停預覽：" : "播放預覽：") + pv.name);
-  }
-  function stopPreview(pv){
-    if (!pv) return;
-    pv.clip.pause();
-    markPreview(pv, false);
-    if (nowPlaying === pv) nowPlaying = null;
-  }
-  function startPreview(pv){
-    if (nowPlaying && nowPlaying !== pv) stopPreview(nowPlaying);
-    if (!pv.clip.getAttribute("src")) pv.clip.setAttribute("src", pv.file);
-    nowPlaying = pv;
-    markPreview(pv, true);
-    var attempt = pv.attempt = (pv.attempt || 0) + 1;
-    var started = pv.clip.play();
-    if (started && typeof started.then === "function") {
-      started.then(null, function(){ if (pv.attempt === attempt && nowPlaying === pv) stopPreview(pv); });
-    }
-  }
-
-  ranked.forEach(function(v, i){
-    var li = el("li", "card"); li.style.setProperty("--i", i);
-    var box = el("div", "media");
+  var grid = byId("cards");
+  byId("top-sub").textContent = "工具片依 Instagram 觀看數排（IG 官方數據，" + D.views_date + " 讀），點了就是那支片的中文教學頁";
+  var clips = [];
+  ranked.forEach(function(v){
+    var a = el("a", "ep glass");
+    a.href = v.tut; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "第 " + v.rank + " 名：" + v.title + "（看中文教學）");
+    var box = el("div", "vid");
+    box.style.backgroundImage = "url(assets/img/" + v.s + ".webp" + V + ")";
     var clip = el("video");
     clip.muted = true; clip.loop = true; clip.playsInline = true; clip.preload = "none";
     clip.setAttribute("muted", ""); clip.setAttribute("playsinline", ""); clip.setAttribute("aria-hidden", "true");
     clip.setAttribute("disablepictureinpicture", ""); clip.setAttribute("disableremoteplayback", "");
-    clip.poster = "assets/img/" + v.s + ".webp" + V;
-    clip.width = 360; clip.height = 640;
+    clip.setAttribute("data-src", "assets/ep/" + v.s + ".mp4" + V);
+    clip.addEventListener("playing", function(){ clip.classList.add("on"); });
     box.appendChild(clip);
-    var button = el("button", "play"); button.type = "button";
-    button.appendChild(el("i"));
-    box.appendChild(button);
-    var badge = el("span", "rank", String(v.rank)); badge.setAttribute("aria-label", "第 " + v.rank + " 名");
-    box.appendChild(badge);
-    li.appendChild(box);
-    var pv = { clip: clip, button: button, name: v.tool, file: "assets/ep/" + v.s + ".mp4" + V };
-    markPreview(pv, false);
-    on(button, "click", function(){ if (nowPlaying === pv) stopPreview(pv); else startPreview(pv); });
-
-    var side = el("div", "cbody");
-    side.appendChild(el("span", "tool", v.tool));
-    side.appendChild(el("h3", null, v.title));
+    box.appendChild(el("span", "rank", String(v.rank)));
+    box.appendChild(el("span", "views", "▶ " + fmt(v.views)));
+    a.appendChild(box);
+    var body = el("div", "body");
+    body.appendChild(el("b", "t", v.title));
+    var kw = el("span", "kw", "關鍵字「");
+    kw.appendChild(el("em", null, v.kw));
+    kw.appendChild(document.createTextNode("」・" + v.tool));
+    body.appendChild(kw);
     var same = v.num_src && v.scr_src && v.num_src === v.scr_src;
-    if (v.num_src) side.appendChild(el("p", "nsrc", (same ? "片名數字和畫面：" : "片名數字：") + v.num_src));
-    var views = el("p", "views");
-    views.appendChild(el("b", null, fmt(v.views)));
-    views.appendChild(document.createTextNode(" 次觀看"));
-    views.appendChild(el("small", null, "IG 觀看，" + D.views_date + " 讀"));
-    side.appendChild(views);
-    if (v.scr_src && !same) side.appendChild(el("p", "nsrc", "畫面：" + v.scr_src));
-    if (v.old) side.appendChild(el("p", "old", v.old));
-    side.appendChild(outLink(v.tut, "btn btn-go", "看中文教學"));
-    li.appendChild(side);
-    cardList.appendChild(li);
+    if (v.num_src) body.appendChild(el("span", "src", (same ? "片名數字和畫面：" : "片名數字：") + v.num_src));
+    if (v.scr_src && !same) body.appendChild(el("span", "src", "畫面：" + v.scr_src));
+    if (v.old) body.appendChild(el("span", "src", v.old));
+    a.appendChild(body);
+    a.appendChild(el("span", "btn", "看中文教學"));
+    grid.appendChild(a);
+    clips.push(clip);
   });
-  on(document, "visibilitychange", function(){ if (document.hidden) stopPreview(nowPlaying); });
+  var still2 = still || !("IntersectionObserver" in window);
+  if (!still2) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var c = e.target;
+        if (e.isIntersecting) {
+          if (!c.getAttribute("src")) c.setAttribute("src", c.getAttribute("data-src"));
+          var pr = c.play(); if (pr && pr.catch) pr.catch(function(){});
+        } else { c.pause(); }
+      });
+    }, { threshold: .5 });
+    clips.forEach(function(c){ io.observe(c); });
+  }
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) clips.forEach(function(c){ c.pause(); }); });
 
-  /* 2. 找工具 */
+  /* 4. 全部工具教學：搜尋＋分類 */
   var list = byId("list");
   var rows = [];
   var all = D.items.filter(function(v){ return v.tut; });
@@ -359,16 +435,17 @@ footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
     var li = el("li", "row");
     var info = el("div", "info");
     var meta = el("div", "meta");
-    meta.appendChild(el("span", "kw", v.kw));
+    meta.appendChild(el("span", "kwc", v.kw));
     meta.appendChild(el("strong", null, v.tool));
     if (v.old) meta.appendChild(el("span", "tag", "日期已過"));
     info.appendChild(meta);
-    info.appendChild(el("span", "t", v.title));
+    info.appendChild(el("span", "tt", v.title));
     if (v.num_src) info.appendChild(el("span", "nsrc", "片名數字：" + v.num_src));
     li.appendChild(info);
-    var a = outLink(v.tut, "btn btn-go btn-sm", "看教學");
-    a.setAttribute("aria-label", "看教學：" + v.tool);
-    li.appendChild(a);
+    var go = el("a", "go", "看教學");
+    go.href = v.tut; go.target = "_blank"; go.rel = "noopener";
+    go.setAttribute("aria-label", "看教學：" + v.tool);
+    li.appendChild(go);
     list.appendChild(li);
     rows.push({ li: li, pl: v.pl, hay: norm([v.title, v.short, v.tool, v.kw, v.alias, v.pl].join(" ")) });
   });
@@ -389,10 +466,7 @@ footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
     chipsBox.appendChild(bt);
   });
 
-  var q = byId("q");
-  var count = byId("count");
-  var empty = byId("empty");
-  var findBox = byId("find");
+  var q = byId("q"), count = byId("count"), empty = byId("empty"), findBox = byId("find");
   function filter(){
     var terms = String(q.value || "").toLowerCase().replace(/臺/g, "台").split(/\s+/).filter(Boolean);
     var n = 0;
@@ -408,50 +482,41 @@ footer .src{max-width:640px;margin:10px auto 0;font-size:14px;color:var(--dim)}
   q.addEventListener("keydown", function(e){
     if (e.key === "Enter") { var first = list.querySelector(".row:not([hidden]) a"); if (first) first.focus(); }
   });
-
-  /* 網址後面加 #q=火車：打開時直接搜尋好、捲到結果；頁面開著時改 # 也會重搜 */
+  /* 網址後面加 #q=火車：打開時直接搜尋好、捲到結果 */
   function searchFromHash(){
     var hit = location.hash.match(/[#&]q=([^&]*)/);
     if (!hit) return false;
     var word = hit[1].replace(/\+/g, " ");
     try { word = decodeURIComponent(word); } catch (err) {}
-    q.value = word;
-    pickCat("全部");
-    filter();
+    q.value = word; pickCat("全部"); filter();
     findBox.scrollIntoView({ block: "start" });
     return true;
   }
   if (!searchFromHash()) filter();
   window.addEventListener("hashchange", searchFromHash);
 
-  byId("go-find").addEventListener("click", function(){
-    setTimeout(function(){ try { q.focus({ preventScroll: true }); } catch (err) { q.focus(); } }, 350);
+  /* 5. 複製（LINE ID、這一頁網址） */
+  var toast = byId("toast"), tt = 0;
+  function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("on"); }, 1800); }
+  function copyText(text, okMsg){
+    function old(){
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(t);
+      say(ok ? okMsg : "請長按複製");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ say(okMsg); }, old);
+    else old();
+  }
+  each(document.querySelectorAll("[data-copy]"), function(b){
+    b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy"), "已複製，到 LINE 搜尋貼上"); });
   });
-
-  /* 3. 社群 App 內建瀏覽器：頂端提示 */
-  var ua = navigator.userAgent || "";
-  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) byId("inapp").hidden = false;
-
-  /* 4. 複製網址 */
-  var urlBox = byId("url");
   var here = location.href.split("#")[0];
+  var urlBox = byId("url");
   try { urlBox.textContent = decodeURI(here); } catch (err) { urlBox.textContent = here; }
-  var copyBtn = byId("copy");
-  function copied(ok){
-    copyBtn.textContent = ok ? "已複製，貼到瀏覽器打開" : "請長按上面的網址複製";
-    setTimeout(function(){ copyBtn.textContent = "複製這一頁的網址"; }, 2200);
-  }
-  function copyOld(){
-    var t = document.createElement("textarea");
-    t.value = here; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select();
-    var ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
-    document.body.removeChild(t); copied(ok);
-  }
-  copyBtn.addEventListener("click", function(){
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(here).then(function(){ copied(true); }, copyOld);
-    else copyOld();
-  });
+  byId("copy-url").addEventListener("click", function(){ copyText(here, "已複製，貼到瀏覽器打開"); });
 })();
 </script>
 </body>
