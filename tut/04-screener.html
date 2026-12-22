@@ -10,12 +10,12 @@
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="Stock Screener 中文教學｜每天收盤後幫你把台股掃一遍">
 <meta property="og:description" content="Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261222">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yu6896172-cell.github.io/tut/04-screener.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/avatar.webp?v=20261222" type="image/webp">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
 <style>
   :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
   * { box-sizing:border-box; }
@@ -43,8 +43,8 @@
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
   body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
   main { max-width:720px; }
-  h1 { color:#f3e6cc; text-wrap:balance; }
-  .lead, .step p, .note { text-wrap:pretty; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
   .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
   .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
   .link { border-radius:16px; }
@@ -65,18 +65,20 @@
     <h2><span>1</span>打開每日版，切到台灣</h2>
     <p>手機、電腦都能開，不用登入，網站是英文介面。左上角的市場選單選 <b>Taiwan</b>，或直接開下面這個網址（已經切好台灣）。</p>
     <div class="copy"><code>https://xang1234.github.io/stock-screener/#/?market=TW</code><button type="button">複製</button></div>
+    <p style="margin-top:10px">打開如果只看到英文的提示框（紅色那個寫 Failed to load the daily snapshot），點畫面最下面那排分頁的 Scan，再點回 Daily 就好（手機畫面；2026-12-23 02:10 遇到 1 次）。資料是哪一天的，看 Daily 那一頁大標題「Taiwan Snapshot」下面「As of」後面的日期，不一定是今天。市場選單有 12 個市場、Scan 有 28 種選股法，是 2026-12-23 讀的。</p>
   </section>
   <section class="step">
-    <h2><span>2</span>看懂下面五個分頁</h2>
-    <p><b>Daily</b>：加權指數、0050、台積電這幾張卡，往下有大盤健康分數（Market Health）。<b>Scan</b>：選股。<b>Breadth</b>：市場寬度（漲跌家數、創新高家數）。<b>Groups</b>：族群排名和輪動圖。<b>More</b>：其他頁面。</p>
+    <h2><span>2</span>看懂五個分頁（手機在畫面最下面）</h2>
+    <p><b>Daily</b>：加權指數、0050、台積電這幾張卡（顏色是綠漲紅跌，跟台灣看盤軟體相反；公司名是英文，例如 TSMC、Hon Hai，用股票代號認比較快），往下有大盤健康分數（Market Health）。<b>Scan</b>：選股。<b>Breadth</b>：市場寬度（漲跌家數、創新高家數）。<b>Groups</b>：族群排名和輪動圖。<b>More</b>：其他頁面。</p>
+    <p>畫面上每檔旁邊的 Watch、Extended、Buy 這些英文標籤，和大盤那格寫的「Correction — In Cash」，都是網站自己標的（2026-12-23 讀），不是我們的建議，也不是叫你買或賣。</p>
   </section>
   <section class="step">
     <h2><span>3</span>用現成的選股法篩</h2>
-    <p>進 <b>Scan</b>，上面那排是 28 種選股法。先點 <b>Minervini</b>（趨勢樣板）：點一下就套用它的條件，括號裡是今天符合的檔數（2026-12-22 讀到 55 檔，資料日 2026-12-21；每天收盤後會變）。<b>Filters</b> 可以自己加條件（基本面、技術面、評分）。點股票代號會打開線圖和均線。</p>
+    <p>進 <b>Scan</b>，上面那排是 28 種選股法（手機一次只看得到前幾個，往左滑看其他）。先點 <b>Minervini</b>（趨勢樣板）：點一下就套用它的條件，按鈕上括號裡的數字是資料日那天符合的檔數（2026-12-22 讀到 55 檔，資料日 2026-12-21；每天收盤後會變）。<b>Filters</b> 可以自己加條件（基本面、技術面、評分）。點股票代號會打開線圖和均線。如果進 Scan 沒看到上面那排選股法、畫面跳出「Background hydration failed」，等半分鐘左右，切到 Daily 再切回 Scan 就好（2026-12-23 實測 3 次遇到 1 次，那次等了約 40 秒）。</p>
     <p>注意：<b>CANSLIM</b>（歐尼爾的選股法）目前台股沒有 EPS 資料，點了會顯示 0 檔，不是你操作錯（2026-12-22 讀）。</p>
   </section>
   <section class="step">
-    <h2><span>4</span>看哪個族群最強</h2>
+    <h2><span>4</span>看族群排名和輪動</h2>
     <p>進 <b>Groups</b>：<b>Table</b> 看這週排名上升最多（TOP GAINERS）和下降最多（TOP LOSERS）的族群，往下是完整排名；<b>RRG</b> 是相對輪動圖，看族群在領先、轉弱、落後、改善哪一區。</p>
   </section>
   <section class="step">

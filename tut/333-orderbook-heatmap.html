@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>掛單中文教學｜OrderBook Heatmap：免費、不用登入，把買賣掛單變成熱力圖</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="OrderBook Heatmap 是開源的加密貨幣掛單熱力圖網頁（不是股票），打開就會自己跑，不用註冊、不用登入；這頁教你看懂紅藍顏色、亮線和圓點。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="掛單中文教學｜OrderBook Heatmap：免費、不用登入，把買賣掛單變成熱力圖">
+<meta property="og:description" content="OrderBook Heatmap 是開源的加密貨幣掛單熱力圖網頁（不是股票），打開就會自己跑，不用註冊、不用登入；這頁教你看懂紅藍顏色、亮線和圓點。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/333-orderbook-heatmap.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../kit.html">← 回到工具包</a>
+  <h1>看懂掛單熱力圖，<b>只要 3 件事</b></h1>
+  <p class="lead">這是 OrderBook Heatmap（D3 OrderBook Heatmap），作者 Ivo Elenchev 放在 GitHub 上的開源專案（Elenchev/order-book-heatmap，BSD 2-Clause 授權），網頁版放在作者自己的 GitHub Pages。打開網頁就會自己跑，不用註冊、不用登入、沒有廣告。看的是加密貨幣的掛單，不是股票。資料是幣安（Binance）公開的即時掛單和成交，網站自己接，我們沒有合作。介面是英文，下面的順序跟影片一樣，英文旁邊附中文；括號裡的說明是我們加的，以網站為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁</h2>
+    <p>用瀏覽器打開下面的網址，電腦螢幕比較寬、看得最清楚。手機也能開，但整頁會縮得很小，要自己把畫面放大，才看得到價格和上面那排選單。打開後等它跑一下：預設每 0.5 秒（update every 500ms）加一格，最新的在最右邊；剛打開時格子比較寬，資料越積越多格子會變窄，大約 50 秒後固定保留 100 格（max heatmap size 100 periods），之後最舊的一格從左邊移出去。介面只有英文。連線大約 1 小時會斷（README：connections will time out after 1 hour，2026-12-22 讀），畫面沒在動就重新整理網頁。</p>
+    <div class="copy"><code>https://elenchev.github.io/order-book-heatmap/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>上面紅的想賣，下面藍的想買</h2>
+    <p>熱力圖的每一橫列是一個價位，價格寫在圖的右邊。紅色是還沒成交的賣單（ask），在上面；藍色是還沒成交的買單（bid），在下面；中間紅藍交界附近就是現在的成交價。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>越亮的橫線，那個價掛得越多</h2>
+    <p>顏色越亮，代表那個價位掛的單越多（README：Brighter colors represent higher liquidity at that price）。一條很亮的橫線一直往右延伸，就是那個價位一直掛著很多單（這是那個價位全部掛單的加總，看不出是一筆大單還是很多小單）。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>圓點是真的成交</h2>
+    <p>熱力圖上的圓點是那一段時間真的成交的單：圓點越大，成交量越多（README：The circle size depends on the total number of traded contracts）。藍綠色偏買方成交多、橘黃色偏賣方成交多。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>掛單隨時能撤</h2>
+    <p>掛單在成交前可以隨時取消，所以亮線可能一下子就不見了。亮線只代表「現在有人掛在那裡」，不代表價格一定會停在那裡。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>右下長條圖：每個價位現在掛多少</h2>
+    <p>畫面右下的長條圖（Bar chart）是現在這一刻，買賣價附近每個價位各掛了多少；藍色是買單、紅色是賣單。下單前先看一眼哪個價位排最多。右上的成交紀錄（Size／Price／Time）是最近的成交，最大的前 10% 會標亮（README：top 10% of orders (by size)，2026-12-23 讀）。剛打開時可能是空的；成交還不多的時候，同一批成交會重複列出好幾次，不是真的成交了那麼多次。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>上面一排可以換設定</h2>
+    <p>最上面一排有 6 個選單：symbol 換幣種；update every 更新速度；max heatmap size 熱力圖保留幾格；bid/ask levels 上下各顯示幾個價位；color scale 顏色比例（linear 線性／log2 對數）；heatmap theme 配色（紅藍／黑白）。幣種只有 ETH、ADA、LTC、XRP、LINK、BCH 這 6 個（沒有比特幣），都是用 USDT 報價，預設是 LTC。2026-12-23 實測換成 ETH 時，成交紀錄的 Size 大多顯示 0，想看清楚就先用 LTC。每換一次設定，畫面會清空重新累積。作者在 README 寫：行情變化很快的時候，熱力圖會不好看（highly volatile instruments don't work well），這是作者幾天寫出來的實驗專案。</p>
+  </section>
+
+  <a class="link" href="https://elenchev.github.io/order-book-heatmap/" target="_blank" rel="noopener">打開 OrderBook Heatmap</a>
+  <p class="note">免費、不用註冊、不用登入（2026-12-22 實測）。步驟裡的預設值、選單名稱和秒數是 2026-12-22、2026-12-23 讀的，網站改版後可能不一樣。OrderBook Heatmap 不是我們做的，也沒有合作；程式碼是 Ivo Elenchev 的開源專案（BSD 2-Clause）。畫面上的掛單和成交都是即時的，每半秒都會變。影片裡把價格藏起來了，網站上看得到。只是工具示範，不是投資建議。</p>
+
+  <footer><a class="back" href="../kit.html">← 回到工具包</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

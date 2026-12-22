@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:url" content="https://yu6896172-cell.github.io/kit.html">
 <meta property="og:title" content="玉米的免費交易工具包">
-<meta property="og:description" content="看盤、選股、查除息、看鏈上手續費的免費工具，每個都附中文教學。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261222">
+<meta property="og:description" content="看盤、選股、查鏈上的免費工具，每個都附中文教學。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,17 +28,20 @@ body{margin:0;min-height:100vh;color:var(--text);font:17px/1.65 var(--font);back
 .big span{display:block;width:max-content;font:800 clamp(120px,38vw,170px)/.80 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;letter-spacing:-.06em;margin-left:-.05em;padding:.06em .08em .10em .05em;-webkit-user-select:none;user-select:none;
   background:linear-gradient(180deg,#fffaf0 0%,#f3e6cc 52%,#c9ae80 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .big img{position:absolute;right:-14px;top:-34px;width:150px;height:auto;max-width:none;pointer-events:none}
-h1{position:relative;z-index:2;margin:0 0 8px;font-size:31px;line-height:1.25;font-weight:900;color:#f3e6cc;text-wrap:balance}
-.lead{position:relative;z-index:1;margin:0 0 22px;color:var(--dim);text-wrap:pretty}
+h1{position:relative;z-index:2;margin:0 0 8px;font-size:31px;line-height:1.25;font-weight:900;color:#f3e6cc;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.lead{position:relative;z-index:1;margin:0 0 18px;color:var(--dim);text-wrap:pretty}
+.jump{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.jump .btn{min-height:44px;padding:8px 14px;font-size:15px}
+.jump .btn b{margin-left:6px;font-weight:500;color:var(--dim)}
 .glass{position:relative;z-index:1;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 45%),#131114;
   border:1px solid rgba(255,255,255,.13);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 12px 30px rgba(0,0,0,.35)}
-section{margin-top:30px}
+section{margin-top:30px;scroll-margin-top:14px}
 h2{position:relative;z-index:1;font-size:22px;margin:0 0 10px}
 h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:8px}
 .tool{padding:17px 16px 16px;margin-bottom:12px}
-.tool h3{margin:0 0 3px;font-size:18px;line-height:1.4;text-wrap:balance}
+.tool h3{margin:0 0 3px;font-size:18px;line-height:1.4;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .tool p{margin:0 0 13px;color:var(--dim);font-size:15.5px;text-wrap:pretty}
-.tool ol{margin:0 0 13px;padding-left:1.3em;color:var(--dim);font-size:15.5px}
+.tool p.tested{margin:-8px 0 13px;font-size:13.5px;color:#9a97a0}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:14px;
   text-decoration:none;font:700 16px/1.2 var(--font);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .2s ease;
@@ -56,56 +59,103 @@ h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:8px}
 <div class="big" aria-hidden="true"><span>KIT</span><img src="assets/c4d/ico-crown.webp" width="560" height="484" alt=""></div>
 
 <h1>玉米的免費交易工具包</h1>
-<p class="lead">看盤、選股、查鏈上用的免費工具，每一個都附中文教學。工具網站不是我們做的，打開後以對方網站為準。</p>
+<p class="lead">看盤、選股、查鏈上用的免費工具，每一個都附中文教學。2026-12-23 每一個都重新開過：不用登入就打得開。工具網站不是我們做的，打開後以對方網站為準。</p>
+<nav class="jump" aria-label="分類"><a class="btn" href="#watch">看盤<b>3</b></a><a class="btn" href="#pick">選股<b>4</b></a><a class="btn" href="#chain">查鏈上<b>3</b></a><a class="btn" href="#read">加碼<b>2</b></a><a class="btn" href="#long">長片</a></nav>
 
-<section>
-  <h2>台股<small>選股、看大盤、查除息</small></h2>
-  <div class="glass tool">
-    <h3>Stock Screener：台股一次掃完</h3>
-    <p>28 種選股法每天收盤後自動跑，不用登入。（Stock Screener 每日版，2026-12-04 讀）</p>
-    <div class="row"><a class="btn amber" href="tut/04-screener.html">看中文教學</a><a class="btn" href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">打開工具</a></div>
-  </div>
+<section id="watch">
+  <h2>看盤<small>看大盤、看 K 線、看幣的掛單</small></h2>
   <div class="glass tool">
     <h3>股票市場熱圖：一張圖看完整個台股</h3>
     <p>一格是一家公司，大小看市值；顏色是綠漲紅跌，跟台灣看盤軟體相反。</p>
+    <p class="tested">2026-12-23 實測：不用登入；連結直接開「所有台灣公司」（打開如果是美股，在左上的選單選「所有台灣公司」）</p>
     <div class="row"><a class="btn amber" href="tut/16-heatmap.html">看中文教學</a><a class="btn" href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>TradingView 圖表：不登入也能看 K 線</h3>
+    <p>換週 K、換圖形、搜尋台股代號，這 3 件事不用登入。畫線、加指標要免費帳號。</p>
+    <p class="tested">2026-12-23 實測：不用登入；換週 K、搜尋 2330 都做得到，圖表類型的選單也打得開</p>
+    <div class="row"><a class="btn amber" href="tut/317-chart-no-login.html">看中文教學</a><a class="btn" href="https://tw.tradingview.com/chart/" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>OrderBook Heatmap：掛單熱力圖</h3>
+    <p>加密貨幣的掛單熱力圖，不是股票。紅色是賣單、藍色是買單，越亮掛得越多；圓點是真的成交。只能看 6 種幣，都是用 USDT 報價。電腦看最清楚，手機要自己放大。介面是英文。</p>
+    <p class="tested">2026-12-23 實測：不用登入；打開就自己跑，最上面那排 6 個設定選單都換得動</p>
+    <div class="row"><a class="btn amber" href="tut/333-orderbook-heatmap.html">看中文教學</a><a class="btn" href="https://elenchev.github.io/order-book-heatmap/" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+</section>
+
+<section id="pick">
+  <h2>選股<small>篩條件、看產業、查本益比、查除息</small></h2>
+  <div class="glass tool">
+    <h3>Stock Screener：台股一次掃完</h3>
+    <p>28 種選股法每天收盤後自動跑，台股、美股等 12 個市場都有。介面是英文。</p>
+    <p class="tested">2026-12-23 實測：不用登入；選股頁（Scan）有 28 種選股法。資料是哪一天的，看畫面上「As of」後面的日期，不一定是今天</p>
+    <div class="row"><a class="btn amber" href="tut/04-screener.html">看中文教學</a><a class="btn" href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>產業價值鏈資訊平台：上中下游一張圖</h3>
+    <p>櫃買中心的官方網站。選一個產業，點圖上任何一格，就列出那一段有哪些公司。電腦版排版，手機要放大看。</p>
+    <p class="tested">2026-12-23 實測：不用登入</p>
+    <div class="row"><a class="btn amber" href="tut/21-industry-chain.html">看中文教學</a><a class="btn" href="https://ic.tpex.org.tw/" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>證交所：每天的本益比、殖利率、股價淨值比</h3>
+    <p>每檔上市股票一列，還寫了每個數字怎麼算。可以選日期、選產業分類。</p>
+    <p class="tested">2026-12-23 實測：不用登入；一打開就是最新一個交易日的表</p>
+    <div class="row"><a class="btn amber" href="tut/161-pe-yield.html">看中文教學</a><a class="btn" href="https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html" target="_blank" rel="noopener">打開工具</a></div>
   </div>
   <div class="glass tool">
     <h3>證交所除權除息預告表</h3>
     <p>誰要除息、哪一天、配多少，一頁查完。</p>
+    <p class="tested">2026-12-23 實測：不用登入</p>
     <div class="row"><a class="btn amber" href="tut/33-ex-dividend.html">看中文教學</a><a class="btn" href="https://www.twse.com.tw/zh/announcement/ex-right/twt48u.html" target="_blank" rel="noopener">打開工具</a></div>
   </div>
 </section>
 
-<section>
-  <h2>比特幣<small>看鏈上手續費</small></h2>
+<section id="chain">
+  <h2>查鏈上<small>加密貨幣：手續費、地址、授權</small></h2>
   <div class="glass tool">
-    <h3>mempool.space：轉帳手續費要付多少</h3>
-    <p>開源、免費、不用登入。</p>
-    <ol>
-      <li>首頁的「Transaction Fees」有低、中、高三檔優先，單位是 sat/vB。</li>
-      <li>上面一排方塊：左邊是排隊等著上鏈的交易，右邊是已經挖出來的區塊。</li>
-      <li>急的選高優先，不急選低優先；時間只是預估，塞車就得多等。</li>
-    </ol>
-    <div class="row"><a class="btn" href="https://mempool.space/" target="_blank" rel="noopener">打開工具</a></div>
+    <h3>mempool.space：看比特幣手續費</h3>
+    <p>首頁直接寫低、中、高三檔手續費；往下滑有一大塊方格，一格是一筆交易。台灣手機打開是簡體中文版，沒有繁體，教學有附對照。</p>
+    <p class="tested">2026-12-23 實測：不用登入；用手機大小的畫面照教學走，7 步都做得到</p>
+    <div class="row"><a class="btn amber" href="tut/329-btc-fee.html">看中文教學</a><a class="btn" href="https://mempool.space/" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>mempool.space：查比特幣地址</h3>
+    <p>打開就是示範地址的餘額和交易紀錄（教學用比特幣第一個區塊的地址示範）；想查別的地址，貼到最上面的輸入框，再點跳出來的那一行。台灣手機打開是簡體中文版，教學有附對照。</p>
+    <p class="tested">2026-12-23 實測：不用登入；地址頁、第 0 號區塊、最上面查地址的輸入框都能用</p>
+    <div class="row"><a class="btn amber" href="tut/303-first-address.html">看中文教學</a><a class="btn" href="https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>revoke.cash：查你的錢包授權給了誰</h3>
+    <p>貼上錢包地址就列出授權，一次看一條鏈（預設 Ethereum，可以換）；只查看不用連錢包。台灣手機打開是簡體中文版，教學有附對照。</p>
+    <p class="tested">2026-12-23 實測：不用登入、不用連錢包；貼地址就列出授權，可以換鏈；收回授權要連錢包，這次沒測</p>
+    <div class="row"><a class="btn amber" href="tut/306-revoke.html">看中文教學</a><a class="btn" href="https://revoke.cash/" target="_blank" rel="noopener">打開工具</a></div>
   </div>
 </section>
 
-<section>
-  <h2>投資閱讀<small>巴菲特股東信</small></h2>
+<section id="read">
+  <h2>加碼<small>玩一次區塊鏈、讀巴菲特股東信</small></h2>
   <div class="glass tool">
-    <h3>巴菲特股東信：1977 到 2024 全部免費讀</h3>
-    <p>波克夏官網原文，一年一封。（波克夏官網股東信頁，2026-12-05 讀）</p>
+    <h3>Blockchain Demo：自己動手玩一次區塊鏈</h3>
+    <p>教學用的示範網頁：自己打字、按 Mine（挖礦），看懂為什麼改一個字，後面的區塊全部對不上。不連真的區塊鏈、不碰真的幣。介面是英文。</p>
+    <p class="tested">2026-12-23 實測：不用登入、不用錢包；用手機大小的畫面照教學走，6 步都對得上</p>
+    <div class="row"><a class="btn amber" href="tut/308-blockchain-demo.html">看中文教學</a><a class="btn" href="https://andersbrownworth.com/blockchain/hash" target="_blank" rel="noopener">打開工具</a></div>
+  </div>
+  <div class="glass tool">
+    <h3>巴菲特股東信：1977 到 2024 全部免費讀</h3>
+    <p>波克夏官網的英文原文，一年一封（波克夏官網股東信頁，2026-12-05 讀）。</p>
+    <p class="tested">2026-12-23 實測：不用登入；1977 到 2024 的年份連結都在（沒有逐封點開）</p>
     <div class="row"><a class="btn amber" href="tut/27-buffett-letters.html">看中文教學</a><a class="btn" href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">打開工具</a></div>
   </div>
 </section>
 
-<section>
+<section id="long">
   <h2>看盤教學長片<small>YouTube</small></h2>
   <div class="glass tool">
     <h3>技術指標教學：KD、MACD、RSI、均線怎麼看</h3>
-    <p>常見的誤用一次講清楚。之後的看盤長片也都放在 YouTube。</p>
-    <div class="row"><a class="btn amber" href="https://www.youtube.com/watch?v=tZOqWKWOZpM" target="_blank" rel="noopener">看這支</a><a class="btn" href="https://www.youtube.com/@eth_77777/videos" target="_blank" rel="noopener">看全部長片</a></div>
+    <p>常見的誤用一次講清楚。之後的看盤長片也都放在同一個播放清單。</p>
+    <div class="row"><a class="btn amber" href="https://www.youtube.com/watch?v=tZOqWKWOZpM" target="_blank" rel="noopener">看這支</a><a class="btn" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看全部長片</a></div>
   </div>
 </section>
 

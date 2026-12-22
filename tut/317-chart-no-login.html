@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免登入看盤中文教學｜TradingView 不登入也能做的 3 件事</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="TradingView 的圖表頁（tw.tradingview.com/chart）有中文介面，用瀏覽器打開就能看 K 線圖，不用下載。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="免登入看盤中文教學｜TradingView 不登入也能做的 3 件事">
+<meta property="og:description" content="TradingView 的圖表頁（tw.tradingview.com/chart）有中文介面，用瀏覽器打開就能看 K 線圖，不用下載。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/317-chart-no-login.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../kit.html">← 回到工具包</a>
+  <h1>不登入，看盤網站也能做 3 件事：<b>換週期、換圖形、查台股</b></h1>
+  <p class="lead">TradingView 的圖表頁（tw.tradingview.com/chart）有中文介面，用瀏覽器打開就能看 K 線圖，不用下載。下面這 3 件事我們 2026-12-16 實測不用註冊、不用登入就能做；介面是中文，括號裡的說明是我們加的，以網站為準。<b>這不是投資建議，示範的是工具用法：不教買賣，也不預測漲跌。</b></p>
+
+  <section class="step">
+    <h2><span>1</span>打開圖表頁</h2>
+    <p>用瀏覽器打開下面的網址，就會看到一張 K 線圖（沒指定商品時，網站會自己開一檔）。圖例那一列是中文：商品名、<b>開＝ 高＝ 低＝ 收＝</b>。免費看的報價會晚幾分鐘：2026-12-16 我們看到 S&P 500 指數寫「10 min delayed」、台積電寫「15 min delayed」，以圖表上寫的為準。</p>
+    <div class="copy"><code>https://tw.tradingview.com/chart/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>第 1 件：日 K 一鍵換週 K</h2>
+    <p>按左上角商品名旁邊的週期鈕（日 K 時顯示 <b>D</b>），會跳出「圖表時間週期」選單：<b>1W</b>＝週 K（一根 K 棒是一週）、<b>1h</b>＝1 小時 K、<b>1月</b>＝月 K，還有分鐘、其他小時數。按一下就換，不用登入。選單的樣子可能是格子，也可能是一長串清單（1 小時、1 週、1 月），往下捲就找得到。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>第 2 件：K 線換成折線</h2>
+    <p>按週期鈕右邊的圖表類型鈕（K 線的小圖示），選 <b>線形圖</b>，K 線就變成一條線，只看收盤的走勢。同一個選單裡還有 <b>面積圖</b>、<b>柱狀圖</b>、<b>美國線</b>、空心 K 線等，按一下就換。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>第 3 件：台股也查得到</h2>
+    <p>按左上角的商品名（商品搜尋），打 <b>2330</b>，清單裡選 <b>台積電</b>（右邊寫 TWSE，臺灣證券交易所），圖就換成台積電。美股可以打代號，例如 AAPL、SPX。搜尋結果裡同一個數字可能有好幾個國家的商品，看清楚右邊的交易所。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>這些要先註冊（2026-12-16 試的）</h2>
+    <p>不登入時，按 <b>畫線工具</b>（趨勢線、水平線）、<b>加指標</b>（連內建的 RSI 都是）、<b>比較商品</b>（疊兩檔）、<b>K 線重播</b>，都會跳出「免費加入」的框，要有免費帳號才能用；<b>一個畫面放好幾張圖</b>要付費升級。要不要註冊你自己決定，我們沒有合作、也沒有推薦碼。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>看之前先知道</h2>
+    <p><b>這不是投資建議。</b>影片和這一頁示範的是工具怎麼用：換週期、換圖形、查代號。圖上的價格是錄影當下（2026-12-16）的畫面，之後會變；K 線、折線只是把過去的價格畫出來，不代表接下來的走勢。網站裡的券商下單、升級、廣告按鈕跟這個教學無關，不用按。</p>
+  </section>
+
+  <a class="link" href="https://tw.tradingview.com/chart/" target="_blank" rel="noopener">打開 TradingView 圖表頁（中文）</a>
+  <p class="note">TradingView 不是我們做的，我們也沒有合作。網站內容是 2026-12-16 讀的，以網站為準；中文說明是我們寫的。影片裡的黃框、點一下的圈、字卡是我們加的。錄影時只按了圖表上的週期鈕（D → 1W）、圖表類型鈕（線形圖）、商品搜尋（打 2330、點台積電），沒有註冊、登入、升級、下單，沒有按廣告和 cookie 提示。圖上的商品標誌、升級提示、一直跳的時鐘、券商買賣鈕只改顯示藏起來。這不是投資建議。</p>
+
+  <footer><a class="back" href="../kit.html">← 回到工具包</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

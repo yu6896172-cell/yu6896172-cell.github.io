@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手續費中文教學｜mempool.space：免費、不用登入，看懂比特幣手續費和區塊排隊</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="mempool.space 是開源的比特幣區塊瀏覽器，打開網頁就能看，不用註冊、不用登入；這頁教你看懂手續費三檔和區塊排隊。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="手續費中文教學｜mempool.space：免費、不用登入，看懂比特幣手續費和區塊排隊">
+<meta property="og:description" content="mempool.space 是開源的比特幣區塊瀏覽器，打開網頁就能看，不用註冊、不用登入；這頁教你看懂手續費三檔和區塊排隊。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/329-btc-fee.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../kit.html">← 回到工具包</a>
+  <h1>免費工具，<b>學會看懂比特幣手續費</b></h1>
+  <p class="lead">這是 mempool.space，The Mempool Open Source Project 自己架的比特幣區塊瀏覽器（GitHub 上的 mempool/mempool，GNU AGPL v3 開源）。打開網頁就能看，不用註冊、不用登入、沒有廣告。手機或瀏覽器語言是中文的話，打開會自動變成簡體中文版（網址變成 mempool.space/zh/，2026-12-23 實測），沒有繁體。想看英文，往下滑到頁尾，把「中文」那個選單改成 English。下面的順序跟影片一樣，英文旁邊附中文；括號裡的說明是我們加的，以網站為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁</h2>
+    <p>用瀏覽器打開下面的網址，手機、電腦都能開。最上面一排方塊就是「區塊」：比特幣平均約 10 分鐘挖出一個（Bitcoin Wiki「Miner fees」，2026-12-22 讀），可以想成一班車。</p>
+    <div class="copy"><code>https://mempool.space/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>虛線左邊排隊、右邊開走</h2>
+    <p>虛線左邊是還在排隊、網站預估接下來會進哪個區塊的交易（寫 In ~10 minutes，簡體版寫「10分钟之内」，意思是預估約 10 分鐘）；虛線右邊是已經挖出來的區塊（寫幾分鐘前）。區塊那一排可以左右拖。手機一打開，虛線貼在畫面最右邊，要用手指把那一排往左拖，才看得到已經挖出來的區塊。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>一格一筆交易</h2>
+    <p>有兩個地方看得到一大塊方格。一個在首頁：往下滑一點，DIFFICULTY ADJUSTMENT（難度調整，簡體版寫「难度调整」）下面的 Mempool Goggles。另一個是點最上面任何一個排隊中的區塊；手機點進去後要再往下滑，過了表格和一張圖才到。一格是一筆交易，格子越大，這筆交易佔的空間（虛擬大小 vB）越大；顏色是手續費率，綠色低，越往橘紅越高。滑鼠移到格子上（手機用點的），會看到這筆的手續費和大小。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看手續費三檔</h2>
+    <p>回到首頁，區塊那一排的正下方就是「TRANSACTION FEES」（交易費用，簡體版寫「交易费用」）。手機版有三檔：Low Priority 低優先（簡體版寫「低优先级」）、Medium Priority 中優先（簡體版寫「中优先级」）、High Priority 高優先（簡體版寫「高优先级」）；電腦版多一檔 No Priority 無優先（簡體版寫「无优先级」）。急著要確認就看高優先，不急可以看低優先。單位 sat/vB（簡體版寫「聪/字节」）＝每個虛擬位元組出幾聰（聰是比特幣最小的單位，第 6 步有寫）。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>手續費看大小，不看金額</h2>
+    <p>手續費率＝手續費 ÷ 交易大小（Bitcoin Wiki「Miner fees」，2026-12-22 讀）。所以轉多少錢不直接決定手續費，交易佔的空間才是。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>聰是什麼</h2>
+    <p>sat＝satoshi，中文叫「聰」，是比特幣最小的單位：1 聰＝0.00000001 BTC，1 億聰＝1 顆比特幣（Bitcoin Wiki「Satoshi (unit)」，2026-12-22 讀）。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>時間只是預估</h2>
+    <p>區塊不是準時出來的（Bitcoin Wiki「Miner fees」：not produced on a fixed schedule，2026-12-23 讀），網站在排隊區塊上寫的時間（例如英文版的 In ~21 minutes，簡體版寫「21分钟之内」，2026-12-23 讀）是預估，不是保證；轉帳前先打開看一眼，再決定出多少手續費。</p>
+  </section>
+
+  <a class="link" href="https://mempool.space/" target="_blank" rel="noopener">打開 mempool.space</a>
+  <a class="link alt" href="https://en.bitcoin.it/wiki/Miner_fees" target="_blank" rel="noopener">Bitcoin Wiki：Miner fees（英文）</a>
+  <p class="note">免費、不用註冊、不用登入（2026-12-22 實測）。步驟裡的介面文字和簡體對照是 2026-12-22、2026-12-23 讀的，網站改版後可能不一樣。mempool.space 不是我們做的，也沒有合作；畫面和內容歸 Mempool Holdings S.A. de C.V. 所有。網站上的手續費、筆數、時間都是即時的，每分鐘都會變。只是工具示範，不是投資建議。</p>
+
+  <footer><a class="back" href="../kit.html">← 回到工具包</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

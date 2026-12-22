@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>區塊鏈中文教學｜Blockchain Demo 改一個字，看整條鏈變紅</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Blockchain Demo 是開源的區塊鏈示範網頁，用瀏覽器打開就能玩，不用登入、不用錢包，也不碰真的幣。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="區塊鏈中文教學｜Blockchain Demo 改一個字，看整條鏈變紅">
+<meta property="og:description" content="Blockchain Demo 是開源的區塊鏈示範網頁，用瀏覽器打開就能玩，不用登入、不用錢包，也不碰真的幣。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/308-blockchain-demo.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../kit.html">← 回到工具包</a>
+  <h1>區塊鏈怎麼串起來？<b>打一個字就看得懂</b></h1>
+  <p class="lead">Blockchain Demo 是 GitHub 上的開源專案（anders94/blockchain-demo，MIT 授權，2016-11-04 建立，作者 Anders Brownworth）。用瀏覽器打開就能玩，不用登入、不用錢包，也不碰真的幣。手機上看不到最上面那排分頁，要換頁請按右上角三條線的按鈕，再選 Hash、Block、Blockchain 或 Distributed。下面照影片的順序整理每一頁在做什麼，括號裡的中文是我們加的，以網站為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>Hash 頁：打一個字，整串都變</h2>
+    <p>Hash 頁的標題是 SHA256 Hash。在 Data（資料）框打任何字，下面的 Hash（雜湊值，一長串英文字母和數字）就會馬上重算；只多打或改一個字，整串都會換掉。影片裡打的是示範字「玉」和「Hello」。</p>
+    <div class="copy"><code>https://andersbrownworth.com/blockchain/hash</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>Block 頁：綠色和紅色</h2>
+    <p>Block 頁是一個區塊，有 Block（第幾塊）、Nonce（一個可以換的數字）、Data（資料）、Hash。網站的程式設定 Hash 要用 <b>4 個 0 開頭</b>（0000…）才算挖到，區塊就是綠的；在 Data 改一個字，Hash 不再是 0000 開頭，區塊就變紅。</p>
+    <div class="copy"><code>https://andersbrownworth.com/blockchain/block</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>3</span>按 Mine：電腦一直試數字</h2>
+    <p>按 Mine（挖礦），網頁會從 0 開始一個一個換 Nonce、重算 Hash，直到找到 0000 開頭的那個數字，區塊變回綠色。這是網頁裡的程式在你的瀏覽器算的；我們錄影時記了網路請求，打字和按 Mine 都沒有送出任何東西。影片裡 Data 打「玉」，Nonce 從 72608 換成 62414（2026-12-16 錄）。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>Blockchain 頁：改第 1 塊，後面全變紅</h2>
+    <p>Blockchain 頁有 5 個區塊，每一塊的 Prev（上一塊）就是前一塊的 Hash。改了第 1 塊的 Data，第 1 塊的 Hash 變了，第 2 塊的 Prev 跟著變，第 2 塊的 Hash 也變……所以<b>後面每一塊都變紅</b>。要變回綠色，得從改過的那一塊開始，一塊一塊重新按 Mine。網站原本 5 個區塊是橫著排、要左右滑，影片裡我們改成直的排，方便手機看。</p>
+    <div class="copy"><code>https://andersbrownworth.com/blockchain/blockchain</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>5</span>Distributed 頁：大家各存一份</h2>
+    <p>Distributed（分散式）頁有 Peer A、Peer B、Peer C 三份同樣的區塊鏈（可以想成三台電腦）。只改其中一份，那一份的 Hash 就和另外兩份對不上，一比就知道哪一份被改過。</p>
+    <div class="copy"><code>https://andersbrownworth.com/blockchain/distributed</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>6</span>這是示範網頁，不是真的鏈</h2>
+    <p>這個網站是教學用的示範網頁，不連到任何真的區塊鏈，也不碰真的幣；它示範的是區塊怎麼一塊接一塊串起來、改了為什麼會對不上。</p>
+  </section>
+
+  <a class="link" href="https://andersbrownworth.com/blockchain/hash" target="_blank" rel="noopener">打開 Blockchain Demo</a>
+  <a class="link alt" href="https://github.com/anders94/blockchain-demo" target="_blank" rel="noopener">GitHub：anders94/blockchain-demo（MIT 開源）</a>
+  <p class="note">Blockchain Demo 不是我們做的，我們也沒有合作。內容是 2026-12-16 讀的，以網站為準；中文是我們翻譯的。影片裡的黃框、點一下的圈、放大是我們加的；只在網站自己的 Data 框打示範字（「玉」「Hello」）、按了網頁上的 Mine，沒有按其他按鈕、選單或連結；右上角選單和導覽列的連結只改顯示藏起來；Blockchain 頁 5 個區塊改成直的排、Data 框縮小，只改排列，網頁的字和計算都是網站自己的。這不是投資建議，也不報價格。</p>
+
+  <footer><a class="back" href="../kit.html">← 回到工具包</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

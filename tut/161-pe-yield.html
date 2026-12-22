@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本益比中文教學｜證交所：每天的本益比、殖利率、股價淨值比</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="臺灣證券交易所網站每天把每檔上市股票的殖利率、本益比、股價淨值比列成一張表，還寫了每個數字怎麼算。2026-12-08 讀。免費看、不用登入。工具示範・不是投資建議。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="本益比中文教學｜證交所：每天的本益比、殖利率、股價淨值比">
+<meta property="og:description" content="臺灣證券交易所網站每天把每檔上市股票的殖利率、本益比、股價淨值比列成一張表，還寫了每個數字怎麼算。2026-12-08 讀。免費看、不用登入。工具示範・不是投資建議。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/161-pe-yield.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../kit.html">← 回到工具包</a>
+  <h1>不用自己算：證交所的<b>個股日本益比、殖利率及股價淨值比</b></h1>
+  <p class="lead">臺灣證券交易所網站每天把每檔上市股票的殖利率、本益比、股價淨值比列成一張表，還寫了每個數字怎麼算。2026-12-08 讀。免費看、不用登入。工具示範・不是投資建議。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開證交所的表</h2>
+    <p>用瀏覽器開下面這個網址。一打開就是最新一天、全部分類的表（12/08 讀到「115年12月08日 個股日本益比、殖利率及股價淨值比」）。頁尾寫「Copyright © 2026 Taiwan Stock Exchange Corporation」。</p>
+    <div class="copy"><code>https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>看懂表頭</h2>
+    <p>表頭：證券代號、證券名稱、收盤價、殖利率(%)、股利年度、本益比、股價淨值比、財報年/季。手機上表格比較寬，可以左右滑；電腦上整張看得到。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>三個數字怎麼算</h2>
+    <p>網站說明：殖利率 = 每股股利／收盤價*100%；本益比 = 收盤價／每股參考稅後純益（當每股參考稅後純益為0或負數時，則不計算本益比）；股價淨值比 = 收盤價／每股參考淨值。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>注意不是即時的</h2>
+    <p>白話：算殖利率用的股利、算本益比和股價淨值比用的財報，都不是即時的；先看「股利年度」「財報年／季」這兩欄寫的是哪一年、哪一季。網站說明：股利年度…非即時資訊（如股利年度為105，表示該公司以105年之盈餘分派股利）；財報年／季是計算本益比及股價淨值比所參考的財務報告年度季別。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>查別的日子、別的產業</h2>
+    <p>上面有「日期」和「分類」可以選，選好再按「查詢」。表格預設一頁只列 10 檔、照代號排（電腦版畫面，2026-12-23 讀）。想找某一檔，可以在「分類」選它的產業再按「查詢」，或把表格上面的「每頁 10 筆」調大（這兩個選單 2026-12-23 只看到在畫面上，還沒有實際操作過）。網站寫：※ 本資料自民國94年09月02日開始提供（民國 94 年＝2005 年）。</p>
+  </section>
+
+  <a class="link" href="https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html" target="_blank" rel="noopener">打開證交所本益比、殖利率表</a>
+  <p class="note">臺灣證券交易所網站，不是我們做的，我們也沒有合作。網站寫：本網頁資料僅供研究參考用途，任何資料均不應視為對買賣證券之投資建議。影片裡的表格是網頁預設第一頁（照代號排），不是我們挑的；我們不說要不要買哪一檔、不預測股價。影片是 2026-12-08 錄的；黃框、鏡頭移動是我們加的，手機上把表格字縮小是為了讓 8 欄放進畫面。工具示範・不是投資建議。</p>
+
+  <footer><a class="back" href="../kit.html">← 回到工具包</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
