@@ -6,47 +6,42 @@
 <title>玉米的免費交易工具包</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="看盤、選股、查鏈上的免費工具，每個都附中文教學。">
-<meta name="theme-color" content="#050507">
+<meta name="theme-color" content="#07070a">
 <link rel="icon" href="assets/img/avatar.webp" type="image/webp">
 <style>
-:root{--text:#fff;--dim:rgba(235,232,226,.78);--amber:#ffb15c;--font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+/* 12-22 v5：和首頁同一套（黑底、奶油字、琥珀按鈕、水晶球、絲帶）；不用毛玻璃、裝飾不動，手機捲動不會閃 */
+:root{--bg:#07070a;--text:#f4f2ee;--dim:#b3b0b8;--amber:#ffb15c;--font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--text);font:17px/1.65 var(--font);
-  background:radial-gradient(900px 600px at 85% -10%,rgba(255,140,40,.20),transparent 60%),radial-gradient(800px 600px at -10% 40%,rgba(120,150,255,.12),transparent 60%),#050507}
-.wrap{max-width:720px;margin:0 auto;padding:28px 16px 48px;position:relative}
-body{overflow-x:hidden}
-.blob{position:absolute;height:auto;max-width:none;pointer-events:none;z-index:0}
-.b1{width:220px;right:-90px;top:-130px;animation:float 9s ease-in-out infinite}
-.b2{width:260px;left:-110px;top:620px;animation:float 11s ease-in-out infinite reverse}
-@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
-h1{position:relative;z-index:1;margin:8px 0 6px;font-size:30px;line-height:1.25}
-.lead{position:relative;z-index:1;margin:0 0 22px;color:var(--dim);text-shadow:0 1px 10px rgba(0,0,0,.95)}
-.glass{position:relative;z-index:1;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
-  border:1px solid rgba(255,255,255,.18);border-radius:20px;
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 12px 34px rgba(0,0,0,.35)}
-section{margin-top:26px}
-h2{position:relative;z-index:1;font-size:21px;margin:0 0 10px}
-h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:6px}
-.tool{padding:16px;margin-bottom:12px}
-.tool h3{margin:0 0 2px;font-size:18px}
-.tool p{margin:0 0 12px;color:var(--dim);font-size:16px}
-.tool ol{margin:0 0 12px;padding-left:1.3em;color:var(--dim);font-size:16px}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);font:17px/1.65 var(--font);background:var(--bg) url(assets/c4d/ribbon.webp) no-repeat right -150px top -148px/430px auto;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:112px 16px 48px;position:relative}
+.mark{position:absolute;left:12px;top:20px;width:84px;height:84px;pointer-events:none}
+h1{position:relative;z-index:1;margin:0 0 8px;font-size:31px;line-height:1.25;font-weight:900;color:#f3e6cc;text-wrap:balance}
+.lead{position:relative;z-index:1;margin:0 0 22px;color:var(--dim);text-wrap:pretty}
+.glass{position:relative;z-index:1;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 45%),#131114;
+  border:1px solid rgba(255,255,255,.13);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 12px 30px rgba(0,0,0,.35)}
+section{margin-top:30px}
+h2{position:relative;z-index:1;font-size:22px;margin:0 0 10px}
+h2 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:8px}
+.tool{padding:17px 16px 16px;margin-bottom:12px}
+.tool h3{margin:0 0 3px;font-size:18px;line-height:1.4;text-wrap:balance}
+.tool p{margin:0 0 13px;color:var(--dim);font-size:15.5px;text-wrap:pretty}
+.tool ol{margin:0 0 13px;padding-left:1.3em;color:var(--dim);font-size:15.5px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border-radius:14px;
-  color:#fff;text-decoration:none;font:700 16px/1.2 var(--font);
-  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.btn.amber{background:linear-gradient(135deg,rgba(255,177,92,.55),rgba(255,122,31,.18));border-color:rgba(255,200,140,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:14px;
+  text-decoration:none;font:700 16px/1.2 var(--font);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .2s ease;
+  color:#ffcf98;background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)),#17130f;border:1px solid rgba(255,177,92,.5);box-shadow:inset 0 1px 0 rgba(255,225,185,.2)}
+.btn.amber{color:#fff;background:linear-gradient(180deg,#d98b3c,#a85a1d);border-color:rgba(255,210,160,.55);box-shadow:inset 0 1px 0 rgba(255,235,205,.5)}
+@media (hover:hover){.btn:hover{border-color:rgba(255,215,170,.85)}}
 .btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .note{position:relative;z-index:1;color:var(--dim);font-size:14px;line-height:1.7;margin-top:30px;text-align:center}
-@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+@media (min-width:900px){.wrap{padding-top:150px}h1{font-size:40px}body{background-position:calc(50% + 440px) -210px;background-size:680px auto}.mark{width:112px;height:112px;top:26px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<img class="blob b1" src="assets/c4d/torus.webp" width="640" height="640" alt="" aria-hidden="true">
-<img class="blob b2" src="assets/c4d/gold.webp" width="560" height="560" alt="" aria-hidden="true">
+<img class="mark" src="assets/c4d/crystal.webp" width="560" height="560" alt="" aria-hidden="true">
 
 <h1>玉米的免費交易工具包</h1>
 <p class="lead">看盤、選股、查鏈上用的免費工具，每一個都附中文教學。工具網站不是我們做的，打開後以對方網站為準。</p>
