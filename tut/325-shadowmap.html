@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西曬中文教學｜Shadowmap：免費、不用登入，拖時間條看你家一整天的影子</title>
+<meta name="description" content="拖一下時間，大樓的影子就跟著太陽走，看你家下午會不會被西曬。免費版不用登入，手機就能看，日期只能看今天。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="西曬中文教學｜Shadowmap：免費、不用登入，拖時間條看你家一整天的影子">
+<meta property="og:description" content="拖一下時間，大樓的影子就跟著太陽走，看你家下午會不會被西曬。免費版不用登入，手機就能看，日期只能看今天。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/325-shadowmap.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>你家會不會西曬？<b>用 Shadowmap 拖一下時間條就知道</b></h1>
+  <p class="lead">Shadowmap 是一張有立體大樓的地圖，拖一下時間，影子就跟著太陽走。免費版不用註冊、不用登入，手機就能用。網站是英文，要按的英文字下面都寫出來。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開就看到影子</h2>
+    <p>按下面的按鈕，會到影片裡的新北板橋；黃色畫面會先轉一陣子，快的十幾秒，慢的要一分多鐘。</p>
+    <p>下面跳出 cookie 視窗，按左邊的 <b>Opt-out</b>（不要）；最上面跳出 App 廣告或英文通知，按 <b>×</b>。</p>
+    <p>等立體大樓和影子冒出來就好了；晚上打開，時間會自動跳到中午，是正常的。</p>
+    <a class="link" href="https://app.shadowmap.org/?lat=25.02300&amp;lng=121.46800&amp;zoom=17.3&amp;basemap=map&amp;elevation=nextzen&amp;hud=true&amp;vq=2&amp;azimuth=0.6&amp;polar=0.95" target="_blank" rel="noopener">打開板橋，看影子</a>
+    <figure class="shot"><img src="../assets/tut/325-shadowmap-1.webp?v=20261223" alt="手機畫面：新北板橋的立體大樓，中間黃色圓球寫 12:00，大樓在地上拉出影子，最下面是黃色時間條" width="680" height="1108" loading="lazy" decoding="async"><figcaption>載入完的樣子，黃色圓球就是太陽（2026-12-21 錄的畫面）</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px"><b>只有平的地圖、沒有大樓？</b>大樓的資料沒載到，不是你按錯，晚一點再打開。我們 2026-12-23 傍晚打開時，就遇到這樣。</p>
+  <section class="step">
+    <h2><span>2</span>拖時間，看影子轉</h2>
+    <p>手指按住下面<b>黃色那條</b>的圓點，左右拖：最左邊是日出，最右邊是日落。</p>
+    <p>早上影子倒向西邊，中午縮到最短，下午往東邊拉長。</p>
+    <p>下面灰色那條是日期，要付費；不小心拖到，會跳出黃色的 <b>Unlock feature</b>（解鎖功能），按右上的 <b>×</b> 關掉。</p>
+    <figure class="shot"><img src="../assets/tut/325-shadowmap-2.webp?v=20261223" alt="同一個路口三張：早上 8:14、中午 12:00、下午 3:43，影子的方向和長短都不一樣；最下面用紅框圈出黃色時間條" width="680" height="1117" loading="lazy" decoding="async"><figcaption>同一個路口，早上、中午、下午。紅框是要拖的那條（2026-12-21 錄的畫面，紅框和中文是我們加的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>讓它自己跑一整天</h2>
+    <p>點時間那一塊最上面的<b>小橫條</b>，那一塊會縮小，右下多一顆<b>三角形播放鍵</b>。</p>
+    <p>按下去，影子就自己跑，跑完一天會再重來；再按一次就停。</p>
+    <p>再點一次小橫條，日期和其他按鈕就回來。</p>
+    <figure class="shot"><img src="../assets/tut/325-shadowmap-3.webp?v=20261223" alt="上半：時間那一塊，紅框圈著最上面的小橫條。下半：縮小之後，紅框圈著三角形播放鍵" width="680" height="489" loading="lazy" decoding="async"><figcaption>先點小橫條，再按播放鍵（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>找到你家</h2>
+    <p><b>人在家</b>：按右邊的<b>箭頭</b>（指南針下面那顆），允許定位，藍色圓點就是你的位置。</p>
+    <p><b>不在家</b>：按右上的 <b>Search</b>（搜尋），打區名或捷運站，例如「永和區」，再點對的那一筆；清單常常是英文，District 是區、MRT 是捷運。</p>
+    <p>打完整門牌只會找到那條路，不會到你家門口；到附近之後，一根手指拖著移動，兩根手指張開放大，找到你家那棟。</p>
+    <figure class="shot"><img src="../assets/tut/325-shadowmap-4.webp?v=20261223" alt="上半：搜尋框打了永和區，紅框圈著第一筆 Yonghe District。下半：飛到永和的立體大樓，紅圈標出右下的箭頭按鈕" width="680" height="1153" loading="lazy" decoding="async"><figcaption>上：點第一筆 Yonghe District，就是永和區（2026-12-23 截）。下：到了之後，紅色圖釘是找到的位置（2026-12-21 錄的畫面）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>看你家會不會西曬</h2>
+    <p>把時間拖到下午三、四點，看你家那棟的牆：<b>亮的</b>，太陽正照著；<b>暗的</b>，沒照到，或是被隔壁大樓擋住。</p>
+    <p>看不到你家窗戶那一面，就用兩根手指轉地圖，一起往上推可以把鏡頭壓低；圈圈上的 <b>W</b> 是西邊，<b>E</b> 是東邊。</p>
+    <p>冬天太陽偏西南下山，夏天偏西北，冬天沒曬到的窗戶，夏天要再打開看一次。</p>
+    <figure class="shot"><img src="../assets/tut/325-shadowmap-5.webp?v=20261223" alt="同一棟大樓兩張：左邊早上 8:14 牆是暗的，右邊下午 3:43 同一面牆變亮" width="680" height="504" loading="lazy" decoding="async"><figcaption>同一棟大樓的同一面牆：早上暗，下午亮，就是會被下午的太陽曬到（2026-12-21 錄的畫面）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>免費版看不到的</h2>
+    <p>日期旁邊有鎖頭，只能看今天；<b>Analyze</b>（算日照時數）也有鎖頭，要付費。右上黃色的 <b>Upgrade</b>（升級）不用按。</p>
+    <p>大樓只畫成方塊，沒有陽台和雨遮，太新的大樓也可能還沒有；租房、買房前，下午還是要到現場看一次。</p>
+  </section>
+
+  <a class="link" href="https://app.shadowmap.org/" target="_blank" rel="noopener">打開 Shadowmap</a>
+  <a class="link alt" href="https://shadowmap.org/" target="_blank" rel="noopener">Shadowmap 介紹頁（英文）</a>
+  <p class="note"><b>誰做的</b><br>Shadowmap 不是我們做的，也沒有合作；畫面和內容歸 Shadowmap 所有，地圖資料 © OpenStreetMap。影片說的「每月超過 50 萬人」，是 shadowmap.org 首頁寫的「500,000+ users every month」（2026-12-23 讀）。</p>
+  <p class="note"><b>跟影片不一樣的地方</b><br>影片說輸入地址就能看，實際打完整門牌，只會找到那條路，要自己再移過去。下面多了一個 <b>Explore</b>（測試中的新功能），這裡用不到。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 4 步和第 6 步的按鈕，用手機大小的畫面點過。那天傍晚立體大樓的資料一直沒載到，所以有大樓的圖是我們 2026-12-21 錄的，第 5 步的亮和暗也是看那天的畫面寫的。沒走到的：真的 iPhone 和 Android 手機、從 IG 或 LINE 裡面直接打開、付費版。等多久是在我們的電腦上量的，順不順看你的手機和網路。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
