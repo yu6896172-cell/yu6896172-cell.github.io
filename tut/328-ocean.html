@@ -69,44 +69,50 @@
   <section class="step">
     <h2><span>1</span>打開，把太陽滑出來</h2>
     <a class="link" style="margin:4px 0 12px" href="https://threejs.org/examples/webgl_shaders_ocean.html" target="_blank" rel="noopener">打開這片海</a>
-    <p>打開就是日落前的海。太陽在畫面右邊外面，手指按住海，<b>往右滑一點點</b>，它就進來了。</p>
-    <p>黑色方塊是範例自己放的，不是壞掉。兩根手指往中間捏，方塊會變小、海變寬。</p>
-    <p>擋住海的那塊是面板，點最上面的 <b>Controls</b>（控制面板）收起來，再點一次打開。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-1.webp?v=20261223" alt="兩張手機畫面。左：剛打開，海上有一個大黑方塊，左下角是英文面板，紅框圈著最上面的 Controls。右：太陽在畫面中間，方塊變小，面板收成左下角一條" width="680" height="723" loading="lazy" decoding="async"><figcaption>手機大小的畫面（2026-12-23 截）。紅框和中文是我們加的，紅框就是要點的地方</figcaption></figure>
+    <p>中間的黑色方塊會自己浮上來、沉下去，大約 6 秒一次，不是壞掉；<b>擋住太陽，等幾秒就好</b>。</p>
+    <p>兩根手指往中間<b>捏小</b>，方塊變小、海變寬，就不太會擋住了。</p>
+    <p>太陽在畫面右邊外面：手指按住海，<b>往右滑一點點</b>，它就進來；滑過頭，往左滑回來。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-1.webp?v=20261223" alt="兩張手機畫面。左：剛打開，大黑方塊浮上來，擋住大半個天空，左下角是英文面板，紅框圈著最上面的 Controls。右：方塊變小、沉到海裡，太陽在畫面中間，面板收成左下角一條" width="680" height="723" loading="lazy" decoding="async"><figcaption>左邊是方塊浮到最高的時候，等幾秒就沉下去。紅框是收起、打開面板的地方（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
   </section>
   <div style="margin:0 4px 14px">
+    <p class="note" style="margin:0 0 8px"><b>面板擋住海</b>：點最上面的 Controls（控制面板）收起來，再點一次打開。</p>
     <p class="note" style="margin:0 0 8px"><b>從 IG、LINE 點進來打不開</b>：複製網址，貼到 Safari 或 Chrome。</p>
     <div class="copy"><code>https://threejs.org/examples/webgl_shaders_ocean.html</code><button type="button">複製</button></div>
     <p class="note" style="margin:10px 0 0"><b>用電腦</b>：面板在右上角，太陽一打開就看得到。按住滑鼠左右拖是轉方向，滾輪往下滾，海變寬。</p>
   </div>
   <section class="step">
     <h2><span>2</span>拖 elevation，太陽升到頭頂</h2>
-    <p>打開面板，<b>Sky</b>（天空）下面第一條是 <b>elevation</b>（太陽高度）。按住灰色那一格，往右拖到底，就是正午。</p>
-    <p>往左拖到底，就是日落。</p>
-    <p>格子很小，拖不準就點右邊的數字，刪掉再打：<b>0</b> 是貼著海面，<b>90</b> 是頭頂。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-2.webp?v=20261223" alt="左：elevation 拖到最左邊，數字 0.2，太陽貼著海平線，天空橘紅。右：拖到最右邊，數字 90，白天的淺藍天空和藍色的海" width="680" height="563" loading="lazy" decoding="async"><figcaption>同一片海，只動 elevation 這一條（2026-12-23 截）。最下面那排是放大的，紅框和中文是我們加的</figcaption></figure>
+    <p>面板裡 <b>Sky</b>（天空）下面第一條是 <b>elevation</b>（太陽高度）。按住中間那一格灰色，往左拖到底是日落，往右拖到底是正午。</p>
+    <p>拖到一半會先變白，是正常的，第 4 步教你調。</p>
+    <p>到正午，太陽在你頭頂正上方，<b>畫面裡看不到</b>，天空和海變藍就對了。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-2.webp?v=20261223" alt="左：elevation 拖到最左邊，數字 0，太陽一半在海平線上，天空橘紅。右：拖到最右邊，數字 90，淺藍色的天空和藍色的海，看不到太陽，方塊變成白色" width="680" height="563" loading="lazy" decoding="async"><figcaption>同一片海，只動 elevation 這一條，正午看不到太陽是對的（2026-12-23 截）。最下面那排是放大的，紅框和中文是我們加的</figcaption></figure>
   </section>
+  <p class="note" style="margin:0 4px 14px"><b>拖不準？</b>點右邊的數字，刪掉再打：0 是貼著海面，90 是頭頂。打完把手機鍵盤收起來（按「完成」或打勾），再看海。</p>
   <section class="step">
-    <h2><span>3</span>調成影片裡那個日落</h2>
-    <p>先重新整理網頁。把 elevation 的數字改成 <b>0.5</b>，<b>azimuth</b>（太陽方位）改成 <b>-160</b>，太陽就貼在海平線上。</p>
-    <p>把 azimuth 依序打 <b>-170</b>、<b>-165</b>、<b>-155</b>，太陽會沿著海平線，從右邊走到左邊。</p>
-    <p>用拖的很容易拖過頭，畫面整個變黑，是太陽跑到你背後了，打回 -160 就好。</p>
+    <h2><span>3</span>調成影片裡那個日落（想玩再做）</h2>
+    <p>先重新整理網頁，兩根手指再捏小一次。</p>
+    <p>點數字，把 elevation 改成 <b>0.5</b>，<b>azimuth</b>（太陽方位）改成 <b>-160</b>，太陽就貼在海平線上。看不到太陽，先等方塊沉下去。</p>
+    <p>想看太陽沿著海平線走：azimuth 改成 <b>-170</b>，太陽在右邊；改成 <b>-155</b>，在左邊。</p>
     <figure class="shot"><img src="../assets/tut/328-ocean-3.webp?v=20261223" alt="左：elevation 0.5、azimuth -160，太陽貼著海平線，天空橘紅。右：azimuth 拖到中間，數字 15.4，畫面整個黑掉" width="680" height="458" loading="lazy" decoding="async"><figcaption>左邊照著打這兩個數字；右邊是拖過頭的樣子（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
   </section>
-  <p class="note" style="margin:0 4px 14px"><b>鍵盤找不到負號？</b>azimuth 留在 180 不用改，照第 1 步把海往右滑一點點，也是這個日落。</p>
+  <div style="margin:0 4px 14px">
+    <p class="note" style="margin:0 0 8px"><b>畫面整個變黑？</b>azimuth 拖過頭，太陽跑到你背後了，打回 -160 就好。</p>
+    <p class="note" style="margin:0"><b>鍵盤找不到負號？</b>azimuth 留在 180 不用改，照第 1 步把海往右滑一點點，也是這個日落。</p>
+  </div>
   <section class="step">
     <h2><span>4</span>畫面白成一片，改 exposure</h2>
-    <p>太陽在半空的時候（elevation 大約 5 到 45），畫面會白掉，不是壞了。</p>
-    <p>把第三條 <b>exposure</b>（曝光）的數字改成 <b>0.03</b>，就清楚多了；還太白，打 0.02。這條很難拖，直接打數字。</p>
-    <p>正午也可以改成 0.03，天空會更藍。要回到原本的亮度，打 <b>0.1</b>。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-4.webp?v=20261223" alt="左：exposure 是 0.1，畫面白成一片。右：exposure 改成 0.03，看得到太陽、雲和海面" width="680" height="408" loading="lazy" decoding="async"><figcaption>太陽高度都是 10，只改 exposure（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+    <p>太陽在半空的時候（elevation 大約 10 到 30），畫面會白掉，不是壞了。</p>
+    <p>把第三條 <b>exposure</b>（曝光）的數字改成 <b>0.02</b>，太陽和雲就出來了。這條很難拖，直接打數字。</p>
+    <p>正午改成 <b>0.03</b>，天空會更藍。要回到原本的亮度，打 <b>0.1</b>。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-4.webp?v=20261223" alt="左：exposure 是 0.1，畫面白成一片。右：exposure 改成 0.02，左上方看得到太陽，也看得到雲和海面" width="680" height="408" loading="lazy" decoding="async"><figcaption>太陽高度都是 10，只改 exposure；右圖左上那個亮點就是太陽（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
   </section>
+  <p class="note" style="margin:0 4px 14px"><b>太陽中間有一個黑點？</b>不是你弄壞的。我們的電腦不開顯示卡時也會這樣，開顯示卡錄的影片就沒有。把 elevation 改回 0.5 就不見了。</p>
   <section class="step">
     <h2><span>5</span>換海浪，換雲</h2>
-    <p>先調成正午，看得最清楚。手指按住面板左邊的英文字往上滑，下面還有三組。</p>
+    <p>先把 Sky 的 elevation 打 <b>90</b>、exposure 打 <b>0.03</b>，看得最清楚。手指按住面板左邊的英文字往上滑，下面還有三組。</p>
     <p><b>Water</b>（海水）的 <b>size</b>：數字越大，浪越細。<br><b>Clouds</b>（雲）的 <b>coverage</b>（雲量）：0 是沒有雲，越大雲越多。<br>Clouds 裡也有一條 <b>elevation</b>，那是雲的，不是太陽的；打 1，會變成很多小朵雲。</p>
-    <p>調亂了，重新整理網頁，全部回到一開始。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-5.webp?v=20261223" alt="四張正午的海。上排：size 打 0.1 浪很大片，size 打 10 浪很細。下排：coverage 打 0 沒有雲，雲的 elevation 打 1 有很多小朵雲" width="680" height="554" loading="lazy" decoding="async"><figcaption>都是正午、exposure 0.03（2026-12-23 截）。一次只改一個數字，中文是我們加的</figcaption></figure>
+    <p>改完點 <b>Controls</b> 收起面板，再看海。調亂了，重新整理網頁，全部回到一開始。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-5.webp?v=20261223" alt="四張正午的海。上排：size 打 0.1 浪很大片，size 打 10 浪很細。下排：coverage 打 0 沒有雲，雲的 elevation 打 1 有很多小朵雲" width="680" height="554" loading="lazy" decoding="async"><figcaption>都是正午、exposure 0.03，面板收起來拍的（2026-12-23 截）。一次只改一個數字，中文是我們加的</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>6</span>想拿來做自己的網頁（這一步要用電腦）</h2>
@@ -118,9 +124,9 @@
   <a class="link" href="https://threejs.org/examples/webgl_shaders_ocean.html" target="_blank" rel="noopener">打開這片海</a>
   <a class="link alt" href="https://threejs.org/examples/" target="_blank" rel="noopener">看其他 three.js 範例（英文，有縮圖）</a>
   <p class="note"><b>誰做的</b><br>這一頁是 three.js 的官方範例，叫 webgl ocean。three.js 是免費開源的工具，用來在網頁上畫 3D。海浪不是影片，是瀏覽器當場畫出來的。不是我們做的，也沒有合作。</p>
-  <p class="note"><b>影片說的「超過 12 萬星」</b><br>是 three.js 整個專案在 GitHub 的星數，不是這一頁的。GitHub 2026-12-22 讀是 121,915 顆，2026-12-23 讀是 122,202 顆。</p>
+  <p class="note"><b>影片說的「超過 12 萬星」</b><br>是 three.js 整個專案在 GitHub 的星數，不是這一頁的。GitHub 2026-12-23 讀是 122,202 顆。</p>
   <p class="note"><b>面板上沒講到的</b><br>Bloom 是光暈，strength 拉大會整片發白。distortionScale 是海面倒影扭曲的程度，拉到底也看不太出差別。左上角藍色小框是每秒畫幾張，不用理它。</p>
-  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 5 步，用手機大小的畫面滑過、拖過、打過數字；電腦大小的看過第 1、2 步。沒走到的：真的 iPhone 和 Android 手機、從 IG 或 LINE 裡面直接打開、第 6 步拿程式碼去改。順不順沒有量，看你的手機。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 5 步，用手機大小的畫面捏過、滑過、拖過、打過數字；電腦大小的看過第 1、2 步。沒走到的：真的 iPhone 和 Android 手機（手機鍵盤長什麼樣、順不順都沒看過）、從 IG 或 LINE 裡面直接打開、第 6 步拿程式碼去改。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>
