@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火柴人動畫中文教學｜StykAnimate：瀏覽器打開就能做火柴人動畫的免費開源工具</title>
+<meta name="description" content="打開網頁就能讓火柴人跳起來，還能加爆炸。手機可以做，附按鈕圖解，免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="火柴人動畫中文教學｜StykAnimate：瀏覽器打開就能做火柴人動畫的免費開源工具">
+<meta property="og:description" content="打開網頁就能讓火柴人跳起來，還能加爆炸。手機可以做，附按鈕圖解，免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/315-stickman.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>小時候玩的火柴人，<b>打開網頁就能讓它動起來</b></h1>
+  <p class="lead">影片裡那個會爆炸的火柴人，打開網頁就能做。免費，不用登入。照著做完，就會有一個一邊跳一邊爆炸的火柴人。<br><b>用手機</b>：7 步都能做。按鈕的位置跟影片不一樣，照這頁的圖按就對。<br><b>用電腦</b>：畫面大，比較好拖。按鈕在哪裡，寫在第 7 步下面。</p>
+
+  <section class="step">
+    <h2><span>1</span>拉一下手，火柴人就會動</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://app.stykanimate.com/" target="_blank" rel="noopener">打開 StykAnimate</a>
+    <p><b>①</b> 等它載入，點 <b>Vertical</b>（直式畫布），中間就站著一隻藍色火柴人。<br>
+      <b>②</b> 兩根手指放在火柴人兩邊，往外張開，放大一點。再用一根手指按住手上的紅點，往上拉。</p>
+    <p><b>跳出一整排選單</b>：手指停太久了。點上面變暗的地方關掉，再按一次，按住就馬上拉。</p>
+    <div class="copy"><code>https://app.stykanimate.com/</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/315-stickman-1.webp?v=20261223" alt="上面是首頁的四顆按鈕，Vertical 用黃框框起來，標 1；下面是藍色火柴人，一隻手已經被拉到頭旁邊，黃色箭頭往上，標 2，旁邊寫按住紅點往上拉" width="680" height="742" loading="lazy" decoding="async"><figcaption>拉手上的紅點，整隻手臂會跟著動。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>看不懂英文，換成簡體中文</h2>
+    <p><b>①</b> 點左上角的藍色小人<br>
+      <b>②</b> 點選單最下面的 <b>Settings…</b>（設定）<br>
+      <b>③</b> <b>Language</b>（語言）那格，選「<b>简体中文</b>」，再點右上角的 <b>×</b></p>
+    <p>沒有繁體，換完還有一些字是英文，都是正常的。不想換也可以，下面每顆按鈕的英文都有寫。</p>
+    <figure class="shot"><img src="../assets/tut/315-stickman-2.webp?v=20261223" alt="三段畫面：左上角的藍色小人標 1；選單裡的 Settings 標 2；Language 那格現在是 English，標 3，旁邊寫選简体中文" width="680" height="373" loading="lazy" decoding="async"><figcaption>①②③ 照順序點。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>切成最簡單的「一格一格」</h2>
+    <p>先點最上面往左彎的箭頭 <b>↶</b>（退一步），點到手放回原本的樣子。</p>
+    <p><b>①</b> 找到播放鍵 ▶ 那一排，點最右邊的 <b>⋯</b>，選「<b>简易</b>」（Simple）<br>
+      <b>②</b> 下面會出現「<b>缓动</b>」（Easing），點一下，改成「<b>自动</b>」（Auto）</p>
+    <p>第 ② 個不能漏。沒改的話，動作會用跳的，不會順順地動。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>加一格，把手腳張開</h2>
+    <p><b>①</b> 點 <b>＋</b>，多出第 2 格<br>
+      <b>②</b> 兩隻手往上拉，兩隻腳往外拉。後面淡淡的影子，是上一格的姿勢<br>
+      <b>③</b> 點「<b>复制</b>」（Copy）<br>
+      <b>④</b> 點第 1 格的小圖<br>
+      <b>⑤</b> 點「<b>粘贴</b>」（Paste）</p>
+    <p>貼上的會插在最前面，所以變成三格：張開、站好、張開。拉壞了就點 <b>↶</b> 退一步。</p>
+    <figure class="shot"><img src="../assets/tut/315-stickman-4.webp?v=20261223" alt="火柴人雙手舉高、雙腳張開，後面有淡紅色的影子，黃色箭頭標 2；下面加號標 1，复制標 3，第 1 格小圖標 4，粘贴標 5" width="680" height="1004" loading="lazy" decoding="async"><figcaption>英文介面的 ③ 是 Copy，⑤ 是 Paste。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>按播放，它就跳起來</h2>
+    <p><b>①</b> 點第 2 格，就是站好的那格<br>
+      <b>②</b> 「<b>补间帧</b>」（Inbetweens）現在是 0，旁邊的 <b>＋</b> 按 5 下<br>
+      <b>③</b> 點 <b>▶</b>，它會一直重複跳。再點一次就停</p>
+    <p>中間的動作是它自己補的。想要慢一點，＋ 就多按幾下。</p>
+    <figure class="shot"><img src="../assets/tut/315-stickman-5.webp?v=20261223" alt="三格小圖是張開、站好、張開，第 2 格標 1；补间帧旁邊的加號標 2，寫按 5 下，數字已經是 5；播放鍵標 3" width="680" height="455" loading="lazy" decoding="async"><figcaption>按完 5 下，中間的數字會變成 5。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>加上去，它就炸開</h2>
+    <p>先停下來，點第 2 格，再照順序點：</p>
+    <p><b>①</b> 右下角的「<b>属性</b>」（Properties）<br>
+      <b>②</b> 「<b>视觉效果</b>」（VFX）<br>
+      <b>③</b> 「<b>应用于</b>」（Apply to）改成「<b>整个图形</b>」（Whole figure）<br>
+      <b>④</b> 「<b>爆炸</b>」（Explosion）</p>
+    <p>按住面板最上面那條短橫線，往下拉，面板就收起來。這時還看不到爆炸，<b>點 ▶ 才會炸</b>。</p>
+    <p>光束和煙霧在同一張表：「能量光束」（Energy beam）、「烟雾」（Smoke），煙霧要往下滑一點。</p>
+    <figure class="shot"><img src="../assets/tut/315-stickman-6.webp?v=20261223" alt="四段畫面：右下角的属性標 1；视觉效果標 2；应用于整个图形標 3；特效表裡的爆炸標 4；最下面是按播放之後，火柴人身體炸出一團火球" width="680" height="1052" loading="lazy" decoding="async"><figcaption>最下面那格是點 ▶ 之後的樣子。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>存成 GIF 或影片</h2>
+    <p><b>①</b> 點右上角<b>白色的圓圈</b>，裡面是往上的箭頭（電腦上寫 Export）<br>
+      <b>②</b> 傳給朋友，選「<b>聊天 GIF</b>」（Chat GIF）。發 Reels，選「<b>Instagram</b>」，出來是 MP4<br>
+      <b>③</b> 點最下面的「<b>导出 GIF</b>」（Export GIF）或「<b>导出 MP4</b>」（Export MP4），等它跑完</p>
+    <p>檔案會下載到手機裡。Android 在「下載」，iPhone 在「檔案」App 的「下載項目」。</p>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">卡住了，或作品不見了？點這裡</summary>
+    <p style="margin:0 0 10px"><b>網頁關掉，作品不見了</b>：重新打開，下面會跳出「恢复未保存的工作」（Restore unsaved work）。點「<b>恢复</b>」（Restore），下一頁右下角再點一次「恢复」，就回來了。紅字「放弃副本」（Discard copy）是刪掉，不要點。</p>
+    <p style="margin:0 0 10px"><b>想留著，以後再改</b>：左上角的藍色小人 →「文件」（File）→「保存」（Save），會存成一個檔案。下次在首頁點 <b>Open a file</b> 打開它。網站不會幫你記作品清單。</p>
+    <p style="margin:0 0 10px"><b>匯出跑很久，跳出「导出渲染超时」（Export rendering timed out）</b>：裝置算不完。關掉其他網頁再試一次，或換電腦做。</p>
+    <p style="margin:0 0 10px"><b>「导出 MP4」按不下去</b>：你的瀏覽器做不出 MP4，改選「聊天 GIF」。</p>
+    <p style="margin:0 0 10px"><b>在 IG 或 LINE 裡打不開</b>：複製網址，改用 Chrome 或 Safari 打開。</p>
+    <p style="margin:0 0 10px"><b>首頁的 Join a course</b>：那是學校上課用的，不用點。</p>
+    <p style="margin:0 0 10px"><b>用電腦做</b>：用滑鼠拖紅點，按鈕名字一樣，位置不同。「简易」（Simple）在左下角，「视觉效果」（VFX）在右邊，「导出」（Export）在右上角。</p>
+  </details>
+
+  <a class="link" href="https://app.stykanimate.com/" target="_blank" rel="noopener">打開 StykAnimate，做一個火柴人</a>
+  <a class="link alt" href="https://stykanimate.com/" target="_blank" rel="noopener">官網（英文，有 Windows、Linux 電腦版）</a>
+  <a class="link alt" href="https://github.com/filippocalippo/StykAnimate-App" target="_blank" rel="noopener">GitHub：程式碼和授權（英文）</a>
+  <p class="note"><b>要不要錢</b><br>免費。官網寫 completely free, with no subscription and no paywall（完全免費，不用訂閱）。它是開源軟體，GPL-3.0 授權，2026 年 9 月 9 日放上 GitHub。以上 2026-12-23 讀的。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>作品存在哪裡</b><br>存在你自己的手機或電腦，不會上傳。GitHub 的說明寫，編輯、存檔、算圖都在你自己的裝置上跑（2026-12-23 讀）。</p>
+  <p class="note"><b>手機好做嗎</b><br>可以做，只是手指會擋住小紅點，記得先放大。官網建議用大一點的螢幕，加上滑鼠或觸控筆。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用手機大小的畫面，第 1 到 6 步都做出來了，爆炸也看到了。作品不見再「恢复」也試過，三格都回來。圖上的黃框、黃字、數字和箭頭是我們加的，火柴人是網站附的，姿勢是我們拉的。<br><b>沒走到的：</b>沒有拿真的手機試。第 7 步按下匯出有開始跑，但我們測試用的電腦太慢，試了三次都逾時，沒有拿到檔案；存到哪裡是照網站的程式碼和手機的習慣寫的。「保存」、煙霧、光束沒有試。電腦版只看了按鈕的位置。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
