@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>董事中文教學｜Dataroma：免費、不用登入，查美股董事和高層買賣自家股票</title>
+<meta name="description" content="免費、不用登入，查美股董事和高層買賣自家公司股票。照著按：選時間、只看買進、查一家公司、找更正過的紅色 A。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="董事中文教學｜Dataroma：免費、不用登入，查美股董事和高層買賣自家股票">
+<meta property="og:description" content="免費、不用登入，查美股董事和高層買賣自家公司股票。照著按：選時間、只看買進、查一家公司、找更正過的紅色 A。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/335-insider.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>美股高層買賣，<b>自己查</b></h1>
+  <p class="lead">Dataroma 是一個免費的英文網站，這一頁列出美股公司的董事、高層，和持股一成以上的人，買賣自家公司股票的公開申報。不用註冊、不用登入（2026-12-24 實測）。網站不是我們做的，也沒有合作。下面的順序跟影片一樣；括號裡的說明是我們加的，以網站為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開 dataroma.com/m/ins/ins.php，不用登入</h2>
+    <p>網站是英文的。打開後上面會有廣告，往下滑就看到表格。一打開看到的是今天的申報。用電腦看比較順，手機要往右滑才看得到價格和金額。</p>
+    <div class="copy"><code>https://www.dataroma.com/m/ins/ins.php</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>選時間、只看買進：點 3 Months，勾 Purchases only，再按 GO</h2>
+    <p>時間可以選一天、一週、一個月、三個月、半年、一年、兩年。只想看賣出，就改勾 Sales only。點完要按 GO 才會更新，右上的小表會寫一共幾筆。</p>
+    <figure class="shot"><img src="../assets/tut/335-insider-2.webp?v=20261224" alt="查詢表單：Timeframe 選 3 Months，Purchases only 打勾，Minimum transaction amount 是 0，右下角有 GO 按鈕" width="1006" height="338" loading="lazy" decoding="async"><figcaption>選 3 Months、勾 Purchases only，再按右下角的 GO（2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>查一家公司：Symbol watch list 打股票代號，按 GO</h2>
+    <p>Minimum transaction amount 那格要是 0，不然小筆的會被濾掉。查不到就把時間拉長。</p>
+    <figure class="shot"><img src="../assets/tut/335-insider-3.webp?v=20261224" alt="同一張表單，Symbol watch list 那格打了 LOOP，Minimum transaction amount 是 0" width="1006" height="338" loading="lazy" decoding="async"><figcaption>代號打在最下面那格，上面的金額要是 0（2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>先找紅色的 A：代表這筆更正過</h2>
+    <p>在 Purchase 旁邊，很小。例子：打 LOOP，兩列股數一樣，一列寫 203，有 A 的那列寫 0.203。有 A 就看更正後的。</p>
+    <figure class="shot"><img src="../assets/tut/335-insider-4.webp?v=20261224" alt="LOOP 的表格：第一列 15,893,835 股、價格 203、金額 3,226,448,505；第二列 Purchase 旁邊有紅色 A，同樣股數、價格 0.203、金額 3,226,449" width="819" height="264" loading="lazy" decoding="async"><figcaption>第二列 Purchase 旁邊的紅色 A，就是更正過的那筆（2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>沒有 A 也要比：看同一個人前幾筆的價格</h2>
+    <p>例子：打 UUU，時間選 6 Months。第一列一股 5,134 美元，下面幾列都是五美元左右。差這麼多，就點進原始申報再確認。</p>
+    <figure class="shot"><img src="../assets/tut/335-insider-5.webp?v=20261224" alt="UUU 的表格：第一列價格 5,134，下面幾列是 5.0724、5.0225、4.9805、5.1086、5.01" width="819" height="341" loading="lazy" decoding="async"><figcaption>第一列 5,134，下面幾列都是五美元左右（2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>從大排到小：點 Amount $ 旁邊往下的箭頭</h2>
+    <p>金額最大的會跑到最上面。金額大不一定是在市場上買的，也可能是公司增資或私下轉讓。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>只看大筆的：Minimum transaction amount 打金額，按 GO</h2>
+    <p>單位是美元，不用打逗號。打 1000000 就是一百萬美元以上。要查一家公司時，記得改回 0。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>看懂這張表：先看這八欄</h2>
+    <p><b>Filing</b>：申報的日期和時間（美東）<br>
+    <b>Relationship</b>：身分。Director 是董事，10% 是持股一成以上的人或機構<br>
+    <b>Trans. Date</b>：真的買賣的日期<br>
+    <b>Purchase／Sale</b>：買進／賣出<br>
+    <b>Shares</b>：股數<br>
+    <b>Price $</b>：每股價格<br>
+    <b>Amount $</b>：總金額<br>
+    <b>D/I</b>：D 是直接持有，I 是間接持有，例如透過基金</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>看原始申報：點 Filing 那一格的日期</h2>
+    <p>會連到美國證管會（SEC）的 Form 4，這是最準的版本。數字有疑問時以它為準。</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>用之前先記兩件事</h2>
+    <p>表上只寫誰買、買多少，不會寫為什麼買。</p>
+    <p>申報是人填的，會有錯。只看一個大數字不夠。</p>
+  </section>
+
+  <a class="link" href="https://www.dataroma.com/m/ins/ins.php" target="_blank" rel="noopener">打開 Dataroma 高層買賣頁</a>
+  <p class="note">Dataroma 不是我們做的，也沒有合作。工具介紹，不是投資建議。例子是 2026-12-24 讀的，網站之後可能會改。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
