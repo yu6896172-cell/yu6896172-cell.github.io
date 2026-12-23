@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股下單：市價、限價差在哪，為什麼我的單沒成交｜看盤教學講義</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h15-orders.html">
+<meta name="description" content="限價是你說價格，不一定買得到。市價是先搶到，不知道會多少錢。用排隊的圖看你的單排在哪，沒成交的 4 個原因和怎麼辦，ROD、IOC、FOK，幾點能下單，零股和一張差在哪，還有最常見的手滑。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="台股下單：市價、限價差在哪，為什麼我的單沒成交">
+<meta property="og:description" content="限價是你說價格，不一定買得到。市價是先搶到，不知道會多少錢。用排隊的圖看你的單排在哪，沒成交的 4 個原因和怎麼辦，ROD、IOC、FOK，幾點能下單，零股和一張差在哪，還有最常見的手滑。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 14px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { border-radius:16px; color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff7466; --dn:#3ccf91; }
+  .lead b { color:var(--text); }
+  .step { scroll-margin-top:12px; }
+  .step .oldnote { margin:12px 0 2px; font-size:16px; line-height:1.6; }
+  .step .oldnote { color:#e8dccb; }
+  .step .oldnote b { color:var(--hi); }
+  .fm { margin:0 0 10px; padding:9px 12px; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; font-size:16px; line-height:1.65; color:var(--text); font-variant-numeric:tabular-nums; }
+  figure { margin:12px 0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  figcaption { margin-top:6px; color:var(--dim); font-size:14px; line-height:1.55; text-align:center; text-wrap:pretty; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--dn); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .big { font-size:17px; font-weight:700; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .qs a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:15px; color:#ffcf98; text-decoration:none; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .qs a:hover, .qs a:focus-visible { text-decoration:underline; }
+  .oldnote .ic { float:right; width:84px; height:auto; margin:2px 0 4px 12px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10px; font-size:16px; line-height:1.55; }
+  th, td { padding:9px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top; font-weight:400; color:var(--dim); }
+  th { width:4em; color:var(--text); font-weight:700; }
+  td b { color:var(--text); }
+  .brief th { width:4.2em; color:var(--hi); }
+  .brief td { color:var(--text); }
+  .set th { width:5.6em; padding-right:8px; }
+  .set th small { display:block; color:var(--dim); font-size:13px; font-weight:400; line-height:1.4; }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; color:var(--text); }
+  summary::marker { color:var(--hi); }
+  details p { padding:0 0 6px 20px; }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+  .nw { white-space:nowrap; }
+  svg .k { fill:#17120b; }
+  svg .u, svg .g { font-weight:700; }
+  svg .s { font-size:13px; }
+  .in, td a { color:#ffcf98; text-underline-offset:4px; text-decoration-thickness:1px; }
+  @media (max-width:599px) { h1 { font-size:24px; } }
+  .step details figure { margin:4px 0 8px; }
+  .step th, .step td { padding-top:8px; padding-bottom:8px; }
+  .brief th { width:4.2em; }
+  .set th { width:5em; }
+  .why { list-style:none; margin:10px 0 6px; padding:0; }
+  .why li { display:grid; grid-template-columns:104px 1fr; gap:14px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+  .why li:first-child { border-top:0; padding-top:4px; }
+  .why svg { display:block; width:104px; height:auto; }
+  .why p { margin:0; line-height:1.6; font-size:16px; }
+  .why p b:first-child { font-size:17px; }
+  .why .do { color:#ffcf98; }
+  .vs th { width:5.4em; padding-right:8px; }
+  .vs td { width:auto; padding-right:8px; color:var(--text); }
+  .vs td:last-child { padding-right:0; }
+  .vs thead th, .vs thead td { border-top:0; padding-top:0; color:var(--hi); font-weight:700; }
+  .vs td b { color:var(--hi); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>台股下單：市價、限價差在哪，<b>為什麼我的單沒成交</b></h1>
+  <p class="lead">先講結論：<b>下單就是去排隊，談成了才叫成交。</b>限價先顧價格，市價先顧速度。</p>
+
+  <section class="step">
+    <h2>30 秒先看完</h2>
+    <table class="brief">
+      <tr><th scope="row">限價</th><td>價格你定，可能沒成交</td></tr>
+      <tr><th scope="row">市價</th><td>先成交，但可能比你想的貴</td></tr>
+      <tr><th scope="row">沒成交</th><td>查價格、排隊、張數、時間</td></tr>
+      <tr><th scope="row">送出前</th><td>看買賣、張股、價格、總金額</td></tr>
+    </table>
+    <div class="qs">
+      <a href="#why">沒成交</a>
+      <a href="#rod">ROD</a>
+      <a href="#time">時間</a>
+      <a href="#odd">零股</a>
+      <a href="#slip">按錯</a>
+    </div>
+  </section>
+
+  <section class="step" id="line">
+    <h2><span>1</span>你的單，排在哪裡</h2>
+    <figure>
+      <svg viewBox="0 0 320 244" role="img" aria-label="示意圖，兩排隊伍。上面是想賣的人：103 元 3 個，102 元 2 個，101 元 2 個，101 元最便宜，先賣掉。下面是想買的人：100 元 2 個，出價最高，先買到；99 元 3 個，你也出 99 元，排在第 4 個；98 元 2 個。中間價錢還沒談成"><text class="g" x="8" y="17">想賣的人</text><text class="e d" x="312" y="17">1 個人＝1 張</text><rect x="1" y="164" width="318" height="28" rx="7" fill="#ffb15c" fill-opacity=".14" stroke="#ffb15c"/><text class="e" x="50" y="42" font-weight="700">103 元</text><g fill="#8f8b96"><circle cx="72" cy="29.5" r="4.5"/><path d="M65 44v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="93" cy="29.5" r="4.5"/><path d="M86 44v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="114" cy="29.5" r="4.5"/><path d="M107 44v-2a7 7 0 0 1 14 0v2z"/></g><text class="e" x="50" y="69" font-weight="700">102 元</text><g fill="#8f8b96"><circle cx="72" cy="56.5" r="4.5"/><path d="M65 71v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="93" cy="56.5" r="4.5"/><path d="M86 71v-2a7 7 0 0 1 14 0v2z"/></g><text class="e" x="50" y="96" font-weight="700">101 元</text><g fill="#8f8b96"><circle cx="72" cy="83.5" r="4.5"/><path d="M65 98v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="93" cy="83.5" r="4.5"/><path d="M86 98v-2a7 7 0 0 1 14 0v2z"/></g><text class="e" x="50" y="158" font-weight="700">100 元</text><g fill="#8f8b96"><circle cx="72" cy="145.5" r="4.5"/><path d="M65 160v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="93" cy="145.5" r="4.5"/><path d="M86 160v-2a7 7 0 0 1 14 0v2z"/></g><text class="e" x="50" y="185" font-weight="700">99 元</text><g fill="#8f8b96"><circle cx="72" cy="172.5" r="4.5"/><path d="M65 187v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="93" cy="172.5" r="4.5"/><path d="M86 187v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="114" cy="172.5" r="4.5"/><path d="M107 187v-2a7 7 0 0 1 14 0v2z"/></g><text class="e" x="50" y="212" font-weight="700">98 元</text><g fill="#8f8b96"><circle cx="72" cy="199.5" r="4.5"/><path d="M65 214v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="93" cy="199.5" r="4.5"/><path d="M86 214v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#ffb15c"><circle cx="135" cy="172.5" r="4.5"/><path d="M128 187v-2a7 7 0 0 1 14 0v2z"/></g><text class="g s" x="150" y="96">← 最便宜，先賣掉</text><text class="u s" x="150" y="158">← 出價最高，先買到</text><text class="a" x="150" y="185">← 你：限價 99 元</text><path d="M8 124H86M234 124H312" stroke="#fff" stroke-opacity=".3" stroke-dasharray="4 4"/><text class="m d" x="160" y="129">價錢還沒談成</text><text class="u" x="8" y="237">想買的人</text></svg>
+      <figcaption>示意。越靠左越先輪到。App 上叫<a class="in" href="h1-kbar.html">五檔</a>。</figcaption>
+    </figure>
+    <p>照這張圖，你想買 1 張（1,000 股）：</p>
+    <table class="set">
+      <tr><th scope="row">限價 99</th><td>排在 99 元的最後面，<b>等</b></td></tr>
+      <tr><th scope="row">限價 103</th><td>馬上買到，而且<b>只付 101</b></td></tr>
+      <tr><th scope="row">市價</th><td>不用填價格，馬上買到，<b>付 101</b></td></tr>
+    </table>
+    <p><b>誰先成交？</b>出價好的先。價格一樣，先送的先。市價排在限價前面。</p>
+    <p class="oldnote"><b>常看錯：</b>填 103 不是買在 103，是<b>最多肯付</b> 103。賣的時候，是<b>最少要收</b>多少。</p>
+  </section>
+
+  <section class="step" id="why">
+    <h2><span>2</span>為什麼沒成交：4 個原因</h2>
+    <ul class="why">
+      <li><svg viewBox="0 0 104 78" role="img" aria-label="最便宜的賣方 101 元，你 99 元，中間差 2 元"><rect x="1" y="4" width="102" height="25" rx="6" fill="#0b0c0f" stroke="#3ccf91"/><text class="m g" x="52" y="22">賣 101 元</text><path d="M52 33v12M47.500 37l4.500-4.500 4.500 4.500M47.500 41l4.500 4.500 4.500-4.500" fill="none" stroke="#b3b0b8" stroke-width="1.6"/><rect x="1" y="49" width="102" height="25" rx="6" fill="#ffb15c"/><text class="m k" x="52" y="67" font-weight="700">你 99 元</text></svg><div><p><b>價格沒到</b><br>你出 99，對面要 101。</p><p class="do">怎麼辦：等，或改價格。</p></div></li>
+      <li><svg viewBox="0 0 104 56" role="img" aria-label="同樣 99 元，前面排了 3 個人，你是第 4 個"><g fill="#8f8b96"><circle cx="13" cy="13.5" r="4.5"/><path d="M6 28v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="39" cy="13.5" r="4.5"/><path d="M32 28v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#8f8b96"><circle cx="65" cy="13.5" r="4.5"/><path d="M58 28v-2a7 7 0 0 1 14 0v2z"/></g><g fill="#ffb15c"><circle cx="91" cy="13.5" r="4.5"/><path d="M84 28v-2a7 7 0 0 1 14 0v2z"/></g><text class="m a" x="91" y="48">你</text><text class="m d" x="39" y="48">先到的</text></svg><div><p><b>排在後面</b><br>價格一樣，前面的人先。</p><p class="do">怎麼辦：等。改價要重排。</p></div></li>
+      <li><svg viewBox="0 0 104 56" role="img" aria-label="要 5 張，只買到 2 張，還差 3 張"><rect x="2" y="6" width="16" height="16" rx="3" fill="#ffb15c"/><rect x="23" y="6" width="16" height="16" rx="3" fill="#ffb15c"/><rect x="44" y="6" width="16" height="16" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="65" y="6" width="16" height="16" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="86" y="6" width="16" height="16" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><text class="m a" x="21" y="42">買到</text><text class="m d" x="72" y="42">還沒</text></svg><div><p><b>張數不夠</b><br>你要 5 張，對面只有 2 張。</p><p class="do">怎麼辦：繼續等，或取消。</p></div></li>
+      <li><svg viewBox="0 0 104 56" role="img" aria-label="從 9:00 到 13:30，收盤後單子失效"><rect x="1" y="10" width="78" height="14" rx="4" fill="#ffb15c"/><path d="M88 11l12 12M100 11l-12 12" stroke="#ff7466" stroke-width="3" stroke-linecap="round"/><text class="d" x="1" y="44">9:00</text><text class="e" x="103" y="44">13:30</text></svg><div><p><b>時間到了</b><br>單子只有當天有效。</p><p class="do">怎麼辦：隔天重新下單。</p></div></li>
+    </ul>
+    <p>沒成交，就不用付手續費。</p>
+    <details><summary>寫「委託失敗」，也是沒成交嗎？</summary><p><b>不是，是單子沒送進去。</b>先看畫面寫的原因。常見的有：</p><p>① 開盤前、收盤前 5 分鐘，用了市價。<br>② 要賣的張數，比你帳戶裡的多。<br>③ 價格超過漲停、跌停，或不在格子上（看第 5 點）。</p><p>改好要再送一次。看不懂，就問你的券商。</p></details>
+    <details><summary>漲停的時候，為什麼買不到？</summary><p>漲停是那天的最高價，大家最多都只能出這個價。價格一樣，就看誰先送。想賣的人很少，排後面的就輪不到。用市價也一樣，沒有人賣就買不到。跌停要賣，也是同樣的道理。</p></details>
+  </section>
+
+  <section class="step" id="rod">
+    <h2><span>3</span>ROD、IOC、FOK：剩下的怎麼辦</h2>
+    <p>限價 101 元買 5 張，對面只有 2 張：</p>
+    <figure>
+      <svg viewBox="0 0 320 194" role="img" aria-label="三條時間線，10:00 送出，想買 5 張，對面只有 2 張。ROD，當天都有效，先買到 2 張，剩 3 張一直排到 13:30 收盤。IOC，買到 2 張，剩 3 張馬上取消。FOK，不夠 5 張，整筆取消，買到 0 張"><text class="a big" x="2" y="15">ROD</text><text x="48" y="15" font-weight="700">當天都有效</text><text class="e" x="318" y="15" font-weight="700">買到 2 張</text><rect x="2" y="25" width="15" height="15" rx="3" fill="#ffb15c"/><rect x="20" y="25" width="15" height="15" rx="3" fill="#ffb15c"/><rect x="38" y="25" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="56" y="25" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="74" y="25" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="98" y="23" width="220" height="19" rx="5" fill="#efe6d4"/><text class="m k" x="208" y="37">剩 3 張，一直排到收盤</text><text class="a big" x="2" y="73">IOC</text><text x="48" y="73" font-weight="700">不等，剩的不要</text><text class="e" x="318" y="73" font-weight="700">買到 2 張</text><rect x="2" y="83" width="15" height="15" rx="3" fill="#ffb15c"/><rect x="20" y="83" width="15" height="15" rx="3" fill="#ffb15c"/><rect x="38" y="83" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="56" y="83" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="74" y="83" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><path d="M101 84l12 12M113 84l-12 12" stroke="#ff7466" stroke-width="3" stroke-linecap="round"/><text x="124" y="95">剩 3 張，馬上取消</text><text class="a big" x="2" y="131">FOK</text><text x="48" y="131" font-weight="700">全有，或全不要</text><text class="e" x="318" y="131" font-weight="700">買到 0 張</text><rect x="2" y="141" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="20" y="141" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="38" y="141" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="56" y="141" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><rect x="74" y="141" width="15" height="15" rx="3" fill="none" stroke="#8f8b96" stroke-dasharray="3 2.5"/><path d="M101 142l12 12M113 142l-12 12" stroke="#ff7466" stroke-width="3" stroke-linecap="round"/><text x="124" y="153">不夠 5 張，整筆取消</text><path d="M2 170H318M9 166v8M98 0" stroke="#b3b0b8" stroke-width="1.5" fill="none"/><path d="M317 166v8" stroke="#b3b0b8" stroke-width="1.5"/><text class="d" x="2" y="189">10:00 送出</text><text class="e d" x="318" y="189">13:30 收盤</text></svg>
+      <figcaption>假設 10:00 送出，後來沒有人再賣 101 元。</figcaption>
+    </figure>
+    <p><b>先認得 ROD 就好。</b>一整天都能用。IOC、FOK 和市價，只有 9:00 到 13:25 能用。</p>
+    <p class="oldnote"><b>常看錯：</b>市價 ROD 沒買完<b>不會停</b>，會跟著新價格買，到 13:25 才取消。</p>
+  </section>
+
+  <section class="step" id="time">
+    <h2><span>4</span>幾點能下單，幾點會成交</h2>
+    <figure>
+      <svg viewBox="0 0 320 240" role="img" aria-label="台股一張的時間表。8:30 起只收單，還沒成交，只能用限價 ROD。9:00 開盤，大家同一個價。9:00 到 13:25 隨到隨成交，限價、市價都可以。13:25 起只收單，只能用限價 ROD。13:30 收盤，大家同一個價。14:00 到 14:30 盤後定價，用今天的收盤價買賣，14:30 成交，只有這一次"><text class="e" x="94" y="15">8:30–9:00</text><rect x="102" y="0" width="12" height="38" rx="3" fill="#57525e"/><text x="125" y="15" font-weight="700">只收單，還沒成交</text><text class="d" x="125" y="33">只能用限價 ROD</text><circle cx="108" cy="51" r="8" fill="#ffb15c"/><text class="e a" x="94" y="56">9:00</text><text class="a" x="125" y="56">開盤，大家同一個價</text><text class="e" x="94" y="79">9:00–13:25</text><rect x="102" y="64" width="12" height="38" rx="3" fill="#efe6d4"/><text x="125" y="79" font-weight="700">隨到隨成交（逐筆交易）</text><text class="d" x="125" y="97">限價、市價都可以</text><text class="e" x="94" y="121">13:25–13:30</text><rect x="102" y="106" width="12" height="38" rx="3" fill="#57525e"/><text x="125" y="121" font-weight="700">只收單，還沒成交</text><text class="d" x="125" y="139">只能用限價 ROD</text><circle cx="108" cy="157" r="8" fill="#ffb15c"/><text class="e a" x="94" y="162">13:30</text><text class="a" x="125" y="162">收盤，大家同一個價</text><text class="e" x="94" y="193">14:00–14:30</text><rect x="102" y="178" width="12" height="38" rx="3" fill="#57525e"/><text x="125" y="193" font-weight="700">盤後定價</text><text class="d" x="125" y="211">用今天的收盤價買賣</text><circle cx="108" cy="229" r="8" fill="#ffb15c"/><text class="e a" x="94" y="234">14:30</text><text class="a" x="125" y="234">盤後成交，只有這一次</text></svg>
+      <figcaption>這是一張的時間，零股看第 6 點。</figcaption>
+    </figure>
+    <details><summary>開盤價怎麼來？看一個例子</summary>
+      <p>8:30 開始收單，9:00 一次配好，叫<b>集合競價</b>。<b>哪個價格能成交最多張，就用哪個。</b></p>
+      <figure>
+        <svg viewBox="0 0 320 158" role="img" aria-label="示意。3 人想買，最多付 102、101、100 元。3 人想賣，最少收 100、101、102 元。定 100 元，3 買 1 賣，成交 1 張。定 101 元，2 買 2 賣，成交 2 張，最多。定 102 元，1 買 3 賣，成交 1 張。所以開盤價是 101 元"><g fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"><rect x="1" y="1" width="154" height="58" rx="10"/><rect x="165" y="1" width="154" height="58" rx="10"/></g><text class="m u" x="78" y="21">3 人想買，最多付</text><text class="m g" x="242" y="21">3 人想賣，最少收</text><text class="m" x="31" y="46" font-weight="700">102</text><text class="m" x="195" y="46" font-weight="700">100</text><text class="m" x="78" y="46" font-weight="700">101</text><text class="m" x="242" y="46" font-weight="700">101</text><text class="m" x="125" y="46" font-weight="700">100</text><text class="m" x="289" y="46" font-weight="700">102</text><rect x="1" y="99" width="318" height="29" rx="7" fill="#ffb15c" fill-opacity=".14" stroke="#ffb15c"/><text x="10" y="87" font-weight="700">定 100 元</text><text class="d" x="92" y="87">3 買 1 賣</text><rect x="168" y="74" width="16" height="16" rx="3" fill="#8f8b96"/><text class="e d" x="312" y="87">成交 1 張</text><text class="a" x="10" y="118" font-weight="700">定 101 元</text><text class="d" x="92" y="118">2 買 2 賣</text><rect x="168" y="105" width="16" height="16" rx="3" fill="#ffb15c"/><rect x="188" y="105" width="16" height="16" rx="3" fill="#ffb15c"/><text class="e a" x="312" y="118">成交 2 張，最多</text><text x="10" y="149" font-weight="700">定 102 元</text><text class="d" x="92" y="149">1 買 3 賣</text><rect x="168" y="136" width="16" height="16" rx="3" fill="#8f8b96"/><text class="e d" x="312" y="149">成交 1 張</text></svg>
+        <figcaption>示意，每人 1 張。</figcaption>
+      </figure>
+      <p>定 100 元，3 個人都想買，但只有 1 個人肯賣，只能成交 1 張。定 101 元，可以成交 2 張，最多。</p>
+      <p>所以開盤價是 101 元。肯付 102 的人，也<b>只付 101</b>。只肯付 100 的，繼續排。</p>
+      <p>收盤價一樣：13:25 開始收單，13:30 一次配好。</p>
+    </details>
+    <details><summary>晚上先下單，會排比較前面嗎？</summary><p><b>不會。</b>股市 8:30 才開始收單。9:00 以前送的，價格一樣時，先後是電腦抽的。9:00 以後送的，才照時間排。</p><p>有的 App 可以先預約，隔天要自己看有沒有送成功。</p></details>
+    <details><summary>9:00 了還沒開盤，是 App 壞了嗎？</summary><p>可能是<b>暫緩開盤</b>。開盤前 1 分鐘，先算出來的價格突然跳超過 3.5%，或很多人臨時取消、改單，就晚 2 分鐘，<b>9:02</b> 才開。</p><p>收盤前 1 分鐘，價格突然跳超過 3.5%，叫<b>暫緩收盤</b>，改到 <b>13:33</b> 才收。13:31 起還能下單、取消。</p><p>盤中跳太快，也可能停 2 分鐘。</p></details>
+    <details><summary>盤後定價是什麼？</summary><p>收盤後，再給一次買賣整張的機會。價格固定是<b>今天的收盤價</b>，不能自己填。14:30 配一次，誰先也是電腦抽的，不一定買得到。</p></details>
+  </section>
+
+  <section class="step" id="limit">
+    <h2><span>5</span>價格能填多少：漲停、跌停、一格</h2>
+    <p>一天最多漲跌 10%。前一天收 100，今天只能填 <b>90（跌停）到 110（漲停）</b>。</p>
+    <p>價格要踩在格子上。股價 120 元，一格 0.5 元，可以填 120.5，<b>不能填 120.3</b>。</p>
+    <figure>
+      <svg viewBox="0 0 320 140" role="img" aria-label="股票一格多少元。未滿 10 元，一格 0.01。10 到未滿 50，0.05。50 到未滿 100，0.1。100 到未滿 500，0.5。500 到未滿 1,000，1。1,000 以上，5，2027 年 7 月 5 日起改成 1"><rect x="1" y="1" width="318" height="112" rx="12" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/><path d="M160 10V104" stroke="#fff" stroke-opacity=".18"/><text class="d s" x="12" y="22">股價</text><text class="e d s" x="148" y="22">一格</text><text class="d s" x="172" y="22">股價</text><text class="e d s" x="308" y="22">一格</text><text x="12" y="47">未滿 10</text><text class="e a" x="148" y="47">0.01</text><text x="12" y="72">10～未滿 50</text><text class="e a" x="148" y="72">0.05</text><text x="12" y="97">50～未滿 100</text><text class="e a" x="148" y="97">0.1</text><text x="172" y="47">100～未滿 500</text><text class="e a" x="308" y="47">0.5</text><text x="172" y="72">500～未滿 1,000</text><text class="e a" x="308" y="72">1</text><text x="172" y="97">1,000 以上</text><text class="e a" x="308" y="97">5 ※</text><text class="m d" x="160" y="133">※ 2027-07-05 起，改成一格 1 元</text></svg>
+    </figure>
+    <p><b>ETF</b>（一籃子股票的基金）一格：未滿 50 元是 0.01，50 元以上是 0.05。</p>
+    <details><summary>每一檔都是 10% 嗎？</summary><p>不是。新上市的股票，前 5 個交易日沒有限制。買國外股票的 ETF，也沒有。這兩種都不能用市價。</p></details>
+  </section>
+
+  <section class="step" id="odd">
+    <h2><span>6</span>零股和一張，規則不一樣</h2>
+    <table class="vs">
+      <thead><tr><th scope="col"></th><td>一張</td><td>盤中零股</td></tr></thead>
+      <tr><th scope="row">數量</th><td>1,000 股</td><td>1 到 999 股</td></tr>
+      <tr><th scope="row">配對</th><td>隨到隨配</td><td>每 5 秒一次</td></tr>
+      <tr><th scope="row">能用的單</th><td>都可以</td><td><b>只有限價 ROD</b></td></tr>
+      <tr><th scope="row">改價格</th><td>可以</td><td><b>先取消再下</b></td></tr>
+      <tr><th scope="row">幾點下單</th><td>8:30–13:30</td><td>一樣</td></tr>
+    </table>
+    <p>零股 8:30 下單，<b><span class="nw">2026-12-07</span></b> 才開始。<span class="nw">2027-07-05</span> 起，每 1 秒配一次。</p>
+    <p class="oldnote"><b>常看錯：</b>「價格到了，我的零股怎麼沒成交？」零股和一張<b>排不同的隊</b>，價格也可能不一樣。要看零股自己的五檔。</p>
+  </section>
+
+  <section class="step" id="slip">
+    <h2><span>7</span>送出前，看這 5 個地方</h2>
+    <figure>
+      <svg viewBox="0 0 320 194" role="img" aria-label="示意的下單畫面，標了 5 個要看的地方。1 買還是賣。2 張還是股。3 限價，幾元。4 數量多少。5 總金額對不對。範例是限價 ROD，100 元買 5 張，總金額 500,000 元"><rect x="1" y="1" width="200" height="192" rx="14" fill="#0b0c0f" stroke="#fff" stroke-opacity=".28"/><rect x="12" y="12" width="86" height="30" rx="7" fill="#ff7466"/><text class="m k" x="55" y="32" font-weight="700">買進</text><rect x="104" y="12" width="86" height="30" rx="7" fill="none" stroke="#fff" stroke-opacity=".3"/><text class="m d" x="147" y="32">賣出</text><rect x="12" y="50" width="86" height="30" rx="7" fill="#efe6d4"/><text class="m k" x="55" y="70" font-weight="700">整張</text><rect x="104" y="50" width="86" height="30" rx="7" fill="none" stroke="#fff" stroke-opacity=".3"/><text class="m d" x="147" y="70">零股</text><path d="M12 90H190M12 124H190M12 158H190" stroke="#fff" stroke-opacity=".16"/><text class="d" x="12" y="112">價格</text><text class="e" x="190" y="112" font-weight="700">限價 ROD　100 元</text><text class="d" x="12" y="146">數量</text><text class="e" x="190" y="146" font-weight="700">5 張</text><text class="d" x="12" y="180">總金額</text><text class="e a" x="190" y="180">500,000 元</text><circle cx="219" cy="27" r="11" fill="#ffb15c"/><text class="m k" x="219" y="32" font-weight="700">1</text><text x="237" y="32" font-weight="700">買，還是賣</text><circle cx="219" cy="65" r="11" fill="#ffb15c"/><text class="m k" x="219" y="70" font-weight="700">2</text><text x="237" y="70" font-weight="700">張，還是股</text><circle cx="219" cy="107" r="11" fill="#ffb15c"/><text class="m k" x="219" y="112" font-weight="700">3</text><text x="237" y="112" font-weight="700">限價，幾元</text><circle cx="219" cy="141" r="11" fill="#ffb15c"/><text class="m k" x="219" y="146" font-weight="700">4</text><text x="237" y="146" font-weight="700">數量多少</text><circle cx="219" cy="175" r="11" fill="#ffb15c"/><text class="m k" x="219" y="180" font-weight="700">5</text><text x="237" y="180" font-weight="700">錢對不對</text></svg>
+      <figcaption>示意，每家 App 不一樣。沒寫總金額，就自己乘。</figcaption>
+    </figure>
+    <table class="set">
+      <tr><th scope="row">買賣按反</th><td>看 <b>①</b>。唸一次：我要買</td></tr>
+      <tr><th scope="row">張股搞混</th><td>看 <b>②⑤</b>。股價 100 元，5 股是 500 元，5 張是 <b>50 萬元</b></td></tr>
+      <tr><th scope="row">市價買貴</th><td>看 <b>③</b>。賣的少，越買越貴：</td></tr>
+    </table>
+    <figure>
+      <svg viewBox="0 0 320 106" role="img" aria-label="示意。市價買 4 張，最近一次成交是 100 元。100 元只有 1 張，再買到 102 元 1 張，103 元 2 張，平均 102 元，比想的多付 8,000 元"><text class="e" x="50" y="17" font-weight="700">100 元</text><rect x="62" y="4" width="16" height="16" rx="3" fill="#ffb15c"/><text class="e" x="50" y="42" font-weight="700">102 元</text><rect x="62" y="29" width="16" height="16" rx="3" fill="#ffb15c"/><text class="e" x="50" y="67" font-weight="700">103 元</text><rect x="62" y="54" width="16" height="16" rx="3" fill="#ffb15c"/><rect x="83" y="54" width="16" height="16" rx="3" fill="#ffb15c"/><text class="e d s" x="318" y="17">最近成交也是 100 元</text><text class="e d s" x="318" y="42">賣完了，換下一個</text><text class="e d s" x="318" y="67">又賣完，再換下一個</text><path d="M2 78H318" stroke="#fff" stroke-opacity=".18"/><text class="a" x="2" y="99">平均 102 元</text><text class="e a" x="318" y="99">多付 8,000 元</text></svg>
+      <figcaption>示意，用市價買 4 張。想管住價格，就用限價。</figcaption>
+    </figure>
+    <p><b>送出後再看：</b>「委託」是還在排，<span class="nw">「成交」</span>才是買到。成交了就不能取消。</p>
+    <details><summary>市價會買到多離譜？</summary><p>證交所有設煞車。比參考價（9:05 以後，是前 5 分鐘的平均價）貴超過 <b>3.5%</b>，那部分不會成交，直接取消。但 3.5% 以內，還是會買到。</p><p>賣也一樣，買的人少，會越賣越便宜。</p></details>
+    <details><summary>按錯，而且已經成交了？</summary><p>錢還是要付。馬上打給你的券商，先問清楚要準備多少錢。哪天扣款，看<a class="in" href="h13-fees-settlement.html#when">手續費和扣款</a>。</p></details>
+  </section>
+
+  <section class="step" id="table">
+    <h2><span>8</span>截圖存起來：一張總表</h2>
+    <figure>
+      <svg viewBox="0 0 320 398" role="img" aria-label="總表。限價：價格你定，可能沒成交。市價：先成交，價格不一定，只有 9:00 到 13:25，零股不能用。沒成交：價格沒到、排在後面、張數不夠、時間到了。ROD：剩的排到收盤。IOC：剩的馬上取消。FOK：不夠就整筆取消。一張：8:30 收單，9:00 開盤，13:30 收。零股：時間一樣，每 5 秒配一次。送出前看買賣、張股、價格、數量、總金額。送出後看成交，真的買到幾張"><rect x="1" y="1" width="318" height="396" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/><text class="m big" x="160" y="29">台股下單，一張看完</text><path d="M14 41H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="62">限價</text><text x="78" y="62" font-weight="700">價格你定，可能沒成交</text><text class="a" x="14" y="85">市價</text><text x="78" y="85" font-weight="700">先成交，價格不一定</text><text class="d" x="78" y="105">只有 9:00–13:25，零股不能用</text><path d="M14 116H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="137">沒成交</text><text x="78" y="137">① 價格沒到　② 排在後面</text><text x="78" y="158">③ 張數不夠　④ 時間到了</text><path d="M14 169H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="190">ROD</text><text x="78" y="190">剩的排到收盤</text><text class="a" x="14" y="211">IOC</text><text x="78" y="211">剩的馬上取消</text><text class="a" x="14" y="232">FOK</text><text x="78" y="232">不夠就整筆取消</text><path d="M14 243H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="264">一張</text><text x="78" y="264">8:30 收單，9:00 開盤，13:30 收</text><text class="a" x="14" y="285">零股</text><text x="78" y="285">時間一樣，每 5 秒配一次</text><path d="M14 296H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="317">送出前</text><text x="78" y="317">買賣｜張股｜價格｜數量｜總金額</text><text class="a" x="14" y="338">送出後</text><text x="78" y="338">看「成交」，真的買到幾張</text><path d="M14 349H306" stroke="#fff" stroke-opacity=".16"/><text class="m d" x="160" y="369">2026-12-23 查的規定</text><text class="m d" x="160" y="388">玉米 @eth_77777｜教學示範</text></svg>
+    </figure>
+  </section>
+
+  <section class="step" id="quiz">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details><summary>對面賣 101，你限價 103，付多少？</summary><p><b>101 元。</b>從最便宜的開始買。103 是你最多肯付的價。</p></details>
+    <details><summary>早上 8:45，可以用市價買嗎？</summary><p><b>不行，會被退回來。</b>9:00 以前只能用限價 ROD。</p></details>
+    <details><summary>買 5 張，對面 2 張，IOC 買到幾張？</summary><p><b>2 張，剩下 3 張馬上取消。</b>換成 FOK，是 0 張。</p></details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+  <p class="note" style="text-align:center">接著看：<a class="in" href="h1-kbar.html">K 線、成交量、五檔</a>、<a class="in" href="h13-fees-settlement.html">手續費和扣款</a></p>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">都是 <span class="nw">2026-12-23</span> 在官方網站讀的。圖裡的數字是假的。這頁不推薦券商，也不教什麼時候買賣。</p>
+    <details><summary>10 筆出處（2026-12-23 讀）</summary>
+      <ol class="src">
+        <li>時間表、6 種下單方式、先後順序、開盤和收盤的算法、一格多少、10%、暫緩開收盤、3.5%、盤後定價、零股和一張的比較：證交所<a href="https://www.twse.com.tw/zh/products/system/trading.html" target="_blank" rel="noopener">集中市場交易制度介紹</a></li>
+        <li>限價、市價、ROD、IOC、FOK 的定義，市價 ROD 沒成交的在收盤前取消，改價要重新排，單子當天有效：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007304" target="_blank" rel="noopener">證交所營業細則</a>第 58、58-2、58-3、58-8、63 條。成交後才收手續費：第 94 條</li>
+        <li>1,000 元以上，2027/7/5 起一格 1 元，零股每 1 秒配一次：<a href="https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL007304&amp;FLNO=62" target="_blank" rel="noopener">營業細則第 62 條</a>、證交所<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6a19afd9c01a1edd070c8053b.pdf" target="_blank" rel="noopener">2026-11-18 新聞稿</a>（PDF）</li>
+        <li>限價只會成交在這個價或更好，開盤前和收盤前 5 分鐘只能用限價：證交所證好學<a href="https://academy.twse.com.tw/page/library/trade/1.html" target="_blank" rel="noopener">怎麼委託買賣？</a>、<a href="https://academy.twse.com.tw/page/library/trade/2.html" target="_blank" rel="noopener">委託單如何成交？</a></li>
+        <li>要 5 張只有 2 張的例子，ROD 隔日重下，零股要看清楚張和股：證交所交易部<a href="https://webline.sfi.org.tw/download/lib_ftp/INServiceEdu/111-B-1-03.pdf" target="_blank" rel="noopener">認識證券交易新制度</a>第 22 到 24、36 頁（PDF，2022 年的教材，零股時間是舊的，沒有用）</li>
+        <li>市價可能和你想的價格不同：金管會<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0%2C2&amp;mcustomize=news_view.jsp&amp;dataserno=202003120001&amp;dtable=News" target="_blank" rel="noopener">2020-03-12 新聞稿</a>。市價 ROD 沒買完，會跟著市場換價格：證交所<a href="https://www.twse.com.tw/zh/news/newsDetail/ff8080817019b50e01709a0c8ad8029c" target="_blank" rel="noopener">2020-03-02 新聞稿</a></li>
+        <li>零股只能限價、當天有效，改價要先取消，2026/12/7 起 8:30 開始：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007115" target="_blank" rel="noopener">上市股票零股交易辦法</a>第 3、8、8-1 條。零股和一張是不同市場：證交所<a href="https://www.twse.com.tw/downloads/zh/home/Oddlottraing0900.jpg" target="_blank" rel="noopener">宣導海報</a>（圖）</li>
+        <li>上櫃的時間、一格多少、零股，和上市一樣：櫃買中心<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/rules/system.html" target="_blank" rel="noopener">交易系統簡介</a>、<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/rules/odd-lot.html" target="_blank" rel="noopener">盤中零股專區</a>、<a href="https://www.tpex.org.tw/storage/about_otc_news/2026/11/1795424630169_753168_news.pdf" target="_blank" rel="noopener">2026-11-23 新聞稿</a>（PDF，2027/7/5 的新規定）</li>
+        <li>還沒成交才能取消：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007113" target="_blank" rel="noopener">證券經紀商受託契約準則</a>第 7 條</li>
+        <li>送出前看種類、價格、數量、買賣別：證交所<a href="https://investoredu.twse.com.tw/pages/TWSE_InvestmentRisk4_1_D.aspx?QID=8c01adbd-0115-46c7-9234-b31c5f477ec9" target="_blank" rel="noopener">案例 QA</a>。真的有人買零股，結果多買 50 張：<a href="https://www.twse.com.tw/zh/news/newsDetail/18498" target="_blank" rel="noopener">2016-03-23 新聞稿</a>。庫存不足、委託失敗：<a href="https://www.twse.com.tw/zh/news/newsDetail/19847" target="_blank" rel="noopener">2016-11-02 新聞稿</a></li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+</body>
+</html>
