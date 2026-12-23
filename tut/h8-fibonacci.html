@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>費波那契回測怎麼畫｜0.618 怎麼來、從哪拉到哪、換低點會怎樣</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h8-fibonacci.html">
+<meta name="description" content="費波那契線，是你選的兩個價格，中間照比例畫幾條橫線。4 張圖講清楚 0.618 怎麼來、0.5 為什麼不是、換一個低點線會差多少，還有它為什麼不能預測。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="費波那契回測怎麼畫｜0.618 怎麼來、從哪拉到哪、換低點會怎樣">
+<meta property="og:description" content="費波那契線，是你選的兩個價格，中間照比例畫幾條橫線。4 張圖講清楚 0.618 怎麼來、0.5 為什麼不是、換一個低點線會差多少，還有它為什麼不能預測。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 14px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { border-radius:16px; color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff7466; --dn:#3ccf91; }
+  .lead b { color:var(--text); }
+  .step { scroll-margin-top:12px; }
+  .step .oldnote { margin:12px 0 2px; font-size:16px; line-height:1.6; }
+  .step .oldnote { color:#e8dccb; }
+  .step .oldnote b { color:var(--hi); }
+  .fm { margin:0 0 10px; padding:9px 12px; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; font-size:16px; line-height:1.65; color:var(--text); font-variant-numeric:tabular-nums; }
+  figure { margin:12px 0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  figcaption { margin-top:6px; color:var(--dim); font-size:14px; line-height:1.55; text-align:center; text-wrap:pretty; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--dn); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .big { font-size:17px; font-weight:700; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .qs a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:15px; color:#ffcf98; text-decoration:none; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .qs a:hover, .qs a:focus-visible { text-decoration:underline; }
+  .oldnote .ic { float:right; width:84px; height:auto; margin:2px 0 4px 12px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10px; font-size:16px; line-height:1.55; }
+  th, td { padding:9px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top; font-weight:400; color:var(--dim); }
+  th { width:4em; color:var(--text); font-weight:700; }
+  td b { color:var(--text); }
+  .brief th { width:4.2em; color:var(--hi); }
+  .brief td { color:var(--text); }
+  .set th { width:5.6em; padding-right:8px; }
+  .set th small { display:block; color:var(--dim); font-size:13px; font-weight:400; line-height:1.4; }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; color:var(--text); }
+  summary::marker { color:var(--hi); }
+  details p { padding:0 0 6px 20px; }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+  .step p a, .note a { color:#ffcf98; }
+  .nw { white-space:nowrap; }
+  .brief th { width:4.9em; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>費波那契回測怎麼畫：<b>選哪兩個點，線就在哪</b></h1>
+  <p class="lead">先講結論：費波那契線，是在<b>你選的兩個價格</b>中間，照比例畫幾條橫線。點選得不一樣，線就不一樣。它看得出價格往回走了幾成，<b>看不出會停在哪</b>。</p>
+
+  <section class="step">
+    <h2>先看懂：這裡的「回測」是回檔</h2>
+    <p><b>回檔</b>是漲一段之後，價格往回走。程式交易也有個詞叫回測，那是另一件事。看圖網站 TradingView 的中文版，把這個工具叫做<b>斐波那契回撤</b>，是同一個東西。</p>
+    <p>常有人問的 5 題，點了跳過去：</p>
+    <div class="qs">
+      <a href="#ratio">0.618 怎麼來</a>
+      <a href="#half">0.5 也是嗎</a>
+      <a href="#draw">從哪拉到哪</a>
+      <a href="#pick">低點怎麼選</a>
+      <a href="#why">為什麼看起來很準</a>
+    </div>
+  </section>
+
+  <section class="step" id="ratio">
+    <h2><span>1</span>比例，是一串數字除出來的</h2>
+    <p>常見的線有四條：<b>0.236、0.382、0.5、0.618</b>。其中三條，是一串數字除出來的。</p>
+    <p>這串數字叫<b>費波那契數列</b>，名字來自大約 800 年前的義大利數學家。規則只有一條：前兩個加起來，就是下一個。</p>
+    <div class="fm">1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89…</div>
+    <p>看 <b>89</b>。它前面第 1、2、3 個數字，各除以 89，就是那三個比例：</p>
+    <figure>
+      <svg viewBox="0 0 320 152" role="img" aria-label="21、34、55、89 是數列裡連續的四個數字。89 前面第 1 個數字 55，除以 89 約 0.618。前面第 2 個 34，除以 89 約 0.382。前面第 3 個 21，除以 89 約 0.236">
+        <rect x="6" y="4" width="40" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".25"/>
+        <text class="m big" x="26" y="26">21</text>
+        <rect x="56" y="4" width="40" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".25"/>
+        <text class="m big" x="76" y="26">34</text>
+        <rect x="106" y="4" width="40" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".25"/>
+        <text class="m big" x="126" y="26">55</text>
+        <rect x="156" y="4" width="40" height="32" rx="8" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".9"/>
+        <text class="m big" x="176" y="26">89</text>
+        <path d="M176 36V140" stroke="#ffb15c" stroke-opacity=".45" stroke-width="1.5"/>
+        <path d="M126 36V70" stroke="#fff" stroke-opacity=".22" stroke-dasharray="3 4"/>
+        <path d="M126 70H170" stroke="#ffb15c" stroke-width="2.5" fill="none"/><path d="M168 65l8 5-8 5z" fill="#ffb15c"/>
+        <circle cx="126" cy="70" r="3.5" fill="#ffb15c"/>
+        <text class="e d" x="172" y="62" stroke="#161418" stroke-width="6" stroke-linejoin="round" paint-order="stroke">前面第 1 個</text>
+        <text x="190" y="75">55 ÷ 89 ≈</text><text class="a big" x="262" y="76">0.618</text>
+        <path d="M76 36V105" stroke="#fff" stroke-opacity=".22" stroke-dasharray="3 4"/>
+        <path d="M76 105H170" stroke="#ffb15c" stroke-width="2.5" fill="none"/><path d="M168 100l8 5-8 5z" fill="#ffb15c"/>
+        <circle cx="76" cy="105" r="3.5" fill="#ffb15c"/>
+        <text class="e d" x="172" y="97" stroke="#161418" stroke-width="6" stroke-linejoin="round" paint-order="stroke">前面第 2 個</text>
+        <text x="190" y="110">34 ÷ 89 ≈</text><text class="a big" x="262" y="111">0.382</text>
+        <path d="M26 36V140" stroke="#fff" stroke-opacity=".22" stroke-dasharray="3 4"/>
+        <path d="M26 140H170" stroke="#ffb15c" stroke-width="2.5" fill="none"/><path d="M168 135l8 5-8 5z" fill="#ffb15c"/>
+        <circle cx="26" cy="140" r="3.5" fill="#ffb15c"/>
+        <text class="e d" x="172" y="132" stroke="#161418" stroke-width="6" stroke-linejoin="round" paint-order="stroke">前面第 3 個</text>
+        <text x="190" y="145">21 ÷ 89 ≈</text><text class="a big" x="262" y="146">0.236</text>
+        </svg>
+      <figcaption>把 89 換成更後面的數字，結果也差不多。</figcaption>
+    </figure>
+    <p id="half"><b>0.5 也是嗎？不是。</b>0.5 就是一半。它來自一百多年前的<b>道氏理論</b>（很早期的一套看盤說法），它認為漲一段之後，常會吐回一半左右。很多軟體會把它放在一起畫。</p>
+    <p class="oldnote"><b>常用錯：</b>把 0.5 也叫費波那契比例。四條線裡，只有它不是數列來的。</p>
+  </section>
+
+  <section class="step" id="draw">
+    <h2><span>2</span>怎麼畫：找兩個點，拉一條線</h2>
+    <p><b>① 找兩個點。</b>這段漲勢的低點和高點（影片裡叫錨點）。</p>
+    <p><b>② 從低點拉到高點。</b>用電腦打開 TradingView 的圖 → 在左邊那排畫圖工具，找「斐波那契回撤」→ 先點低點，再拉到高點。中間的線，軟體會自己畫好。</p>
+    <p>軟體可能多畫幾條，這份只講最常見的四條。TradingView 要註冊才能畫，不想註冊，就用下面的公式算。</p>
+    <p><b>③ 看 0 在哪一頭。</b>拉線是從低拉到高，量回檔是從高往下。所以 0 在高點，1 在低點。</p>
+    <figure>
+      <svg viewBox="0 0 320 240" role="img" aria-label="示意圖。價格從 100 漲到 200，再往回走到 155。0 在高點 200，0.236 在 176.4，0.382 在 161.8，0.5 在 150，0.618 在 138.2，1 在低點 100">
+        <path d="M14 36H204" stroke="#f4f2ee" stroke-width="1.5" stroke-opacity=".55"/>
+        <text class="a" x="212" y="41">0</text>
+        <text class="e" x="316" y="41">高點 200</text>
+        <path d="M14 78.5H204" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/>
+        <text class="a" x="212" y="83.5">0.236</text>
+        <text class="e" x="316" y="83.5">176.4</text>
+        <path d="M14 104.8H204" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/>
+        <text class="a" x="212" y="109.8">0.382</text>
+        <text class="e" x="316" y="109.8">161.8</text>
+        <path d="M14 126H204" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/>
+        <text class="a" x="212" y="131">0.5</text>
+        <text class="e" x="316" y="131">150.0</text>
+        <path d="M14 147.2H204" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/>
+        <text class="a" x="212" y="152.2">0.618</text>
+        <text class="e" x="316" y="152.2">138.2</text>
+        <path d="M14 216H204" stroke="#f4f2ee" stroke-width="1.5" stroke-opacity=".55"/>
+        <text class="a" x="212" y="221">1</text>
+        <text class="e" x="316" y="221">低點 100</text>
+        <polyline points="14,216 33.2,165.6 42.8,180 71.6,108 93.2,144 119.6,61.2 126.8,70.2 138.8,36" fill="none" stroke="#ff7466" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="138.8,36 153.2,75.6 160.4,64.8 179.6,117" fill="none" stroke="#3ccf91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="14" cy="216" r="5.5" fill="#07070a" stroke="#f4f2ee" stroke-width="2.5"/>
+        <circle cx="138.8" cy="36" r="5.5" fill="#07070a" stroke="#f4f2ee" stroke-width="2.5"/>
+        <circle cx="179.6" cy="117" r="4.5" fill="#3ccf91"/>
+        <path d="M179.6 123V168" stroke="#3ccf91" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <text class="m g" x="170" y="185">現在 155</text>
+        <text class="u" x="30" y="70">漲一段</text><text class="g" x="152" y="60">往回走</text>
+        <text class="d" x="2" y="16">示意</text>
+        </svg>
+      <figcaption>高點和低點差 100 元，每條線都從高點往下扣。</figcaption>
+    </figure>
+    <div class="fm">價位＝高點<br>　−（高點 − 低點）× 比例<br>200 −（200 − 100）× 0.618＝138.2</div>
+    <p><b>它真正能告訴你的，是回了幾成。</b>吐回幾元，除以漲了幾元：</p>
+    <div class="fm">回了幾成<br>＝（高點 − 現在）÷（高點 − 低點）<br>（200 − 155）÷（200 − 100）＝45%</div>
+    <p>0.618 那條線，就是漲的部分吐回 <b>61.8%</b>。45% 在 38.2% 和 50% 中間，所以圖上的綠點，夾在 0.382 和 0.5 之間。</p>
+    <p><b>換成跌一段、往上彈，才整組反過來。</b>這時從高點拉到低點，0 在低點，線從低點往上加。例如從 200 跌到 100 再往上彈，0.618 在 <span class="nw">100＋100 × 0.618＝161.8</span>。</p>
+    <p class="oldnote"><b>常用錯：</b>0 和 1 看反。上圖是漲一段的回檔，0 要在高點。如果你的 0 跑到低點，同樣寫 0.618，位置會從 138.2 變成 161.8。看別人的圖，先找 0 在哪一頭。TradingView 的設定可以上下對調，英文版叫 Reverse。</p>
+  </section>
+
+  <section class="step" id="anchor">
+    <h2><span>3</span>換一個低點，線全部不一樣</h2>
+    <p>同一段走勢，高點都是 200。低點一次選最低的 100，一次選中間拉回的 140：</p>
+    <figure>
+      <svg viewBox="0 0 320 250" role="img" aria-label="示意圖。同一段走勢畫兩次，高點都是 200，現在都是 155。左邊低點選 100，0.618 在 138.2，回了 45%。右邊低點選 140，0.618 在 162.92，回了 75%">
+        <path d="M160 6V246" stroke="#fff" stroke-opacity=".16"/>
+        <text class="m" x="80" y="20" font-weight="700">低點選 100</text>
+        <text class="d" x="8" y="50">高點 200</text>
+        <path d="M8 58H152" stroke="#f4f2ee" stroke-width="1.5" stroke-opacity=".5"/>
+        <path d="M8 93.4H152" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="5 4"/>
+        <path d="M8 115.3H152" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="5 4"/>
+        <path d="M8 133H152" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="5 4"/>
+        <path d="M8 150.7H152" stroke="#ffb15c" stroke-width="3"/>
+        <path d="M116 153.7V160" stroke="#ffb15c" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <path d="M8 208H152" stroke="#f4f2ee" stroke-width="1.5" stroke-opacity=".5"/>
+        <polyline points="8,208 24,166 32,178 56,118 74,148 96,79 102,86.5 112,58" fill="none" stroke="#ff7466" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="112,58 124,91 130,82 146,125.5" fill="none" stroke="#3ccf91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="8" cy="208" r="5.5" fill="#07070a" stroke="#f4f2ee" stroke-width="2.5"/>
+        <circle cx="112" cy="58" r="5.5" fill="#07070a" stroke="#f4f2ee" stroke-width="2.5"/>
+        <circle cx="146" cy="125.5" r="4.5" fill="#3ccf91"/>
+        <text class="m g" x="80" y="238">現在 155，回了 <tspan font-weight="700">45%</tspan></text>
+        <text class="m" x="116" y="176">0.618 在</text><text class="m a big" x="116" y="197">138.20</text>
+        <text class="m" x="243" y="20" font-weight="700">低點選 140</text>
+        <text class="d" x="171" y="50">高點 200</text>
+        <path d="M171 58H315" stroke="#f4f2ee" stroke-width="1.5" stroke-opacity=".5"/>
+        <path d="M237 79.2H315" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="5 4"/>
+        <path d="M237 92.4H315" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="5 4"/>
+        <path d="M237 103H315" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="5 4"/>
+        <path d="M237 113.6H315" stroke="#ffb15c" stroke-width="3"/>
+        <path d="M279 116.6V160" stroke="#ffb15c" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <path d="M237 148H315" stroke="#f4f2ee" stroke-width="1.5" stroke-opacity=".5"/>
+        <polyline points="171,208 187,166 195,178 219,118 237,148 259,79 265,86.5 275,58" fill="none" stroke="#ff7466" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="275,58 287,91 293,82 309,125.5" fill="none" stroke="#3ccf91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="237" cy="148" r="5.5" fill="#07070a" stroke="#f4f2ee" stroke-width="2.5"/>
+        <circle cx="275" cy="58" r="5.5" fill="#07070a" stroke="#f4f2ee" stroke-width="2.5"/>
+        <circle cx="309" cy="125.5" r="4.5" fill="#3ccf91"/>
+        <text class="m g" x="243" y="238">現在 155，回了 <tspan font-weight="700">75%</tspan></text>
+        <text class="m" x="279" y="176">0.618 在</text><text class="m a big" x="279" y="197">162.92</text>
+        </svg>
+      <figcaption>走勢一樣，只換低點（下面那個圓圈）。<br>粗線是 0.618，綠點是現在。示意圖。</figcaption>
+    </figure>
+    <p>四條線全部換位置。價格都停在 155，低點選 100 是回了 45%，選 140 是回了 75%。<b>價格沒變，答案變了。</b></p>
+    <p id="pick"><b>低點怎麼選？</b>沒有標準答案，看你想量哪一段。想量整段就選 100，只想量最後那段就選 140。有的教學建議，選最近一段、高低點看得清楚的。</p>
+    <p id="wick"><b>用最低價，還是收盤價？</b>兩種都有人用，結果也不一樣（分不清楚，先看<a href="h1-kbar.html">K 線那一份</a>）。拿台積電（2330）算一次，高點是 2026/11/11 的 2,395（最高價和收盤價一樣），低點在 11/06：</p>
+    <div class="fm">用最低價 2,020：0.618 約在 2,163<br>用收盤價 2,135：0.618 約在 2,234<br>同一條線，差約 71 元</div>
+    <p class="oldnote"><b>常用錯：</b>價格已經停了，才回頭把低點挪到剛好對上。我們的做法：先寫下兩個點，再畫線，畫完不挪。除非又創新高，那是新的一段，整組重畫。</p>
+  </section>
+
+  <section class="step" id="why">
+    <h2><span>4</span>它不能預測，只是看起來很準</h2>
+    <p>線是用<b>已經發生的價格</b>算的。跟其他技術指標一樣（用過去價格算出來的線，看<a href="h2-indicators.html">指標那一份</a>），後面的價格，它不知道。</p>
+    <p><b>那為什麼常常像有碰到線？</b>因為線很密，中間不管停在哪，旁邊都有一條。</p>
+    <figure>
+      <svg viewBox="0 0 320 214" role="img" aria-label="示意圖。從 200 往回走，停在 170、156、144，離最近的線分別是 6.4、5.8、5.8 元">
+        <path d="M48 71.3H190" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/><text class="a" x="2" y="76.3">0.236</text>
+        <path d="M48 96.8H190" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/><text class="a" x="2" y="101.8">0.382</text>
+        <path d="M48 117.5H190" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/><text class="a" x="2" y="122.5">0.5</text>
+        <path d="M48 138.2H190" stroke="#ffb15c" stroke-width="1.5" stroke-opacity=".85" stroke-dasharray="6 4"/><text class="a" x="2" y="143.2">0.618</text>
+        <polyline points="52,205 66,152.5 72,166.5 96,61.5 101,73.8 112,30" fill="none" stroke="#ff7466" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M112 30L182 82.5" stroke="#3ccf91" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="184" cy="82.5" r="5" fill="#3ccf91"/>
+        <text x="196" y="87.5">停 170，差 6.4 元</text>
+        <path d="M112 30L182 107" stroke="#3ccf91" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="184" cy="107" r="5" fill="#3ccf91"/>
+        <text x="196" y="112">停 156，差 5.8 元</text>
+        <path d="M112 30L182 128" stroke="#3ccf91" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="184" cy="128" r="5" fill="#3ccf91"/>
+        <text x="196" y="133">停 144，差 5.8 元</text>
+        <text class="d" x="122" y="20">高點 200</text><text class="d" x="62" y="209">低點 100</text><text class="d e" x="316" y="209">示意</text>
+        </svg>
+      <figcaption>隨便停三個地方。最不巧卡在兩條線正中間，<br>也只差 7.3 元，不到這段漲幅的一成。</figcaption>
+    </figure>
+    <p><b>有人量過嗎？</b>有。2016 年有一篇研究，量了美國和德國大型股多年、每天的價格。結論是：找不到證據說，0.382、0.618 比別的比例特別。</p>
+    <p><b>那還學它做什麼？</b>別人說「回到 0.618」，你知道他在說：這段漲的，吐回了六成多。你也可以拿兩次回檔來比，看哪一次吐回比較多。</p>
+    <p class="oldnote"><b>常用錯：</b>把線當成地板。價格可以停在線上，也可以直接穿過去。</p>
+  </section>
+
+  <section class="step" id="diff">
+    <h2><span>5</span>和別人畫的不一樣？先對 3 件事</h2>
+    <p>不一定有人畫錯，先問清楚：</p>
+    <table class="brief">
+      <tr><th scope="row">哪兩個點</th><td>低點、高點各是哪一天</td></tr>
+      <tr><th scope="row">哪種價格</th><td>最高、最低價，還是收盤價</td></tr>
+      <tr><th scope="row">哪種座標</th><td>圖旁邊的價格刻度有兩種。<br><b>一般座標</b>：每一格差一樣的錢，例如都差 10 元。<br><b>對數座標</b>：每一格差一樣的幅度，例如都差 10%。<br>有的軟體可以改用對數座標算線，位置就不同。</td></tr>
+    </table>
+    <p class="oldnote"><b>常用錯：</b>看到別人截圖的線，沒問他是從哪裡拉到哪裡。</p>
+  </section>
+
+  <section class="step" id="table">
+    <h2><span>6</span>截圖存起來：畫之前看這張</h2>
+    <figure>
+      <svg viewBox="0 0 320 462" role="img" aria-label="總表。比例：0.236、0.382、0.618 是費波那契數列除出來的，0.5 只是一半。漲一段後的回檔，回了幾成等於高點減現在，除以高點減低點；線的價位等於高點減去高低差乘比例；跌一段後的反彈，線的價位等於低點加上高低差乘比例。畫之前先寫下低點高點是哪兩天、用最高最低價還是收盤價、0 在哪一頭。它只說回了幾成，不會說停在哪">
+        <rect x="1" y="1" width="318" height="460" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/>
+        <text class="m big" x="160" y="30">費波那契線，一張看完</text>
+        <path d="M14 44H306M14 132H306M14 292H306M14 396H306" stroke="#fff" stroke-opacity=".16"/>
+        <text class="m a big" x="48" y="73">0.236</text><text class="m" x="48" y="95">21 ÷ 89</text>
+        <text class="m a big" x="123" y="73">0.382</text><text class="m" x="123" y="95">34 ÷ 89</text>
+        <text class="m a big" x="197" y="73">0.5</text><text class="m" x="197" y="95">一半</text>
+        <text class="m a big" x="272" y="73">0.618</text><text class="m" x="272" y="95">55 ÷ 89</text>
+        <text class="m" x="160" y="120" style="fill:#ffcf98">0.5 不是費波那契數列除出來的</text>
+        <text class="a" x="18" y="157">回檔：回了幾成</text><text x="11" y="179">（高點 − 現在）÷（高點 − 低點）</text>
+        <text x="18" y="207" font-weight="700">回檔：線在哪（漲一段後往回走）</text><text x="18" y="229">價位＝高點 −（高點 − 低點）× 比例</text>
+        <text x="18" y="257" font-weight="700">反彈：線在哪（跌一段後往上彈）</text><text x="18" y="279">價位＝低點 ＋（高點 − 低點）× 比例</text>
+        <text x="18" y="317" font-weight="700">畫之前，先寫下來</text>
+        <text class="a" x="18" y="340">1</text><text x="36" y="340">低點、高點是哪兩天</text>
+        <text class="a" x="18" y="362">2</text><text x="36" y="362">用最高、最低價，還是收盤價</text>
+        <text class="a" x="18" y="384">3</text><text x="36" y="384">0 在哪一頭（量回檔，0 在高點）</text>
+        <text class="m" x="160" y="423" font-weight="700">它只說回了幾成，不會說停在哪</text>
+        <text class="m d" x="160" y="446">玉米 @eth_77777｜教學示範</text>
+        </svg>
+    </figure>
+  </section>
+
+  <section class="step" id="quiz">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details><summary>低點 50、高點 100，現在走回 70。回了幾成？</summary><p><b>60%。</b>（100 − 70）÷（100 − 50）＝60%。0.618 那條線在 100 − 50 × 0.618＝69.1，還沒走到。</p></details>
+    <details><summary>價格停在 0.618 那條線，代表會反彈嗎？</summary><p><b>不代表。</b>它只說漲的部分吐回了 61.8%。線是用過去的價格算的，後面會怎樣，它不知道。</p></details>
+    <details><summary>同一檔股票，朋友的 0.618 比你高 20 元。是誰畫錯了？</summary><p><b>不一定有人錯。</b>先對三件事：哪兩個點、用哪種價格、哪種座標。</p></details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">走勢圖都是編的，用來教畫法，不是真的股票。圖裡的價位、回了幾成、差幾元，是我們照公式算的。台積電的價格是 2026-12-21 從<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">證交所個股日成交資訊</a>讀的（資料日 2026/11/06、11/11），<a href="https://stockanalysis.com/quote/tpe/2330/history/" target="_blank" rel="noopener">StockAnalysis</a> 的也一樣。</p>
+    <details><summary>定義和公式（9 筆，2026-12-23 讀）</summary>
+      <ol class="src">
+        <li>常見的四條線、數列、三個比例怎麼除、0.5 不是數列來的、線不是一定會轉的點：<a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/fibonacci-retracements" target="_blank" rel="noopener">StockCharts 費波那契回撤</a></li>
+        <li>數列的定義，前後兩數相除會靠近黃金比例：<a href="https://mathworld.wolfram.com/FibonacciNumber.html" target="_blank" rel="noopener">Wolfram MathWorld</a></li>
+        <li>道氏理論：19 世紀末，回吐三分之一到三分之二，一半最常見（這是 Hamilton 的估計）：<a href="https://chartschool.stockcharts.com/table-of-contents/market-analysis/dow-theory" target="_blank" rel="noopener">StockCharts 道氏理論</a></li>
+        <li>選低點和高點兩個點、中間照比例畫線，最多可以設 24 條，Reverse 上下對調，對數座標有另一種算法：<a href="https://www.tradingview.com/support/solutions/43000518158-fibonacci-retracement-drawing-tool/" target="_blank" rel="noopener">TradingView 說明</a></li>
+        <li>回檔和反彈的公式，它回答的是「回了幾成」，用最高最低價或收盤價線會不同，先定好兩個點再看線：<a href="https://www.insiderfinance.io/finance-glossary/fibonacci-retracement" target="_blank" rel="noopener">InsiderFinance 名詞解釋</a>（只引用定義和公式）</li>
+        <li>0 是回檔開始的地方（高點），1（100%）是全部吐回去：<a href="https://en.wikipedia.org/wiki/Fibonacci_retracement" target="_blank" rel="noopener">維基百科（英文）</a></li>
+        <li>漲勢先點低點、再拉到高點，跌勢反過來；選最近一段看得清楚的高低點，選不同的點線會移動。這一篇是把 0 放低點的教法：<a href="https://www.finder.com/stock-trading/fibonacci-retracement" target="_blank" rel="noopener">Finder 教學</a></li>
+        <li>一般座標和對數座標差在哪：<a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/what-are-charts" target="_blank" rel="noopener">StockCharts 圖表入門</a></li>
+        <li>2016 年的研究：René Kempen，<a href="http://www.ftaa.org.hk/Files/2016.pdf" target="_blank" rel="noopener">IFTA Journal 2016</a>（國際技術分析師聯合會的期刊）第 4–9 頁。量的是道瓊 30、那斯達克 100、德國 DAX 30 的成分股，每天的價格，最長從 1974 到 2015 年。它也寫，50%（還有 33%、67%）在比較短的走勢裡比較明顯，不過這幾個都不是費波那契比例</li>
+      </ol>
+    </details>
+    <details><summary>我們自己算的、自己試的</summary>
+      <ol class="src">
+        <li>台積電 0.618 的價位：低點用最低價是 2,163.25，用收盤價是 2,234.32，差 71.07 元。上面寫的是約數</li>
+        <li>最多差 7.3 元：停在 0.236 到 0.618 之間才算。間隔最大的是 0.236 和 0.382，相差 14.6 元，一半是 7.3 元</li>
+        <li>TradingView 要註冊才能畫：2026-12-18 不登入試過，會跳出「免費加入」。工具的中文名稱、在左邊那排，是 2026-12-21 用電腦在圖表頁看到的</li>
+        <li>創新高就整組重畫：這是我們的做法，不是出處寫的</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+</body>
+</html>

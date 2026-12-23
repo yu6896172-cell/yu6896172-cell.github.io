@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雙北學區查詢地圖 中文教學｜打校名就畫學區，還能看學區房價</title>
+<meta name="description" content="打校名或地址，就看到學區畫在地圖上，還能看每個學區一坪多少。網友做的，只有雙北，免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="雙北學區查詢地圖 中文教學｜打校名就畫學區，還能看學區房價">
+<meta property="og:description" content="打校名或地址，就看到學區畫在地圖上，還能看每個學區一坪多少。網友做的，只有雙北，免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/42-school-district.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>買房前先查學區：<b>網友做的「雙北學區查詢地圖」</b>怎麼用</h1>
+  <p class="lead">打學校名字或你家地址，就看到學區畫在地圖上，還能看那一帶的房子一坪多少錢。這是網友做的「雙北學區查詢地圖」，只有台北市和新北市。手機瀏覽器就能開，免費、不用登入。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開就看到一間學校的學區</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://school-map.taipeis.workers.dev/?school=taipei-elementary-333602" target="_blank" rel="noopener">打開大安國小的學區</a>
+    <p>藍色那一塊就是大安國小的學區，一共 9 個里（2026-12-23 看）。橘色方塊裡的數字是網站標的國中升學名次，不想看就點「<b>地圖標示設定</b>」，把「標示國中升學前 10 名」關掉。</p>
+    <p>按地圖右下角的「<b>＋</b>」放大一次，左上角兩個里有斜線，意思是那個里只有一部分的鄰算在裡面。</p>
+    <figure class="shot"><img src="../assets/tut/42-school-district-1.webp?v=20261223" alt="放大一次之後的地圖：藍色範圍標著市立大安國小的學區、9 個里，左上角兩個里是斜線" width="680" height="677" loading="lazy" decoding="async"><figcaption>按一次「＋」之後的樣子。看不懂顏色，就點左下角的「圖例」（2026-12-23）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>換成你要查的學校</h2>
+    <p>點最上面那一格，打<b>校名</b>，例如「板橋國小」，再點下面跳出來的那一行。</p>
+    <p>畫面會跳到文字說明，先看到這個學區<b>一坪多少錢</b>（板橋國小 66.8 萬，近 1 年 82 筆，2026-12-23 看）。按綠色的「<b>回到地圖</b>」，或自己捲回上面，就看到範圍。</p>
+    <figure class="shot"><img src="../assets/tut/42-school-district-2.webp?v=20261223" alt="上面是搜尋格打了板橋國小，下面跳出板橋國小那一行；再下面是地圖上板橋國小的學區、15 個里" width="680" height="811" loading="lazy" decoding="async"><figcaption>上面是要點的那一行，下面是範圍。點點的里是「僅自由學區」：幾間學校可以選一間</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>不知道是哪間？直接打地址</h2>
+    <p>同一格打<b>區名加門牌地址</b>，例如「板橋區中山路一段161號」，按「<b>查詢</b>」，等幾秒，下面就列出是哪幾間國小、國中，還有走路要多久。</p>
+    <p>學校下面寫「<b>限部分鄰：8－19鄰</b>」的，要看你家是第幾鄰，對得上的那間才是。寫「<b>共同學區</b>」或「<b>自由學區</b>」的，是列出來的幾間可以選一間。</p>
+    <p>兩間都只寫「<b>基本學區</b>」、沒寫限哪幾鄰的，這個網站分不出來，要問教育局或學校。學校上面寫「樣本不足」的，那個房價是整個行政區的。</p>
+    <figure class="shot"><img src="../assets/tut/42-school-district-3.webp?v=20261223" alt="查板橋區中山路一段161號的結果：福丘里，國小學區有海山國小（限部分鄰：8－19鄰）和實踐國小（限部分鄰：1－7鄰），國中學區是海山高中國中部，各寫步行幾分鐘" width="680" height="1029" loading="lazy" decoding="async"><figcaption>用新北市政府的地址示範（2026-12-23）。查過的地址會留在搜尋格下面，按「×」就移除</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看每一區一坪多少錢</h2>
+    <p>點最上面的「<b>學區房價</b>」，再點「<b>篩選</b>」把擋住畫面的選項收起來，往下滑過折線圖，就是每一區。</p>
+    <p>大的數字是「中位數」：每坪單價排一排，正中間那一筆，車位已經扣掉；價錢範圍在右邊那格，網站寫 P25–P75，是中間那一半房子的價錢。</p>
+    <p>雙北整體 56.7 萬一坪，<b>中正區 133.8 萬，瑞芳區 11.0 萬</b>，差大約 12 倍（2026-12-23 讀，倍數是我們算的，只比成交 50 筆以上的區）。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>換成看每個學區的房價</h2>
+    <p>點「篩選」右邊的「<b>↑</b>」回到最上面，再往下滑，過了折線圖就是「<b>統計</b>」，點「<b>國中學區</b>」或「<b>國小學區</b>」。</p>
+    <p>在「<b>篩選名稱</b>」打區名或校名，例如「板橋」，就只剩板橋的；點校名會展開每個月的變化。打過的字會一直留著，查別區要自己刪掉。</p>
+    <p>找不到你的學校，就把「<b>隱藏樣本不足</b>」關掉：它成交不到 10 筆，網站改放整個行政區的數字；整區都沒成交的會寫「無資料」。</p>
+    <figure class="shot"><img src="../assets/tut/42-school-district-5.webp?v=20261223" alt="統計選了國中學區、篩選名稱打了板橋，下面列出海山高中國中部 76.3、江翠國中 74.2" width="680" height="724" loading="lazy" decoding="async"><figcaption>選「國中學區」，再打「板橋」。「樣本數」是成交幾筆，太少的先不要拿來比（2026-12-23）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>只看你想買的那種房子</h2>
+    <p>點「<b>↑</b>」回到最上面，點「<b>篩選</b>」打開，選屋齡、坪數，也可以選預售屋或公寓，選完再點一次「篩選」收起來。之後想換條件，直接點一直黏在上面的「篩選」。</p>
+    <p>例如選屋齡 30 年以上、20–35 坪，<b>雙北整體</b>從 56.7 萬變成 43.9 萬一坪（2026-12-23 讀），往下滑，每個學區的數字也跟著換。</p>
+    <p>想還原，就打開「篩選」，點綠色的「<b>恢復預設條件</b>」。</p>
+    <figure class="shot"><img src="../assets/tut/42-school-district-6.webp?v=20261223" alt="選條件之前雙北整體中位數單價 56.7 萬一坪、樣本數 11,746 筆；選了屋齡 30 年以上、20–35 坪之後變成 43.9 萬一坪、2,261 筆" width="680" height="792" loading="lazy" decoding="async"><figcaption>同一個位置，選條件之前和之後（2026-12-23）</figcaption></figure>
+  </section>
+
+  <a class="link" href="https://school-map.taipeis.workers.dev/" target="_blank" rel="noopener">打開雙北學區查詢地圖</a>
+  <p class="note"><b>學區要再對一次：</b>網站照兩市教育局公告的 115 學年度學區畫，以里為界，不是一戶一戶分，實際分發以教育局公告為準。</p>
+  <p class="note"><b>不知道是第幾鄰：</b>戶籍已經在那裡的，身分證背面的住址有寫；還沒買的，問屋主或房仲。台北市可以直接用教育局的<a href="https://schooldistrict.tp.edu.tw/" target="_blank" rel="noopener" style="color:var(--hi)">學區查詢系統</a>：點「查詢功能」，在「輸入台北市路名與門牌」那一格打地址，按同一排的「搜尋」，就寫出第幾鄰、是哪幾間學校。</p>
+  <p class="note"><b>折線圖最右邊的月份先不要看：</b>網站寫，最近 1 到 2 個月的交易還會陸續補登，筆數比較少（2026-11 只有 126 筆，2026-12-23 看）。</p>
+  <p class="note"><b>瑠公國中找不到：</b>網站上「瑠」字顯示成問號，打「公國中」就有（2026-12-23 試）。</p>
+  <p class="note"><b>用電腦看：</b>開同一個網址，地圖在右邊，搜尋格在左邊，選完學校不會跳走。</p>
+  <div class="copy"><code>https://school-map.taipeis.workers.dev/</code><button type="button">複製</button></div>
+  <p class="note" style="margin-top:14px">這是網友自己做的網站，在 PTT 買房板分享（2026-10-15），不是政府官方，也不是我們做的。房價是照內政部實價登錄算的非官方統計，不代表某一間房子的價錢。地圖底圖是 OpenStreetMap。</p>
+  <p class="note">影片的數字是 2026-12-05 讀的，網站每個月更新三次，會有一點不同。2026-12-23 照著走過一次，用手機尺寸的 Chrome，沒有登入；沒有拿真的手機和 iPhone 試，新北市的學校沒有跟教育局核對。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

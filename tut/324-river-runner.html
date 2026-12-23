@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雨滴中文教學｜River Runner Global：免費、不用登入，點地圖放一滴雨，看它一路流到海</title>
+<meta name="description" content="按一下，跟著一滴雨從合歡山飛到海，還能換成你家試試。免費、不用登入，手機就能看。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="雨滴中文教學｜River Runner Global：免費、不用登入，點地圖放一滴雨，看它一路流到海">
+<meta property="og:description" content="按一下，跟著一滴雨從合歡山飛到海，還能換成你家試試。免費、不用登入，手機就能看。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/324-river-runner.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>合歡山的一滴雨會流去哪？<b>用 River Runner Global 看雨滴流到海</b></h1>
+  <p class="lead">River Runner Global 是一張世界地圖：放一滴雨，鏡頭就沿著河一路飛到海。免費、不用註冊、不用登入，手機打開就能用。網站是英文，要按的地方下面都有中文。</p>
+
+  <section class="step">
+    <h2><span>1</span>按一下，跟著雨滴飛到海</h2>
+    <p>按下面的按鈕，雨滴會落在合歡山上的昆陽，鏡頭自己沿著濁水溪往下飛，跟影片同一條河。大約 40 秒到海邊，上面那一條會變成 <b>Taiwan Strait</b>（台灣海峽），就是這滴雨最後去的地方。</p>
+    <p>如果停在 <b>Finding downstream path</b>（正在找路線）超過半分鐘，是手機連不到網站的伺服器，把 Wi-Fi 換成行動網路（或反過來）再按一次。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://river-runner-global.samlearner.com/?lng=121.272&amp;lat=24.1222" target="_blank" rel="noopener">從合歡山飛到海</a>
+    <figure class="shot"><img src="../assets/tut/324-river-runner-1.webp?v=20261223" alt="兩張手機畫面：上面是鏡頭沿著山谷裡的藍色河道往下游飛，下面是河口和大海，畫面上方寫 Taiwan Strait" width="680" height="1107" loading="lazy" decoding="async"><figcaption>上：飛到一半。下：到海了，看黃框的字（黃框和中文是我們加的）。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>換到武嶺，雨會流去另一邊</h2>
+    <p>武嶺離昆陽直線不到 2 公里，這滴雨卻往東走立霧溪，流進太平洋（畫面寫 <b>Philippine Sea</b>，菲律賓海，就是台灣東邊那片海）。</p>
+    <p>再往北 3 公里的小風口，又換成走大甲溪，回到台灣海峽。兩個都按按看。</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://river-runner-global.samlearner.com/?lng=121.2759&amp;lat=24.1371" target="_blank" rel="noopener">從武嶺出發</a>
+    <a class="link alt" style="margin:4px 0 12px" href="https://river-runner-global.samlearner.com/?lng=121.288&amp;lat=24.163" target="_blank" rel="noopener">從小風口出發</a>
+    <figure class="shot"><img src="../assets/tut/324-river-runner-2.webp?v=20261223" alt="三張地圖上下排：昆陽往西流進台灣海峽，武嶺往東流進太平洋，小風口往西北流進台灣海峽，藍線是路線" width="680" height="1074" loading="lazy" decoding="async"><figcaption>三滴雨都從合歡山附近出發，藍線是網站畫的路線，中文是我們加的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>暫停、快轉、再飛一次</h2>
+    <p>飛的時候按最下面那排：中間是<b>暫停</b>，右邊是<b>快轉</b>，左邊是<b>倒轉</b>；快轉或倒轉後，按中間就回到正常速度。最左和最右是跳到上一條、下一條河，整趟只有一條河的時候按不動。</p>
+    <p>飛完，上面會出現三個圓鈕：再飛一次、複製連結、離開。</p>
+    <figure class="shot"><img src="../assets/tut/324-river-runner-3.webp?v=20261223" alt="按鈕對照：飛的時候下面一排是上一條、倒轉、暫停、快轉、下一條；飛完上面一排是再飛一次、複製連結、離開" width="680" height="444" loading="lazy" decoding="async"><figcaption>按鈕的中文對照（中文是我們加的）。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>換成你家</h2>
+    <p>方法一：飛完按叉叉（離開），地圖會停在台灣附近，用兩指放大，找到你家<b>點一下</b>就開始飛。</p>
+    <p>方法二：點下面的搜尋框 <b>Search for any location</b>，打中文的區或鄉鎮，例如「板橋」，再點開頭寫「台湾」、地址對的那一筆，它會自己開始飛。打車站名會跳出不相干的路名，改打區或鄉鎮就好。</p>
+    <figure class="shot"><img src="../assets/tut/324-river-runner-4.webp?v=20261223" alt="上面：台灣地圖，台中附近畫了黃圈。下面：搜尋框打了板橋，黃框圈著第一筆台湾新北市板橋區" width="680" height="829" loading="lazy" decoding="async"><figcaption>上：直接點地圖。下：打「板橋」，點黃框那一筆（黃圈、黃框是我們加的）。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>傳給朋友猜</h2>
+    <p>飛完按中間的鏈子圖，閃一下 <b>Link copied!</b> 就是複製好了，貼到 LINE 傳出去。朋友打開，會從同一個地方自動開始飛。</p>
+    <p>傳之前先讓他猜：這滴雨會流進哪片海？</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>起飛的地方不是你家？正常</h2>
+    <p>它是先找離你最近的河段，再從那一段的上游開始飛，所以起點常常不在你點的地方。</p>
+    <p>例如點台北 101，會從平溪的基隆河上游起飛，繞過瑞芳，經過台北，最後從淡水出海。看它往哪個方向流、在哪裡出海就好。</p>
+    <figure class="shot"><img src="../assets/tut/324-river-runner-6.webp?v=20261223" alt="北台灣地圖：黃點是台北 101，白點在平溪，藍線從白點往東繞到瑞芳，再往西經過台北，到淡水出海" width="680" height="506" loading="lazy" decoding="async"><figcaption>點台北 101，實際從平溪起飛（兩個點和中文是我們加的）。</figcaption></figure>
+  </section>
+
+  <a class="link" href="https://river-runner-global.samlearner.com/" target="_blank" rel="noopener">打開世界地圖，自己點</a>
+  <a class="link alt" href="https://www.wra.gov.tw/cl.aspx?n=3256" target="_blank" rel="noopener">水利署：中央管的河川清單</a>
+  <a class="link alt" href="https://www.wra.gov.tw/cp.aspx?n=3282" target="_blank" rel="noopener">水利署：濁水溪的長度和出海口</a>
+  <p class="note"><b>卡住的時候</b><br><b>Finding downstream path</b> 轉很久，最後跳出 <b>Unable to find a flowpath for that location</b>（這裡找不到路線），又回到原來的畫面：不是你按錯，是你的網路連不到它算路線的伺服器。我們 2026-12-23 傍晚就遇到，改連它另一台主機就通了；你可以換 Wi-Fi 或行動網路再按，還是不行就晚點再試。<br>一點就跳出 <b>Unable to find…</b>：你點到海上，或點到離島。我們試過澎湖、金門、馬祖、蘭嶼、綠島、小琉球，都沒有路線。<br>一打開看到的是美洲：你開的是沒帶地點的網址，回第 1 步按按鈕，或直接用搜尋框。<br>畫面一頓一頓：3D 地形比較吃手機，等它載完，或換一台比較新的手機、電腦。</p>
+  <p class="note"><b>Unidentified River 是什麼</b><br>意思是「不知道名字的河」，後面的數字是它的編號，不是壞掉。我們試過的台灣地點都是這樣，濁水溪、立霧溪、大甲溪是我們對照水利署的河川資料加上去的。想知道你家那條是什麼河，記下它在哪裡出海，再到下面水利署的河川清單找，清單裡沒有的，可能是縣市管的河。</p>
+  <p class="note"><b>海的英文</b><br>Taiwan Strait 台灣海峽、Philippine Sea 菲律賓海（台灣東邊的太平洋）、South China Sea 南海、East China Sea 東海。我們從板橋出發，終點寫東海；從高雄車站出發，寫南海；從台東車站出發，寫菲律賓海。</p>
+  <p class="note"><b>長度為什麼跟官方不一樣</b><br>網站算濁水溪這一趟 200 公里，經濟部水利署寫主流長度 186.6 公里，發源地在合歡山主峰與東峰間，在彰化縣大城鄉與雲林縣麥寮鄉間入海（水利署濁水溪頁，2026-12-23 讀）。網站用的是簡化過的全球河道資料，看方向可以，長度以水利署為準。</p>
+  <p class="note"><b>用電腦開</b><br>一樣按第 1 步的按鈕，會先停幾秒給你看整條路線再起飛。暫停、快轉和一條拉桿在右下角，拉桿往左（<b>More Detail</b>）飛得低、慢慢看，往右（<b>Faster</b>）飛得快；飛完的三個圓鈕在右上角。</p>
+  <p class="note"><b>誰做的</b><br>River Runner Global 是 Sam Learner 個人做的免費開源網站（程式碼 GPL-3.0），不是我們做的，也沒有合作。他自己寫全球版還是 beta（測試版），美國以外的河名還很少（GitHub 說明，2026-12-23 讀）。圖裡的地圖 © Mapbox © OpenStreetMap © Maxar，河道資料 USGS/IoW。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 6 步都用手機大小的畫面實際點過，不用登入，也沒有跳出驗證。40 秒是從鏡頭起飛開始算，不含載入，你的手機和網路會不一樣。電腦大小的畫面走過第 1 步。沒走到的：真的 iPhone 和 Android 手機、從 IG 或 LINE 裡面直接打開、用兩根手指放大、電腦右下角的拉桿。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DOME 中文教學｜大巨蛋座位 3D 視野模擬，買票前先試坐</title>
+<meta name="description" content="輸入大巨蛋的樓層、區、排、號，先看模擬視野，還能調前面觀眾的身高。非官方，免費、不用登入，手機就能看。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="3DOME 中文教學｜大巨蛋座位 3D 視野模擬，買票前先試坐">
+<meta property="og:description" content="輸入大巨蛋的樓層、區、排、號，先看模擬視野，還能調前面觀眾的身高。非官方，免費、不用登入，手機就能看。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/35-dome-seat.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>買票前先試坐：<b>3DOME 大巨蛋 3D 視野模擬</b>怎麼用</h1>
+  <p class="lead">3DOME（3dome.tw）是<b>非官方</b>的大巨蛋 3D 模擬網站。輸入看台的樓層、區、排、號，就能看那個位置的模擬視野，還能轉頭、調前面觀眾的身高。中文介面，手機瀏覽器就能開，免費、不用登入。</p>
+  <p class="lead">看到的是 3D 模擬，不是現場照片。網站自己寫「座位與視角為模擬示意，實際情況依活動公告」。</p>
+
+  <section class="step">
+    <h2><span>1</span>先坐進一個位子看看</h2>
+    <p>按下面的按鈕，直接坐到 <b>B1 113 區 12 排 8 號</b>，往下滑就是 3D 畫面（第一次要等 8 到 30 秒）。</p>
+    <p>「熱門討論」會蓋住「先不要」：先按它的 <b>×</b>，再按「<b>先不要</b>」。別等它自己消失，約 20 秒又會跳出來。後來跳出「把 3DOME 放進桌面」，也按「先不要」。</p>
+    <p>不小心點進「社群大廳」，整個螢幕變成聊天室，按右上角的 <b>×</b> 就關掉。</p>
+    <a class="link" href="https://3dome.tw/taipei-dome/concert/jolin-tsai-2025?level=B1&amp;section=113&amp;row=12&amp;seat=8" target="_blank" rel="noopener">坐到 B1 113 區</a>
+    <div class="copy"><code>https://3dome.tw/taipei-dome/concert/jolin-tsai-2025?level=B1&amp;section=113&amp;row=12&amp;seat=8</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/35-dome-seat-1.webp?v=20261223" alt="上面是熱門討論的小視窗，黃框圈著 ×；中間黃框圈著先不要；下面是 B1 113 區 12 排 8 號的 3D 模擬視野" width="680" height="1119" loading="lazy" decoding="async"><figcaption>先按 ×，再按「先不要」，往下滑就是座位看出去的模擬畫面。網友的留言我們藏起來了。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>用手指拖，轉頭看四周</h2>
+    <p>手指按住 3D 畫面往旁邊拖，就像在座位上轉頭；放大、縮小按右邊的 <b>＋</b> 和 <b>－</b>。</p>
+    <p>轉到看不到舞台（只剩天花板、地板或隔壁的人），就按下面的「<b>模擬看台視角</b>」回到座位。</p>
+    <p>要滑網頁的時候，手指放在 3D 畫面的上面或下面滑，不然會變成轉頭。</p>
+    <figure class="shot"><img src="../assets/tut/35-dome-seat-2.webp?v=20261223" alt="3D 畫面轉到旁邊的看台，黃框圈著右邊的加號和減號，還有下面的模擬看台視角" width="680" height="996" loading="lazy" decoding="async"><figcaption>轉到旁邊看台的樣子。黃框是放大縮小，還有回到座位的按鈕。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>調前面觀眾的身高</h2>
+    <p>先按「<b>模擬看台視角</b>」回到座位，看到舞台再往下滑到「<b>觀眾身高設定</b>」。</p>
+    <p>按住「<b>其他觀眾身高</b>」的圓點往右拉到 195，舞台中間被前面的人擋住；拉回 150，舞台就露出來（一開始是 170，可以調 140 到 220 公分）。</p>
+    <p>「<b>你的身高</b>」也可以換成你自己的；數字被綠色圓鈕或「熱門討論」蓋住，就再往下滑一點。</p>
+    <figure class="shot"><img src="../assets/tut/35-dome-seat-3.webp?v=20261223" alt="上面其他觀眾身高 195 公分，舞台被前面的人擋住；下面 150 公分，整個舞台看得到" width="680" height="1109" loading="lazy" decoding="async"><figcaption>上面 195 公分，下面 150 公分，同一個座位。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>換成你想看的座位</h2>
+    <p>滑回上面，按「<b>輸入座位</b>」，選樓層（B1、L2、L3、L4、L5）和區，先把排和號原本的數字刪掉，再打你的（或按 ＋ －），按「<b>帶我到座位</b>」。</p>
+    <p>先試影片裡的 <b>L5 503 區 12 排 8 號</b>，舞台一下變好遠。</p>
+    <p>到了之後看 3D 左上角的「模擬座位」。跟你打的不一樣，先看舊數字有沒有刪乾淨，再來才是網站沒有那個排號（例如 113 區只有 6 到 37 排）。</p>
+    <figure class="shot"><img src="../assets/tut/35-dome-seat-4.webp?v=20261223" alt="輸入座位的表單，選了 L5、503 區、12 排、8 號，黃框圈著輸入座位和帶我到座位；下面是 L5 看出去的 3D 模擬視野，舞台變得很小" width="680" height="1109" loading="lazy" decoding="async"><figcaption>上面：填好按「帶我到座位」。下面：L5 看出去的模擬畫面。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>換場次、搖滾區、棒球</h2>
+    <p><b>換場次：</b>「輸入座位」上面有「<b>舞台配置</b>」選單，有 9 種，也有還沒開演的，例如 YOASOBI 2027（2026-12-23 讀）。</p>
+    <p><b>搖滾區：</b>先按「<b>輸入座位</b>」，再按「<b>場內分區</b>」（上一張圖「看台座位」的右邊），選好區按「<b>帶我到場內</b>」；只能選到區，沒有排和號。</p>
+    <p><b>看棒球：</b>按最上面的「<b>球賽預覽模擬</b>」，往下滑，再按 3D 畫面下面的「<b>模擬座位視角</b>」。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>已經有票：拍門票</h2>
+    <p>演唱會的票，先按右上的「<b>演唱會預覽模擬</b>」。再按「<b>拍照／選照片</b>」：現拍按「<b>拍下我的門票</b>」，有照片按「<b>從相簿選擇門票</b>」。</p>
+    <p>手指在照片上斜斜拖一下，框住區、排、號，按「<b>裁切完成，開始辨識</b>」。</p>
+    <p>認好後往下滑（手指放在按鈕下面滑，別碰照片和斜度那條），核對數字，按「<b>填入座位，再確認</b>」。頁面會跳回最上面，再往下滑按「<b>帶我到座位</b>」。</p>
+    <p>網站寫照片只在你的裝置辨識，不上傳。認不出來時，往下滑會看到「調整照片後再試」，重框一次，或照第 4 步自己打。</p>
+    <figure class="shot"><img src="../assets/tut/35-dome-seat-6.webp?v=20261223" alt="自己打字的測試門票照片，黃框圈著框住 B1 113 區 20 排 15 號的裁切框、裁切完成開始辨識；下面是辨識結果，黃框圈著填入座位再確認" width="680" height="1066" loading="lazy" decoding="async"><figcaption>框的上下留一點空白，太緊會認不出來。「辨識結果」的字網站本來就很淡，不是圖壞掉。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>把座位傳給朋友</h2>
+    <p>按 3D 畫面右下角的<b>分享圖示</b>（三個圓點連起來，第 2 步的圖右下角看得到），再往下滑那個小視窗，按「<b>複製貼文文字</b>」。</p>
+    <p>到 LINE 貼上，裡面有座位和網址，朋友打開就是同一個位子。</p>
+  </section>
+
+  <a class="link" href="https://3dome.tw/" target="_blank" rel="noopener">打開 3DOME 首頁</a>
+  <p class="note">首頁一開始是棒球，畫面是白綠色。看演唱會按右上的「演唱會預覽模擬」，再用「舞台配置」選場次；2026-12-23 打開時，先出現的是 BIGBANG 2026。</p>
+  <p class="note">準不準：網站寫座位位置是照公開平面圖推估，誤差約 1 到 3 公尺（網站的資料日期 2026-09-25，2026-12-23 讀）。舞台造型、螢幕和燈光都是示意，買票請看售票系統的座位圖。</p>
+  <p class="note">3DOME 是 Protico 做的，不是大巨蛋官方，也不是我們做的。示範的座位是我們隨便選的，不代表任何一場演出的實際票區。</p>
+  <p class="note">2026-12-23 照著走過一次，用的是電腦開手機大小的畫面，門票是自己打字的測試圖。沒走到的：真的 iPhone 和 Android 手機、用相機拍真的門票、從 IG 或 LINE 裡面直接打開。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解說動畫中文教學｜explainer-video：一句話讓 AI 寫程式工具做出 3D 解說影片</title>
+<meta name="description" content="3D 解說動畫的範例，手機打開就能看。挑一種風格、複製那句話，再用電腦上的 AI 工具做成自己的影片。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="解說動畫中文教學｜explainer-video：一句話讓 AI 寫程式工具做出 3D 解說影片">
+<meta property="og:description" content="3D 解說動畫的範例，手機打開就能看。挑一種風格、複製那句話，再用電腦上的 AI 工具做成自己的影片。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/305-explainer-video.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>一句話叫 AI 做解說動畫：<b>先看範例，再做自己的</b></h1>
+  <p class="lead">影片裡那些會動的 3D 動畫，是 explainer-video 的範例，打開網頁就能看，免費、不用登入。<br><b style="color:var(--text)">用手機</b>：第 1 到 3 步，看範例、挑風格、複製那句話。<br><b style="color:var(--text)">想做自己的影片</b>：第 4 到 7 步，要用電腦，還要一個裝在電腦上的 AI 工具。網站只有範例，本身不能做影片。</p>
+
+  <section class="step">
+    <h2><span>1</span>先看影片裡那幾支（手機就能看）</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://doorlessai.github.io/explainer-video/demos/blackhole-glsl/index.html?aspect=9:16" target="_blank" rel="noopener">打開黑洞那一支</a>
+    <p>打開就自己播，一支 24 秒，播完會從頭再來。沒有聲音是正常的，範例只有畫面和英文字。最下面的藍點往右拖，可以直接跳到後面。</p>
+    <p>影片裡的另外五支：</p>
+    <a class="link alt" style="margin:10px 0 0" href="https://doorlessai.github.io/explainer-video/demos/3d-globe-network/index.html?aspect=9:16" target="_blank" rel="noopener">海底電纜剖開來看</a>
+    <a class="link alt" style="margin:10px 0 0" href="https://doorlessai.github.io/explainer-video/demos/branch-hardware-3d/index.html?aspect=9:16" target="_blank" rel="noopener">晶片一層一層拆開</a>
+    <a class="link alt" style="margin:10px 0 0" href="https://doorlessai.github.io/explainer-video/demos/llm-transformer-3d/index.html?aspect=9:16" target="_blank" rel="noopener">AI 怎麼挑下一個字</a>
+    <a class="link alt" style="margin:10px 0 0" href="https://doorlessai.github.io/explainer-video/demos/algorithm-manim-canvas/index.html?aspect=9:16" target="_blank" rel="noopener">最短路徑怎麼找</a>
+    <a class="link alt" style="margin:10px 0 0" href="https://doorlessai.github.io/explainer-video/demos/domino-chain-3d/index.html?aspect=9:16" target="_blank" rel="noopener">骨牌一張比一張大（比較吃效能）</a>
+    <p style="margin-top:12px">畫面是你的手機當場畫的，會卡就換一支，或用電腦看。</p>
+    <figure class="shot"><img src="../assets/tut/305-explainer-video-1.webp?v=20261223" alt="四支範例動畫的畫面：黑洞、骨牌、海底電纜、晶片" width="680" height="870" loading="lazy" decoding="async"><figcaption>四支範例的畫面，打開都會動。中文是我們標的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>打開範本網站，找你要的（手機就能做）</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://doorlessai.github.io/explainer-video/?lang=en" target="_blank" rel="noopener">打開範本網站</a>
+    <p>往下滑到 <b>Search 100+ YouTube channels</b> 那一格，打英文找，例如 <b>subsea</b>（海底）、<b>chip</b>（晶片）、<b>earth</b>（地球）。打中文「<b>黑洞</b>」也找得到。</p>
+    <p>不想打字，就左右滑下面那排分類，例如 <b>3D Worlds &amp; Science</b>（3D 和科學）。看不懂英文，右上角的 <b>EN</b> 可以改成 <b>简中</b>，沒有繁體。</p>
+    <figure class="shot"><img src="../assets/tut/305-explainer-video-2.webp?v=20261223" alt="範本網站手機畫面：搜尋格打了 subsea，下面剩一張海底電纜的卡片，叫 3D Subsea &amp; Orbital Network" width="680" height="856" loading="lazy" decoding="async"><figcaption>打 subsea，132 種只剩海底電纜這一張。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>點一張卡片，複製那句話（手機就能做）</h2>
+    <p>點卡片的圖會跳出預覽，上面按 <b>9:16</b> 變成手機直式，<b>16:9</b> 是電腦橫式。</p>
+    <p>再按右下的 <b>Copy prompt</b>（複製提示詞），變成 <b>Copied</b> 就是複製好了。貼到記事本留著，第 6 步會用到。</p>
+    <p>看完按右上的 <b>×</b>。寫「Inspired by…」的那一行會連到別人的 YouTube 頻道，不用點。</p>
+    <figure class="shot"><img src="../assets/tut/305-explainer-video-3.webp?v=20261223" alt="預覽視窗：上面選了 9:16，中間是直式的地球動畫，右下是 Copy prompt 按鈕" width="680" height="1128" loading="lazy" decoding="async"><figcaption>先按 9:16，再按 Copy prompt。中間省略了一段。</figcaption></figure>
+  </section>
+  <p class="note"><b>第 4 步開始要用電腦。</b>把這頁的網址傳給自己，用電腦打開再繼續。第 4 到 7 步是照官方說明寫的，我們沒有實際裝過。</p>
+  <section class="step">
+    <h2><span>4</span>準備一個 AI 工具（要用電腦）</h2>
+    <p>要裝在電腦上、會動手做事的那種，只能聊天的網頁不算。官方寫支援 <b>Claude Code</b>、<b>Codex</b>、<b>Cursor</b> 和 <b>Google Antigravity</b>，已經有的人跳過這步。</p>
+    <p>都沒有的話，可以裝 ChatGPT 的電腦版：登入後，在選單選 <b>Codex</b>。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://learn.chatgpt.com/zh-Hant/docs/quickstart" target="_blank" rel="noopener">打開 ChatGPT 官方安裝頁</a>
+    <p>要不要錢：Codex 免費版是 0 元，官方寫是給你體驗簡短的任務，做影片可能不夠用。Claude Code 要付費方案。（兩家官方頁面，2026-12-23 讀）</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>貼這句，叫它安裝（要用電腦）</h2>
+    <p>在 AI 工具開一個新對話，貼上這句。這是官方說明的原文，意思是：幫我下載、裝好、讀完使用說明。</p>
+    <div class="copy"><code>Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md.</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">它問能不能執行指令時，看不懂就回「<b>用中文告訴我這個指令在做什麼</b>」，看過再同意。</p>
+    <p>做影片會用到 Node.js、Python 和 FFmpeg（影片轉檔工具）。它說少了哪一個，就請它一步一步帶你裝。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>用一句話叫它做影片（要用電腦）</h2>
+    <p>裝好後貼上這句，把主題換成你的。</p>
+    <div class="copy"><code>用 explainer-video 的 3d-globe-network 風格，做一支 20 秒、9:16 的影片，主題：颱風是怎麼形成的。畫面上的字和字幕用繁體中文，旁白用 zh-TW-HsiaoChenNeural，最後輸出 1080p MP4。</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>換風格</b>：3d-globe-network 是海底電纜那一支的代號。你在第 3 步複製的那句，括號裡就是代號，換掉就好。</p>
+    <p><b>換旁白</b>：zh-TW-HsiaoChenNeural 是微軟的台灣女聲，男聲是 <b>zh-TW-YunJheNeural</b>。沒有指定的話，它的中文旁白預設用中國的聲音。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>做好之後，先檢查這幾件事</h2>
+    <p>成品是有旁白、字幕和音效的 MP4（官方說明寫的）。找不到檔案，就問它「<b>影片存在哪個資料夾</b>」。</p>
+    <p>從頭看一遍：內容和數字對不對、中文有沒有缺字或變成簡體。哪裡不對就直接說，例如「第 8 秒的字改成繁體」。</p>
+    <p>它可能會順便推薦付費的影片或配音服務，那是說明檔裡寫好的，不買也能做。</p>
+  </section>
+
+  <a class="link" href="https://doorlessai.github.io/explainer-video/?lang=en" target="_blank" rel="noopener">打開 explainer-video 範本網站</a>
+  <a class="link alt" href="https://github.com/doorlessai/explainer-video" target="_blank" rel="noopener">GitHub：官方說明（英文）</a>
+  <p class="note"><b>誰做的</b><br>explainer-video 是 doorlessai 做的免費開源專案（MIT 授權），不是我們做的，也沒有合作。範本有 132 種（網站，2026-12-23 讀）。GitHub 上 5,547 顆星（GitHub API，2026-12-23 讀）；影片說的 1 千 4 百多顆，是 2026-12-15 讀的。</p>
+  <p class="note"><b>「不用付 API 費」是什麼意思</b><br>這是專案自己寫的：影片是在你的電腦上用程式畫出來，不用另外買 AI 影片服務。第 4 步的 AI 工具本身可能要錢。</p>
+  <p class="note"><b>跟影片不一樣的地方</b><br>卡片上的「60fps Live」要滑鼠移上去才會出現，手機上看不到。影片拍到的安裝句是網站上的短版，第 5 步用的是官方說明的完整版。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 3 步用手機大小的畫面實際點過，不是真的手機，所以順不順、會不會燙，我們不知道。骨牌那一支只看了其中兩格畫面，沒有從頭播完，因為測試時沒開顯示卡加速，算得很慢。沒走到的：第 4 到 7 步沒有下載、沒有安裝，也沒有做出影片，句子和代號是對照官方說明和程式碼寫的。圖上的黃框和中文字是我們加的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

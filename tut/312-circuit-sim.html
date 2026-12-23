@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電路模擬中文教學｜BetterSPICE：瀏覽器打開就能用的免費電路模擬器</title>
+<meta name="description" content="會動的電路圖，看得到電流在線上跑，點一下開關燈就熄掉。手機打開就能玩，免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="電路模擬中文教學｜BetterSPICE：瀏覽器打開就能用的免費電路模擬器">
+<meta property="og:description" content="會動的電路圖，看得到電流在線上跑，點一下開關燈就熄掉。手機打開就能玩，免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/312-circuit-sim.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>會動的電路圖：<b>BetterSPICE 怎麼玩</b></h1>
+  <p class="lead">影片裡那個會動的電路，手機打開網頁就能玩，免費，不用登入。網頁是英文的，要按的字下面都有寫。<br><b>用手機</b>：看第 1 到 5 步，影片裡的開關和十顆燈都在這裡。<br><b>用電腦</b>：看第 6、7 步，範例更多，也能自己畫。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，電流就在跑</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://bspicesim.com/view/#c=54TT7p1Vy27bMBD8FWLPW0OUaNnhMXHai5EULpocAh8YkXaIyqJCKgqCwJ_VH-iXFSRli3kdkhMhc3dmd3aWfoZbVwGnCI3YKeCwUlWnN1pZIhpJlotLQKhEp7bGPgGHn-ZRWeIe2rbWygGCVK6yuu20aYDDqdVyq4g9gCBhs4z8-_udWOWU7Y2OuIJMyZVHJ9LqXjdbIkhthIyXDVmeLybkWnTVHenuFLG6bWtFpHaibZWwRGw6ZcPVcnE5AQSnd8CfQXbAs0mWZVmO4FqlZPimCP1KNFsFnBZ7hFbYzgG_eQYtgcMVBYTuqfX99043gNDqxgfczJFma7zJM3-uEVrPInYtcJojbKy6Bz7N9nscoBYJlNRGKkDohdWi6YDDUZe3DHNkR3ztgFP17QShAU4nc4SdkaoGDvSCZdkMEr7iC3xl4Esa-gxh_lnCqF3Q8Gstsq8wlm-m9gnKs2SKlWhT6BKZRy49wwG5GkzHZiPEr-sEwz3qrrpLYU4CTJEnklS1cd6vdARZLUcMG9btAFDEOooXdVjgeZ6Y8cdFasdtI1MAGjKPsb9pSrV9oXEtTZLJskDN5vFgODsW8Ec38hjfO9UBnyL00niBCgRrHuKCThH0fVQtafcs_0j2aR7Ipvl7sqcQq-IjxaazCDF7pRjNEsWW56litUoVK2kAKCmejCWY2thAJRP7rPKPigjJAeOdsa0RHrWPD1vKMI9C-wNH3zFMzIODD_xSY2r7EqNFB6tiHDfGsWMx3PlsTOaJo84MR8EYDr2HPGQsZvvRpx-0xDigYVAYtR40x2PTtbhVte_SC2DNrYpPcfjZv8YkvMCDl3o_AtEBHx5KsGoDfFhtr_iY5p-CJPGQFyR6GRn_1l4Hhub36_1_" target="_blank" rel="noopener">打開會動的電路</a>
+    <p>先等幾秒，電路會自己跑起來，中間跳出來的 Open file 不用按。<b>黃色小點</b>是電流；<b>線的顏色</b>是電壓，灰色是沒有電壓，越綠電壓越高。最右邊亮紅光的，是一顆 LED 燈。</p>
+    <p><b>沒看到小點，或只看到一堆白框？</b>兩根手指放在最右邊那一排，一根在電路上面、一根在下面的空白處，輕輕張開一點，紅燈和小點就出來。</p>
+    <p>移動和放大，都要用兩根手指。</p>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-1.webp?v=20261223" alt="上下兩張比較：剛打開時線是綠色和灰色，沒有小點；兩指張開一點之後，線上出現一顆顆黃色小點，最右邊一顆 LED 亮紅光" width="680" height="630" loading="lazy" decoding="async"><figcaption>電流的小點。黃底的字是我們加的，下面幾張也是。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>點開關，燈馬上熄掉</h2>
+    <p>兩根手指改放在綠色 <b>V rect</b> 標籤的左邊，一根在電路上面、一根在下面，輕輕張開，<b>SW1</b> 就在中間，那是開關。</p>
+    <p>點字下面那條線（圖裡黃圈）：開關翹起來，紅燈熄掉。再點一次，燈亮回來。</p>
+    <p>放太大、SW1 不見了：兩根手指一起往右移，或點上面四個角的方框重來。拖歪了就重新整理。下半頁的 Inspector 先不用管。</p>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-2.webp?v=20261223" alt="上下兩張比較：點之前寫 SW1 Closed，最右邊的燈亮紅光；點之後寫 SW1 Open，開關翹起來，後面的線變灰，燈熄掉" width="680" height="749" loading="lazy" decoding="async"><figcaption>Closed 是接上，Open 是斷開。「點之後」這張已經把 Inspector 關掉。黃圈是我們加的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>看示波器的三條線</h2>
+    <p>按 <b>Inspector</b>（零件的數字）右上角的 <b>×</b> 關掉，最下面那三條線就是示波器。</p>
+    <p><b>黃線 V in</b>：進來的交流電，一直上下跳<br>
+      <b>綠線 V rect</b>：轉成同一個方向之後，剩小小的波浪<br>
+      <b>橘線 V LDO</b>：壓平之後，一直是 5 V</p>
+    <p>再把開關點掉，按 <b>×</b>，看到橘線貼在 0 就對了。</p>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-3.webp?v=20261223" alt="示波器：黃線 V in 上下跳，綠線 V rect 和橘線 V LDO 在中間掉到 0" width="680" height="277" loading="lazy" decoding="async"><figcaption>開關點掉的那一刻，橘線掉到 0，黃線照跳。綠線也掉到 0，被橘線蓋住了。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>十顆燈，一顆接一顆亮</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://bspicesim.com/view/#u=examples/led-chaser-555-cd4017.bsc" target="_blank" rel="noopener">打開十顆燈的電路</a>
+    <p><b>只看到一排白框、沒有燈在亮？</b>兩根手指放在最右邊那一排，一根在上面、一根在下面的空白處，輕輕張開，燈就會亮。還是白框，就再張開一點。</p>
+    <p>燈一次亮一顆，亮完再從頭來。放太大了，點上面<b>四個角的方框</b>（圖裡黃圈），就回到整張圖；燈又變成白框的話，再張開一點就亮。</p>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-4.webp?v=20261223" alt="上下兩張比較：剛打開時最右邊是一排白色空方框；兩指張開一點之後變成十顆燈，其中一顆亮藍光。最下面是上方工具列，四個角的方框圖示用黃圈圈起來" width="680" height="945" loading="lazy" decoding="async"><figcaption>燈在最右邊那一排。黃圈的按鈕在畫面上方，有時會跳到右邊。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>拉一下滑桿，燈就變暗</h2>
+    <a class="link alt" style="margin:4px 0 12px" href="https://bspicesim.com/view/#c=54TT7p1Vy27bMBD8FWLPW0OUaNnhMXHai5EULpocAh8YkXaIyqJCKgqCwJ_VH-iXFSRli3kdkhMhc3dmd3aWfoZbVwGnCI3YKeCwUlWnN1pZIhpJlotLQKhEp7bGPgGHn-ZRWeIe2rbWygGCVK6yuu20aYDDqdVyq4g9gCBhs4z8-_udWOWU7Y2OuIJMyZVHJ9LqXjdbIkhthIyXDVmeLybkWnTVHenuFLG6bWtFpHaibZWwRGw6ZcPVcnE5AQSnd8CfQXbAs0mWZVmO4FqlZPimCP1KNFsFnBZ7hFbYzgG_eQYtgcMVBYTuqfX99043gNDqxgfczJFma7zJM3-uEVrPInYtcJojbKy6Bz7N9nscoBYJlNRGKkDohdWi6YDDUZe3DHNkR3ztgFP17QShAU4nc4SdkaoGDvSCZdkMEr7iC3xl4Esa-gxh_lnCqF3Q8Gstsq8wlm-m9gnKs2SKlWhT6BKZRy49wwG5GkzHZiPEr-sEwz3qrrpLYU4CTJEnklS1cd6vdARZLUcMG9btAFDEOooXdVjgeZ6Y8cdFasdtI1MAGjKPsb9pSrV9oXEtTZLJskDN5vFgODsW8Ec38hjfO9UBnyL00niBCgRrHuKCThH0fVQtafcs_0j2aR7Ipvl7sqcQq-IjxaazCDF7pRjNEsWW56litUoVK2kAKCmejCWY2thAJRP7rPKPigjJAeOdsa0RHrWPD1vKMI9C-wNH3zFMzIODD_xSY2r7EqNFB6tiHDfGsWMx3PlsTOaJo84MR8EYDr2HPGQsZvvRpx-0xDigYVAYtR40x2PTtbhVte_SC2DNrYpPcfjZv8YkvMCDl3o_AtEBHx5KsGoDfFhtr_iY5p-CJPGQFyR6GRn_1l4Hhub36_1_" target="_blank" rel="noopener">回到第 1 步的電路</a>
+    <p>先用兩根手指放大一點，點紅燈下面那顆<b>電阻</b>（旁邊寫 R2）。跳出 Inspector 後，把 <b>Resistance</b>（電阻）的橘色滑桿往右拉一點，再按右上角的 <b>×</b>。電阻變大，電流變小，紅燈就暗掉了。</p>
+    <p>想還原，點上面的 <b>Revert edits</b>。</p>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-5.webp?v=20261223" alt="左右兩張比較：拉之前 R2 是 220 Ω，紅燈很亮；拉之後 R2 是 6.67 kΩ，紅燈幾乎不亮。下面是 Resistance 滑桿" width="680" height="541" loading="lazy" decoding="async"><figcaption>從 220 Ω 拉到約 6.7 kΩ，燈幾乎不亮了。有時要按 × 才看得出來。</figcaption></figure>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">畫面怪怪的？點這裡</summary>
+    <p style="margin:0 0 10px"><b>電路不見了、只剩一個大圓圈，或零件被拖走了</b>：重新整理網頁，就全部還原。</p>
+    <p style="margin:0 0 10px"><b>點不到想點的零件</b>：先用兩根手指放大，再點。</p>
+    <p style="margin:0 0 10px"><b>上面出現黃字，像 0.3× speed</b>：手機算得比較慢，沒有壞。黃字一出現，旁邊的按鈕會換位置，先看準再點。</p>
+    <p style="margin:0 0 10px"><b>在 IG 或 LINE 裡打不開</b>：複製網址，改用 Chrome 或 Safari 打開。</p>
+    <p style="margin:0 0 10px"><b>寫 This screen is too narrow for the editor</b>：你開到電腦版了，手機螢幕太窄。這時按 Open the viewer 會整頁黑（2026-12-23 試的），回來用這頁的按鈕就好。</p>
+  </details>
+  <p class="note">第 6、7 步<b>要用電腦</b>。把這頁的網址傳給自己，用電腦打開再繼續：</p>
+  <div class="copy" style="margin:0 0 14px"><code>https://yu6896172-cell.github.io/tut/312-circuit-sim.html</code><button type="button">複製</button></div>
+  <section class="step">
+    <h2><span>6</span>用電腦：1,002 個範例隨你開</h2>
+    <p>用電腦的瀏覽器打開這個網址，會先看到第 1 步那個電路。</p>
+    <div class="copy"><code>https://app.bspicesim.com</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">點上面的 <b>Examples</b> → <b>Browse examples…</b>，搜尋框打 <b>flasher</b>，點 <b>555 LED flasher with two alternating LEDs</b>，影片裡輪流閃的兩顆燈就出來了。滑鼠移到零件上會跳出數字，滾輪可以放大縮小。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>換成簡體中文，或自己放零件</h2>
+    <p><b>換中文</b>：點上面的 <b>Languages</b> → <b>简体中文</b>，選單和範例名稱大多會變成中文（沒有繁體）。想換回來，點 <b>语言</b> → <b>English</b>。</p>
+    <p><b>自己畫</b>：點 <b>File</b>（文件）→ <b>New circuit</b>（新建电路），在左邊點一個零件，再點中間空白處就放上去。零件之間按 <b>W</b> 拉線接起來。要有電源和接地（Ground，簡體寫「地」）才會開始跑，我們沒從空白畫完過，第一次建議先拿範例來改。</p>
+  </section>
+
+  <a class="link" href="https://bspicesim.com/view/#u=examples/mcu-blink.bsc" target="_blank" rel="noopener">再玩一個：一顆紅燈，每秒閃一次</a>
+  <a class="link alt" href="https://bspicesim.com/try" target="_blank" rel="noopener">官方的 12 個示範（英文，手機可以）</a>
+  <a class="link alt" href="https://app.bspicesim.com" target="_blank" rel="noopener">完整版（要用電腦）</a>
+  <a class="link alt" href="https://github.com/arwidcool/BetterSPICE" target="_blank" rel="noopener">GitHub：程式碼和授權（英文）</a>
+  <p class="note"><b>要不要錢、能不能用</b><br>免費，打開也沒有叫我們登入。BetterSPICE 的程式碼公開在 GitHub，但<b>不能拿軟體本身去賣</b>。你用它畫的電路和結果是你的，可以拿去用、拿去賣（授權檔，2026-12-23 讀）。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>這是模擬，不是接電教學</b><br>範例裡有接 230 V 市電的電路，在網頁裡看就好，不要照著去接真的電。</p>
+  <p class="note"><b>想把電路傳給別人</b><br>電腦版的 File → Share link 一按，就會把那個電路存一份到他們的伺服器，產生短網址。不想留在上面，就不要按。</p>
+  <p class="note"><b>數字哪來的</b><br>1,002 個範例，是電腦版搜尋框寫的。瀏覽器版大約 600 個零件型號，完整的 160,784 個要裝電腦軟體，是 GitHub 說明寫的。都是 2026-12-23 讀的。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 5 步用手機大小的畫面，第 6、7 步用電腦大小的畫面，都點過。<br><b>沒走到的：</b>真的手機、從 IG 或 LINE 裡面打開、從空白畫完一個電路。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

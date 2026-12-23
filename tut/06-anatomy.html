@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy 中文教學｜一句話讓 Claude 畫出會動的機器</title>
+<meta name="description" content="AI 畫的機械錶會自己拆開，火箭引擎點一下就噴火，手機打開就能玩。想自己畫一台，要電腦和付費的 Claude。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="Anatomy 中文教學｜一句話讓 Claude 畫出會動的機器">
+<meta property="og:description" content="AI 畫的機械錶會自己拆開，火箭引擎點一下就噴火，手機打開就能玩。想自己畫一台，要電腦和付費的 Claude。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/06-anatomy.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>一句話，Claude 畫出<b>會動的機器</b>：Anatomy 中文教學</h1>
+  <p class="lead"><b>只想玩</b>：看第 1 到 3 步，手機打開網頁就能玩，不用登入、不用錢。<br><b>想自己畫一台</b>：看第 5 到 9 步，要用電腦，還要有付費的 Claude（Pro 以上，月繳 NT$630，Claude 價格頁 2026-12-23 讀）。用的工具叫 Anatomy，免費，要裝在 Claude 的寫程式工具 Claude Code 裡。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開機械錶，看它自己拆開</h2>
+    <p>影片裡的機械錶就在這裡，什麼都不用按。大約 20 秒後它會整個拆開，停幾秒又裝回去；錯過了，再等半分鐘就有下一輪。旁邊的小字是它正在做什麼（手機在圖下面，電腦在圖右邊）：<b>1/20 speed</b> 是慢 20 倍，<b>winding</b> 是上鍊，<b>apart</b> 是拆開。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://skills.wheresryan.sh/anatomy/collection/watch" target="_blank" rel="noopener">打開機械錶</a>
+    <figure class="shot"><img src="../assets/tut/06-anatomy-1.webp?v=20261223" alt="手機畫面：機械錶的機芯拆開，擺輪和夾板浮起來，露出下面的齒輪，小字寫 apart" width="680" height="680" loading="lazy" decoding="async"><figcaption>大約 20 秒，機芯自己拆開（小字寫 apart）。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>幫火箭引擎點火</h2>
+    <p>影片裡最誇張的那台，SpaceX 的猛禽引擎。點圖下面的 <b>Ignite</b> 就點火（電腦要往下捲才看得到按鈕），再點 <b>Shut down</b> 是熄火，要等幾秒到十秒火才會停。想看它拆成 11 組，等火停了，點按鈕下面清單的 <b>11 Nozzle</b>（噴嘴）；用電腦的話，滑鼠移到引擎上也會拆。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://skills.wheresryan.sh/anatomy/showcase/raptor.html" target="_blank" rel="noopener">打開火箭引擎</a>
+    <figure class="shot"><img src="../assets/tut/06-anatomy-2.webp?v=20261223" alt="兩張猛禽引擎並排：左邊拆成一組一組，只有噴嘴是深色；右邊噴出紅色火焰" width="680" height="495" loading="lazy" decoding="async"><figcaption>左：點 11 Nozzle 拆開。右：點 Ignite 點火。放著不動，它也會自己拆、自己點火。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>換別台玩，順便看那句話怎麼打</h2>
+    <p>往下滑到圖正下方那份編號清單，點一個名字再往上滑，圖就換成那一台，例如 <b>25 Seasons</b> 是四季怎麼來的。圖下面英文說明的右邊有淡灰色的 <b>Open</b>，點了會進到它自己的頁面。那頁的 <b>Prompt</b> 就是作者打給 Claude 的那句話，右邊的圖示可以複製。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://skills.wheresryan.sh/anatomy/collection" target="_blank" rel="noopener">打開全部作品</a>
+    <figure class="shot"><img src="../assets/tut/06-anatomy-3.webp?v=20261223" alt="手機畫面：上面是地球繞著燈轉的機器，說明文字右邊有淡灰色的 Open，下面是編號清單" width="680" height="870" loading="lazy" decoding="async"><figcaption>點 25 Seasons，上面就換成地球繞著太陽轉。右邊淡灰色的字就是 Open。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>自己動手拆（這一步起要用電腦）</h2>
+    <p>用手機玩到第 3 步就好；要往下做，把這頁網址用 LINE 傳給自己，在電腦上點開。打開機械錶，用滑鼠<b>點一下機芯</b>，按鍵盤的 <b>S</b> 會慢 20 倍，再按一次慢 100 倍，第三次恢復正常；按 <b>E</b> 拆開，再按一次裝回去。按住右邊的錶冠（那顆圓鈕）往上拖，就是上鍊。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://skills.wheresryan.sh/anatomy/collection/watch" target="_blank" rel="noopener">打開機械錶</a>
+    <figure class="shot"><img src="../assets/tut/06-anatomy-4.webp?v=20261223" alt="電腦畫面：左邊是錶冠，右邊寫 S slow、E apart，最下面一行寫 1/100 speed" width="680" height="257" loading="lazy" decoding="async"><figcaption>電腦畫面的右邊：左邊那顆圓鈕是錶冠，按兩次 S 會寫 1/100 speed。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>想自己畫：先裝兩個免費程式</h2>
+    <p><b>Node.js</b>：上面那塊黑底的指令不用管，往下找綠色的「<b>Windows 安裝程式 (.msi)</b>」，Mac 是「<b>macOS 安裝程式 (.pkg)</b>」。<b>Git</b>（只有 Windows 要在這裡裝）：點最上面的 <b>Click here to download</b>。兩個都是下載後打開，一路按 Next（下一步）到裝完，Node.js 要先勾同意授權，Windows 問要不要允許變更就選是（我們沒實際裝過）；電腦裡還要有 Chrome 瀏覽器，Claude 會用它檢查自己畫的圖。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://nodejs.org/zh-tw/download" target="_blank" rel="noopener">打開 Node.js 下載頁</a>
+    <a class="link" style="margin:4px 0 12px" href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">打開 Git 下載頁（Windows）</a>
+    <figure class="shot"><img src="../assets/tut/06-anatomy-5.webp?v=20261223" alt="Node.js 下載頁：上面是一塊黑底指令，標著「這一塊不用管」；下面綠色的 Windows 安裝程式 (.msi) 按鈕用橘色框圈起來" width="680" height="521" loading="lazy" decoding="async"><figcaption>Node.js 下載頁：按橘色框起來的那顆（橘色的框和字是我們加的，中間省略了幾行）。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>裝 Claude Code</h2>
+    <p>先開終端機（打指令用的視窗）：Windows 按開始鍵，打「<b>命令提示字元</b>」按 Enter；Mac 按 Cmd＋空白鍵，打 <b>Terminal</b> 按 Enter。貼上你那一行按 Enter，裝的時候不會顯示進度，等到出現 <b>Installation complete!</b> 或 <b>successfully installed!</b> 才算好。裝完把這個視窗關掉。</p>
+    <p style="margin:12px 0 6px"><b>Windows 貼這行</b></p>
+    <div class="copy"><code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code><button type="button">複製</button></div>
+    <p style="margin:12px 0 6px"><b>Mac 貼這行</b></p>
+    <div class="copy"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button type="button">複製</button></div>
+    <p style="margin:12px 0 6px"><b>Mac 再貼這行裝 Git，跳出視窗就按安裝</b></p>
+    <div class="copy"><code>xcode-select --install</code><button type="button">複製</button></div>
+    <a class="link alt" style="margin:14px 0 4px" href="https://code.claude.com/docs/zh-TW/terminal-guide" target="_blank" rel="noopener">卡住看這頁：官方中文安裝指南</a>
+  </section>
+  <section class="step">
+    <h2><span>7</span>裝 Anatomy</h2>
+    <p>重開一個命令提示字元（Mac 是 Terminal），貼上這行按 Enter；如果問 <b>Ok to proceed?</b>，打 y 再按 Enter。最後會問 <b>Proceed with installation anyway?</b>（還是要裝嗎），預設停在 No，要裝就按鍵盤的 <b>y</b>。會這樣問，是因為三家安全檢查有一家給了中等警告，原因寫在下面的「第 7 步為什麼會警告」，看完再決定。</p>
+    <div class="copy"><code>npx skills add wheresryan22/anatomy -g -a claude-code</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>8</span>打一句話，叫它畫</h2>
+    <p>同一個視窗，先貼第一行按 Enter：它會開一個叫 anatomy 的資料夾，再打開 Claude Code。第一次會跳出瀏覽器叫你登入 Claude，登入完回到這個視窗；如果問你信不信任這個資料夾，選 Yes。再貼第二行按 Enter，它就開始畫；想換題目只改中間那段英文，最後的 <b>interactive</b> 要留著，拿掉就只有一張不能玩的圖。</p>
+    <div class="copy"><code>mkdir anatomy &amp;&amp; cd anatomy &amp;&amp; claude</code><button type="button">複製</button></div>
+    <div class="copy" style="margin-top:10px"><code>/anatomy explain how a mechanical watch keeps time, interactive</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>9</span>等它畫完，打開來玩</h2>
+    <p>越細越久，也會用掉你的 Claude 額度：作者公布的時間，機械錶 1 小時 54 分，猛禽引擎 10 小時 33 分（官網，2026-12-23 讀），不過作者要求它一小時內先做出能打開的版本。先把電腦的自動睡眠關掉、視窗不要關，隔一陣子回來看一下：它停下來問能不能建檔案、跑程式時，按 Enter 選 <b>Yes</b> 才會繼續。畫好的網頁檔應該在第 8 步的 anatomy 資料夾裡（Windows 是 C:\使用者\你的名字\anatomy），點兩下就能玩；找不到就直接問它：「檔案存在哪裡？幫我用瀏覽器打開」。</p>
+  </section>
+
+  <a class="link" href="https://skills.wheresryan.sh/anatomy/collection" target="_blank" rel="noopener">打開 Anatomy 官網收藏</a>
+  <a class="link alt" href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noopener">Anatomy 原始頁面（GitHub）</a>
+  <p class="note"><b>第 7 步為什麼會警告</b><br>skills.sh 網站上有三家安全檢查，Socket 和 Snyk 通過，Gen 給中等警告（2026-10-20 檢查，2026-12-23 讀）。Gen 寫的原因主要有兩個：它有一支程式會讀 Claude 的對話紀錄來算用量；還有一支可以把作品上傳到作者的公開作品集，作者寫，要你答應才會上傳。</p>
+  <p class="note"><b>卡住的時候</b><br>第 7 步出現 Git was not found：Git 還沒裝好，裝完重開視窗再貼一次。<br>第 7 步又問要不要裝 find-skills：跟這次無關，按 n 就好。<br>第 8 步找不到 /anatomy：先打 /reload-skills。<br>第 9 步出現用量上限：等它重置，再回到同一個視窗打 continue（沒試過）。<br>第 8 步說 anatomy 已經存在（already exists），或下次要再畫：第一行改貼這行。</p>
+  <div class="copy"><code>cd anatomy &amp;&amp; claude</code><button type="button">複製</button></div>
+  <p class="note">第 8 步說找不到 claude（照官方指南寫，我們沒實際跑過）：<br>Windows 按開始鍵，打 <b>PowerShell</b> 按 Enter，依序貼下面兩行，各按 Enter。</p>
+  <div class="copy"><code>$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')</code><button type="button">複製</button></div>
+  <div class="copy" style="margin-top:10px"><code>[Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')</code><button type="button">複製</button></div>
+  <p class="note">Mac 在 Terminal 貼這行，按 Enter。</p>
+  <div class="copy"><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc</code><button type="button">複製</button></div>
+  <p class="note">貼完把視窗關掉，重開命令提示字元（Mac 是 Terminal）。資料夾已經建好了，所以改貼上面那行 cd anatomy &amp;&amp; claude。</p>
+  <p class="note"><b>想換題目</b><br>用英文寫你想看懂什麼，換掉第 8 步的 how a mechanical watch keeps time。想要火焰、水、光的效果，最後再加 , WebGL。題目太大（整台車、整棟樓）時，它會先報時間、建議你做小一點，讓你選。不會寫就回第 3 步，複製作者用過的那句來改。</p>
+  <p class="note"><b>想用 Codex 的話</b><br>第 7 步最後的 claude-code 換成 codex；第 8 步第一行的 claude 換成 codex，第二行開頭的 /anatomy 換成 $anatomy。OpenCode、Antigravity、MiniMax Code 也能用，第 7 步最後換成 opencode、antigravity 或 minimax-code，一樣打 /anatomy（作者的 GitHub 說明，2026-12-23 讀）。</p>
+  <p class="note"><b>這些作品是誰做的</b><br>作者是 Ryan（wheresryan22），影片裡的圖都是他用 Anatomy 讓 Claude 畫的，不是我們畫的。Anatomy 免費開源（MIT 授權），GitHub 2026-12-23 讀到 32,630 顆星，影片裡的 30,332 顆是 2026-12-04 讀的，建立日 2026-10-08。影片說的 33 台是第 3 步有編號的那些，加上 19 台早期作品，全部作品頁現在寫 52 台（52 figures，2026-12-23 讀）。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 3 步用手機大小的畫面實際點過，第 4 步用滑鼠和鍵盤實際按過，第 5 步只打開下載頁確認按鈕。沒走到的：沒有安裝任何程式，沒有登入，也沒有叫 Claude 實際畫一台。第 5 到 9 步是照官方網頁、作者的 GitHub 說明和安裝工具的原始碼（skills 1.12.2 版）寫的，實際畫面可能有點不同；用中文下指令行不行，還沒試。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

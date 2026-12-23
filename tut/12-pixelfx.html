@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelFX 中文教學｜244 種免費像素特效</title>
+<meta name="description" content="火、冰、跨年煙火，244 種像素特效免費看，還能放慢、換顏色。手機打開就能玩，不用登入；做影片、做遊戲也能用。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="PixelFX 中文教學｜244 種免費像素特效">
+<meta property="og:description" content="火、冰、跨年煙火，244 種像素特效免費看，還能放慢、換顏色。手機打開就能玩，不用登入；做影片、做遊戲也能用。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/12-pixelfx.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>244 種免費像素特效：<b>PixelFX</b> 中文教學</h1>
+  <p class="lead">影片裡的火、冰藍色的火、跨年煙火，都在同一個網頁上，一共 244 種，免費，商用也可以。<br><b>只想玩、想做影片</b>：看第 1 到 4 步，手機就能做，不用登入。<br><b>做遊戲的</b>：看第 5、6 步，第 6 步要用電腦。<br><b>想叫 AI 做新的</b>：看第 7、8 步，要用電腦，還要付費的 Claude。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，先看火在燒</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://patch-gg.github.io/pixelfx/#fire" target="_blank" rel="noopener">打開 PixelFX（火）</a>
+    <p>打開就看到火盆、營火、蠟燭在動，什麼都不用按。往下滑還有影片裡的 <b>Fire tornado</b>（火龍捲）和 <b>Torch</b>（火把），火這一類有 12 種。網站是英文，要按的字下面都有寫。</p>
+    <figure class="shot"><img src="../assets/tut/12-pixelfx-1.webp?v=20261223" alt="PixelFX 手機畫面：上面 fire 12 被選起來，下面四格是火盆 Brazier、營火 Campfire、蠟燭 Candle、噴火 Fire breath" width="680" height="910" loading="lazy" decoding="async"><figcaption>打開就是火這一類，右下那格是第 2 步要點的 Fire breath。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>點開噴火，放慢、換顏色</h2>
+    <p>在剛剛那頁點第 4 格 <b>Fire breath</b>（噴火），會打開大畫面，按鈕都在畫面下方。看完先滑回最上面，按右上角 <b>close</b> 回去；不要按手機的返回鍵，可能會整個離開網站。</p>
+    <p><b>0.25×</b>：放慢四倍，按 <b>1×</b> 恢復。<br>
+      <b>palette</b>（配色）：點 its own，改選 <b>ice</b>，火就變冰藍色，一共 28 種。<br>
+      <b>mirror</b>：左右翻過來，再按一次翻回去。噴火翻過去會有一截跑出畫面，是正常的。<br>
+      <b>backdrop</b>（背景）：<b>sky</b> 是星空，<b>black</b> 是全黑。<br>
+      <b>pause</b>：暫停。同一顆會變成 <b>play</b>，再按一次就繼續。<br>
+      <b>again</b>：從頭播，要在沒暫停的時候按。</p>
+    <p>再往下滑是程式碼，不寫程式的人不用管。</p>
+    <figure class="shot"><img src="../assets/tut/12-pixelfx-2.webp?v=20261223" alt="噴火變成冰藍色的大畫面，下面的按鈕：0.25× 被選起來，palette 選了 ice，還有 mirror 和 sprite sheet" width="680" height="753" loading="lazy" decoding="async"><figcaption>選了 0.25× 和 ice 的樣子。虛線的地方省略了一段英文說明。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>找跨年煙火，還有另外 20 類</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://patch-gg.github.io/pixelfx/#explosions" target="_blank" rel="noopener">打開爆炸和煙火</a>
+    <p>往下滑到第 5 個 <b>Firework burst</b>，就是影片裡的煙火，第 6 個 <b>Firework rocket</b> 也是。</p>
+    <p>想看別類，點最上面那排英文，往左滑還有更多。照網站的順序，從左到右是：</p>
+    <p><b>moves</b> 整套招式、<b>fire</b> 火、<b>explosions</b> 爆炸煙火、<b>water</b> 水、<b>ice</b> 冰、<b>lightning</b> 閃電、<b>sci-fi</b> 科幻<br>
+      <b>melee</b> 近身攻擊、<b>impacts</b> 打中的瞬間、<b>projectiles</b> 子彈和箭、<b>spawn &amp; death</b> 出現和消失、<b>arcane</b> 魔法、<b>holy</b> 聖光、<b>shadow</b> 暗黑<br>
+      <b>status</b> 中毒冰凍、<b>nature</b> 自然、<b>weather</b> 天氣、<b>ui</b> 升級和倒數、<b>pickups</b> 金幣和寶箱、<b>transitions</b> 轉場、<b>critters</b> 小動物小怪物</p>
+    <p><b>搜尋框不太好用：</b>打中文找不到。打英文 firework，會把整類 12 個都列出來，只有會動的那 2 個才是。點分類比較快。</p>
+    <figure class="shot"><img src="../assets/tut/12-pixelfx-3.webp?v=20261223" alt="explosions 12 這一類，畫面中間一朵紫金色的像素煙火，下面寫 Firework burst" width="680" height="767" loading="lazy" decoding="async"><figcaption>explosions 往下滑到第 5 個，就是煙火。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>拿去做影片（手機就能做）</h2>
+    <p><b>先弄乾淨：</b>點開特效，<b>backdrop</b> 選 <b>black</b>，背景變全黑。畫面上有小人和稻草人的，再按 <b>character</b> 關掉，只留特效；沒有小人的，不會有這顆按鈕。</p>
+    <p><b>錄下來：</b>按完先滑回最上面，看到特效，再開手機內建的螢幕錄影。</p>
+    <p><b>裁掉：</b>下面的字、按鈕和右上角的 close 都會錄到，疊上去也不會消失。放進剪輯 App 後先裁剪，只留橘色框那一塊（看這步最下面的圖）。</p>
+    <p><b>疊上去：</b>把它放在你的影片上面一層，這個功能常叫「覆疊」「子母畫面」或「畫中畫」（每個 App 叫法不同，我們沒實際按過）。再把這一層的混合模式選「<b>濾色</b>」（英文叫 Screen），黑底就會不見。你的影片越暗，特效越明顯。</p>
+    <p><b>這兩種不適合：</b>Frozen（冰凍）這種直接畫在人身上的，關掉 character 人形還是會在。transitions（轉場）那類靠深色蓋住整個畫面，濾色後只剩亮邊（照畫面推的，沒實際剪過）。</p>
+    <figure class="shot"><img src="../assets/tut/12-pixelfx-4.webp?v=20261223" alt="火圈 Fire ring 在全黑背景上，橘色虛線框標出要留的那一塊，下面的名字和英文說明標著要裁掉；backdrop 選了 black，character 是關掉的" width="680" height="1023" loading="lazy" decoding="async"><figcaption>用 Fire ring 示範：black 按亮、character 按暗，錄完只留橘色框。虛線的地方省略了一段。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>拿去做遊戲：存成一張連續圖</h2>
+    <p>點開特效，按 <b>sprite sheet</b>。畫面看起來沒變，要<b>一直滑到最下面</b>，才會看到一張圖：每個動作排成一格一格，背景是透明的。</p>
+    <p>手機長按圖片、電腦按右鍵，就能存下來，放進 Unity、Godot 用。手機上看起來瘦瘦的，是網頁把它壓窄了，存下來的比例是正常的。</p>
+    <p>圖下面那行英文是切格子要填的數字，例如 160 × 116 px 是一格多大，6 across 是一排 6 格。</p>
+    <p><b>先把 mirror 關掉再按：</b>往一邊噴的特效，像 Fire breath，開著 mirror 存會被切掉，只剩一點光。要翻面，存完再翻。</p>
+    <figure class="shot"><img src="../assets/tut/12-pixelfx-5.webp?v=20261223" alt="噴火的連續圖，一排 6 格，每一格火的形狀都不一樣，背景是透明的格子紋" width="680" height="837" loading="lazy" decoding="async"><figcaption>滑到最下面才看得到。手機上會被壓得瘦瘦的，格子紋代表背景是透明的。</figcaption></figure>
+  </section>
+  <p class="oldnote" style="margin:22px 0 14px"><b>第 6 到第 8 步要用電腦</b>，也要裝東西。先把這頁的網址傳給自己，用電腦打開再繼續。這幾步是照官方說明寫的，我們沒有實際裝過。</p>
+  <section class="step">
+    <h2><span>6</span>會寫網頁遊戲的人：直接用程式碼（要用電腦）</h2>
+    <p>不寫程式就跳過這步。電腦要有 Node.js 18 以上，在專案資料夾的終端機貼這行：</p>
+    <div class="copy"><code>npm i github:patch-gg/pixelfx</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">再回到特效頁，按 <b>use it</b> 旁邊的 <b>copy</b>，把那段程式碼貼進你的遊戲。canvas、Phaser、PixiJS、Kaplay、three.js 都能用。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>叫 AI 做新的特效：先裝好（要用電腦）</h2>
+    <p>影片裡最誇張的就是這個。要有 Claude 付費方案（Pro 以上），電腦先裝好這三個：</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://code.claude.com/docs/zh-TW/terminal-guide" target="_blank" rel="noopener">Claude Code 官方中文安裝指南</a>
+    <a class="link alt" style="margin:4px 0 12px" href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git 下載頁（Windows）</a>
+    <a class="link alt" style="margin:4px 0 12px" href="https://nodejs.org/zh-tw/download" target="_blank" rel="noopener">Node.js 下載頁</a>
+    <p><b>Node.js</b> 那頁最顯眼的黑底程式碼不用管，往下滑，按「Windows 安裝程式 (.msi)」（Mac 是 .pkg），先勾同意授權，再一路按 Next（下一步）。<b>Git</b> 那頁是英文，按第一行 <b>Click here to download</b>，也是一路按 Next。</p>
+    <p>安裝指南把 Git 寫成「選擇性」，但這個工具要靠 Git 下載檔案，所以要裝（Mac 是在「終端機」打 <b style="white-space:nowrap">xcode-select --install</b>）。</p>
+    <p><b>打開 Claude Code：</b>三個都裝完，先把開著的 PowerShell 關掉。Windows 按 Win＋X，選 Windows PowerShell（或 Terminal）；Mac 開「終端機」。輸入 <b>claude</b> 按 Enter，第一次會請你登入。</p>
+    <p><b>說找不到 claude：</b>安裝指南最下面，點開「claude is not recognized」照做（Mac 是「command not found: claude」）。</p>
+    <p><b>裝 PixelFX：</b>在 Claude Code 裡貼第一行，按 Enter；跑完再貼第二行。</p>
+    <div class="copy"><code>/plugin marketplace add patch-gg/pixelfx</code><button type="button">複製</button></div>
+    <div class="copy" style="margin-top:10px"><code>/plugin install pixelfx@pixelfx</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">看到 <b>Plugin is now active.</b> 就好了。如果叫你跑 <b>/reload-plugins</b>，照打一次。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>用講的，叫它做（要用電腦）</h2>
+    <p>貼這句，把「鞭炮爆開」換成你要的。它會先畫、看成果，再自己修。</p>
+    <div class="copy"><code>用 pixelfx 幫我做一個鞭炮爆開的特效，做好打開給我看</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">第一次它會先下載一份 PixelFX，如果問你能不能做，選 <b>Yes</b>。做好的圖會放在 pixelfx 資料夾裡的 <b>records</b>。</p>
+    <p><b>要放進影片：</b>滿意了再貼這句，拿到的是一支黑底的影片，疊的方法和第 4 步一樣，不用裁。它可能會說要先裝 ffmpeg，那是免費的轉檔工具。</p>
+    <div class="copy"><code>把剛剛的特效存成 mp4，背景全黑，不要小人，存好打開資料夾給我看</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>要放進遊戲：</b>改貼這句，拿到的是第 5 步那種連續圖。</p>
+    <div class="copy"><code>把剛剛的特效存成 sprite sheet，存好打開資料夾給我看</code><button type="button">複製</button></div>
+  </section>
+
+  <a class="link" href="https://patch-gg.github.io/pixelfx/" target="_blank" rel="noopener">打開全部 244 種特效</a>
+  <a class="link alt" href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">原始專案（GitHub）</a>
+  <p class="note">PixelFX 是 patch-gg 的免費開源專案（MIT 授權），不是我們做的。程式和特效都能用在任何地方，商用也可以，只有網站標題那個字型不行。2026-12-23 讀到：展示頁 244 種、21 類；GitHub 13,715 顆星，影片裡的 10,997 是 2026-12-04 讀的。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 5 步，用手機大小的畫面點過；沒有拿真的手機錄影、存圖，也沒有開剪輯 App。第 6 到 8 步沒有安裝也沒有執行，指令照 PixelFX 的 GitHub 說明和 Claude Code 官方文件。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>軌島 中文教學｜全台火車即時地圖</title>
-<meta name="description" content="台鐵、高鐵、阿里山林鐵照實際時刻表在地圖上跑，台鐵還有即時誤點。打開網頁就能用，不用下載、不用登入。">
+<meta name="description" content="全台的火車在一張地圖上跑。查你那一站，看下一班幾點到、現在慢幾分。免費、不用登入，手機打開就能看。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="軌島 中文教學｜全台火車即時地圖">
-<meta property="og:description" content="台鐵、高鐵、阿里山林鐵照實際時刻表在地圖上跑，台鐵還有即時誤點。打開網頁就能用，不用下載、不用登入。">
+<meta property="og:description" content="全台的火車在一張地圖上跑。查你那一站，看下一班幾點到、現在慢幾分。免費、不用登入，手機打開就能看。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,6 +39,7 @@
   .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
   .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
   main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
   :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
   body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
@@ -61,30 +62,67 @@
 <body>
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
-  <h1>全台火車都在<b>這張地圖</b>上：軌島 使用教學</h1>
-  <p class="lead">台鐵、高鐵、阿里山林鐵照實際時刻表在地圖上跑，台鐵還有即時誤點。打開網頁就能用，不用下載、不用登入。</p>
+  <h1>全台火車現在開到哪<br><b>用「軌島」一張地圖看</b></h1>
+  <p class="lead">台鐵、高鐵、捷運，一班一班在地圖上跑，台鐵還會寫現在慢幾分。免費、不用下載、不用登入，手機打開就能看。</p>
 
   <section class="step">
-    <h2><span>1</span>打開網站</h2>
-    <p>手機或電腦的瀏覽器都可以。</p>
-    <div class="copy"><code>https://railisland.tw</code><button type="button">複製</button></div>
+    <h2><span>1</span>打開就看到全台的火車</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://railisland.tw" target="_blank" rel="noopener">打開軌島</a>
+    <p>先按 <b>開始看車</b>，等地圖畫好。<b>一個光點就是一班車</b>，菱形的是高鐵。2026-12-23 這天，台鐵、高鐵、阿里山林鐵加起來大約 1,100 班（網站寫的）。</p>
+    <figure class="shot"><img src="../assets/tut/05-train-1.webp?v=20261223" alt="深色的台灣地圖，沿著西部和東部的鐵路有一圈光點，標了臺北、臺中、高雄、花蓮，西部有橘色菱形" width="680" height="680" loading="lazy" decoding="async"><figcaption>2026-12-23 晚上 6 點多，全台正在跑的車</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>2</span>點任何一班火車</h2>
-    <p>地圖上點一下列車，鏡頭就跟著它跑。小卡會寫<b>時速、下一站幾點到、誤點幾分</b>，還有近 30 天的準點率。</p>
+    <h2><span>2</span>點一班車，地圖就跟著它跑</h2>
+    <p>在地圖上點一個光點。車太擠會跳出一張清單，選「<b>跟隨 ○○ 次</b>」就好。左下角的小卡會寫<b>時速、下一站、幾點到、誤點幾分</b>，台鐵還有近 30 天的準點率。</p>
+    <figure class="shot"><img src="../assets/tut/05-train-2.webp?v=20261223" alt="地圖上紅色車牌「428 新左營」停在鹿野南邊的鐵路上；左邊小卡寫 428、62 km/h、下一站臺東、18:44、11 分、誤點 14 分，下面是近 30 天平均誤點 6.2 分、準點 90%" width="680" height="818" loading="lazy" decoding="async"><figcaption>428 次新自強號，下一站臺東，慢了 14 分鐘（2026-12-23 18:33）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>3</span>點下面的「探」看今日亮點</h2>
-    <p>有當天<b>開最久</b>的車、特別列車（例如主題彩繪列車）等。點一列就直接飛過去跟著那班車。</p>
+    <h2><span>3</span>出門前，先查你那一站</h2>
+    <p>點最下面的 <b>查詢</b>，打站名（例如板橋），選旁邊寫<b>台鐵</b>的那一個（搭高鐵就選<b>高鐵</b>），再點 <b>南下</b> 或 <b>北上</b>。</p>
+    <p>往下滑就是接下來的車：<b>18:42 +2</b> 是表定 18:42、現在慢 2 分鐘，最右邊是還有幾分鐘到。下次再打開網站，點查詢就會先列出這一站。</p>
+    <figure class="shot"><img src="../assets/tut/05-train-3.webp?v=20261223" alt="板橋站的班次，選了北上，下一班 1 分 45 秒後到；下面兩班：4236 區間車往瑞芳 18:37 +1 2 分，130 自強往基隆 18:42 +2 8 分，黃框圈著 18:42 旁邊的 +2" width="680" height="602" loading="lazy" decoding="async"><figcaption>板橋站，北上。黃框的 +2 就是慢 2 分鐘</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>4</span>出門前先看一眼</h2>
-    <p>等車前看你要搭的那班現在開到哪、有沒有誤點，算好時間再出門。</p>
+    <h2><span>4</span>知道車次，直接打號碼</h2>
+    <p>一樣點 <b>查詢</b>，框裡有舊的字就先按 <b>×</b> 清掉，打車次（例如 428），再點跳出來的那一列。地圖會飛過去，看它現在開到哪、慢幾分。</p>
+    <p>還沒發車的車看不到現在位置，畫面會先跳到它發車的時間，看完按小卡上的 <b>回到現在</b>。</p>
   </section>
+  <section class="step">
+    <h2><span>5</span>看今天台鐵慢不慢</h2>
+    <p>點 <b>查詢</b>，往下滑到底，點 <b>今日台鐵動態</b>。今天誤點的車都在這裡，慢最多的排最上面。2026-12-23 晚上 6 點半看，誤點 5 分以上的，網站寫目前 45 班、今天曾有 157 班。</p>
+    <figure class="shot"><img src="../assets/tut/05-train-5.webp?v=20261223" alt="今日台鐵動態清單，最上面寫今日已觀測 663 班、誤點 5 分以上目前 45 班、今天曾有 157 班；第一列 4715 區間車誤點 25 分" width="680" height="524" loading="lazy" decoding="async"><figcaption>慢最多的排最上面，中間寫的是最後一次看到它在哪一站</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>點「亮點」，看今天最誇張的車</h2>
+    <p>點最下面的 <b>探 亮點</b>，上面四格是今天<b>跑最遠、開最久、停最多站、平均最快</b>的車，點一格就飛過去跟著它。2026-12-23 開最久的是 653 次莒光號，臺東到彰化 11 小時 36 分。</p>
+    <p>往下滑，寫<b>重播</b>的是今天跑完的車，寫<b>虛構</b>的（山海號、平原號）是網站自己編的。</p>
+    <figure class="shot"><img src="../assets/tut/05-train-6.webp?v=20261223" alt="今日亮點面板，四格是最遠征 554 次 608 km、開最久 653 次 11 小時 36 分、停最多站 3132 次 90 站、平均最快 0108 次；下面特別列車有藍皮解憂號寫重播、山海號和平原號寫虛構" width="680" height="887" loading="lazy" decoding="async"><figcaption>上面四格是今天的「最」，下面是特別列車（2026-12-23）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>看的時候要記得</h2>
+    <p><b>位置是算出來的</b>：用時刻表和即時誤點推算，不是車上的 GPS。車號旁邊多一個綠點的，才是車上乘客用軌島 App 回報的位置。</p>
+    <p><b>高鐵沒有即時誤點</b>：只照時刻表跑，看不出慢幾分。</p>
+    <p><b>停駛、加開不一定看得到</b>：網站自己寫的。要趕車，還是以台鐵、高鐵的 App 或車站看板為準。</p>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">畫面怪怪的？點這裡</summary>
+    <p style="margin:0 0 10px"><b>跳出「你在 App 內建瀏覽器裡」</b>：從 IG 點過來會這樣，按 <b>×</b> 關掉，一樣能用。</p>
+    <p style="margin:0 0 10px"><b>時間不對，寫「非即時」</b>：你點到跑完的、或還沒發車的車，按小卡上的 <b>回到現在</b>。</p>
+    <p style="margin:0 0 10px"><b>小卡擋住地圖</b>：按小卡右上的 <b>×</b>，它會縮成一小條，車還在跟。不跟了，再按 <b>結束</b>。</p>
+    <p style="margin:0 0 10px"><b>跳出「之後每段都這樣播？」</b>：那是沿途小故事，不想看就按 <b>不用</b>。</p>
+    <p style="margin:0 0 10px"><b>捷運太多、很亂</b>：點右上角的 <b>全</b>，選 <b>台鐵</b>。</p>
+    <p style="margin:0 0 10px"><b>再打開，不是全台地圖</b>：它會停在你上次看的地方，兩根手指往中間捏就縮小。</p>
+    <p style="margin:0 0 10px"><b>看到「通行證」</b>：那是要登入的付費功能，這頁用不到。</p>
+  </details>
 
-  <a class="link" href="https://railisland.tw" target="_blank" rel="noopener">打開 軌島</a>
+  <a class="link" href="https://railisland.tw" target="_blank" rel="noopener">打開軌島</a>
+  <a class="link alt" href="https://railisland.tw/accuracy/" target="_blank" rel="noopener">軌島自己寫的「準不準」說明</a>
   <a class="link alt" href="https://github.com/siriushsu/taiwan-rail-live" target="_blank" rel="noopener">軌島 原始頁面（GitHub）</a>
-  <p class="note">免費、不用登入。網站頁尾寫明這是個人作品，和台鐵、高鐵公司沒有關係；台鐵即時誤點來自交通部 TDX（作者 GitHub 說明）。寶可夢主題列車是期間限定，網站活動列表寫到 12/13，已經結束。資料是 2026-12-04 查的。</p>
+  <p class="note"><b>用電腦看：</b>開下面這個網址。查詢的框在右上角，「亮點」和「今日」（今日台鐵動態）在地圖下面那一排。</p>
+  <div class="copy"><code>https://railisland.tw</code><button type="button">複製</button></div>
+  <p class="note" style="margin-top:14px"><b>跟影片不一樣的地方：</b>影片是 2026-12-04 錄的。那天是 1,171 班，開最久的是 2 次，13 小時 37 分，每天會變。影片裡的寶可夢主題列車只開到 12/13，已經結束。</p>
+  <p class="note">軌島是個人愛好者做的，和台鐵、高鐵、捷運公司都沒有關係，我們也沒有合作。台鐵的即時誤點來自交通部 TDX（作者的 GitHub 說明）。地圖 © OpenStreetMap 貢獻者。圖裡的黃框是我們加的。</p>
+  <p class="note">2026-12-23 照著走過一次，用的是手機尺寸的 Chrome；從 IG 點過來那段是模擬的，電腦版只試了打開。沒走到的：真的手機、列車視角（3D）、接公車、行程分享、要登入的功能。車一直在動，你看到的會跟圖不一樣。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

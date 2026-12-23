@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>免登入看盤中文教學｜TradingView 不登入也能做的 3 件事</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="TradingView 的圖表頁（tw.tradingview.com/chart）有中文介面，用瀏覽器打開就能看 K 線圖，不用下載。">
+<meta name="description" content="TradingView 不用登入就能看 K 線圖：換週 K、換折線、查台股，手機照著按。哪些要註冊、哪些要錢也寫了。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="免登入看盤中文教學｜TradingView 不登入也能做的 3 件事">
-<meta property="og:description" content="TradingView 的圖表頁（tw.tradingview.com/chart）有中文介面，用瀏覽器打開就能看 K 線圖，不用下載。">
+<meta property="og:description" content="TradingView 不用登入就能看 K 線圖：換週 K、換折線、查台股，手機照著按。哪些要註冊、哪些要錢也寫了。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,6 +40,7 @@
   .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
   .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
   main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
   :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
   body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
@@ -63,36 +64,52 @@
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>不登入，看盤網站也能做 3 件事：<b>換週期、換圖形、查台股</b></h1>
-  <p class="lead">TradingView 的圖表頁（tw.tradingview.com/chart）有中文介面，用瀏覽器打開就能看 K 線圖，不用下載。下面這 3 件事我們 2026-12-16 實測不用註冊、不用登入就能做；介面是中文，括號裡的說明是我們加的，以網站為準。<b>這不是投資建議，示範的是工具用法：不教買賣，也不預測漲跌。</b></p>
+  <p class="lead">TradingView 的圖表頁有中文介面，手機瀏覽器打開就能看 K 線圖，不用下載、不用先註冊。手機上看大約 5 分鐘，網站會跳出一張請你註冊的框，不註冊就關不掉（<span style="white-space:nowrap">2026-12-23</span> 測）。<b style="color:var(--text)">所以先把第 2 到第 5 步看完，再打開來做。</b>這一頁只教工具怎麼按，不是投資建議。</p>
 
   <section class="step">
-    <h2><span>1</span>打開圖表頁</h2>
-    <p>用瀏覽器打開下面的網址，就會看到一張 K 線圖（沒指定商品時，網站會自己開一檔）。圖例那一列是中文：商品名、<b>開＝ 高＝ 低＝ 收＝</b>。免費看的報價會晚幾分鐘：2026-12-16 我們看到 S&P 500 指數寫「10 min delayed」、台積電寫「15 min delayed」，以圖表上寫的為準。</p>
-    <div class="copy"><code>https://tw.tradingview.com/chart/</code><button type="button">複製</button></div>
+    <h2><span>1</span>打開網址，K 線圖就出來</h2>
+    <p><b>先看完第 2 到第 5 步</b>，再按下面的按鈕；時間不夠就先做第 3、4、5 步，第 2 步最後再試。出來的是 S&amp;P 500 指數（美國 500 家大公司的股價指數），跟影片同一張，一根 K 棒代表一天。</p>
+    <p><b>顏色跟台灣相反</b>：綠色是收盤比開盤高，紅色是收盤比開盤低。</p>
+    <a class="link" href="https://tw.tradingview.com/chart/?symbol=SPX" target="_blank" rel="noopener">打開 K 線圖（S&amp;P 500）</a>
+    <div class="copy"><code>https://tw.tradingview.com/chart/?symbol=SPX</code><button type="button">複製</button></div>
+  </section>
+  <p class="note" style="margin:0 4px 14px">圖上有時會出現「賣出」「買入」，是接券商下單用的，看圖不用按。左邊那排按鈕也先不用管。</p>
+  <section class="step">
+    <h2><span>2</span>按住一根 K 棒，看那天的數字</h2>
+    <p>手指<b>按住一根 K 棒</b>不放；有時會先跳出藍色小框，按 <b>了解！</b>，再按住一次。上面會出現那天的<b>開、高、低、收</b>（開盤、最高、最低、收盤價），最下面寫日期。有時候只寫「收」一個數字，是網站畫面不同，不是你按錯。</p>
+  </section>
+  <p class="note" style="margin:0 4px 14px">用電腦看不用按住，滑鼠移到哪一根，就顯示哪一天。</p>
+  <section class="step">
+    <h2><span>3</span>日 K 換週 K</h2>
+    <p>按最上面那排的 <b>D</b>（不是圖裡那個橘色的 D），選 <b>1W</b>，一根 K 棒就變成代表一週，上面的 D 也變成 W。想看月 K 選 <b>1月</b>，想換回日 K 選 <b>1D</b>。</p>
+    <p><b>台股不要按 1h</b>：影片說小時 K 也能換，那是 S&amp;P 500；台股會跳出「解鎖盤中時間週期」，要付費，按右上角的 ✕ 關掉（<span style="white-space:nowrap">2026-12-23</span> 實測）。</p>
   </section>
   <section class="step">
-    <h2><span>2</span>第 1 件：日 K 一鍵換週 K</h2>
-    <p>按左上角商品名旁邊的週期鈕（日 K 時顯示 <b>D</b>），會跳出「圖表時間週期」選單：<b>1W</b>＝週 K（一根 K 棒是一週）、<b>1h</b>＝1 小時 K、<b>1月</b>＝月 K，還有分鐘、其他小時數。按一下就換，不用登入。選單的樣子可能是格子，也可能是一長串清單（1 小時、1 週、1 月），往下捲就找得到。</p>
+    <h2><span>4</span>K 線換成折線</h2>
+    <p>按 W（或 D）<b>右邊那個 K 棒圖示</b>，選 <b>線形圖</b>，K 線就變成一條線，只看收盤價；<b>面積圖</b>、<b>柱狀圖</b>也在這裡。</p>
+    <p><b>想換回來</b>：剛剛那個圖示會變成一條折線，按它，選 <b>K線</b>。</p>
+    <p>不小心按到商品名旁邊灰色框裡的圖示，會跳出「圖表、技術指標、季節性」那種選單，點選單上面的空白處就關掉。</p>
   </section>
   <section class="step">
-    <h2><span>3</span>第 2 件：K 線換成折線</h2>
-    <p>按週期鈕右邊的圖表類型鈕（K 線的小圖示），選 <b>線形圖</b>，K 線就變成一條線，只看收盤的走勢。同一個選單裡還有 <b>面積圖</b>、<b>柱狀圖</b>、<b>美國線</b>、空心 K 線等，按一下就換。</p>
+    <h2><span>5</span>查台股</h2>
+    <p>按左上角的商品名（現在寫 <b>SPX</b>），往下看，清單裡就有 <b>2330 台積電</b>，按它圖就換了，週期和圖形照你剛剛選的。沒看到的話，點搜尋框打 <b>2330</b>，選右邊寫 <b>TWSE</b> 的。</p>
+    <p><b>查別檔不要直接按第一個</b>：打代號後，選右邊寫 <b>TWSE</b>（台灣上市）或 <b>TPEX</b>（台灣上櫃）的；像打 6488，第一個是日本公司，第二個才是環球晶（<span style="white-space:nowrap">2026-12-23</span> 實測）。</p>
+    <a class="link" href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">找不到就按這個，直接打開台積電</a>
   </section>
   <section class="step">
-    <h2><span>4</span>第 3 件：台股也查得到</h2>
-    <p>按左上角的商品名（商品搜尋），打 <b>2330</b>，清單裡選 <b>台積電</b>（右邊寫 TWSE，臺灣證券交易所），圖就換成台積電。美股可以打代號，例如 AAPL、SPX。搜尋結果裡同一個數字可能有好幾個國家的商品，看清楚右邊的交易所。</p>
+    <h2><span>6</span>這些要註冊，或要付費</h2>
+    <p>不登入的時候，<b>畫線</b>、<b>加指標</b>（連常見的 RSI 都是）、<b>疊兩檔比較</b>、<b>K 線重播</b>都會跳出框，要有免費帳號才能用。一個畫面放好幾張圖，要付費。要不要註冊你自己決定，我們沒有合作，也沒有推薦碼。</p>
   </section>
   <section class="step">
-    <h2><span>5</span>這些要先註冊（2026-12-16 試的）</h2>
-    <p>不登入時，按 <b>畫線工具</b>（趨勢線、水平線）、<b>加指標</b>（連內建的 RSI 都是）、<b>比較商品</b>（疊兩檔）、<b>K 線重播</b>，都會跳出「免費加入」的框，要有免費帳號才能用；<b>一個畫面放好幾張圖</b>要付費升級。要不要註冊你自己決定，我們沒有合作、也沒有推薦碼。</p>
-  </section>
-  <section class="step">
-    <h2><span>6</span>看之前先知道</h2>
-    <p><b>這不是投資建議。</b>影片和這一頁示範的是工具怎麼用：換週期、換圖形、查代號。圖上的價格是錄影當下（2026-12-16）的畫面，之後會變；K 線、折線只是把過去的價格畫出來，不代表接下來的走勢。網站裡的券商下單、升級、廣告按鈕跟這個教學無關，不用按。</p>
+    <h2><span>7</span>跳出一大張框，怎麼辦</h2>
+    <p><b>有 ✕ 的</b>：你按到要帳號或要付費的功能，按右上角的 <b>✕</b> 就回到圖。</p>
+    <p><b>沒有 ✕ 的</b>：看了大約 5 分鐘自己跳出來，寫著 <b>Look first / Then leap.</b>，請你免費註冊。不註冊就關不掉，那次就看到這裡；關掉重開能不能再看，我們沒測過。</p>
   </section>
 
-  <a class="link" href="https://tw.tradingview.com/chart/" target="_blank" rel="noopener">打開 TradingView 圖表頁（中文）</a>
-  <p class="note">TradingView 不是我們做的，我們也沒有合作。網站內容是 2026-12-16 讀的，以網站為準；中文說明是我們寫的。影片裡的黃框、點一下的圈、字卡是我們加的。錄影時只按了圖表上的週期鈕（D → 1W）、圖表類型鈕（線形圖）、商品搜尋（打 2330、點台積電），沒有註冊、登入、升級、下單，沒有按廣告和 cookie 提示。圖上的商品標誌、升級提示、一直跳的時鐘、券商買賣鈕只改顯示藏起來。這不是投資建議。</p>
+  <a class="link" href="https://tw.tradingview.com/chart/?symbol=SPX" target="_blank" rel="noopener">打開 K 線圖（S&amp;P 500）</a>
+  <a class="link alt" href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">直接打開台積電</a>
+  <p class="note">TradingView 不是我們做的，我們沒有合作。截圖的橘框和黑底白字是我們加的，漲跌數字和部分標誌是我們遮掉的。影片是 <span style="white-space:nowrap">2026-12-16</span> 錄的，價格是那天的畫面。</p>
+  <p class="note"><span style="white-space:nowrap">2026-12-23</span> 照著走過一次：用電腦開手機大小的畫面，沒有登入；K 線重播和一個畫面放好幾張圖，是 <span style="white-space:nowrap">2026-12-16</span> 試的。沒走到：真的手機、從 IG 或 LINE 裡面直接打開、註冊之後的樣子。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

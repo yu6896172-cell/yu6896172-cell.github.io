@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find-skills 中文教學｜讓 AI 自己去找 skill</title>
+<meta name="description" content="裝了 find-skills，跟 AI 說要找什麼，它去排行榜挑好給你看，你說好才裝。手機可以先逛排行榜。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="find-skills 中文教學｜讓 AI 自己去找 skill">
+<meta property="og:description" content="裝了 find-skills，跟 AI 說要找什麼，它去排行榜挑好給你看，你說好才裝。手機可以先逛排行榜。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/11-find-skills.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>排行榜第一的 skill：<b>find-skills</b> 中文教學</h1>
+  <p class="lead">裝了做簡報的 skill，你叫 AI 做 PowerPoint，它就會照那套做法做。skill 就是一包給 AI 看的做法說明；find-skills 專門幫你找 skill，你說要做什麼，它去排行榜挑好給你看，你說好才裝。它是 Vercel 做的，免費。<b>手機可以先做第 1、2 步，真的要裝就要用電腦</b>，還要一個裝在電腦上的 AI 工具（第 3 步會帶你裝）。</p>
+
+  <section class="step">
+    <h2><span>1</span>先搜一次看看（手機就能做）</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://skills.sh" target="_blank" rel="noopener">打開 skills.sh</a>
+    <p>往下滑一點，在 <b>Search skills...</b> 那一格打 <b>pptx</b>（簡報檔），下面馬上列出一排 skill，不用登入。右邊的數字是裝過幾次，K 是千、M 是百萬。</p>
+    <p>打英文比較準，打中文「簡報」，第 1 名是不相關的會議摘要。</p>
+    <figure class="shot"><img src="../assets/tut/11-find-skills-1.webp?v=20261223" alt="skills.sh 手機畫面：搜尋格打了 pptx，下面列出四個 skill，第 1 名 pptx 是 anthropics 做的，裝過 283.8K 次" width="680" height="619" loading="lazy" decoding="async"><figcaption>打 pptx 馬上列出一排，右邊是裝過幾次。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>點第 1 名，看四件事（手機就能做）</h2>
+    <p>點進去一直往下滑，滑過整段英文說明，才會看到這四項。最上面的 INSTALLATION 是安裝指令，不是這個。</p>
+    <p><b>INSTALLS</b>（裝過幾次）：1,000 次以上優先，不到 100 次要小心。<br>
+      <b>REPOSITORY</b>（誰做的）：vercel-labs、anthropics、microsoft 這些官方的比較可信。<br>
+      <b>GITHUB STARS</b>（星數）：不到 100 顆先存疑。<br>
+      <b>SECURITY AUDITS</b>（三家安全檢查）：PASS 是過，WARN 是要留意，FAIL 是沒過。</p>
+    <p><b>能不能裝：</b>前三項沒問題、三家都 PASS，就可以裝。有 WARN 或 FAIL，點那一列，把那頁網址或截圖貼給 AI，請它用中文講，再看是不是官方做的。還是看不懂，就換下一個。</p>
+    <p><b>拿圖裡的 pptx 練習：</b>官方做的，但 Snyk 給 FAIL，等級「嚴重」（CRITICAL）。Snyk 說看不出它要害人，扣分是因為它會臨時做一個小程式，插進開簡報的軟體裡跑。想看三家都 PASS 的，點第 4 名 pptx-author。</p>
+    <figure class="shot"><img src="../assets/tut/11-find-skills-2.webp?v=20261223" alt="pptx 這個 skill 的頁面下方：INSTALLS 284.0K、REPOSITORY anthropics/skills、GITHUB STARS 210.6K，SECURITY AUDITS 三家裡兩家 PASS、Snyk FAIL" width="680" height="1264" loading="lazy" decoding="async"><figcaption>第 1 名 pptx：官方做的，也有一家 FAIL。</figcaption></figure>
+  </section>
+  <p class="note">第 3 到第 8 步要用電腦，也要裝東西。這幾步是照官方文件寫的，我們沒有實際裝過。把這頁的網址傳給自己，用電腦打開再繼續。</p>
+  <section class="step">
+    <h2><span>3</span>裝一個 AI 工具（要用電腦）</h2>
+    <p>要裝在電腦上的，只有網頁聊天的不算。已經有 Codex、Claude Code 或 Cursor 的人，跳過這步。沒有的話，裝 ChatGPT 的電腦版最快，裡面就有 Codex：</p>
+    <a class="link" style="margin:4px 0 12px" href="https://learn.chatgpt.com/zh-Hant/docs/quickstart" target="_blank" rel="noopener">打開 ChatGPT 官方安裝頁</a>
+    <p>往下滑到「安裝 ChatGPT 桌面應用程式」，按「下載 ChatGPT」；Windows 會跳出 Microsoft Store 的安裝檔，是正常的。裝好打開，用你的 ChatGPT 帳號登入。點左上角的 <b>ChatGPT</b>（旁邊有小箭頭），選 <b>Codex</b>。</p>
+    <p>要不要錢：Codex 免費版可以用，但只夠做簡短的任務；官方寫會逐步開放，沒看到 Codex 可能是還沒輪到你。Claude Code 要付費。左上角的位置是照官方示意圖寫的。</p>
+    <figure class="shot"><img src="../assets/tut/11-find-skills-3.webp?v=20261223" alt="ChatGPT 官方中文安裝頁：安裝 ChatGPT 桌面應用程式，選擇適用於你作業系統的版本，下面一顆白色的下載 ChatGPT 按鈕" width="680" height="240" loading="lazy" decoding="async"><figcaption>按這顆白色的「下載 ChatGPT」。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>裝 Git 和 Node.js</h2>
+    <p>都免費，不用註冊。先裝 <b>Git</b>，很多 skill 靠它下載，沒裝的話第 8 步會停住。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">打開 Git 下載頁（Windows）</a>
+    <p>按最上面的 Click here to download，打開檔案一路按 Next 到裝完。Mac 在終端機打 <b>git --version</b>，沒裝會跳出安裝視窗（這個沒實測）。</p>
+    <p>再裝 <b>Node.js</b>，第 5 步的指令要靠它才跑得動。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://nodejs.org/zh-tw/download" target="_blank" rel="noopener">打開 Node.js 下載頁</a>
+    <p>Windows 按左邊寫 <b>.msi</b> 的綠色按鈕，Mac 按 <b>.pkg</b> 那顆；上面那塊黑底指令不用管。打開檔案一路按 Next（中間要勾同意授權條款），最後按 Install、Finish。</p>
+    <p><b>兩個都裝完，先關掉 AI 工具。</b>按開始鍵，打「命令提示字元」打開黑視窗（Mac 找「終端機」；本來就開著的要關掉重開），貼上這行按 Enter：</p>
+    <div class="copy"><code>node -v</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">出現 <b>v26</b> 開頭的數字就對了；本來就有裝的人，v22.20 以上都可以。出現「不是內部或外部命令」，就關掉重開再貼一次。</p>
+    <figure class="shot"><img src="../assets/tut/11-find-skills-4.webp?v=20261223" alt="電腦上看到的 Node.js 下載頁，兩顆綠色按鈕左右並排，左邊是 Windows 安裝程式 (.msi)，右邊是獨立可執行檔 (.zip)" width="680" height="96" loading="lazy" decoding="async"><figcaption>Node.js 下載頁在電腦上的樣子：按左邊寫 .msi 的那顆。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>貼上安裝指令</h2>
+    <p>在剛剛那個黑視窗貼上（Ctrl+V）這行，按 Enter。如果問 <b>Ok to proceed? (y)</b>，打 y 再按 Enter。</p>
+    <div class="copy"><code>npx skills add https://github.com/vercel-labs/skills --skill find-skills</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>6</span>回答它問的問題</h2>
+    <p>按方向鍵移動，按 Enter 確定。主要是這兩題：</p>
+    <p><b>Installation scope</b>（裝在哪）：移到 <b>Global</b>，每個資料夾都能用。<br>
+      <b>Proceed with installation anyway?</b>（還要裝嗎）：一開始停在 No，要裝就移到 <b>Yes</b>。</p>
+    <p>如果多問 <b>Which agents...</b>（給誰用），看你用的那個前面有沒有 ●，沒有就移過去按空白鍵，再按 Enter。<b>Installation method</b> 停在 Symlink，和其他題一樣直接按 Enter。</p>
+    <p>最後出現 <b>Installed 1 skill</b> 和 <b>Done!</b>，就是裝好了。</p>
+    <p><b>為什麼停在 No：</b>Snyk 給 find-skills 也是 FAIL，等級「嚴重」，另外兩家 PASS。Snyk 寫它是正常的 skill，扣分主要是更新時可能蓋掉你自己改過的檔。不放心就選 No，不會裝。</p>
+    <figure class="shot"><img src="../assets/tut/11-find-skills-6.webp?v=20261223" alt="安裝問答的示意圖：Installation scope 選 Global；Proceed with installation anyway 移到 Yes；最後出現 Installed 1 skill 和 Done" width="680" height="500" loading="lazy" decoding="async"><figcaption>示意圖。實際的字會更多，找到這幾行就好。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>跟 AI 說你要找什麼</h2>
+    <p>重新打開 AI 工具（還開著就先關掉），開一個新對話，貼上這句，把「做簡報」換成你要做的事。一定要講到「找 skill」，只問「怎麼做」它不會出來幫忙。</p>
+    <div class="copy"><code>幫我找一個做簡報的 skill，三家安全檢查都要 PASS</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">還是沒反應，Claude Code 打 <b>/reload-skills</b>，再貼一次。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>你說好，它才裝</h2>
+    <p>它會列出名稱、做什麼、裝過幾次、誰做的，還有安裝指令。用第 2 步的方法看一遍（點它給的 skills.sh 連結，或把名稱拿去 skills.sh 搜）。可以就回下面這句，不要就請它換一個。</p>
+    <div class="copy"><code>好，裝這個，用 global，每個資料夾都要能用</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">看到 <b>Installed 1 skill</b> 就裝好了。開新對話說：<b>幫我做一份 5 頁的簡報</b>。</p>
+    <p><b>出現 SKILLS_AUDIT_BLOCKED：</b>有一家安全檢查判「嚴重」，被擋下來了。第 1 步搜到的 pptx 就是這種，被擋是正常的，請它換一個三家都 PASS 的。看過原因還是要裝，就把它給的指令自己貼到第 5 步的黑視窗，題目照第 6 步回答。</p>
+  </section>
+
+  <a class="link" href="https://skills.sh/vercel-labs/skills/find-skills" target="_blank" rel="noopener">打開 find-skills 頁面</a>
+  <a class="link alt" href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">原始專案（GitHub）</a>
+  <p class="note">不想要了，在黑視窗貼這行就會移除：</p>
+  <div class="copy"><code>npx skills remove --global find-skills</code><button type="button">複製</button></div>
+  <p class="note" style="margin-top:14px">免費開源（MIT 授權）。skills.sh 和 find-skills 都是 Vercel 的，不是我們做的。這頁的數字和安全檢查結果都是 2026-12-23 讀的：find-skills 裝過 490 萬次（網站寫 4.9M）、排行榜第 1 名；GitHub 44,697 顆星；支援 78 種 AI 工具（官方說明）；Node.js 是 26.15.1；ChatGPT 方案看 learn.chatgpt.com 的價格頁。影片裡的 470 萬次、79 種，是 2026-12-04 讀的。</p>
+  <p class="note">2026-12-23 檢查過：第 1、2 步用手機大小的畫面實際點過；第 3、4 步只開了官方頁，沒有下載；第 5 到第 8 步沒有執行，是對照官方文件和原始碼寫的（skills 1.12.2 版）。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

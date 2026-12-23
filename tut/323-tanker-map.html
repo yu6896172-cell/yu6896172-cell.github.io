@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>油輪中文教學｜TankerMap：免費、不用登入，在地圖上看荷莫茲、新加坡一艘一艘油輪的位置</title>
+<meta name="description" content="荷莫茲、新加坡、台灣外海的油輪，在地圖上一艘一艘看。點一下就知道船名、走過的路。免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="油輪中文教學｜TankerMap：免費、不用登入，在地圖上看荷莫茲、新加坡一艘一艘油輪的位置">
+<meta property="og:description" content="荷莫茲、新加坡、台灣外海的油輪，在地圖上一艘一艘看。點一下就知道船名、走過的路。免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/323-tanker-map.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>油輪一艘一艘都看得到<br><b>用 TankerMap 看油輪地圖</b></h1>
+  <p class="lead">海上的油輪，一艘一艘畫在地圖上。TankerMap 是一個人做的網站，免費、不用登入，手機就能看，有簡體中文版。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開就看到荷莫茲海峽的油輪</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://tankermap.com/zh/?lat=25.7&amp;lng=56.5&amp;zoom=8" target="_blank" rel="noopener">打開荷莫茲海峽的油輪地圖</a>
+    <p>一開始是世界地圖和一堆數字圈，這是正常的；等 10 秒左右，它會自己跳到荷莫茲海峽，船再慢慢冒出來。<b>一個箭頭就是一艘油輪</b>，箭頭指的是船走的方向。</p>
+    <figure class="shot"><img src="../assets/tut/323-tanker-map-1.webp?v=20261223" alt="荷莫茲海峽的地圖，標了伊朗、荷莫茲海峽、阿聯、阿曼、阿曼灣；橘色虛線框裡只有幾個箭頭，下面阿曼灣沿岸擠滿紅色和綠色的箭頭" width="680" height="1060" loading="lazy" decoding="async"><figcaption>橘色虛線框裡是荷莫茲海峽，船擠在外面的阿曼灣（2026-12-23）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>換到新加坡、台灣</h2>
+    <a class="link alt" style="margin:4px 0 12px" href="https://tankermap.com/zh/?lat=1.2&amp;lng=103.9&amp;zoom=10" target="_blank" rel="noopener">看新加坡外海</a>
+    <a class="link alt" style="margin:4px 0 12px" href="https://tankermap.com/zh/?lat=23.6&amp;lng=120.5&amp;zoom=7" target="_blank" rel="noopener">看台灣旁邊</a>
+    <p>一樣等 10 秒左右。想看別的海，一根手指拖地圖，兩根手指張開就放大。</p>
+    <p>地圖上方的「霍尔木兹监控 4 now」是荷莫茲海峽裡的船數，跟台灣無關，點了地圖會跳去荷莫茲。</p>
+    <figure class="shot"><img src="../assets/tut/323-tanker-map-2.webp?v=20261223" alt="上面是新加坡，南邊海上一大片紅色和綠色箭頭；下面是台灣，四周海上有很多箭頭，有的帶藍點" width="680" height="1170" loading="lazy" decoding="async"><figcaption>上面是新加坡，下面是台灣（2026-12-23）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>看懂顏色</h2>
+    <p><b>綠色</b>：在動<br>
+      <b>紅色</b>：停著<br>
+      <b>旁邊有藍點</b>：有載貨<br>
+      <b>粗紅邊</b>：網站標記在制裁名單上</p>
+    <p>有沒有載貨是網站自己推算的，沒有藍點不代表是空船。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>點一艘船，看它從哪裡來</h2>
+    <p>先挑一個<b>綠色</b>箭頭點一下（太擠就先放大），下面會跳出船名，藍線是它最近走過的路。</p>
+    <p>其他船會變得很淡，這是正常的。有些船沒有藍線，停著的船比較常這樣，換一艘就好。</p>
+    <figure class="shot"><img src="../assets/tut/323-tanker-map-4.webp?v=20261223" alt="台灣地圖上一條藍線從高雄往北繞過台灣到東南邊，終點是黃色箭頭，其他箭頭都很淡；下面卡片寫船名 TONG YUN、9.6 kn、12h ago，黃框圈著 12h ago 和右邊的 ×" width="680" height="917" loading="lazy" decoding="async"><figcaption>沒變淡的那個箭頭，就是點到的船；藍線從高雄往北繞了台灣大半圈。黃框是位置的時間和關掉的 ×，第 5 步會用到</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>看時間和目的地，看完按 ×</h2>
+    <p>船名下面那一行，前面是船速，<b>最後面是位置的時間</b>：57m ago 是 57 分鐘前，12h ago 是 12 小時前，yesterday 是昨天，2d ago 是 2 天前。</p>
+    <p>想知道它要去哪，點 <b>Details</b>（詳細），會另外開一頁英文的，DESTINATION 下面就是目的地（有些船沒填，就沒有這一欄）。</p>
+    <p>看完按船名右邊的 <b>×</b>，其他船才會變回原來的顏色。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>拉遠，箭頭變成數字圈</h2>
+    <p>兩根手指往中間捏，地圖拉遠，箭頭會合成一個一個圓圈，<b>數字是那一區的船數</b>。點一下圓圈，地圖就放大一層；一直點，又會看到一艘一艘的船。</p>
+    <p>圈的顏色只看船多船少：不到 10 艘是綠色，10 艘以上是黃色，100 艘以上是橘色，跟船有沒有在動無關。</p>
+    <figure class="shot"><img src="../assets/tut/323-tanker-map-6.webp?v=20261223" alt="拉遠的地圖，歐洲、非洲四周海上有很多圓圈，寫著 3、79、509 這種數字，有綠色、黃色、橘色" width="680" height="776" loading="lazy" decoding="async"><figcaption>拉到看得到歐洲和非洲，圈裡是那一區的船數（2026-12-23）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>只看原油船，或只看天然氣船</h2>
+    <a class="link alt" style="margin:4px 0 12px" href="https://tankermap.com/zh/?lat=23.6&amp;lng=120.5&amp;zoom=7" target="_blank" rel="noopener">先回到台灣旁邊</a>
+    <p>點最下面的 <b>船舶</b>，再點 <b>原油</b> 或 <b>液化气</b>（液化天然氣）。按右上角的 <b>×</b> 收起來，地圖就只剩那一種。</p>
+    <p>要看回全部，點 <b>船舶</b>，把剛才那一顆再點一次，再按 <b>×</b>。</p>
+    <figure class="shot"><img src="../assets/tut/323-tanker-map-7.webp?v=20261223" alt="上面一排按鈕，黃框圈著液化气；下面台灣地圖只剩幾個箭頭" width="680" height="832" loading="lazy" decoding="async"><figcaption>點了「液化气」，台灣旁邊就只剩液化天然氣船</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>8</span>比比看，哪個海峽最擠</h2>
+    <a class="link alt" style="margin:4px 0 12px" href="https://tankermap.com/zh/analytics/straits" target="_blank" rel="noopener">打開各個海峽的油輪數</a>
+    <p>一張卡是一個海峽或運河，<b>当前</b>（目前）前面的大數字，是網站算到在裡面的油輪數。2026-12-23 看，第一張荷莫茲只有 4 艘，往下滑到麻六甲（马六甲海峡）是 304 艘：第 1 步看到的那一大片，是停在海峽外面。</p>
+    <p>每個海峽框的範圍大小不一樣，只能大概比。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>看的時候要記得</h2>
+    <p><b>位置不一定是現在的</b>：2026-12-23 上午看，新加坡附近 165 艘，162 艘是一天內更新的；荷莫茲海峽內外 143 艘，一天內更新的只有 51 艘（用網站的船位資料算的）。</p>
+    <p><b>不是全部的船</b>：位置來自 AIS（船自己發出來的訊號），關掉訊號的船、超過 5 天沒更新的船，地圖上看不到。</p>
+    <p><b>不是官方資料</b>：網站自己寫的，不能拿來導航，也不是投資建議。</p>
+  </section>
+
+  <a class="link" href="https://tankermap.com/zh/?lat=25.7&amp;lng=56.5&amp;zoom=8" target="_blank" rel="noopener">打開荷莫茲海峽的油輪地圖</a>
+  <a class="link alt" href="https://tankermap.com/data" target="_blank" rel="noopener">TankerMap 的資料說明（英文）</a>
+  <p class="note"><b>用電腦看：</b>開下面這個網址。滑鼠滾輪放大縮小，左邊選船種，右邊是船的清單。</p>
+  <div class="copy"><code>https://tankermap.com/zh/?lat=25.7&amp;lng=56.5&amp;zoom=8</code><button type="button">複製</button></div>
+  <p class="note" style="margin-top:14px"><b>跟影片不一樣的地方：</b>影片錄的是英文版，從世界地圖自己拖過去；這頁的按鈕直接打開中文版和那個地方。中文版是簡體字，有幾個按鈕還是英文。</p>
+  <p class="note"><b>更新有多快：</b>影片說「有的即時，有的一小時才更新」，出處是上面那頁資料說明（Near-real-time to hourly）。我們 2026-12-23 看到的，有些船是好幾天前的位置，所以要看時間。</p>
+  <p class="note">TankerMap 是 Oleg Kuzmichev 做的，我們沒有合作。地圖 © OpenStreetMap 貢獻者。圖裡的黃框和黑底中文地名是我們加的。</p>
+  <p class="note">2026-12-23 照著走過一次，用的是手機尺寸的 Chrome；電腦版只試了打開和滾輪。沒走到的：真的手機、從 IG 裡面直接打開、搜尋船名、要登入的功能。船一直在動，你看到的會跟圖不一樣。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

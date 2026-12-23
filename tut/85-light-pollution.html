@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光害地圖怎麼看中文教學｜Light pollution map</title>
+<meta name="description" content="打開就是台灣，點一下你家就看得到夜空多亮，還能找暗空公園、查月亮。免費、不用登入，手機就能用。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="光害地圖怎麼看中文教學｜Light pollution map">
+<meta property="og:description" content="打開就是台灣，點一下你家就看得到夜空多亮，還能找暗空公園、查月亮。免費、不用登入，手機就能用。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/85-light-pollution.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>查你家的夜空有多亮：<b>Light pollution map</b></h1>
+  <p class="lead">Light pollution map（www.lightpollutionmap.info）是一張全世界的夜空亮度地圖，用 NASA 衛星的夜光資料算的。免費、不用登入，手機和電腦的瀏覽器都能開。網站是英文，要按的英文字下面都寫出來。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開就看到台灣</h2>
+    <p>按下面的按鈕，等 5 秒左右，台灣的夜空亮度就出來了。<b>越白越紫＝天空越亮，越綠越藍＝越暗</b>，西部從台北到高雄幾乎一整條都是紫的、紅的。手機左下角有影片廣告，等幾秒，它的左上角會出現 <b>×</b>，按了就關掉。</p>
+    <a class="link" href="https://www.lightpollutionmap.info/#zoom=7&amp;lat=23.7&amp;lon=120.9" target="_blank" rel="noopener">打開光害地圖（台灣）</a>
+    <p>想用電腦開，複製這個網址：</p>
+    <div class="copy"><code>https://www.lightpollutionmap.info/#zoom=7&amp;lat=23.7&amp;lon=120.9</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/85-light-pollution-1.webp?v=20261223" alt="手機畫面：台灣的光害地圖，西部都會區是紫白色和紅色，中央山脈和東部是綠色，海上是藍色" width="680" height="1297" loading="lazy" decoding="async"><figcaption>打開就是這張地圖，右上角三條線是選單。廣告我們先藏起來了（2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>點一下你家，看數字</h2>
+    <p>兩指張開放大，找到你家，在地圖上點一下，上面就跳出數值框。看藍底那一行 <b>SQM</b>：<b>數字越大，天空越暗</b>。看完按數值框右上角的 <b>×</b>，搜尋框和右上角三條線（☰，選單）才會出來。</p>
+    <figure class="shot"><img src="../assets/tut/85-light-pollution-2.webp?v=20261223" alt="點台北車站跳出的數值框：SQM 17.73、Brightness 8.76、Ratio 50.2、Elevation 46 meters，下面是 2012 到 2025 年的 Timeline 折線圖，右上角有 ×" width="680" height="621" loading="lazy" decoding="async"><figcaption>台北車站的數值框（2026-12-23）：先看藍底的 SQM，看完按右上角的 ×</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px">畫面被擋住時：偶爾會跳整頁廣告，按右上角的 <b>Close</b>，再按一次剛才的按鈕。下面跳出「Support lightpollutionmap.info…」，按 <b>... or continue using browser</b>，就能繼續免費用。右下角那組黑色座標不用管。</p>
+  <section class="step">
+    <h2><span>3</span>你家算亮還是暗</h2>
+    <p>拿你家的 SQM 對照：<b>台北車站 17.73，合歡山 21.53</b>（2026-12-23 查），看比較靠近哪一邊。數值框下面的 <b>Timeline</b> 是 2012 到 2025 年的變化，綠字（−）是天空變暗，紅字（＋）是變亮。想看顏色對照表，按右上角三條線（☰）→ <b>Legend</b>（圖例），左邊黑色 <b>22.0</b> 最暗，右邊白色 <b>&lt;17.5</b> 最亮。</p>
+    <figure class="shot"><img src="../assets/tut/85-light-pollution-3.webp?v=20261223" alt="圖例顏色條：左邊黑色 22.0，中間藍、綠、黃、紅，右邊紫色 18.5 到白色小於 17.5" width="600" height="352" loading="lazy" decoding="async"><figcaption>Legend 的顏色條：上面那行英文是「頭頂的夜空亮度」。看完按選單右上角的 ×</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>貼座標，查影片裡的三個地方</h2>
+    <p>點最上面的 <b>Search places...</b>，貼座標，按鍵盤的 Enter（手機可能寫「前往」或「搜尋」），數值框會自己打開（不要點下面跳出的那一行，舊座標會留在框裡）。<b>每查完一個，先按數值框的 ×，再貼下一個。</b>中文地名找不到，請用座標。</p>
+    <p><b>台北車站</b>：SQM 17.73</p>
+    <div class="copy"><code>25.0478, 121.5170</code><button type="button">複製</button></div>
+    <p style="margin-top:14px"><b>合歡山</b>：SQM 21.53</p>
+    <div class="copy"><code>24.1370, 121.2740</code><button type="button">複製</button></div>
+    <p style="margin-top:14px"><b>蘭嶼</b>：SQM 21.76</p>
+    <div class="copy"><code>22.0500, 121.5500</code><button type="button">複製</button></div>
+    <p style="margin-top:14px">這三個是 2026-12-23 查的。影片是 2026-12-05 讀的，當時台北車站是 18.03、37.8 倍，和現在不同，以你點到的為準。</p>
+    <figure class="shot"><img src="../assets/tut/85-light-pollution-4.webp?v=20261223" alt="搜尋框貼上 25.0478, 121.5170，下面跳出同一組座標" width="680" height="112" loading="lazy" decoding="async"><figcaption>貼上座標後按 Enter</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>Ratio：人造的光是天然的幾倍</h2>
+    <p>數值框的 <b>Ratio</b>＝人造光的亮度 ÷ 天然夜空的亮度（網站說明頁的算法）。台北車站寫 <b>50.2</b>，就是人造的光是天然夜空的 50.2 倍（2026-12-23 查）。小於 1，就是人造的光比天然的還少。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>查你現在的位置，或你要去的地方</h2>
+    <p><b>現在的位置</b>：按右上角三條線（☰）→ <b>Tools</b> → <b>Geolocation</b>，允許定位，按 × 關掉選單，再點一下地圖上的藍點。<b>要去的地方</b>：在 Google 地圖 App 長按那一點，放下紅色圖釘就看得到座標，照第 4 步貼進搜尋框。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>找暗空公園</h2>
+    <p>按下面的按鈕，暗空公園已經先勾好了，畫面中間的<b>紅色小塊</b>就是合歡山。點一下紅色小塊，會寫 Hehuan Mountain、Tier Silver（銀級）、Year 2019。跳出 SQM 就是沒點準，按 × 後兩指放大再點。</p>
+    <a class="link" href="https://www.lightpollutionmap.info/#zoom=8&amp;lat=24.15&amp;lon=121.28&amp;state=eyJiYXNlbWFwIjoiTGF5ZXJCaW5nUm9hZCIsIm92ZXJsYXkiOiJzYl8yMDI1Iiwib3ZlcmxheWNvbG9yIjpmYWxzZSwib3ZlcmxheW9wYWNpdHkiOiI2MCIsImZlYXR1cmVzIjpbIklEU1AiXSwiZmVhdHVyZXNvcGFjaXR5IjoiODUifQ==" target="_blank" rel="noopener">打開地圖（暗空公園）</a>
+    <p>想自己勾：按右上角三條線（☰），<b>Feature</b> 下面點 <b>None selected</b>，勾 <b>Dark sky parks</b>，按 × 關掉選單，再兩指縮小到看得到整個台灣，紅色小塊在台中和花蓮中間。</p>
+    <figure class="shot"><img src="../assets/tut/85-light-pollution-7.webp?v=20261223" alt="地圖中間一小塊紅色是合歡山暗空公園，左下是埔里，右下是花蓮" width="680" height="523" loading="lazy" decoding="async"><figcaption>中間那一小塊紅色就是合歡山暗空公園（2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>8</span>出發前，先看月亮</h2>
+    <p>月亮越亮，星星越難看到。按右上角三條線（☰）→ <b>Tools</b> → <b>Moon widget (experimental)</b>，看 <b>Illumination</b>（月亮亮了幾成），按 ▶ 看後一天。我們查到 2026-12-24 是滿月，約 99.8%，2027-01-08 是 0.1%（2026-12-23 查）。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>找離你家最近的暗處（這一步要用電腦）</h2>
+    <p>右邊選單點 <b>Tools</b> → <b>Find closest dark site</b>，看不到就把選單往下捲。把 <b>Minimum site SQM value</b> 拉到 21.50（大約是合歡山的暗度），再點地圖上你家的位置；家被設定框擋住，就先拖地圖。</p>
+    <p>它會畫線到最近的暗處，寫出直線距離，按 <b>Next</b> 看下一個。我們從台北車站試，最近的在宜蘭大同一帶，直線 49.62 公里（2026-12-23 查）。</p>
+  </section>
+
+  <a class="link" href="https://www.lightpollutionmap.info/#zoom=7&amp;lat=23.7&amp;lon=120.9" target="_blank" rel="noopener">打開光害地圖（台灣）</a>
+  <a class="link alt" href="https://www.lightpollutionmap.info/help.html" target="_blank" rel="noopener">網站說明頁（英文）</a>
+  <p class="note">不用裝 App：手機 App 要付費（說明頁寫約 5 歐元，沒有廣告，2026-12-23 讀），用瀏覽器就看得到。數值框右邊的 stay22 是訂房連結，不用點。</p>
+  <p class="note">這是 Jurij Stare 做的網站，不是我們做的，我們也沒有合作。數字是用衛星資料算的（Sky Brightness 2025 圖層），不是現場量的，說明頁建議拿來比哪裡比較暗。英文的中文意思是我們翻的，座標旁的地名是我們標的。出發前也記得看天氣。</p>
+  <p class="note">2026-12-23 照著走過一次（手機尺寸的 Chrome，第 9 步用電腦）。沒走到的：真的手機、iPhone 的 Safari、Google 地圖長按、手機 App；定位是用模擬的位置試的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

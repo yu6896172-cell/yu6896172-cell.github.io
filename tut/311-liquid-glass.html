@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玻璃按鈕中文教學｜Liquid Glass UI：會折射後面畫面的開源 React 玻璃元件</title>
+<meta name="description" content="會把字折彎的玻璃按鈕、滑桿和卡片，手機打開就能玩，免費、不用登入。做網站的人，也能裝進自己的網站。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="玻璃按鈕中文教學｜Liquid Glass UI：會折射後面畫面的開源 React 玻璃元件">
+<meta property="og:description" content="會把字折彎的玻璃按鈕、滑桿和卡片，手機打開就能玩，免費、不用登入。做網站的人，也能裝進自己的網站。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/311-liquid-glass.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>會折射後面畫面的玻璃按鈕：<b>Liquid Glass UI 怎麼玩、怎麼放進自己的網站</b></h1>
+  <p class="lead">影片裡那顆會把字折彎的玻璃，手機打開網頁就能玩，免費，不用登入。網站是英文的，要按的字下面都有寫。<br><b>只想玩</b>：看第 1 到 4 步，手機就夠。<br><b>想放進自己的網站</b>：看第 5 到 7 步，要用電腦，網站還要是用 React 做的。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站，把玻璃往右拖</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://liquidglass.onemorethink.dev" target="_blank" rel="noopener">打開 Liquid Glass UI</a>
+    <p>畫面中間有一條長條，按住左邊的圓鈕，往右拖。它會變成透明的玻璃，經過的字 <b>Slide to explore</b> 會被折彎，放開就自己彈回去。最上面一直跑的 <b>Save Children</b> 是募款連結，會開到別的網站，玩玻璃用不到。</p>
+    <figure class="shot"><img src="../assets/tut/311-liquid-glass-1.webp?v=20261223" alt="手機畫面：大標 Glass that bends the page，下面的圓形玻璃拖到一半，Slide to explore 的字在玻璃裡被折彎" width="680" height="684" loading="lazy" decoding="async"><figcaption>拖到一半的樣子，玻璃裡的字被折彎了。手機開深色模式的話，整頁是黑底，一樣能玩。</figcaption></figure>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">拖的時候還是白色、看不到後面的字？點這裡</summary>
+    <p style="margin:0 0 10px">有兩種可能：手機開了減少動態效果，或瀏覽器畫不出這種玻璃。</p>
+    <p style="margin:0 0 10px"><b>iPhone</b>：設定 → 輔助使用 → 動態效果，關掉「減少動態效果」。<br><b>Android</b>：設定 → 無障礙設定 → 色彩和動態，關掉「移除動畫」（每支手機的名字可能不一樣）。</p>
+    <p style="margin:0 0 10px">還是不行，就複製網址，改用 Chrome 或 Safari 打開。</p>
+  </details>
+  <section class="step">
+    <h2><span>2</span>拖到最右邊，21 種玻璃一次玩</h2>
+    <p>這次一路拖到最右邊再放開，會換到 <b>Introduction</b> 那一頁。往下滑，21 種玻璃都排在這一頁，直接按、直接拖就會動。英文名稱寫在示範的<b>下方</b>。</p>
+    <p>影片裡的這幾個，由上往下是（中間會經過別的，繼續往下滑）：</p>
+    <p><b>Button</b>（按鈕）：按住 Play，會鼓起來、變亮<br>
+      <b>Slide to Confirm</b>（鬧鐘）：把 Slide to stop 拖到最右邊，會變成 Stopped，過兩三秒自己重來；中途放開就彈回去<br>
+      <b>Slider</b>（亮度）：按住那顆白色的左右拖，會變成一片透鏡<br>
+      <b>Switch</b>（開關）：點一下，圓鈕滑過去的時候會變透明</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://liquidglass.onemorethink.dev/docs" target="_blank" rel="noopener">拖不過去？直接打開這一頁</a>
+    <figure class="shot"><img src="../assets/tut/311-liquid-glass-2.webp?v=20261223" alt="上面是鬧鐘，橘色 Snooze 按鈕下面的 Slide to stop 拖到一半；下面是亮度滑桿 Brightness，圓鈕變成透明的玻璃" width="648" height="1004" loading="lazy" decoding="async"><figcaption>上：鬧鐘拖到一半。下：亮度滑桿按住的樣子。（兩張接在一起，中間的線是我們加的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>最誇張的：看卡片把色塊折彎</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://liquidglass.onemorethink.dev/docs/card" target="_blank" rel="noopener">打開玻璃卡片</a>
+    <p>先點右上角的<b>太陽圖示</b>，彩色的光掃過，整頁變黑底，折彎比較看得清楚。看到的是月亮，就已經是黑底，不用點。</p>
+    <p>往下滑一點，有一張寫著 <b>Istanbul 16°</b> 的玻璃卡片，不用按，色塊會自己從後面滑過。看卡片的邊緣，顏色會被拉彎。想變回白底，就點月亮。</p>
+    <figure class="shot"><img src="../assets/tut/311-liquid-glass-3.webp?v=20261223" alt="黑底畫面：玻璃卡片寫 Istanbul 16°，紅色、黃色、紫色色塊從後面滑過，在卡片邊緣被拉彎；右上角是月亮圖示" width="680" height="767" loading="lazy" decoding="async"><figcaption>變成黑底的樣子，右上角的太陽變成月亮。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>轉日期滾輪，再看光掃過整頁</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://liquidglass.onemorethink.dev/docs/date-reel" target="_blank" rel="noopener">打開日期滾輪</a>
+    <p>往下滑一點，手指按住最左邊的月份往上撥，它會像滾筒一樣轉，再停在一個月份上。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://liquidglass.onemorethink.dev/docs/sweep" target="_blank" rel="noopener">打開掃過整頁的光</a>
+    <p>影片沒講到，但很好看：往下滑一點，點 <b>Pay now</b>，等一兩秒，一圈綠光會從按鈕往外掃過整頁。光很快就過去，這時手指先別碰畫面，一碰就停；錯過了，點 <b>Back to the order</b> 再來一次。這是示範，沒有真的結帳，不會扣錢。</p>
+    <figure class="shot"><img src="../assets/tut/311-liquid-glass-4.webp?v=20261223" alt="綠色按鈕寫 Paid，一圈綠光從按鈕往外擴散，後面的畫面被折彎" width="680" height="819" loading="lazy" decoding="async"><figcaption>點 Pay now 之後，綠光往外掃的那一瞬間。</figcaption></figure>
+  </section>
+  <p class="note">第 5 到 7 步要用電腦，把這頁的網址傳給自己再繼續。網站要用 <b>React 19</b> 和 <b>Tailwind CSS v4</b> 做的才裝得進去，看不懂這兩個名字，就問幫你做網站的人。Vue、Svelte、Solid、Angular 的版本，官網還寫 Soon（之後才有，2026-12-23 讀）。這三步是照官網和它的安裝清單寫的，我們沒有實際裝過。</p>
+  <section class="step">
+    <h2><span>5</span>叫 AI 幫你裝</h2>
+    <p>在你的網站資料夾，打開會改檔案的 AI 工具，例如 Claude Code、Codex、Cursor，貼這段。「送出」換成你要的字。</p>
+    <div class="copy"><code>幫我加一顆玻璃的「送出」按鈕。用 Liquid Glass UI（https://liquidglass.onemorethink.dev/llms.txt）：照說明用 shadcn CLI 安裝，用它的 GlassButton（只裝按鈕的話，從 @/components/liquid-glass/glass-button 匯入），不要改 components/liquid-glass/ 裡面的檔案。</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>這段中文我們還沒試過</b>，是照官網的英文範例改的。原文在下面這頁，標題是 <b>A prompt that works</b>。</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://liquidglass.onemorethink.dev/docs/ai" target="_blank" rel="noopener">官網給 AI 看的說明（英文）</a>
+  </section>
+  <section class="step">
+    <h2><span>6</span>會寫 React 的人：只裝按鈕</h2>
+    <p>在專案資料夾的終端機貼這行。檔案會放進 components/liquid-glass/，要用到的 @ui-sdk/core 和 @ui-sdk/react 也會一起裝。</p>
+    <div class="copy"><code>npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/button.json</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">裝好後，在頁面裡這樣用。專案要先設好 @/ 這個路徑（shadcn 的預設寫法）。</p>
+    <div class="copy"><code>import { GlassButton } from '@/components/liquid-glass/glass-button'
+
+&lt;GlassButton&gt;送出&lt;/GlassButton&gt;</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">最後的 <b>/glass-button</b> 不能省。官網的範例沒寫這段，那個寫法要全部裝（第 7 步）才找得到檔案。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>想全部裝，或換成別種</h2>
+    <p>21 種全部裝，貼這行。官網範例的 import 就能照抄。</p>
+    <div class="copy"><code>npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>只想要別種</b>：打開那個元件的頁面，滑到 <b>Installation</b>，點 <b>npm</b>，右邊的小圖示就是複製指令。範例怎麼寫，在同一頁上面的 <b>Code</b>。</p>
+    <p>範例的 import 如果寫到 <b>liquid-glass'</b> 就結束，一樣要補檔名，例如 Card 補成 <b>liquid-glass/glass-card'</b>。檔名看 components/liquid-glass/ 裡多了哪個檔案。</p>
+    <p>範例裡用到別的玻璃元件，那個也要裝，例如日期滾輪的範例有 GlassButton；嫌麻煩就全部裝。很多範例還有用圖示（@hugeicons），怎麼裝都不會附，要自己裝，或把那幾行拿掉。</p>
+  </section>
+
+  <a class="link" href="https://liquidglass.onemorethink.dev/docs" target="_blank" rel="noopener">回到第 2 步那頁，玩全部 21 種</a>
+  <a class="link alt" href="https://liquidglass.onemorethink.dev/docs/installation" target="_blank" rel="noopener">官方安裝說明（英文）：需求和指令</a>
+  <a class="link alt" href="https://github.com/bilalgursen/liquid-glass" target="_blank" rel="noopener">GitHub：bilalgursen/liquid-glass（程式碼和授權）</a>
+  <p class="note"><b>放進網站會不會拖慢？</b><br>玻璃在動的時候，會用到手機或電腦的顯示效能，慢多少我們沒有測過。官網寫：畫面不動的時候，它就整個停下來；瀏覽器不支援，會換成一般的外觀，不會空白（2026-12-23 讀）。</p>
+  <p class="note"><b>誰做的、能不能用</b><br>Liquid Glass UI 是 bilalgursen 的免費開源專案（MIT 授權，商用也可以），GitHub 寫由一個人做、一個人維護。不是我們做的，也沒有合作。範例裡的字、天氣和金額都是示範，放進自己的網站要換掉。</p>
+  <p class="note"><b>數字哪來的</b><br>GitHub，2026-12-23 讀：7,723 顆星，建立日 2026-10-29（UTC）。影片說的破 6 千顆，是 2026-12-16 讀的 6,788 顆。21 種是 2026-12-23 數官網首頁列出來的名稱。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 4 步，用手機大小的畫面實際拖過、點過。第 6、7 步的指令和官網一字不差，檔名是看官網的安裝清單對的。<br><b>沒走到的：</b>沒有拿真的手機試，順不順要看你的手機。第 5 到 7 步沒有安裝任何東西，也沒有叫 AI 實際做一顆。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

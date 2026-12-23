@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網頁賽車中文教學｜LibreCorsa：瀏覽器打開就能開的免費開源模擬賽車</title>
+<meta name="description" content="打開網頁就能開賽車，手機、電腦都行。按住油門破 200，還能一鍵下大雨、開夜車。免費、沒廣告、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="網頁賽車中文教學｜LibreCorsa：瀏覽器打開就能開的免費開源模擬賽車">
+<meta property="og:description" content="打開網頁就能開賽車，手機、電腦都行。按住油門破 200，還能一鍵下大雨、開夜車。免費、沒廣告、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/309-web-racing.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>打開網頁就能開賽車：<b>LibreCorsa 手機、電腦怎麼玩</b></h1>
+  <p class="lead">影片裡的賽車遊戲叫 LibreCorsa，打開網站就能開。官方寫：免費、沒有廣告、不用帳號、不用安裝（官方 FAQ，2026-12-23 讀）。<br><b>用手機</b>：照第 1 到 5 步。<br><b>用電腦</b>：先做第 1 步，再跳到第 6 步。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站，按「開始駕駛」</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://librecorsa.org" target="_blank" rel="noopener">打開 LibreCorsa</a>
+    <p>按那個大大的「<b>開始駕駛</b>」就好，介面是繁體中文。網址只認 <b>librecorsa.org</b>，官方說其他名字很像的網站都不是他們的。</p>
+    <p><b>第一次可能要等幾分鐘，先不要關掉。</b>一開始停在 0%、寫英文「Starting up」，後來寫「正在為這張顯示卡準備圖形」，都是正常的，之後再開會比較快。</p>
+    <p><b>先連 Wi-Fi</b>：第一次大約下載 28 MB（2026-12-23 我們量的）。進去會放音樂，怕吵先把聲音關掉。</p>
+    <figure class="shot"><img src="../assets/tut/309-web-racing-1.webp?v=20261223" alt="LibreCorsa 手機首頁：最上面和中間的大圖都有「開始駕駛」" width="680" height="802" loading="lazy" decoding="async"><figcaption>兩個「開始駕駛」按哪個都可以。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>手機第一次要設定 3 頁</h2>
+    <p><b>1/3 輸入裝置</b>：「觸控」已經幫你選好，按「下一步」。<br><b>2/3 駕駛輔助</b>：改選「<b>新手</b>」，有防打滑和轉向輔助，按「下一步」。<br><b>3/3 車手檔案</b>：往下滑，視角選「<b>追尾視角</b>」，看得到整台車，再按「<b>燈滅起跑</b>」。</p>
+    <p>名字是遊戲隨便取的，不用改。「自動上傳最佳單圈」本來是開的，不想把成績傳上排行榜，就在這頁關掉。</p>
+    <figure class="shot"><img src="../assets/tut/309-web-racing-2.webp?v=20261223" alt="設定第 3 頁車手檔案：自動上傳最佳單圈是關閉，預設視角選了追尾視角，右下是燈滅起跑" width="680" height="1004" loading="lazy" decoding="async"><figcaption>第 3 頁：上傳關掉、視角選追尾，就可以按「燈滅起跑」。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>按住綠色，車就衝出去</h2>
+    <p>手機橫著拿比較好開。<br><b>右下綠色</b>是油門：手指按住往上推，推越高踩越深。我們推到頂，時速就破 200。<br><b>紅色</b>是煞車。<b>左下那條</b>往左、往右拖，就是轉彎，跟著地上的線開。</p>
+    <p><b>左上的相機</b>是換視角，車裡、車外輪流換，就是影片裡按 C 的那個。<br>煞車和油門上面那兩顆圓鈕，先不用管。</p>
+    <figure class="shot"><img src="../assets/tut/309-web-racing-3.webp?v=20261223" alt="手機橫拿的開車畫面，時速 212，左下標左右轉，右下標煞車和油門，左上標換視角" width="680" height="314" loading="lazy" decoding="async"><figcaption>油門推到頂，時速 212。黃色的字是我們加的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>太難開？讓車自己加速、煞車</h2>
+    <p>按左上的<b>暫停</b>，在「快速設定」一直往下滑：「<b>自動加速</b>」打開，「<b>自動煞車</b>」選「<b>高</b>」。滑回最上面按「<b>繼續駕駛</b>」，你就只要管轉彎。</p>
+    <p><b>只想看車跑</b>：同一頁把「<b>自動駕駛</b>」打開，它會自己開。<br><b>撞牆卡住</b>：按暫停，再按「<b>起跑格起步</b>」，回到起點重來。畫面跳出「<b>拖回維修區</b>」的話，按那個也行。</p>
+    <figure class="shot"><img src="../assets/tut/309-web-racing-4.webp?v=20261223" alt="快速設定裡的自動加速打開，自動煞車選了高" width="680" height="527" loading="lazy" decoding="async"><figcaption>這兩個打開，你就只要管轉彎。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>一鍵下大雨，也能變晚上</h2>
+    <p>按<b>暫停</b>，點「<b>賽道條件</b>」，選「<b>大雨</b>」。滑回最上面按「<b>繼續駕駛</b>」，雨就下來了，車也會自動換成雨胎。</p>
+    <p>要開夜車，在同一頁往下滑，「時段」選「<b>夜晚</b>」，兩個可以一起選。想變回來，選「<b>晴朗</b>」和「<b>午間</b>」。</p>
+    <figure class="shot"><img src="../assets/tut/309-web-racing-5.webp?v=20261223" alt="上半是賽道條件選了大雨，下半是車在大雨裡開，路面是濕的" width="680" height="1145" loading="lazy" decoding="async"><figcaption>上面是選單，下面是選了大雨之後的樣子。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>用電腦玩：鍵盤、手把、方向盤都行</h2>
+    <p>電腦第一次要設定 5 頁。第 1 頁選<b>鍵盤</b>、<b>控制器</b>（遊戲手把）或<b>方向盤</b>，第 3 頁選「<b>新手</b>」，第 5 頁選「<b>追尾視角</b>」。不想把成績傳上排行榜，也在第 5 頁關掉「自動上傳最佳單圈」。</p>
+    <p><b>W</b>：油門，按住車就衝出去<br><b>S</b>：煞車<br><b>A／D</b>：左轉、右轉（設定第 2 頁可以改成方向鍵）<br><b>C</b>：換視角<br><b>P</b>：自動駕駛開或關<br><b>Esc</b>：暫停，「賽道條件」也在裡面</p>
+    <p><b>撞牆了</b>：按 Esc，再按「<b>起跑格起步</b>」，回到起點。按 Backspace 也能重來，但車一放上去就在跑，時速 200 左右，新手先不要按。</p>
+    <p>電腦選單裡沒有第 4 步的「自動加速」，那是手機觸控才有的。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>跑不動，或手機很燙</h2>
+    <p>官方寫手機至少要 iPhone 11 或同等級，記憶體 4 GB；順一點要 iPhone 13 以上（官方效能說明，2026-12-23 讀）。</p>
+    <p><b>手機太卡</b>：開車時上面會寫「低 FPS」，那行字不能按。看到就馬上按左上的<b>暫停</b>，選單最上面會有「<b>限制為 30 FPS</b>」，按下去。<br><b>沒看到</b>：同一頁往下滑，按「<b>畫面設定</b>」，再找「<b>幀率</b>」，選「<b>30 fps</b>」。官方說這樣手機也比較不燙。</p>
+    <p><b>電腦太卡</b>：跳出「遊戲正由 CPU 繪製」，就是圖形加速沒開。到 Chrome 的「設定 → 系統」，打開「使用圖形加速功能」，再重開瀏覽器。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>換車、換賽道</h2>
+    <p><b>重新打開 librecorsa.org</b>，點上面的「<b>賽道</b>」或「<b>車輛</b>」，挑好再按「<b>開始駕駛</b>」。車有 28 台，賽道有 28 條（官網清單，2026-12-23 數的）。</p>
+    <p><b>不想重開網頁</b>：按暫停，再按「<b>主選單</b>」、「<b>返回選單</b>」。那是遊戲裡的選單，換車叫「<b>車庫</b>」，點進去按「<b>更換車輛</b>」。</p>
+    <p>換賽道要再下載一次，多半 18 到 55 MB，先連 Wi-Fi（官方效能說明，2026-12-23 讀）。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>找對手，或變全螢幕</h2>
+    <p><b>跟電腦車比</b>：按暫停，點「<b>與 AI 比賽</b>」，再按下面的「<b>開始賽事</b>」。滑回最上面按「<b>繼續駕駛</b>」，就有 5 台車跟你比。「AI 實力」本來是 95，很強，往左拉會變弱。</p>
+    <p><b>跟朋友一起開</b>：按暫停，點「<b>多人連線</b>」，再按「<b>建立房間</b>」，把連結或 6 碼代碼傳給朋友。<br><b>iPhone 變全螢幕</b>：用 Safari 打開，按「分享」，再按「加入主畫面」。</p>
+  </section>
+
+  <a class="link" href="https://librecorsa.org" target="_blank" rel="noopener">打開 LibreCorsa 開車</a>
+  <a class="link alt" href="https://docs.librecorsa.org/faq/" target="_blank" rel="noopener">官方問答（英文）</a>
+  <a class="link alt" href="https://github.com/librecorsa/librecorsa" target="_blank" rel="noopener">GitHub 原始碼（英文）</a>
+  <p class="note">LibreCorsa 不是我們做的，也沒有合作。作者 Alp Yalay 有正職，當副業做，用 AI 工具幫忙寫程式。影片說的「10 月 14 日開源」，看的是 GitHub。程式碼開源，車和賽道大多不是。（官方 FAQ、GitHub，2026-12-23 讀）</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用手機大小和電腦大小的畫面走的，沒有用真的手機，順不順、要等多久、會不會燙，我們不知道。手把、方向盤、iPhone 加入主畫面、開房間連線、鍵盤的 S、A、D、遊戲裡的「更換車輛」，照官方說明和畫面上的字寫，沒試過。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stock Screener 中文教學｜每天收盤後幫你把台股掃一遍</title>
-<meta name="description" content="Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。">
+<meta name="description" content="免費、不用註冊，手機就能把台股掃一遍。照著按：套用現成選股法、看線圖、大盤分數和族群排名。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="Stock Screener 中文教學｜每天收盤後幫你把台股掃一遍">
-<meta property="og:description" content="Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。">
+<meta property="og:description" content="免費、不用註冊，手機就能把台股掃一遍。照著按：套用現成選股法、看線圖、大盤分數和族群排名。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,6 +39,7 @@
   .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
   .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
   main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
   :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
   body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
@@ -62,37 +63,67 @@
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>每天收盤後把台股掃一遍：<b>Stock Screener</b> 中文教學</h1>
-  <p class="lead">Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它有一個免費的每日版網站，不用註冊、不用安裝，每天收盤後更新。台股、美股、日股、港股等 12 個市場都有，裡面有 28 種現成的選股法、大盤健康分數和族群排名。也可以接上 Claude，用講的問它。</p>
+  <p class="lead">Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它的每日版網站免費，手機就能用，不用註冊、不用安裝，介面是英文。先用現成的選股法把台股篩一遍，再看線圖、大盤和族群。</p>
+  <p class="lead">這頁的檔數是 2026-12-23 讀的，資料日 2026-12-22。每天會變，你看到的不一樣是正常的。</p>
 
   <section class="step">
-    <h2><span>1</span>打開每日版，切到台灣</h2>
-    <p>手機、電腦都能開，不用登入，網站是英文介面。左上角的市場選單選 <b>Taiwan</b>，或直接開下面這個網址（已經切好台灣）。</p>
-    <div class="copy"><code>https://xang1234.github.io/stock-screener/#/?market=TW</code><button type="button">複製</button></div>
-    <p style="margin-top:10px">打開如果只看到英文的提示框（紅色那個寫 Failed to load the daily snapshot），點畫面最下面那排分頁的 Scan，再點回 Daily 就好（手機畫面；2026-12-23 02:10 遇到 1 次）。資料是哪一天的，看 Daily 那一頁大標題「Taiwan Snapshot」下面「As of」後面的日期，不一定是今天。市場選單有 12 個市場、Scan 有 28 種選股法，是 2026-12-23 讀的。</p>
+    <h2><span>1</span>打開掃描頁，點 Minervini</h2>
+    <p>按下面的按鈕，會直接到台股的掃描頁。點上面那排的 <b>Minervini</b>，它上面那格的數字從 725 變成 50：1,994 檔台股裡，有 50 檔符合這套條件。右上角綠框的 <b>Current</b> 後面是資料日，不一定是今天。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
+    <div class="copy"><code>https://xang1234.github.io/stock-screener/#/scan?market=TW</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/04-screener-1.webp?v=20261223" alt="掃描頁最上面，黃框圈著數字 50 和 Minervini 按鈕，右上角是資料日 2026-12-22" width="680" height="396" loading="lazy" decoding="async"><figcaption>黃框：點 Minervini，上面的數字變成 50。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>2</span>看懂五個分頁（手機在畫面最下面）</h2>
-    <p><b>Daily</b>：加權指數、0050、台積電這幾張卡（顏色是綠漲紅跌，跟台灣看盤軟體相反；公司名是英文，例如 TSMC、Hon Hai，用股票代號認比較快），往下有大盤健康分數（Market Health）。<b>Scan</b>：選股。<b>Breadth</b>：市場寬度（漲跌家數、創新高家數）。<b>Groups</b>：族群排名和輪動圖。<b>More</b>：其他頁面。</p>
-    <p>畫面上每檔旁邊的 Watch、Extended、Buy 這些英文標籤，和大盤那格寫的「Correction — In Cash」，都是網站自己標的（2026-12-23 讀），不是我們的建議，也不是叫你買或賣。</p>
+    <h2><span>2</span>換別種選股法</h2>
+    <p>那排總共 28 種，手指往左滑看其他的，括號裡是符合的檔數。點一個就換成它，條件寫在下面 <b>Active</b> 那排；點最前面的 <b>All Stocks</b> 就取消。影片點的 <b>CANSLIM</b>（歐尼爾的選股法）現在是 0 檔，因為網站目前沒有台股的 EPS（每股盈餘）資料，不是你按錯。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-2.webp?v=20261223" alt="選股法那排滑到 New Highs，上面的數字是 196，下面 Active 那排列出它的條件" width="680" height="298" loading="lazy" decoding="async"><figcaption>上面：滑過去點 New Highs。下面：它用的條件。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>3</span>用現成的選股法篩</h2>
+    <p>每一種在找什麼、哪幾種點了是 0 檔：<br><b><a href="h11-screener-28.html">28 種選股法，各在找什麼 →</a></b></p>
     <p>進 <b>Scan</b>，上面那排是 28 種選股法（手機一次只看得到前幾個，往左滑看其他）。先點 <b>Minervini</b>（趨勢樣板）：點一下就套用它的條件，按鈕上括號裡的數字是資料日那天符合的檔數（2026-12-22 讀到 55 檔，資料日 2026-12-21；每天收盤後會變）。<b>Filters</b> 可以自己加條件（基本面、技術面、評分）。點股票代號會打開線圖和均線。如果進 Scan 沒看到上面那排選股法、畫面跳出「Background hydration failed」，等半分鐘左右，切到 Daily 再切回 Scan 就好（2026-12-23 實測 3 次遇到 1 次，那次等了約 40 秒）。</p>
     <p>注意：<b>CANSLIM</b>（歐尼爾的選股法）目前台股沒有 EPS 資料，點了會顯示 0 檔，不是你操作錯（2026-12-22 讀）。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-3.webp?v=20261223" alt="台積電的線圖，有三條均線和成交量，上面的黃框圈著關閉用的叉叉" width="680" height="905" loading="lazy" decoding="async"><figcaption>用台積電示範。黃框是關掉線圖的 ✕；橘色線是跟大盤比的強弱。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>4</span>看族群排名和輪動</h2>
-    <p>進 <b>Groups</b>：<b>Table</b> 看這週排名上升最多（TOP GAINERS）和下降最多（TOP LOSERS）的族群，往下是完整排名；<b>RRG</b> 是相對輪動圖，看族群在領先、轉弱、落後、改善哪一區。</p>
+    <h2><span>4</span>看大盤的分數</h2>
+    <p>點最下面那排的 <b>Daily</b>（電腦在最上面），先看到加權指數、0050、台積電這幾張卡。往下滑是大盤分數 <b>Market Health &amp; Exposure</b>，滿分 100，是用大盤離均線多遠這類規則算的，不是預測。2026-12-22 是 9 分，影片裡是 45 分（2026-12-03 的資料）。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-4.webp?v=20261223" alt="大盤分數的半圓儀表寫 9，下面是半年來的分數走勢" width="680" height="644" loading="lazy" decoding="async"><figcaption>上面：當天的分數。下面：這半年分數怎麼變。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>5</span>接上 Claude，用講的問</h2>
-    <p>有 Claude Code 的話，先裝好 <b>uv</b>（README 寫要用 uvx），再在終端機打下面這行。README 寫不用任何金鑰、也不用架伺服器。裝好之後直接問，例如「今天台股有哪幾檔符合 Minervini 的條件？」。</p>
+    <h2><span>5</span>看族群排名</h2>
+    <p>點最下面那排的 <b>Groups</b>。<b>TOP GAINERS (1W)</b> 是這週名次進步最多的族群，<b>TOP LOSERS (1W)</b> 是退步最多的，再往下是全部 32 個族群的排名，點一個就看得到裡面有哪些股票。點上面的 <b>RRG</b> 會變成一張圖：右上是領先、右下轉弱、左下落後、左上改善。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-5.webp?v=20261223" alt="Groups 頁的族群名次表，黃框圈著 RRG 分頁" width="680" height="469" loading="lazy" decoding="async"><figcaption>RANK 是現在第幾名，不是漲跌幅。黃框是 RRG。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>換成美股、日股</h2>
+    <p>點左上角的 <b>TW</b>，選單裡有 12 個市場，例如 United States（美國）、Japan（日本）、Hong Kong（香港）。點一個就換過去，要換回來再選 <b>Taiwan</b>。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>先裝兩個東西（要用電腦）</h2>
+    <p>只想篩股，做到第 6 步就夠了。想用講的問 Claude，這一步起要用電腦，還要有付費的 Claude（Pro 以上），先照官方中文指南裝好 Claude Code。再打開終端機（Windows 按 Win＋X 選 Windows PowerShell 或 Terminal，Mac 打開 Terminal），貼上你那一行裝 uv，裝完關掉視窗。</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://code.claude.com/docs/zh-TW/terminal-guide" target="_blank" rel="noopener">打開 Claude Code 官方中文指南</a>
+    <p style="margin:12px 0 6px"><b>Windows 貼這行</b></p>
+    <div class="copy"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button type="button">複製</button></div>
+    <p style="margin:12px 0 6px"><b>Mac 貼這行</b></p>
+    <div class="copy"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>8</span>接上 Claude，直接問（要用電腦）</h2>
+    <p>重開一個終端機，貼上這行，把 Stock Screener 接到 Claude，作者寫不用任何金鑰。在同一個視窗打 <b>claude</b> 按 Enter，就可以直接問，例如「今天台股有哪幾檔符合 Minervini 的條件？」。</p>
     <div class="copy"><code>claude mcp add stockscreen -- uvx stockscreen-mcp</code><button type="button">複製</button></div>
   </section>
 
-  <a class="link" href="https://xang1234.github.io/stock-screener/#/?market=TW" target="_blank" rel="noopener">打開 Stock Screener 每日版（台灣）</a>
+  <a class="link" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
   <a class="link alt" href="https://github.com/xang1234/stock-screener" target="_blank" rel="noopener">原始專案（GitHub）</a>
-  <p class="note">Stock Screener 不是我們做的，是 xang1234 的開源專案（Apache-2.0）。這是工具介紹，不是投資建議：篩出來的股票不是推薦；大盤健康分數是作者訂的規則算出來的，只是參考。每日版是收盤後更新的靜態網站，影片錄的時候（2026-12-04）資料日是 2026-12-03；GitHub 435 顆星（2026-12-04 讀）。</p>
+  <p class="note"><b>這幾種選股法在找什麼</b><br>檔數是 2026-12-22 的資料，下面只寫主要的條件。<br>Minervini（50 檔）：股價在 50、150、200 天均線上面，三條線由上往下排好，而且比七成的台股強。<br>New Highs（196 檔）：離一年高點 5% 以內，成交量是平常的 1.3 倍以上。<br>Vol Breakout（37 檔）：最近 5 天內，出現一年或五年來最大的成交量。<br>Pocket Pivot（117 檔）：上漲那天的成交量，比前 10 天每一個下跌日都大。<br>IPOs（903 檔）：名字是新股，但老股票也會算進來，不要當成新股清單。</p>
+  <p class="note"><b>為什麼一開始是 725 檔</b><br>網站先幫你設了一個條件：平均每日成交值要超過 3,000 萬元（Active 那排的 Dollar Vol）。按它旁邊的小叉叉，就是全部 1,994 檔。</p>
+  <p class="note"><b>族群的英文</b><br>Semiconductor 半導體、Shipping &amp; Transportation 航運、Financial Services 金融、Information Service 資訊服務、Communications &amp; Internet 通信網路、Computer &amp; Peripheral Equipment 電腦及週邊、Electronic Parts/Components 電子零組件、Optoelectronic 光電、Biotechnology &amp; Medical Care 生技醫療、Iron &amp; Steel 鋼鐵。</p>
+  <p class="note"><b>畫面上的顏色和標籤</b><br>清單和卡片是綠色漲、紅色跌，跟台灣看盤軟體相反。公司名是英文，用股票代號認比較快。Watch、Extended、Buy、Exit Risk，還有大盤那格的「Correction — In Cash」，都是網站用規則自動標的，不是我們的建議，也不是叫你買或賣。</p>
+  <p class="note"><b>卡住的時候</b><br>跳出 Failed to load the daily snapshot：點 Scan，再點回 Daily。<br>跳出 Background hydration failed，或看不到那排選股法：等半分鐘，點 Daily 再點回 Scan。<br>這兩個是 2026-12-23 凌晨遇到的，同一天下午再走就沒遇到。<br>資料日還是前一天：官方寫每天收盤後更新，但 2026-12-22 那份是隔天凌晨 1:49 才放上去（網站資料檔裡的時間，2026-12-23 讀），晚一點再看。</p>
+  <p class="note"><b>跟影片不一樣的地方</b><br>影片是 2026-12-04 錄的，那時台股是 1,987 檔、CANSLIM 是 49 檔；2026-12-23 讀到的是 1,994 檔和 0 檔。</p>
+  <p class="note"><b>這是誰做的</b><br>Stock Screener 不是我們做的，是 xang1234 的開源專案（Apache-2.0，GitHub 459 顆星，2026-12-23 讀），我們沒有合作。這是工具介紹，不是投資建議；篩出來的只是符合條件的股票，不是推薦。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用電腦開手機大小的畫面，第 1 到第 6 步都實際點過，圖上的黃框是我們加的。沒走到的：第 7、8 步沒有安裝，也沒有實際問 Claude，指令是照官方網頁和作者的 GitHub 說明抄的；另外還沒用真的 iPhone、Android 手機開過，也沒試從 IG、LINE 裡面直接打開。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

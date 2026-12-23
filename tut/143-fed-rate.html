@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利率中文教學｜FRED：美國聯邦基金利率 1954 年到現在</title>
+<meta name="description" content="美國利率最高到過 19.1%，最低只有 0.05%。免費網站、不用登入，手機點一下圖就有數字，英文按鈕一個一個講。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="利率中文教學｜FRED：美國聯邦基金利率 1954 年到現在">
+<meta property="og:description" content="美國利率最高到過 19.1%，最低只有 0.05%。免費網站、不用登入，手機點一下圖就有數字，英文按鈕一個一個講。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/143-fed-rate.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>美國利率最高到過多少？<b>FRED 美國利率</b>中文教學</h1>
+  <p class="lead">FRED 是美國聖路易聯邦準備銀行的免費資料庫，利率這一頁的資料來自美國聯準會理事會。它每個月記一個數字：<b style="color:var(--text)">美國的銀行互相借錢過一夜，利率是多少</b>，從 1954 年 7 月排到現在。</p>
+  <p class="lead"><b style="color:var(--text)">最高是 1981 年 6 月的 19.10%，最低是 2020 年 4 月的 0.05%</b>（2026-12-23 讀）。手機就能看，不用登入，照下面 6 步自己找一次。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，看最新一個月</h2>
+    <p>按下面的按鈕，網頁是英文的，不用登入。最上面的<b>粗體數字</b>就是最新一個月的利率，單位是 %。2026-12-23 讀，是 2026 年 11 月（Nov 2026）的 3.88；網站每個月會加新的，你看到的月份可能比較新。</p>
+    <a class="link" href="https://fred.stlouisfed.org/series/FEDFUNDS" target="_blank" rel="noopener">打開 FRED 美國利率</a>
+    <div class="copy"><code>https://fred.stlouisfed.org/series/FEDFUNDS</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/143-fed-rate-1.webp?v=20261223" alt="FRED 美國利率頁最上面，橘框圈著 Nov 2026: 3.88" width="680" height="350" loading="lazy" decoding="async"><figcaption>橘框就是最新一個月的利率（2026-12-23 截的）。</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px"><b>月份英文對照</b>：<span style="white-space:nowrap">Jan 1 月</span>、<span style="white-space:nowrap">Feb 2 月</span>、<span style="white-space:nowrap">Mar 3 月</span>、<span style="white-space:nowrap">Apr 4 月</span>、<span style="white-space:nowrap">May 5 月</span>、<span style="white-space:nowrap">Jun 6 月</span>、<span style="white-space:nowrap">Jul 7 月</span>、<span style="white-space:nowrap">Aug 8 月</span>、<span style="white-space:nowrap">Sep 9 月</span>、<span style="white-space:nowrap">Oct 10 月</span>、<span style="white-space:nowrap">Nov 11 月</span>、<span style="white-space:nowrap">Dec 12 月</span>。</p>
+  <section class="step">
+    <h2><span>2</span>找最高的那個月：1981 年 6 月</h2>
+    <p>往下滑就是圖，手指<b>點一下圖</b>會跳出那個月的數字；電腦把滑鼠移上去就好。手機上 72 年擠在一起，很難剛好點到某個月。按下面的按鈕，只看 1980 到 1982 年，會看到中間有兩座差不多高的山，點<b>右邊那座的山頂</b>，就是影片講的 19.10。</p>
+    <a class="link" href="https://fred.stlouisfed.org/graph/?id=FEDFUNDS&amp;cosd=1980-01-01&amp;coed=1982-12-01" target="_blank" rel="noopener">打開 1980 到 1982 年這段</a>
+    <figure class="shot"><img src="../assets/tut/143-fed-rate-2.webp?v=20261223" alt="1980 到 1982 年的利率圖，點在中間兩座高山右邊那座的山頂，跳出 Jun 1981: 19.10" width="680" height="785" loading="lazy" decoding="async"><figcaption>點這個山頂，跳出 1981 年 6 月：19.10。左邊那座是 1981 年 1 月，19.08。</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px">換了範圍，最上面的粗體數字會變成<b>那一段的最後一個月</b>，不是最新的，按圖上面的 <b>Max</b> 就變回來。想放大別的年份，按 Max 右邊的<b>日曆圖示</b>：左邊那格選開始，右邊那格選結束，<b>«</b> 和 <b>»</b> 一次翻 10 年。電腦版沒有日曆圖示，那兩格本來就在。圖上的灰色直條，是美國經濟衰退的時期。</p>
+  <section class="step">
+    <h2><span>3</span>按 10Y，只看近 10 年</h2>
+    <p>圖上面有一排範圍按鈕，按 <b>10Y</b> 就剩近 10 年。再點圖，找影片裡的 2020 年 4 月（0.05）、2022 年 1 月（0.08）和 2023 年 9 月（5.33）。沒點準，就按住圖慢慢左右滑。</p>
+    <figure class="shot"><img src="../assets/tut/143-fed-rate-3.webp?v=20261223" alt="橘框圈著 10Y，圖剩近 10 年，跳出 Apr 2020: 0.05" width="680" height="952" loading="lazy" decoding="async"><figcaption>按 10Y 之後，點到 2020 年 4 月：0.05。</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px">左邊的刻度會跟著變：看全部的時候最上面是 20，按 10Y 之後最上面是 6，所以同樣的利率，線看起來比較高。</p>
+  <section class="step">
+    <h2><span>4</span>全部的月份，一次列出來</h2>
+    <p>按最上面的藍字 <b>Observations</b>，會跳出最近 5 個月。再按 <b>View All</b>，會開新分頁，往下滑過英文說明，就從 1954 年 7 月開始，一個月一行。要找某個月，用瀏覽器選單的「尋找」打 <b>1981-06</b>，就是 1981 年 6 月。</p>
+    <figure class="shot"><img src="../assets/tut/143-fed-rate-4.webp?v=20261223" alt="按 Observations 後跳出最近 5 個月的利率，橘框圈著藍色按鈕 View All" width="680" height="380" loading="lazy" decoding="async"><figcaption>按 Observations 跳出這一塊，再按 View All。</figcaption></figure>
+  </section>
+  <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px">
+  <table style="width:100%;border-collapse:collapse">
+    <tr><th style="padding:10px 14px;text-align:left;font-size:15px;color:var(--dim)">影片裡的月份</th><th style="padding:10px 14px;text-align:right;font-size:15px;color:var(--dim)">利率（%）</th></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">1954 年 7 月（最早一筆）</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>0.80</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">1981 年 6 月（最高）</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>19.10</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">2009 年 1 月</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>0.15</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">2015 年 9 月</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>0.14</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">2020 年 4 月（最低）</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>0.05</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">2022 年 1 月</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>0.08</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">2023 年 9 月</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>5.33</b></td></tr>
+    <tr><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:left">2026 年 11 月</td><td style="padding:9px 14px;border-top:1px solid var(--line);font-size:16px;text-align:right"><b>3.88</b></td></tr>
+  </table>
+  </div>
+  <p class="note" style="margin:0 4px 14px">上表是 2026-12-23 從 View All 那一頁讀的。整張表 869 個月裡，最高和最低是我們自己比出來的；2020 年 5 月也是 0.05，跟 4 月一樣低。</p>
+  <section class="step">
+    <h2><span>5</span>往下滑到 Notes，看它是什麼利率</h2>
+    <p>圖的下面有一段英文 <b>Notes</b>，重點就是這三件事：</p>
+    <p style="padding:12px 0;border-top:1px solid var(--line)"><b>它是什麼？</b>銀行之間，把錢借給對方過一夜的利率（trade federal funds … with each other overnight）。這一頁是每天的數字平均成一個月。</p>
+    <p style="padding:12px 0;border-top:1px solid var(--line)"><b>誰決定？</b>聯準會的 FOMC（聯邦公開市場委員會）一年開 8 次會，決定一個「目標區間」。實際借多少，是銀行之間談的。</p>
+    <p style="padding:12px 0;border-top:1px solid var(--line)"><b>跟一般人有什麼關係？</b>它會間接影響房貸、貸款和存款的利率（mortgages, loans, and savings）。這裡講的是美國，不是台灣。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>新聞講的「區間」，看這一張</h2>
+    <p>新聞說的聯準會利率，常常是兩個數字。按下面的按鈕，實線是上限（Upper Limit），虛線是下限（Lower Limit），點一下圖會跳出日期和數字。2026-12-23 讀，2026-12-10 起是 4.00 到 4.25。</p>
+    <a class="link" href="https://fred.stlouisfed.org/graph/?id=DFEDTARU,DFEDTARL&amp;cosd=2026-01-01" target="_blank" rel="noopener">打開聯準會的目標區間</a>
+    <figure class="shot"><img src="../assets/tut/143-fed-rate-6.webp?v=20261223" alt="2026 年聯準會目標區間的圖，藍色實線是上限，綠色虛線是下限，9 月和 12 月各跳高一次" width="680" height="804" loading="lazy" decoding="async"><figcaption>藍色實線是上限，綠色虛線是下限（2026-12-23 截的）。</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px">為什麼第 1 步的 11 月是 3.88？因為那時候的區間是 3.75 到 4.00（2026-09-17 到 2026-12-09），3.88 就在中間。</p>
+
+  <a class="link" href="https://fred.stlouisfed.org/series/FEDFUNDS" target="_blank" rel="noopener">打開 FRED 美國利率</a>
+  <a class="link alt" href="https://fred.stlouisfed.org/data/FEDFUNDS" target="_blank" rel="noopener">直接看每個月的數字表</a>
+  <p class="note"><b>影片的數字還對嗎</b>：影片是 2026-12-08 錄的，講到的 8 個月份，2026-12-23 再讀一次都一樣。影片說的「2026 年 11 月 3.88%」是那個月的平均，不是現在的利率；到 2026-12-23 為止，聯準會在那之後改過一次區間，看第 6 步。</p>
+  <p class="note"><b>這不是你去銀行會看到的利率</b>。它是美國的銀行之間借錢的利率，不是台灣的房貸或定存利率，那要看你往來的銀行。</p>
+  <p class="note">FRED 不是我們做的，我們也沒有合作。資料出處：Board of Governors of the Federal Reserve System (US)，Federal Funds Effective Rate [FEDFUNDS]、Federal Funds Target Range - Upper Limit [DFEDTARU]、Lower Limit [DFEDTARL]，取自 FRED, Federal Reserve Bank of St. Louis，2026-12-23 讀。圖是我們從網頁截下來的，橘框是我們加的。只講過去的數字，不猜之後會怎麼變。工具示範・不是投資建議。</p>
+  <p class="note">2026-12-23 照著走過一次：用電腦開手機大小的畫面，第 1 到第 6 步都做完了；電腦版只試了打開網頁、看圖上的數字和按 10Y。沒走到的：真的 iPhone 和 Android 手機，還有從 IG、LINE 裡面直接打開的情況。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

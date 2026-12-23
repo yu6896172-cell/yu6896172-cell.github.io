@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Screener 中文教學｜台股選股條件自己設</title>
+<meta name="description" content="免費、不用註冊，手機就能篩台股。照著按：拿掉預設條件、設離一年高點幾 %、加市值，看檔數怎麼變。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="Stock Screener 中文教學｜台股選股條件自己設">
+<meta property="og:description" content="免費、不用註冊，手機就能篩台股。照著按：拿掉預設條件、設離一年高點幾 %、加市值，看檔數怎麼變。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/334-stock-filter.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>台股選股條件自己設：<b>Stock Screener</b> 中文教學</h1>
+  <p class="lead">Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它的每日版網站免費，手機就能用，不用註冊、不用安裝。這篇照影片的順序走：先看到全部台股，再一個一個加條件，篩到剩幾十檔。</p>
+  <p class="lead">這頁的檔數都是 2026-12-23 讀的，資料日 2026-12-22。檔數每天會變，你看到的不一樣是正常的。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開掃描頁，先看有幾檔</h2>
+    <p>按下面的按鈕，會直接到台股的掃描頁（英文介面，不用登入）。最上面的大數字是現在符合條件的檔數，旁邊的 <b>of 1,994 rows</b> 是全部 1,994 檔。右上角綠色的 <b>Current</b> 後面是資料日，不一定是今天。</p>
+    <a class="link" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
+    <div class="copy"><code>https://xang1234.github.io/stock-screener/#/scan?market=TW</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/334-stock-filter-1.webp?v=20261223" alt="掃描頁最上面，黃框圈著 725，旁邊寫 of 1,994 rows，右上角是資料日 2026-12-22" width="680" height="385" loading="lazy" decoding="async"><figcaption>黃框是現在符合的檔數，右上角綠框是資料日。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>先把預設的成交值條件按掉</h2>
+    <p>網站一打開就幫你設了一個條件：平均每日成交值要超過 3,000 萬元，所以只剩 725 檔。看 <b>Filters</b> 那一塊的最下面，按 <b>Dollar Vol: &gt;30000000</b> 右邊的小叉叉，大數字就變成 1,994。按完那個標籤還會留在畫面上，不是你沒按到，看大數字就好。</p>
+    <figure class="shot"><img src="../assets/tut/334-stock-filter-2.webp?v=20261223" alt="Filters 那一塊，黃框圈著 Dollar Vol 標籤右邊的小叉叉，下面的大數字變成 1,994" width="680" height="564" loading="lazy" decoding="async"><figcaption>上面：按這個小叉叉。下面：按完之後的大數字。Filters 沒展開的話，點它右邊的箭頭。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>設第一個條件：離一年高點 5% 以內</h2>
+    <p>點 <b>TECHNICAL</b> 打開它，往下滑到最後一排，找到 <b>% from 52W Hi</b>（比 52 週最高收盤價低幾 %）。在<b>右邊</b>那格（<b>Max</b>）打 <b>5</b>，不用按確認，它會自己重算。滑回最上面看大數字：剩 84 檔。</p>
+    <figure class="shot"><img src="../assets/tut/334-stock-filter-3.webp?v=20261223" alt="% from 52W Hi 的右邊那格填了 5，下面的大數字變成 84" width="680" height="447" loading="lazy" decoding="async"><figcaption>上面：填右邊那格。下面：填完之後的大數字。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>5 改成 10，再加市值</h2>
+    <p>把剛剛的 5 改成 <b>10</b>，範圍放寬，變成 155 檔。再點一下 TECHNICAL 收起來，點 <b>FUNDAMENTAL</b> 打開，滑到這一塊最下面的 <b>Mkt Cap (USD)</b>（市值，單位是美元）。在<b>左邊</b>那格（<b>Min</b>）貼上下面這個數字，就是市值 10 億美元以上，剩 28 檔。</p>
+    <div class="copy"><code>1000000000</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/334-stock-filter-4.webp?v=20261223" alt="Mkt Cap (USD) 的左邊那格填了 1000000000，下面的大數字變成 28" width="680" height="444" loading="lazy" decoding="async"><figcaption>格子很窄，只看得到最後幾個 0，是正常的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>換成你自己的條件</h2>
+    <p>TECHNICAL 裡常用的還有 <b>RS Rating</b>（股價強弱跟其他台股比，1 到 99，99 最強）和 <b>Vol Surge</b>（最近一天的成交量是前 50 天平均的幾倍）。FUNDAMENTAL 裡的 <b>EPS Growth</b> 和 <b>EPS Rating</b> 不要填，台股沒有這個資料，一填就變 0 檔。想重來就按 Filters 右邊的 <b>Reset</b>，會回到一開始的 725 檔，第 2 步的小叉叉要再按一次。</p>
+    <figure class="shot"><img src="../assets/tut/334-stock-filter-5.webp?v=20261223" alt="Filters 標題右邊，黃框圈著 Reset" width="680" height="269" loading="lazy" decoding="async"><figcaption>按 Reset 就全部重來。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>點股票代號看線圖</h2>
+    <p>往下滑就是符合條件的股票，點代號會打開線圖，看完按上面的 <b>✕</b>，剛剛設的條件還在。點了沒反應，是那檔沒有線圖（1,994 檔裡有線圖的是 1,386 檔）。清單的顏色是綠漲紅跌，跟台灣看盤軟體相反；代號旁邊的 Watch、Extended 是網站自己標的，不是推薦。</p>
+  </section>
+
+  <a class="link" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
+  <a class="link alt" href="04-screener.html">另一篇：28 種現成選股法和族群排名</a>
+  <a class="link alt" href="https://github.com/xang1234/stock-screener" target="_blank" rel="noopener">原始專案（GitHub）</a>
+  <p class="note">為什麼跟影片的數字不一樣：影片錄的是 2026-12-21 的資料，三次篩完是 86、160、29 檔；這頁是 2026-12-22 的資料，84、155、28 檔。官方說明寫每天收盤後更新，不過 2026-12-22 那份是隔天凌晨 1:49 才放上去的（網站資料檔裡的時間，2026-12-23 讀），剛收盤就看，可能還是前一天的。影片裡把個股的漲跌數字藏起來了，網站上會看到。</p>
+  <p class="note">如果跳出英文錯誤（Background hydration failed），等半分鐘，點最下面那排的 Daily（電腦在最上面），再點回 Scan。這是同一天另一次測試遇到的，這次沒遇到。</p>
+  <p class="note">Stock Screener 不是我們做的，是 xang1234 的開源專案（Apache-2.0，GitHub 459 顆星，2026-12-23 讀），我們沒有合作。這是工具介紹，不是投資建議；篩出來的只是符合你填的條件的股票，不是推薦。</p>
+  <p class="note">2026-12-23 照著走過一次：用電腦開手機大小的畫面，第 1 到第 6 步都做完了，黃框是我們加上去的標示。沒走到的：真的 iPhone 和 Android 手機，還有從 IG、LINE 裡面直接打開的情況。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

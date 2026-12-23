@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>手續費中文教學｜mempool.space：免費、不用登入，看懂比特幣手續費和區塊排隊</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="mempool.space 是開源的比特幣區塊瀏覽器，打開網頁就能看，不用註冊、不用登入；這頁教你看懂手續費三檔和區塊排隊。">
+<meta name="description" content="轉比特幣前先看一眼：現在手續費多少、急件選哪一檔、你的交易排到哪。免費、不用登入，手機就能看。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="手續費中文教學｜mempool.space：免費、不用登入，看懂比特幣手續費和區塊排隊">
-<meta property="og:description" content="mempool.space 是開源的比特幣區塊瀏覽器，打開網頁就能看，不用註冊、不用登入；這頁教你看懂手續費三檔和區塊排隊。">
+<meta property="og:description" content="轉比特幣前先看一眼：現在手續費多少、急件選哪一檔、你的交易排到哪。免費、不用登入，手機就能看。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,6 +40,7 @@
   .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
   .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
   main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
   :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
   html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
   body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
@@ -63,12 +64,51 @@
 <main>
   <a class="back" href="../kit.html">← 回到工具包</a>
   <h1>免費工具，<b>學會看懂比特幣手續費</b></h1>
-  <p class="lead">這是 mempool.space，The Mempool Open Source Project 自己架的比特幣區塊瀏覽器（GitHub 上的 mempool/mempool，GNU AGPL v3 開源）。打開網頁就能看，不用註冊、不用登入、沒有廣告。手機或瀏覽器語言是中文的話，打開會自動變成簡體中文版（網址變成 mempool.space/zh/，2026-12-23 實測），沒有繁體。想看英文，往下滑到頁尾，把「中文」那個選單改成 English。下面的順序跟影片一樣，英文旁邊附中文；括號裡的說明是我們加的，以網站為準。</p>
+  <p class="lead">打開 mempool.space 這個網頁，就看得到比特幣現在的手續費，免費、不用註冊、不用登入。手機是中文的話，會自動變成簡體中文。想看英文（影片錄的是英文版），滑到頁尾，把「中文」改成 English。</p>
 
   <section class="step">
-    <h2><span>1</span>打開網頁</h2>
-    <p>用瀏覽器打開下面的網址，手機、電腦都能開。最上面一排方塊就是「區塊」：比特幣平均約 10 分鐘挖出一個（Bitcoin Wiki「Miner fees」，2026-12-22 讀），可以想成一班車。</p>
+    <h2><span>11</span>打開，就看到現在要付多少</h2>
+    <p>按下面的按鈕，等幾秒。上面的大方塊先跳過，看畫面中間的<b>「交易费用」</b>（英文版寫 TRANSACTION FEES）：這就是比特幣現在的手續費行情，從左到右是低、中、高（電腦版最左邊多一檔「无优先级」No Priority，不用管）。綠色的美元，是轉一筆普通交易大約要付的手續費。</p>
+    <a class="link" href="https://mempool.space/" target="_blank" rel="noopener">打開 mempool.space</a>
+    <p>想用電腦開，複製這個網址：</p>
     <div class="copy"><code>https://mempool.space/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>12</span>急不急，決定選哪一檔</h2>
+    <p><b>急：高優先</b>（高优先级／High Priority），排進下一班車（一班車就是一個區塊）。</p>
+    <p><b>普通：中優先</b>（中优先级／Medium Priority），通常是下一班或下下班。</p>
+    <p><b>不急：低優先</b>（低优先级／Low Priority），通常是第二或第三班。</p>
+  </section>
+  <section class="step">
+    <h2><span>13</span>看懂單位：聪/字节</h2>
+    <p><b>聰</b>（sat）是比特幣最小的單位，1 顆比特幣＝1 億聰（Bitcoin Wiki，2026-12-23 讀）。<b>聪/字节</b>（英文版寫 sat/vB），就是交易每佔 1 vB 的空間，要付幾聰。普通交易大約 140 vB（網站用的數字），選 1 聪/字节，就是付 140 聰。</p>
+  </section>
+  <section class="step">
+    <h2><span>14</span>左邊在排隊，右邊開走了</h2>
+    <p>用手指把方塊那一排<b>往左拖</b>，虛線就會跑到中間；電腦版不用拖。虛線<b>左邊</b>還在排隊，例如寫「10分钟之内」（In ~10 minutes），是預估多久後開；<b>右邊</b>已經開走，例如寫「2分钟之前」（2 minutes ago）。</p>
+    <p>方塊上的 <b>BTC 是那一班車全部手續費加起來，不是你要付的</b>；上面的編號和下面的英文名字不用管。</p>
+  </section>
+  <section class="step">
+    <h2><span>15</span>往下滑，一格就是一筆交易</h2>
+    <p>往下滑到 <b>Mempool Goggles</b>，這一大塊方格，就是下一班車裡的交易，一格是一筆。格子越大，佔的空間越多；綠色是手續費率低，越黃越橘就越高。格子會自己動，是網站在即時更新。</p>
+  </section>
+  <section class="step">
+    <h2><span>16</span>點一格：手續費看大小，不看金額</h2>
+    <p>點任何一格，會跳出說明框，看「手续费」（Fee）和「虚拟大小」（Virtual size，佔的空間；1 kvB＝1,000 vB），其他行先不用管。</p>
+    <p>下面兩筆的費率差不多：<b>0.298 顆的只付 426 聰，0.0023 顆的要付 2,547 聰</b>，因為它佔的空間大約是 6 倍。</p>
+    <p>看完，<b>點方格圖下面的黑色空白處</b>，框就會關掉，才能點下一格；框被最上面擋住，就把畫面往下拉。</p>
+  </section>
+  <section class="step">
+    <h2><span>17</span>要轉帳前，再打開看一次</h2>
+    <p>排隊的人多，手續費就會變高，所以按下轉帳前，再看一次第 1 步的數字。</p>
+    <p><b>錢包能自己填手續費</b>，先對好單位是 sat/vB，照第 2 步選一檔填（填不了小數就往上取整數，0.2 填 1）；<b>不能自己填</b>，就看現在貴不貴，不急的話晚點再轉。</p>
+    <p>網站寫的時間只是預估：平均約 10 分鐘一班，但有時不到 1 秒、有時超過 1 小時才來（Bitcoin Wiki，2026-12-23 讀）。</p>
+  </section>
+  <section class="step">
+    <h2><span>18</span>已經轉出去了？查你排到哪</h2>
+    <p>把交易編號（TXID，轉出紀錄裡那一長串英文和數字）貼到最上面的輸入框，按右邊紫色的放大鏡；沒轉過也能試，滑到首頁最下面的「最近交易」（Recent Transactions），點任何一筆的編號。</p>
+    <p>紅色的<b>「未确认」</b>（Unconfirmed）＝還在排隊，白色箭頭指的就是你那一班；變成綠色的<b>「确认1」</b>（1 confirmation）＝上車了。</p>
+    <p>往下滑，如果看到紫色大按鈕<b>「加速」</b>（Accelerate），那是網站另外收費的服務，<b>不用按</b>：我們看的那一筆，手續費 US$0.07，加速要 US$36.35（2026-12-23 讀）。</p>
   </section>
   <section class="step">
     <h2><span>2</span>虛線左邊排隊、右邊開走</h2>
@@ -97,7 +137,9 @@
 
   <a class="link" href="https://mempool.space/" target="_blank" rel="noopener">打開 mempool.space</a>
   <a class="link alt" href="https://en.bitcoin.it/wiki/Miner_fees" target="_blank" rel="noopener">Bitcoin Wiki：Miner fees（英文）</a>
-  <p class="note">免費、不用註冊、不用登入（2026-12-22 實測）。步驟裡的介面文字和簡體對照是 2026-12-22、2026-12-23 讀的，網站改版後可能不一樣。mempool.space 不是我們做的，也沒有合作；畫面和內容歸 Mempool Holdings S.A. de C.V. 所有。網站上的手續費、筆數、時間都是即時的，每分鐘都會變。只是工具示範，不是投資建議。</p>
+  <p class="note">這是開源工具（GitHub 上的 mempool/mempool），不是我們做的，也沒有合作；畫面和內容歸 Mempool Holdings S.A. de C.V. 所有。手續費、筆數、時間都是即時的，每分鐘都會變；網站改版後，字和位置可能不一樣。只是工具示範，不是投資建議。</p>
+  <p class="note">數字出處：1 顆＝1 億聰，看 Bitcoin Wiki「Satoshi (unit)」；平均 10 分鐘一班、有時不到 1 秒、有時超過 1 小時，看 Bitcoin Wiki「Miner fees」。都是 2026-12-23 讀的。</p>
+  <p class="note">2026-12-23 照著走過一次（手機尺寸的 Chrome）。沒走到的：iPhone、真的轉一筆、在錢包裡填手續費。</p>
 
   <footer><a class="back" href="../kit.html">← 回到工具包</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

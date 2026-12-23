@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星鏈衛星中文教學｜satvis：瀏覽器打開就能看上萬顆衛星繞地球的免費開源網站</title>
+<meta name="description" content="上萬顆星鏈在 3D 地球上繞著跑，點一顆就知道飛多高、多快，還能查太空站幾點經過台北。免費、不用登入，手機就能看。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="星鏈衛星中文教學｜satvis：瀏覽器打開就能看上萬顆衛星繞地球的免費開源網站">
+<meta property="og:description" content="上萬顆星鏈在 3D 地球上繞著跑，點一顆就知道飛多高、多快，還能查太空站幾點經過台北。免費、不用登入，手機就能看。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/320-starlink-satellites.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>地球上空那些白點是什麼？<b>用 satvis 看星鏈衛星怎麼繞地球</b></h1>
+  <p class="lead">satvis 是一個免費網站：把上萬顆衛星畫在 3D 地球上，用公開的軌道資料算出它們現在飛到哪裡。不用註冊、不用登入、不用裝 App，手機和電腦都能開。網站是英文，要按的英文字下面都寫出來。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開，看上萬顆星鏈繞著地球</h2>
+    <p>按下面的按鈕，等十幾秒，地球和白點就會出來。<b>一個白點就是一顆星鏈衛星</b>。白點會一批一批冒出來，最後幾乎蓋住整顆地球。</p>
+    <a class="link" href="https://satvis.space/?tags=Starlink&amp;gs=25.0330,121.5654,Taipei" target="_blank" rel="noopener">打開星鏈衛星地圖</a>
+    <p>想用電腦開，複製這個網址：</p>
+    <div class="copy"><code>https://satvis.space/?tags=Starlink&amp;gs=25.0330,121.5654,Taipei</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/320-starlink-satellites-1.webp?v=20261223" alt="手機畫面：3D 地球被密密麻麻的白點蓋住，右邊邊緣有一個白色圖釘，右上角是地球圖示，兩個都用黃線圈起來" width="680" height="1059" loading="lazy" decoding="async"><figcaption>白點都出來的樣子。圈起來的圖釘是台北，右上角的地球圖示是回到這個畫面（黃圈是我們加的，2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>轉到台灣</h2>
+    <p>地球右邊的邊緣有一個<b>白色圖釘，那是台北</b>（上圖圈起來的）。手指按住地球，往左滑一次，圖釘就轉到中間；兩指張開放大，看得到台灣上空現在有哪些衛星。轉到找不到了，按右上角的<b>地球圖示</b>，就回到一開始的樣子。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>時間加快，看它們一圈圈跑</h2>
+    <p>先點最下面的<b>時間</b>，右邊會多一顆<b>儀表圖示</b>（用電腦的話，本來就在），再點它。下面會出現一排倍數，手指往左滑到 <b>600×</b>，白點就繞著地球跑：一圈九十多分鐘，這時大約 9 秒就繞完。看完按黃色的轉圈箭頭，回到現在。</p>
+    <figure class="shot"><img src="../assets/tut/320-starlink-satellites-3.webp?v=20261223" alt="上半：點時間後右邊出現儀表圖示；下半：倍數滑到 600×，右邊有黃色的轉圈箭頭" width="630" height="390" loading="lazy" decoding="async"><figcaption>上：點時間之後，儀表圖示在右邊。下：滑到 600×。畫面寫的是 UTC，加 8 小時是台灣時間</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>點一顆，看它飛多高、多快</h2>
+    <p>放大之後，輕點一顆白點，就跳出它的資料：<b>Apogee / Perigee</b> 是離地最高和最低幾公里，<b>Velocity</b> 是一秒飛幾公里。</p>
+    <p>按 <b>Spacecraft</b> 再往下滑，看它哪一天發射（<b>Launched</b>）；手指從下面的英文字開始滑，放在 3D 模型上會變成轉模型。</p>
+    <p>看完按右上角的 <b>×</b>；要是跳出座標小框，是按太久了，點旁邊就會關掉。</p>
+    <figure class="shot"><img src="../assets/tut/320-starlink-satellites-4.webp?v=20261223" alt="STARLINK-32017 的資料：Apogee / Perigee 464 / 462 km，Altitude 462.77 km，Velocity 7.64 km/s" width="680" height="527" loading="lazy" decoding="async"><figcaption>這一顆離地大約 463 公里，一秒飛 7.64 公里，換算時速約 2.75 萬公里（2026-12-23 讀）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>軌道全部打開，地球被纏成一顆球</h2>
+    <p>按下面的按鈕，每一顆的軌道都會畫成白線。<b>想看清楚一條條線，看剛開始那幾秒</b>；畫完會變成幾乎全白的球，不是壞掉。</p>
+    <a class="link" href="https://satvis.space/?tags=Starlink&amp;gs=25.0330,121.5654,Taipei&amp;elements=Point,Orbit" target="_blank" rel="noopener">打開（軌道全開）</a>
+    <p>手機卡住就關掉分頁，改用電腦看。想自己開：按左上角 <b>Menu → Components</b>，勾 <b>Orbit</b>，再按一次就關掉（電腦版的選單本來就開著，不用按 Menu）。</p>
+    <figure class="shot"><img src="../assets/tut/320-starlink-satellites-5.webp?v=20261223" alt="左邊的地球繞著一條一條白色軌道線；右邊的地球已經被軌道和白點蓋成幾乎全白，只剩北極附近看得到地面" width="680" height="336" loading="lazy" decoding="async"><figcaption>左：剛開始畫，看得到線。右：18 秒後畫完，幾乎全白（2026-12-23 截，手機可能慢一點）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>看現在有幾顆，換別的衛星看</h2>
+    <p>按 <b>Menu → Satellites</b>，找到 <b>Starlink</b>，右邊寫 11,138/11,138：前面是已經打開的，後面是總共幾顆（2026-12-23 讀，每天會變）。</p>
+    <p>想看別的，<b>先把 Starlink 的勾拿掉</b>，不然會被白點蓋住；再勾 <b>GNSS</b>（導航衛星，GPS 也在裡面）、<b>Weather</b>（氣象衛星）或 <b>Stations</b>（太空站）。</p>
+    <p>看完按面板右上角的 <b>×</b>，再按一次 <b>Menu</b> 收起選單。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>換成夜景，把按鈕收起來</h2>
+    <p>按下面的按鈕，打開就是夜景，衛星先收起來，城市的燈光才看得清楚（想自己換，按 <b>Menu → Map</b>，選 <b>Night (Black Marble)</b>）。</p>
+    <a class="link" href="https://satvis.space/?tags=&amp;gs=25.0330,121.5654,Taipei&amp;layers=BlackMarble" target="_blank" rel="noopener">打開（夜景）</a>
+    <p>燈光要看<b>暗的那一面</b>，再放大：台灣晚上看，就往左滑到台灣；台灣早上看，一開始的歐洲、非洲就是晚上。</p>
+    <p>想截圖，按 <b>Menu → Graphics → Hide UI</b>，按鈕會全部收起來；按右上角的<b>眼睛圖示</b>，按鈕就回來。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>想抬頭找：太空站幾點經過台北</h2>
+    <p>按下面的按鈕，再按 <b>Menu → Locations</b>，點 Taipei 旁邊的 <b>&gt;</b>，就列出國際太空站接下來兩天幾點經過。</p>
+    <a class="link" href="https://satvis.space/?tags=&amp;sats=ISS%20(ZARYA)&amp;gs=25.0330,121.5654,Taipei" target="_blank" rel="noopener">打開（太空站經過台北）</a>
+    <p>這一頁只有太空站一個點，地球上找不到它也正常，可能剛好在背面。</p>
+    <p>想換成你家：在 Locations 裡按 <b>My location</b>，允許定位，再點 Geolocation 旁邊的 <b>&gt;</b>。</p>
+    <figure class="shot"><img src="../assets/tut/320-starlink-satellites-8.webp?v=20261223" alt="上半：Locations 面板，Taipei 右邊的 &gt; 用黃框圈起來；下半：太空站經過的時間表，圈起 Start、El、Az 和 12-23 16:58:45 這一格" width="680" height="739" loading="lazy" decoding="async"><figcaption>上：點 Taipei 旁邊的 &gt;。下：跳出來的表，看法在第 9 步（黃框是我們加的，2026-12-23 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>9</span>看懂這張表，挑看得到的那幾次</h2>
+    <p><b>Start</b> 是開始時間，<b>加 8 小時才是台灣時間</b>，常常會跨到隔天：上圖圈起來的 12-23 16:58，是台灣 12/24 的 00:58。</p>
+    <p><b>El</b> 是最高到幾度，90° 是頭頂正上方，越大越好找；<b>Az</b> 是飛到最高時在哪個方向：0 北、90 東、180 南、270 西。</p>
+    <p>挑<b>傍晚天黑後</b>、<b>清晨天亮前</b>一個多小時內的那幾次（1 月的台北，大約傍晚 6 點前後、清晨 5 點多），半夜和白天看不到；兩天內都沒有也正常，有時要等一兩個禮拜，過幾天再來看。</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>先知道這幾件事</h2>
+    <p>位置是用 CelesTrak 的公開軌道資料算的，不是直播，也不是衛星拍的照片。影片說「超過一萬顆」「一圈九十多分鐘」「九成多是 2022 年後才發射的」，2026-12-23 用網站的資料重算，都還對：11,138 顆裡有 10,462 顆（93.9%）是 2022 年後發射的。程式碼是開源的（MIT 授權），可以自由使用和修改。</p>
+  </section>
+
+  <a class="link" href="https://satvis.space/?tags=Starlink&amp;gs=25.0330,121.5654,Taipei" target="_blank" rel="noopener">回到第 1 步：打開星鏈衛星地圖</a>
+  <a class="link alt" href="https://github.com/Flowm/satvis" target="_blank" rel="noopener">GitHub：Flowm/satvis（程式碼和授權，英文）</a>
+  <a class="link alt" href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak（衛星軌道資料的來源，英文）</a>
+  <a class="link alt" href="https://www.nasa.gov/spot-the-station/" target="_blank" rel="noopener">NASA：什麼時候看得到太空站（英文）</a>
+  <p class="note">satvis 是 Florian Mauracher 做的，不是我們做的，我們也沒有合作。英文的中文意思是我們翻的，以網站為準。iPhone 也有 App（英文，App Store 寫免費、要 iOS 26 以上，2026-12-23 讀），不裝也能用瀏覽器看。</p>
+  <p class="note">NASA 說，日出、日落前後幾小時內才看得到太空站；它像一顆很亮的星星在移動，不會一閃一閃（2026-12-23 讀）。第 9 步的幾點，是我們用台北 1 月的日出日落算的。</p>
+  <p class="note">2026-12-23 用手機尺寸的 Chrome 照著走過一次。沒試過：真的手機、iPhone、Menu 裡的 Sky（拿手機對著天空找衛星）；定位是用模擬的位置試的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

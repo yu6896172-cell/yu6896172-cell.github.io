@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海底花園中文教學｜Abyssal Garden：瀏覽器打開就能潛水的開源海底世界</title>
+<meta name="description" content="打開網頁就能潛進海底，自己游過沉船、石頭鯨尾和紫色洞窟。免費、不用安裝、不用登入，電腦最順，手機也能試。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="海底花園中文教學｜Abyssal Garden：瀏覽器打開就能潛水的開源海底世界">
+<meta property="og:description" content="打開網頁就能潛進海底，自己游過沉船、石頭鯨尾和紫色洞窟。免費、不用安裝、不用登入，電腦最順，手機也能試。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/313-abyssal-garden.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>瀏覽器打開就能潛進海底：<b>Abyssal Garden 怎麼開始、怎麼游</b></h1>
+  <p class="lead">影片裡那片海底，是一個網頁，打開就能自己游。免費，不用安裝，不用登入。網站是英文的，要按的字下面都有寫。<br><b>用手機</b>：看第 1 到 4 步。作者寫手機操作還在試驗，比影片糊是正常的。<br><b>用電腦</b>：最順、最漂亮，看第 1、5、6 步，會頓再看第 4 步。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站，按 Dive in</h2>
+    <p><b>從 IG、LINE 點進來的</b>：先按複製，貼到 Safari 或 Chrome 開。</p>
+    <div class="copy" style="margin:0 0 12px"><code>https://noniv.github.io/abyssal-garden/</code><button type="button">複製</button></div>
+    <p>已經在 Safari 或 Chrome 的，直接按這裡：</p>
+    <a class="link" style="margin:4px 0 12px" href="https://noniv.github.io/abyssal-garden/" target="_blank" rel="noopener">打開海底花園</a>
+    <p>等藍色的條跑完，按中間的大按鈕 <b>Dive in</b>（潛進去）。條下面會一直換英文字，是正常的。條滿了還要再等一下，Dive in 才會出來，先不要按下面的 GitHub 和 Support。</p>
+    <p>我們的電腦等了約 12 秒（2026-12-16 量），手機可能更久。</p>
+    <p><b>手機</b>上的字是橫的，把手機轉橫，頭朝左，字就正了。</p>
+    <p>潛進去才有聲音，<b>戴耳機</b>更好：低沉的海底聲、遠遠的鯨魚叫、風鈴和氣泡。</p>
+    <figure class="shot"><img src="../assets/tut/313-abyssal-garden-1.webp?v=20261223" alt="選單畫面：上面是大標 Abyssal Garden，中間一顆藍色的大按鈕 Dive in，下面一排 Detail 有 Low、Medium、High，亮的是 Low，最下面是 GitHub 和 Support 兩顆按鈕" width="680" height="401" loading="lazy" decoding="async"><figcaption>手機轉橫看到的選單，按大顆的 Dive in（手機大小的畫面，2026-12-23 截）</figcaption></figure>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">出現 WebGPU，或一直等不到 Dive in？點這裡</summary>
+    <p style="margin:0 0 10px"><b>No WebGPU adapter found</b> 或 <b>This scene needs WebGPU</b>：這支手機或這個瀏覽器畫不出來，往下看。</p>
+    <p style="margin:0 0 10px"><b>The graphics device was lost</b>：畫面當掉了，重新整理再試一次。</p>
+    <p style="margin:0 0 10px"><b>iPhone</b>：要 iOS 26 以上。到 設定 → 一般 → 軟體更新 看版本。載入時寫 Use Google Chrome（建議用 Chrome），不用理它，等條跑完。</p>
+    <p style="margin:0 0 10px"><b>Android</b>：要 Android 12 以上，用 Chrome 開。有些手機的晶片還不支援，更新了也打不開。</p>
+    <p style="margin:0 0 10px"><b>還是不行</b>：換電腦，用 Chrome 或 Edge 開。</p>
+  </details>
+  <section class="step">
+    <h2><span>2</span>手機：手指按住，就往前游</h2>
+    <p><b>按住不放</b>：往前游，放開就慢慢停<br>
+      <b>按住往左、往右滑</b>：轉方向。手指停在旁邊會一直轉，要直走，就放開再按住<br>
+      <b>往上、往下滑</b>：抬頭、低頭<br>
+      <b>第二根手指也放上去</b>：游快很多</p>
+    <p>右上角的 <b>≡</b> 是回選單，按 <b>Resume</b>（繼續）再回到海底。Android 可能會變成全螢幕，要離開，就從螢幕邊緣往內滑，再按返回。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>手機：游到影片裡的紫色洞窟</h2>
+    <p>先把下面三張圖截圖，或記住圖 2 的樣子。剛才游過的，重新整理網頁（Android 先離開全螢幕），再按 <b>Dive in</b>，看到圖 1 的石頭鯨尾就對了。</p>
+    <p><b>先左轉</b>：按住往左滑大約一個拇指寬，停住不動，畫面會一直往左轉。滑越遠轉越快，不用算秒數，看到正前方兩塊大石頭、中間一條縫（圖 2），就放開。</p>
+    <p><b>再直走</b>：重新按住，不要滑，對著那條縫游 10 秒左右，四周會變成灰紫色。</p>
+    <p><b>最後低頭</b>：按住往下滑，看到地面再放開，重新按住游幾秒，就看到紫色的地（圖 3）。還在看上面，就再往下滑一次。</p>
+    <p>轉過頭了，往右滑一點回來。游丟了，重新整理網頁。</p>
+    <figure class="shot"><img src="../assets/tut/313-abyssal-garden-3.webp?v=20261223" alt="三張手機橫的畫面：1 一進去看到石頭鯨尾；2 左轉後正前方是兩塊大石頭，中間有一條縫；3 游到紫色洞窟，低頭看到紫色的地面" width="680" height="916" loading="lazy" decoding="async"><figcaption>手機大小的畫面，最低的 Low 畫質（2026-12-23 截）。數字、中文和黃色箭頭是我們加的</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>會頓或太糊，就換畫質</h2>
+    <p>手機按 <b>≡</b>，電腦按 <b>Esc</b>，回到第 1 步那張圖的選單。<b>Detail</b> 那一排就是畫質，亮的是現在用的：</p>
+    <p><b>Low</b> 最順<br>
+      <b>Medium</b> 中間<br>
+      <b>High</b> 最漂亮</p>
+    <p>按了會重新載入，要再等一次。已經是 Low 還頓，就換電腦：作者用三星 Galaxy A16 試，最低畫質也會有點頓。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>電腦：滑鼠看，鍵盤游（這一步要用電腦）</h2>
+    <p>把第 1 步的網址用 LINE 傳給自己，在電腦用 Chrome 或 Edge 打開。按 <b>Dive in</b> 之後，滑鼠不用按，動一動就會轉頭。</p>
+    <p><b>W</b> 往前，<b>S</b> 往後，<b>A</b> 往左，<b>D</b> 往右<br>
+      <b>E</b> 往上，<b>Q</b> 往下<br>
+      按住 <b>Shift</b>：游快很多<br>
+      <b>M</b>：關聲音，再按一次打開</p>
+    <p>滑鼠箭頭會不見，按 <b>Esc</b> 就回來，再按 <b>Resume</b>（繼續）接著游。滑鼠動了沒轉頭，就在畫面上點一下。</p>
+    <p>岩石會擋住你，海藻、珊瑚、沉船和鯨尾可以直接穿過去。</p>
+    <figure class="shot"><img src="../assets/tut/313-abyssal-garden-5.webp?v=20261223" alt="電腦的選單：Dive in 按鈕，畫質 Low、Medium、High，下面列出 W A S D、Q E、Shift、1 到 6、Esc、M、H 各是什麼" width="680" height="478" loading="lazy" decoding="async"><figcaption>忘記按什麼，按 Esc 看選單就有（2026-12-16 截）。H 是效能數字，用不到</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>電腦：按 1 到 6，直接跳到影片裡的地方（這一步要用電腦）</h2>
+    <p>潛進去之後，按<b>字母上面那一排</b>的 1 到 6，馬上換到那個地方。右邊的數字鍵盤沒反應。</p>
+    <p><b>1</b> 石頭鯨尾<br>
+      <b>2</b> 沉船，常有魔鬼魟從旁邊滑過<br>
+      <b>3</b> 往上看，陽光從水面射下來<br>
+      <b>4</b> 像大桶子的海綿<br>
+      <b>5</b> 海藻林<br>
+      <b>6</b> 紫色洞窟</p>
+    <p>跳過去再按住 <b>W</b>，就是影片裡往前游的樣子。</p>
+    <figure class="shot"><img src="../assets/tut/313-abyssal-garden-6.webp?v=20261223" alt="六張海底畫面：1 石頭鯨尾、2 沉船、3 陽光、4 海綿、5 海藻林、6 紫色洞窟" width="680" height="583" loading="lazy" decoding="async"><figcaption>用電腦、最高的 High 畫質截的（2026-12-16）。數字和中文是我們加的</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>存下來，沒有網路也能游（這一步要用電腦）</h2>
+    <p>整片海底就是一個檔案，叫 <b>index.html</b>。打開下面這頁，看到一堆英文程式碼是正常的。</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://github.com/Noniv/abyssal-garden/blob/main/index.html" target="_blank" rel="noopener">打開 index.html 的下載頁</a>
+    <p>按程式碼框右上方、<b>Raw</b> 旁邊、箭頭往下的圖示。再到下載資料夾點兩下，用 Chrome 或 Edge 打開。</p>
+    <p>這一步是照作者的說明寫的，我們沒有下載。</p>
+    <figure class="shot"><img src="../assets/tut/313-abyssal-garden-7.webp?v=20261223" alt="GitHub 檔案頁的程式碼框右上方：Raw、複製、下載三個按鈕，下載圖示用黃框圈起來，上面寫 Download raw file" width="680" height="270" loading="lazy" decoding="async"><figcaption>黃框是我們加的，按這顆就會下載（電腦畫面，2026-12-23 截）</figcaption></figure>
+  </section>
+
+  <a class="link" href="https://noniv.github.io/abyssal-garden/" target="_blank" rel="noopener">打開海底花園</a>
+  <p class="note">從 IG、LINE 來的，回第 1 步先複製網址。</p>
+  <a class="link alt" href="https://github.com/Noniv/abyssal-garden" target="_blank" rel="noopener">看作者的說明和程式碼（英文）</a>
+  <p class="note"><b>誰做的、能不能用</b><br>海底花園的英文名是 Abyssal Garden，GitHub 帳號 Noniv 做的免費開源專案（MIT 授權）。可以免費用、改、分享，也能放進自己的作品；轉發程式碼時，要留著原本的授權聲明。不是我們做的，也沒有合作。</p>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">數字哪來的、想自己改（點開看）</summary>
+    <p style="margin:0 0 10px"><b>星星數</b>：GitHub 2026-12-23 讀是 3,402 顆，2026-11-12 建立。影片說的破 3 千顆，是 2026-12-16 讀的 3,354 顆。</p>
+    <p style="margin:0 0 10px"><b>作者說明裡寫的</b>（2026-12-23 讀）：沒有圖片、沒有 3D 模型、沒有音效檔，全是程式畫的；手機一律橫的；手機操作還在試驗；Galaxy A16 用 Low，每秒大約 20 張畫面。</p>
+    <p style="margin:0 0 10px"><b>手機版本</b>（2026-12-23 讀）：iOS 26 看 Safari 的官方部落格，Android 12 看 Chrome 的官方部落格。</p>
+    <p style="margin:0 0 10px"><b>想自己改</b>：會寫程式的人，可以改水的顏色、陽光和游泳速度。程式碼在 GitHub 的 source 資料夾，要先裝 Node.js 18 以上，指令看作者的說明。</p>
+    <p style="margin:0 0 10px"><b>走過的紀錄</b>：第 1 到 4 步用手機大小的畫面按過、滑過，第 3 步試了 4 次，轉剛好、轉少、轉過頭再滑回來都到紫色洞窟，轉太多沒滑回來的只到洞窟邊。海底畫面跑得很慢，只截了第 3 步那三張，位置和角度是用網站自己的移動算的。第 5、6 步的鍵盤按過；滑鼠轉頭是 2026-12-16 用電腦試的。沒試：真的 iPhone 和 Android、從 IG 或 LINE 點開、聲音（照作者說明寫）、第 7 步下載。</p>
+  </details>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>沒有拿真手機試，順不順看你的手機。細節在上面「數字哪來的」裡。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

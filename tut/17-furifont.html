@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furifont 中文教學｜日文漢字自動標假名</title>
+<meta name="description" content="把日文貼進網頁，漢字上面自動標出讀音，不會假名還能換羅馬字。手機打開就能用，免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="Furifont 中文教學｜日文漢字自動標假名">
+<meta property="og:description" content="把日文貼進網頁，漢字上面自動標出讀音，不會假名還能換羅馬字。手機打開就能用，免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/17-furifont.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>日文漢字怎麼唸，<b>貼上去就標給你看</b></h1>
+  <p class="lead">影片裡那個會自己標讀音的字型，叫 Furifont。免費，不用登入，有繁體中文。<br><b>用手機</b>：第 1 到 5 步，打開網頁就能用；急著用，看第 1、2、4 步就夠。<br><b>用電腦</b>：第 6 步，把字型裝進電腦。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，讀音已經標好了</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://furifont.antfu.me/" target="_blank" rel="noopener">打開 Furifont</a>
+    <p>等一下，漢字上面會跑出小字，那就是讀音（日文叫振假名）。像「新幹線」，上面寫著 しんかんせん。</p>
+    <p><b>小字沒出來</b>：第一次要下載字型，約 6 MB。快的話幾秒，慢的要半分鐘以上，先不要關掉；超過一分鐘還沒有，就重新整理。</p>
+    <p><b>看不懂假名</b>：第 4 步可以換成羅馬字，照著英文字母唸。</p>
+    <div class="copy"><code>https://furifont.antfu.me/</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/17-furifont-1.webp?v=20261223" alt="首頁的大字：今日は桜が満開、新幹線で京都まで，每個漢字上面都有小小的假名；新幹線和上面的 しんかんせん 用黃框框起來" width="652" height="500" loading="lazy" decoding="async"><figcaption>字型下載好就是這樣，黃框裡上面那排小字就是讀音。你的畫面可能是白底黑字，一樣的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>換成你要查的日文</h2>
+    <p>往下滑到「<b>試試看</b>」，兩個開關下面那段日文，點一下就能改。把字全選、刪掉，貼上你的日文，讀音馬上標好。先複製這句試試：</p>
+    <div class="copy"><code>東京駅から新幹線に乗ります</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>看板、菜單上的字不會打</b>：先拍照，再從照片複製。<br>
+      <b>iPhone</b>（XS、XR 和更新的機種）：在「照片」打開那張，按住圖裡的字，點「拷貝」。<br>
+      <b>Android</b>：在「Google 相簿」打開那張，點「更多」→「Google 智慧鏡頭」，選好字再複製。</p>
+    <p><b>一個詞被切成兩行</b>：讀音會標錯或不見。在那個詞前面按 Enter 換行，或把「<b>字級</b>」往左拉。</p>
+    <figure class="shot"><img src="../assets/tut/17-furifont-2.webp?v=20261223" alt="試試看的兩個開關「振假名」「送假名讀音」，下面虛線框裡是剛貼上的東京駅から新幹線に乗ります，漢字上面有讀音" width="680" height="525" loading="lazy" decoding="async"><figcaption>點虛線框裡的字就能改。這是貼上那句的結果。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>沒有讀音？先看是不是中文的寫法</h2>
+    <p>它只認得日文的漢字。用中文輸入法打「圖書館」「營業中」，讀音會空著，或只標一半。</p>
+    <p><b>換成日文的寫法</b>：打開 Google 翻譯，上面打中文，下面就是日文。點下面那塊的複製圖示（兩張疊在一起的紙），再貼回第 2 步。</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://translate.google.com/?hl=zh-TW&amp;sl=zh-TW&amp;tl=ja&amp;op=translate" target="_blank" rel="noopener">打開 Google 翻譯（中文翻日文）</a>
+    <p>打「圖書館在哪裡」，會翻成下面這句。可以先複製去試：</p>
+    <div class="copy"><code>図書館はどこですか</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>翻出來是別的詞</b>：它翻的是意思，像「營業中」會變成 開ける（打開）。看得到日文原文的話，直接複製原文最準。</p>
+    <figure class="shot"><img src="../assets/tut/17-furifont-3.webp?v=20261223" alt="左邊是日文的寫法図書館、大学、駅、営業中，上面都有讀音；右邊是中文的寫法圖書館、大學、站、營業中，只有圖書館的館有讀音，其他空著" width="680" height="534" loading="lazy" decoding="async"><figcaption>同樣的詞，左邊標得出來，右邊標不出來。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>不會唸假名，換成羅馬字</h2>
+    <p>「試試看」標題下面就有三組按鈕。點了以後往下滑一點，那段日文已經變了。</p>
+    <p><b>① 羅馬字</b>：照著字母唸，新幹線就是 shinkansen<br>
+      <b>② 明體</b>：像印在書上的字<br>
+      <b>③ 直排</b>：讀音跑到字的右邊，跟日本小說一樣</p>
+    <p><b>想換回來</b>：點過的會一直留著。點左邊那顆就換回來（平假名、黑體、橫排）。<br>
+      <b>剛換，讀音不見了</b>：每換一種要再下載 6 到 9 MB。等幾秒到半分鐘以上，就會回來；超過一分鐘還沒有，就重新整理。<br>
+      <b>「は」「へ」當助詞時</b>：它標 ha、he，要唸 wa、e。<br>
+      <b>想留下來</b>：直接截圖。「複製文字」不會連讀音一起複製，重新整理後打的字也會不見。</p>
+    <figure class="shot"><img src="../assets/tut/17-furifont-4.webp?v=20261223" alt="左邊三組按鈕，羅馬字、明體、直排用黃框框起來並標 1、2、3；右邊是對應的結果：新幹線上面寫 shin kan sen、明體字、直排字右邊有假名" width="680" height="540" loading="lazy" decoding="async"><figcaption>①②③ 是要點的按鈕，右邊是只點那一顆的樣子。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>標錯的、空著的，這樣查</h2>
+    <p><b>① 會標錯</b>：大阪的「難波」它標 なにわ，南海電鐵的站名是 なんば。<br>
+      <b>② 會空著</b>：「大人気」有兩種唸法，它拿不準就不標。有些詞它沒收，也會空著，像「豚骨」。<br>
+      <b>③ 看別的唸法</b>：點「<b>查詢讀音</b>」，會換到另一頁（回來時第 2 步貼的字會不見，要留就先複製）。往下滑到「選擇讀音」，點它，把詞貼進去。先用這個試，會列出兩種唸法：</p>
+    <div class="copy"><code>一日</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>「有多個讀音的詞」後面是 0</b>：它沒有別的唸法可以給你，「難波」「大人気」都是這樣。下面那堆單字不用看。</p>
+    <p>作者自己也寫，讀音可能不正確。要用在重要的地方，就拿那個詞加上「読み方」（唸法）去 Google 查：</p>
+    <div class="copy"><code>難波 読み方</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/17-furifont-5.webp?v=20261223" alt="1：難波上面標なにわ。2：大人気上面沒有讀音。3：查詢讀音頁打一日，列出いちにち和ついたち兩種唸法" width="680" height="803" loading="lazy" decoding="async"><figcaption>①②③ 就是上面說的三種情況。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>裝進電腦，打字就有讀音</h2>
+    <p><b>這一步要用電腦。</b>我們沒有裝，下面是照官方說明寫的。</p>
+    <p><b>① 下載</b>：首頁點「<b>下載字型</b>」。表格第一列「Furifont Sans」，點 REGULAR 底下的 <b>otf</b>，約 51 MB。官網推薦旁邊的可變字型（ttf），但有些軟體看不到它，所以這裡選 otf。不用抓「全部下載為 ZIP」，那包約 269 MB。<br>
+      <b>② Windows 安裝</b>：在檔案上按右鍵 →「<b>安裝</b>」。Windows 11 要先按「<b>顯示更多選項</b>」。<br>
+      <b>② Mac 安裝</b>：點兩下檔案，在「字體簿」按「<b>安裝</b>」。<br>
+      <b>③ 打開 Word 這類軟體</b>：本來開著的要重開。字型選「<b>Furifont Sans</b>」，行距開到 1.6 以上，讀音才不會被切掉。<br>
+      <b>Word 改行距</b>：把字全選，點「行距與段落間距」的圖示，選 2.0 最快。</p>
+    <p><b>裝了沒有讀音</b>：作者說有些軟體他還沒試過，不保證有讀音。先裝這一個試，不行就用網頁版。</p>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">其他小問題？點這裡</summary>
+    <p style="margin:0 0 10px"><b>打開是英文</b>：點右上角的「文A」，選「繁體中文」。</p>
+    <p style="margin:0 0 10px"><b>想換白底或黑底</b>：點右上角的太陽或月亮。</p>
+    <p style="margin:0 0 10px"><b>想先把讀音藏起來</b>：在「試試看」關掉「振假名」。</p>
+    <p style="margin:0 0 10px"><b>想讓整個日文網頁都有讀音</b>：要用電腦。首頁下面的「用於網站」有「書籤小工具」，把「Furifont Sans」拖到書籤列，打開日文網頁再點它。官方寫 X 和 GitHub 這類網站不行。這個我們沒試。</p>
+  </details>
+
+  <a class="link" href="https://furifont.antfu.me/" target="_blank" rel="noopener">打開 Furifont 查日文</a>
+  <a class="link alt" href="https://furifont.antfu.me/docs/install" target="_blank" rel="noopener">官方安裝說明（有繁體中文）</a>
+  <a class="link alt" href="https://github.com/antfu/furifont" target="_blank" rel="noopener">GitHub：程式碼和授權（英文）</a>
+  <p class="note"><b>要不要錢</b><br>免費，也沒有叫我們註冊。這是工程師 antfu 的開源專案，程式碼是 MIT 授權，字型是 SIL OFL 1.1（2026-12-23 在 GitHub 讀）。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>影片裡的數字哪來的</b><br>「409 分」是工程師論壇 Hacker News 上那篇介紹的分數。2026-10-15 發文，2026-12-23 再讀，還是 409 分。</p>
+  <p class="note"><b>這頁的數字哪來的</b><br>檔案大小：GitHub 上的 v0.7.0 版。站名唸法：南海電鐵的車站網頁。都是 2026-12-23 讀的。<br>等多久：同一天用電腦量的，首頁 4 到 67 秒，換樣式 3 到 6 秒；電腦滿載時等過 80 秒以上，只能參考。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用手機大小的畫面，第 1 到 5 步都走過。圖上的黃框、黃字和數字是我們加的，第 4、5 張是把幾個畫面拼在一起。<br><b>沒走到的：</b>沒有拿真的手機試，沒有下載和安裝字型，也沒試「其他小問題」裡的書籤小工具，也沒有去 Google 查那句「読み方」。從照片複製文字、Word 改行距，是照 Apple、Google、微軟的官方說明寫的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

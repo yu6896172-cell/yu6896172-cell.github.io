@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>淹水中文教學｜Climate Central 海岸風險地圖：看 2050、2100 年台灣海邊的風險區</title>
+<meta name="description" content="打地址或區名，看海平面上升後哪裡是風險區，年份可以拉到 2100 年。免費、不用登入，手機就能看。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="淹水中文教學｜Climate Central 海岸風險地圖：看 2050、2100 年台灣海邊的風險區">
+<meta property="og:description" content="打地址或區名，看海平面上升後哪裡是風險區，年份可以拉到 2100 年。免費、不用登入，手機就能看。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/89-coastal-risk.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>海平面上升會淹到哪？看 <b>Climate Central 海岸風險地圖</b></h1>
+  <p class="lead">Climate Central 的「Coastal Risk Finder」把海平面上升加上海水淹進來的範圍畫在地圖上，全世界都能看，台灣也有。手機、電腦的瀏覽器都能開，免費、不用登入。網頁是英文，按鈕在哪裡、寫什麼字，下面都有；步驟寫的是手機畫面，用電腦的人先看最下面「用電腦看」。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開地圖，先看雲林到台南</h2>
+    <p>按「打開地圖」，通常等 5 到 15 秒，<b>紅色</b>才會蓋上來，網路慢會更久。地圖蓋著深藍色、中間有 ∞ 在轉，就是還在載入；藍色退掉後再等 5 秒，紅色會分批補上。雲林口湖、嘉義東石、布袋到台南的海邊，半透明的一片紅就是網站標的風險區（右下角圖例寫 <b>Areas of risk</b>）。</p>
+    <a class="link" href="https://coastal.climatecentral.org/coastal-risk-finder?mapType=crf_year&amp;theme=sea_level_rise&amp;forecast_year=2050&amp;pathway=ssp3rcp70&amp;return_level=return_level_1&amp;x=120.2&amp;y=23.45&amp;z=10" target="_blank" rel="noopener">打開地圖</a>
+    <figure class="shot"><img src="../assets/tut/89-coastal-risk-1.webp?v=20261223" alt="手機完整畫面：2050 年雲林口湖、嘉義東石、布袋一帶的海邊是一片紅，左下角的 Explore 用橘框圈起來，旁邊是 Map options 和 Tool settings" width="680" height="1158" loading="lazy" decoding="async"><figcaption>打開後的完整畫面，後面幾步都從最下面這排開始；右上角黃色愛心是捐款，不用按（2026-12-23 截，橘框是我們加的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>搜尋你家附近</h2>
+    <p>按左下角的 <b>Explore</b>，在「<b>Search for a coastal location</b>」打中文地址、車站或區名，點跳出來的第一個建議（看到 loading 就等一下，沒跳出來就刪掉重打）。</p>
+    <p>按標題右邊的<b>向下箭頭</b>收起面板，地圖已經移過去、插上黑色圖釘，再按右下的 <b>＋</b> 放大。照第 1 步等完還是沒有紅，就是在這個年份和設定下，網站沒有把這裡標成風險區，限制看第 7 步。</p>
+    <p>影片裡的台南搜尋「安南區」；宜蘭搜尋「宜蘭」，先不要放大，紅色在圖釘右邊的海岸。</p>
+    <figure class="shot"><img src="../assets/tut/89-coastal-risk-2.webp?v=20261223" alt="面板打開的樣子：搜尋框打「關渡站」，下面跳出 Taiwan, Taipei City, Beitou District, 關渡站；標題右邊是向下箭頭" width="680" height="492" loading="lazy" decoding="async"><figcaption>最上面那句英文是說「風險卡片」只有美國有，地圖不受影響，台灣照樣能看</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>把年份拉到 2100 年，看台北關渡</h2>
+    <p>按 <b>Explore</b>，搜尋框裡還留著舊地址，先按右邊的 ✕ 清掉，再點一下框，照第 2 步搜尋「<b>關渡站</b>」。收起面板，按 <b>＋ 兩次</b>，就是圖上的大小。</p>
+    <p>再按一次 <b>Explore</b>，找到「<b>Year</b>」，按住滑桿的圓點往右拉到 2100 放開（可以選 2030 到 2150），收起面板等紅色換好。</p>
+    <p>關渡 2050 年只有河邊一塊紅，2100 年變成一大片；五股那一條 2050 年就有了。</p>
+    <figure class="shot"><img src="../assets/tut/89-coastal-risk-3.webp?v=20261223" alt="上下兩張台北關渡、五股的地圖，上面是 2050 年、下面是 2100 年，2100 年關渡的紅色變大很多；圖上標出哪條線是捷運、哪一片是風險區" width="680" height="980" loading="lazy" decoding="async"><figcaption>同一個地方：上面 2050 年，下面 2100 年（黑底黃字是我們加的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>哪些紅色才是風險區</h2>
+    <p><b>半透明的一片紅</b>才是風險區；細細的深紅線是捷運，紅色小牌子是快速道路編號，都不算。網站拿<b>地面高度</b>和<b>水位</b>比，比水位低、又跟海連得起來的就標紅；有些河段也會變紅，不代表兩岸都會淹。白框寫的「An annual flood in 2050」，意思是 2050 年、一年一次的淹水，第二行是說各國沒做到減碳承諾的情境。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>想改設定再看這步</h2>
+    <p><b>不改也可以，前面幾步就夠了。</b>想看更大的淹水，按 <b>Explore</b> 往下滑，在「<b>Projection type</b>」選最下面的 sea level rise + 1000-year flood（統計上每年千分之一的機會），白框開頭變成「A 1000-year flood」、紅色範圍變大，就是改成功了。想改回來，選 sea level rise + annual flood。</p>
+    <p>再往下點開「<b>Additional settings</b>」還有三個設定，中文意思寫在圖下面。</p>
+    <figure class="shot"><img src="../assets/tut/89-coastal-risk-5.webp?v=20261223" alt="Additional settings 打開的樣子：Pollution pathway 選 reduced commitments，Sea level projection source 選 Leading Consensus (IPCC 2021)，Areas to show as threatened 選 exclude areas isolated by higher land" width="680" height="764" loading="lazy" decoding="async"><figcaption>由上到下：減碳做到多少、海平面用哪份推估（現在是 IPCC 2021）、要標哪些低地（現在只標跟海連得起來的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>換成衛星圖</h2>
+    <p>先在一般地圖找好位置、放大，再按最下面那排中間的 <b>Map options</b>，選 <b>Satellite</b>，再收起面板，就看得到真的地面（地名和路名會不見）。換完以後風險區會變成<b>藍色</b>，不是紅色，看右下角圖例就知道。想換回來，選 <b>Default</b>。</p>
+    <figure class="shot"><img src="../assets/tut/89-coastal-risk-6.webp?v=20261223" alt="衛星圖上的台南海邊，風險區是藍色，右下角圖例 Areas of risk 也是藍色" width="680" height="783" loading="lazy" decoding="async"><figcaption>台南海邊、2050 年：衛星圖上風險區是藍色</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>一定要知道的限制</h2>
+    <p>說明文件寫，<b>美國以外的堤防、海堤沒有算進去</b>（圖例的 Levees 就是堤防），所以台灣有海堤的地方也可能標紅。<b>下雨和河水也沒有算</b>，豪雨造成的淹水不在這張圖裡。高度資料有誤差，說明文件要大家把它當成 <b>screening tool（初步篩檢用的工具）</b>：它不是說你家一定會淹，是先看哪裡地勢比較低。</p>
+  </section>
+
+  <p class="note">下面的地圖連結一樣要等 5 到 15 秒才會變紅，藍色還沒退，先別當成沒事。官方說明文件是 Google 文件，不用登入，按左上角的箭頭收起目錄，手機要左右滑著看。</p>
+  <a class="link" href="https://coastal.climatecentral.org/coastal-risk-finder?mapType=crf_year&amp;theme=sea_level_rise&amp;forecast_year=2050&amp;pathway=ssp3rcp70&amp;return_level=return_level_1&amp;x=120.2&amp;y=23.45&amp;z=10" target="_blank" rel="noopener">打開地圖（雲林到台南、2050 年）</a>
+  <a class="link alt" href="https://coastal.climatecentral.org/coastal-risk-finder?mapType=crf_year&amp;theme=sea_level_rise&amp;forecast_year=2100&amp;pathway=ssp3rcp70&amp;return_level=return_level_1&amp;x=121.47&amp;y=25.12&amp;z=12" target="_blank" rel="noopener">直接看台北關渡（2100 年）</a>
+  <a class="link alt" href="https://coastal.climatecentral.org/coastal-risk-finder?mapType=crf_year&amp;theme=sea_level_rise&amp;forecast_year=2050&amp;pathway=ssp3rcp70&amp;return_level=return_level_1&amp;x=121.8&amp;y=24.7&amp;z=10" target="_blank" rel="noopener">直接看宜蘭海邊（2050 年）</a>
+  <a class="link alt" href="https://docs.google.com/document/d/1lD0PFsw4b7uLKrPoH6W3SYdeEdr6tmnx5xqibypfpbY/edit?usp=sharing" target="_blank" rel="noopener">官方說明文件（英文）</a>
+  <section class="step">
+    <h2>用電腦看</h2>
+    <p>電腦版的面板在左邊，本來就開著，地圖在右邊直接看得到。想收起面板，按標題右邊<b>向左的箭頭</b>；Map options 在最左邊那排。複製這個網址到電腦開：</p>
+    <div class="copy"><code>https://coastal.climatecentral.org/coastal-risk-finder?mapType=crf_year&amp;theme=sea_level_rise&amp;forecast_year=2050&amp;pathway=ssp3rcp70&amp;return_level=return_level_1&amp;x=120.2&amp;y=23.45&amp;z=10</code><button type="button">複製</button></div>
+  </section>
+  <p class="note">這是 Climate Central 的網站，不是我們做的，我們也沒有合作。紅色是網站標的風險區，不是淹水預報；英文的中文意思是我們翻的。</p>
+  <p class="note">影片是 2026-12-05 用電腦版錄的。2026-12-23 用手機尺寸的 Chrome 照著走過一次，紅色範圍和影片看起來一樣，只有按鈕換了位置；等幾秒變紅也是這天量的。沒走到的：真的手機、iPhone 的 Safari；其他設定也沒有一個一個點。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
