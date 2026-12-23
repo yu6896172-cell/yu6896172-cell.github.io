@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定期定額怎麼算、怎麼回測｜平均成本自己算一次</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h9-dca.html">
+<meta name="description" content="定期定額是每次花一樣的錢，便宜時買得多，貴時買得少。用 5 個月的價格自己算一次平均成本，再看懂回測網站的日期、配息、手續費和還原股價。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="定期定額怎麼算、怎麼回測｜平均成本自己算一次">
+<meta property="og:description" content="定期定額是每次花一樣的錢，便宜時買得多，貴時買得少。用 5 個月的價格自己算一次平均成本，再看懂回測網站的日期、配息、手續費和還原股價。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 14px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { border-radius:16px; color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff7466; --dn:#3ccf91; }
+  .lead b { color:var(--text); }
+  .step { scroll-margin-top:12px; }
+  .step .oldnote { margin:12px 0 2px; font-size:16px; line-height:1.6; }
+  .step .oldnote { color:#e8dccb; }
+  .step .oldnote b { color:var(--hi); }
+  .fm { margin:0 0 10px; padding:9px 12px; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; font-size:16px; line-height:1.65; color:var(--text); font-variant-numeric:tabular-nums; }
+  figure { margin:12px 0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  figcaption { margin-top:6px; color:var(--dim); font-size:14px; line-height:1.55; text-align:center; text-wrap:pretty; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--dn); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .big { font-size:17px; font-weight:700; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .qs a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:15px; color:#ffcf98; text-decoration:none; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .qs a:hover, .qs a:focus-visible { text-decoration:underline; }
+  .oldnote .ic { float:right; width:84px; height:auto; margin:2px 0 4px 12px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10px; font-size:16px; line-height:1.55; }
+  th, td { padding:9px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top; font-weight:400; color:var(--dim); }
+  th { width:4em; color:var(--text); font-weight:700; }
+  td b { color:var(--text); }
+  .brief th { width:4.2em; color:var(--hi); }
+  .brief td { color:var(--text); }
+  .set th { width:5.6em; padding-right:8px; }
+  .set th small { display:block; color:var(--dim); font-size:13px; font-weight:400; line-height:1.4; }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; color:var(--text); }
+  summary::marker { color:var(--hi); }
+  details p { padding:0 0 6px 20px; }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>定期定額：<b>平均成本怎麼算、回測怎麼看</b></h1>
+  <p class="lead">先講結論：定期定額是<b>每次花一樣的錢</b>，便宜時買得多，貴時買得少。網站算出來的回測數字，要先看它<b>怎麼設定</b>，再看結果。</p>
+
+  <section class="step">
+    <h2>先看懂：這 7 個詞</h2>
+    <table class="brief">
+      <tr><th scope="row" style="width:5em">ETF</th><td>一籃子股票或債券包成一檔，像股票一樣買賣。0050 就是一檔</td></tr>
+      <tr><th scope="row">定期定額</th><td>固定時間、固定金額，買同一檔</td></tr>
+      <tr><th scope="row">單筆</th><td>錢一次全部買進</td></tr>
+      <tr><th scope="row">平均成本</th><td>平均一股花了你多少錢</td></tr>
+      <tr><th scope="row">回測</th><td>拿過去的價格，照你設的規則算一次，不是真的買過</td></tr>
+      <tr><th scope="row">配息</th><td>發給持有人的現金，也叫現金股利</td></tr>
+      <tr><th scope="row">還原股價</th><td>把配息、一股拆多股造成的價格落差補平</td></tr>
+    </table>
+    <div class="qs">
+      <a href="#avg">平均成本</a>
+      <a href="#lump">和單筆差在哪</a>
+      <a href="#form">填哪 6 格</a>
+      <a href="#div">配息有沒有算</a>
+      <a href="#adj">還原是什麼</a>
+    </div>
+  </section>
+
+  <section class="step" id="avg">
+    <h2><span>1</span>平均成本：自己算一次就懂</h2>
+    <div class="fm">買到的股數＝花的錢 ÷ 當時的價格<br>平均成本＝總共花的錢 ÷ 總股數</div>
+    <p>假設每個月花 3,000 元，買同一檔，連買 5 個月。第 1 個月的價格是 100 元，3,000÷100＝<b>30 股</b>。後面都這樣算：</p>
+    <figure>
+      <svg viewBox="0 0 320 240" role="img" aria-label="每個月都買 3000 元。5 個月的價格是 100、120、75、60、100 元，買到的股數是 30、25、40、50、30 股。價格最低的第 4 個月，買到的股數最多">
+        <text x="8" y="17" font-weight="700">每個月都花 3,000 元</text><text class="d e" x="312" y="17">示意</text>
+        <text class="d" x="8" y="74">價格</text><text class="d" x="8" y="198">股數</text>
+        <polyline points="78,66.7 132,50 186,87.5 240,100 294,66.7" fill="none" stroke="#f4f2ee" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="78" cy="66.7" r="4" fill="#f4f2ee"/>
+        <text class="m" x="78" y="86.7">100</text>
+        <circle cx="132" cy="50" r="4" fill="#f4f2ee"/>
+        <text class="m" x="132" y="41">120</text>
+        <circle cx="186" cy="87.5" r="4" fill="#f4f2ee"/>
+        <text class="m" x="186" y="107.5">75</text>
+        <circle cx="240" cy="100" r="4" fill="#ffb15c"/>
+        <text class="m a" x="240" y="120">60</text>
+        <circle cx="294" cy="66.7" r="4" fill="#f4f2ee"/>
+        <text class="m" x="294" y="57.7">100</text>
+        <rect x="60" y="180.4" width="36" height="33.6" rx="4" fill="#57525e"/>
+        <text class="m" x="78" y="173.4" font-weight="700">30</text>
+        <text class="m d" x="78" y="234">1 月</text>
+        <rect x="114" y="186" width="36" height="28" rx="4" fill="#57525e"/>
+        <text class="m" x="132" y="179" font-weight="700">25</text>
+        <text class="m d" x="132" y="234">2 月</text>
+        <rect x="168" y="169.2" width="36" height="44.8" rx="4" fill="#57525e"/>
+        <text class="m" x="186" y="162.2" font-weight="700">40</text>
+        <text class="m d" x="186" y="234">3 月</text>
+        <rect x="222" y="158" width="36" height="56" rx="4" fill="#ffb15c"/>
+        <text class="m a big" x="240" y="151">50</text>
+        <text class="m d" x="240" y="234">4 月</text>
+        <rect x="276" y="180.4" width="36" height="33.6" rx="4" fill="#57525e"/>
+        <text class="m" x="294" y="173.4" font-weight="700">30</text>
+        <text class="m d" x="294" y="234">5 月</text>
+        <path d="M54 214H316" stroke="#b3b0b8" stroke-width="1.5"/>
+        </svg>
+      <figcaption>價格是編的，不是哪一檔，也沒算手續費。</figcaption>
+    </figure>
+    <p><b>換你算：</b>總共幾股？平均一股多少錢？</p>
+    <details><summary>算好了，點開對答案</summary>
+      <p>30＋25＋40＋50＋30＝<b>175 股</b><br>3,000×5＝15,000 元<br>15,000÷175＝<b>約 85.7 元</b></p>
+    </details>
+    <p class="oldnote"><b>常算錯：</b>把 5 個價格加起來除以 5，會得到 91 元。便宜的月份買得多，貴的月份買得少，所以平均成本比 91 元低。</p>
+  </section>
+
+  <section class="step" id="lump">
+    <h2><span>2</span>和單筆差在哪：成本什麼時候決定</h2>
+    <p><b>單筆</b>的成本，買的那天就定了。<b>定期定額</b>的成本，每買一次就重新平均一次。</p>
+    <p>換一組價格：<b>60、75、100、120、150</b>，一樣每個月花 3,000 元。左邊照順序漲，右邊倒過來跌：</p>
+    <figure>
+      <svg viewBox="0 0 320 238" role="img" aria-label="左圖一路漲，5 個月的價格是 60、75、100、120、150 元，單筆成本 60 元，定期定額平均約 90.9 元。右圖順序倒過來一路跌，單筆成本 150 元，定期定額平均一樣約 90.9 元">
+        <circle cx="14" cy="11" r="5.5" fill="none" stroke="#f4f2ee" stroke-width="2"/><text x="26" y="16">單筆買的那天</text>
+        <path d="M126 11h28" stroke="#ffb15c" stroke-width="2.5" stroke-dasharray="6 5"/><text class="a" x="160" y="16">定期定額平均成本</text>
+        <rect x="4" y="28" width="152" height="150" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/>
+        <text class="m u" x="80" y="49" font-weight="700">一路漲</text>
+        <path d="M12 132.2H148" stroke="#ffb15c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <polyline points="24,160 52,146.5 80,124 108,106 136,79" fill="none" stroke="#ff7466" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#ff7466"><circle cx="24" cy="160" r="3.5"/><circle cx="52" cy="146.5" r="3.5"/><circle cx="80" cy="124" r="3.5"/><circle cx="108" cy="106" r="3.5"/><circle cx="136" cy="79" r="3.5"/></g>
+        <circle cx="24" cy="160" r="8" fill="none" stroke="#f4f2ee" stroke-width="2"/>
+        <text class="m" x="24" y="147">60</text>
+        <text class="m" x="136" y="68">150</text>
+        <text class="m" x="80" y="202" font-weight="700">單筆成本 60 元</text>
+        <text class="m a" x="80" y="226">定期定額 約 90.9 元</text>
+        <rect x="164" y="28" width="152" height="150" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/>
+        <text class="m g" x="240" y="49" font-weight="700">一路跌</text>
+        <path d="M172 132.2H308" stroke="#ffb15c" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <polyline points="184,79 212,106 240,124 268,146.5 296,160" fill="none" stroke="#3ccf91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#3ccf91"><circle cx="184" cy="79" r="3.5"/><circle cx="212" cy="106" r="3.5"/><circle cx="240" cy="124" r="3.5"/><circle cx="268" cy="146.5" r="3.5"/><circle cx="296" cy="160" r="3.5"/></g>
+        <circle cx="184" cy="79" r="8" fill="none" stroke="#f4f2ee" stroke-width="2"/>
+        <text class="m" x="184" y="66">150</text>
+        <text class="m" x="296" y="149">60</text>
+        <text class="m" x="240" y="202" font-weight="700">單筆成本 150 元</text>
+        <text class="m a" x="240" y="226">定期定額 約 90.9 元</text>
+        </svg>
+      <figcaption>兩邊都買到 50＋40＋30＋25＋20＝165 股，<br>15,000÷165＝約 90.9 元。<br>價格是編的，沒算手續費。單筆是第 1 個月買完。</figcaption>
+    </figure>
+    <p>定期定額兩邊一樣，單筆差很多。誰的成本低，<b>要看買了以後價格怎麼走</b>，所以沒有固定答案。</p>
+    <p class="oldnote"><b>常看錯：</b>平均成本變低，就以為有賺。現在的價格比它還低，帳面上還是虧的。</p>
+    <details style="margin-top:8px"><summary>在台灣，定期定額怎麼買股票和 ETF？</summary>
+      <p>找有辦這項業務的券商簽一次約，寫好買哪一檔、哪一天扣款、扣多少。之後不用每個月自己下單。</p>
+      <p>券商會先收款或先圈存（把錢保留起來），收足了才下單。</p>
+    </details>
+  </section>
+
+  <section class="step" id="form">
+    <h2><span>3</span>回測網站：填 6 格，看 4 行</h2>
+    <p>用 <a href="https://www.moneydj.com/etf/x/Tool/Tool0001.xdjhtm" target="_blank" rel="noopener" style="color:#ffcf98">MoneyDJ 定期定額試算</a>當例子，免費、不用登入。別的網站名字可能不同。</p>
+    <figure>
+      <svg viewBox="0 0 320 254" role="img" aria-label="定期定額試算表的示意圖，有 6 格：標的代碼、從哪天到哪天、每月扣款日、每次扣款金額、股利再投資選是或否、手續費選無或有。最容易漏看的是第 5 格和第 6 格">
+        <text x="8" y="17" font-weight="700">定期定額試算</text><text class="d e" x="312" y="17">示意</text>
+        <rect x="8" y="28" width="304" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/>
+        <text class="d" x="18" y="49">① 標的代碼</text>
+        <text class="e" x="302" y="49" font-weight="700">0050</text>
+        <rect x="8" y="66" width="304" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/>
+        <text class="d" x="18" y="87">② 從哪天到哪天</text>
+        <text class="e" x="302" y="87" font-weight="700">你自己選</text>
+        <rect x="8" y="104" width="304" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/>
+        <text class="d" x="18" y="125">③ 每月扣款日</text>
+        <text class="e" x="302" y="125" font-weight="700">1 號</text>
+        <rect x="8" y="142" width="304" height="32" rx="8" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/>
+        <text class="d" x="18" y="163">④ 每次扣款金額</text>
+        <text class="e" x="302" y="163" font-weight="700">3,000 台幣</text>
+        <rect x="9" y="180" width="302" height="32" rx="8" fill="#ffb15c" stroke="#ffb15c" fill-opacity=".14" stroke-width="2"/>
+        <text class="a" x="18" y="201">⑤ 股利再投資</text>
+        <circle cx="206" cy="196" r="6.5" fill="none" stroke="#f4f2ee" stroke-width="2"/>
+        <circle cx="206" cy="196" r="3.2" fill="#ffb15c"/>
+        <text x="219" y="201">是</text>
+        <circle cx="264" cy="196" r="6.5" fill="none" stroke="#f4f2ee" stroke-width="2"/>
+        <text x="277" y="201">否</text>
+        <rect x="9" y="218" width="302" height="32" rx="8" fill="#ffb15c" stroke="#ffb15c" fill-opacity=".14" stroke-width="2"/>
+        <text class="a" x="18" y="239">⑥ 手續費</text>
+        <circle cx="206" cy="234" r="6.5" fill="none" stroke="#f4f2ee" stroke-width="2"/>
+        <circle cx="206" cy="234" r="3.2" fill="#ffb15c"/>
+        <text x="219" y="239">無</text>
+        <circle cx="264" cy="234" r="6.5" fill="none" stroke="#f4f2ee" stroke-width="2"/>
+        <text x="277" y="239">有</text>
+        </svg>
+      <figcaption>① 就是股票或 ETF 的代號。<br>橘色那兩格，第 4 點會講。</figcaption>
+    </figure>
+    <table class="set">
+      <tr><th scope="row">② 日期</th><td>結束日在這一頁叫<b>「贖回日」</b>。換一段日期，結果就會變</td></tr>
+      <tr><th scope="row">③ 扣款日</th><td>碰到休市就順延。用當天的<b>收盤價</b>（最後的成交價）算</td></tr>
+      <tr><th scope="row">④ 金額</th><td>先看<b>幣別</b>。這一頁預設是美元，買台股要改成台幣</td></tr>
+      <tr><th scope="row">⑤ 股利</th><td>股利就是配息。選「是」，就是領到的再拿去買</td></tr>
+      <tr><th scope="row">⑥ 手續費</th><td>這一頁預設選<b>「無」</b>，就是沒算</td></tr>
+    </table>
+    <p style="margin-top:16px"><b>按下試算，先找這 4 行：</b></p>
+    <table class="set">
+      <tr><th scope="row" style="width:6.6em">累積投資金額</th><td>你總共投入多少錢</td></tr>
+      <tr><th scope="row">股利金額</th><td>這段時間總共領到多少配息</td></tr>
+      <tr><th scope="row">資產終值</th><td>最後一天的股數 × 價格</td></tr>
+      <tr><th scope="row">總報酬率</th><td>總共變多或變少幾 %。下一行是換算成一年的 %</td></tr>
+    </table>
+    <p class="oldnote"><b>常看錯：</b>兩個結果放在一起比，日期卻不一樣。先對日期，再看數字。</p>
+  </section>
+
+  <section class="step" id="div">
+    <h2><span>4</span>配息和手續費，有沒有算進去</h2>
+    <p>回測碰到<b>配息</b>，有三種算法。引號裡是 MoneyDJ 的欄位名：</p>
+    <table class="set">
+      <tr><th scope="row">再買回去<small>選「是」</small></th><td>股數會變多。「股利金額」已經拿去買股了，<b>不要再加一次</b></td></tr>
+      <tr><th scope="row">領現金<small>選「否」</small></th><td>配息不會多買股。「資產終值」<b>不含</b>配息，「總報酬率」<b>有含</b>，兩行不能直接對</td></tr>
+      <tr><th scope="row">完全沒算</th><td>結果少了配息那一塊</td></tr>
+    </table>
+    <p><b>怎麼查？</b>只把「股利再投資」從「是」換成「否」，再算一次。<b>數字有變，就是有算</b>（那段日期要配過息）。沒有這格，看說明有沒有寫<b>「含息」</b>（有算配息）。</p>
+    <p><b>手續費</b>寫在你和券商簽的約裡，先找<b>每次最低收多少</b>。用上限 0.1425% 算，3,000 元約 4 元；假設最低收 20 元，就是 20 元。</p>
+    <details><summary>加上手續費，平均成本變多少？</summary>
+      <p>放回第 1 點的例子，一次 20 元，5 次就是 100 元。假設手續費另外付，股數不變：<br>（15,000＋100）÷175＝<b>約 86.3 元</b><br>沒算手續費是約 85.7 元</p>
+      <p>手續費和賣出的稅怎麼收，看 <a href="h7-etf-cost.html#trade" style="color:#ffcf98">ETF 費用怎麼查</a>。</p>
+    </details>
+    <p class="oldnote"><b>常看錯：</b>網站寫「有考慮配息」，就以為費用也算了。那是兩件事，要分開查。</p>
+  </section>
+
+  <section class="step" id="adj">
+    <h2><span>5</span>還原股價：把落差補平</h2>
+    <p><b>分割</b>是一股拆成好幾股。拆成四股，1 股變 4 股，價格變四分之一，<b>你手上的總值沒變</b>。但沒還原的圖，看起來像大跌：</p>
+    <figure>
+      <svg viewBox="0 0 320 190" role="img" aria-label="左圖沒還原，價格從 100 直接掉到 25，看起來少 75%。右圖有還原，以前的價格都乘四分之一，100 變成 25，線就接起來了">
+        <text class="m d" x="80" y="17" font-weight="700">沒還原</text>
+        <rect x="4" y="28" width="152" height="132" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/>
+        <text class="m d" x="80" y="180">拆的那天</text>
+        <path d="M80 34V160" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 4"/>
+        <text class="m a" x="240" y="17" font-weight="700">有還原</text>
+        <rect x="164" y="28" width="152" height="132" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/>
+        <text class="m d" x="240" y="180">拆的那天</text>
+        <path d="M240 34V160" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 4"/>
+        <polyline points="18,62.7 36,58.2 54,60.9 72,60" fill="none" stroke="#f4f2ee" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="88,127.5 106,126.6 124,128 142,127.3" fill="none" stroke="#f4f2ee" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M72 60L88 127.5" stroke="#3ccf91" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <text class="m" x="45" y="50" font-weight="700">100</text><text class="m" x="124" y="118" font-weight="700">25</text>
+        <text class="m g" x="120" y="66">看起來</text><text class="m g" x="120" y="85" font-weight="700">少 75%</text>
+        <polyline points="178,62.7 196,58.2 214,60.9 232,60" fill="none" stroke="#b3b0b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".55" stroke-dasharray="4 5"/>
+        <polyline points="178,128.2 196,127 214,127.7 232,127.5 248,127.5 266,126.6 284,128 302,127.3" fill="none" stroke="#ffb15c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M205 70V108M199 102l6 7 6-7" fill="none" stroke="#ffb15c" stroke-width="2.5"/>
+        <text class="m d" x="186" y="50">100</text><text class="m a" x="185" y="118">25</text><text class="a" x="250" y="82">×1/4</text><text x="250" y="102">線接起來</text>
+        </svg>
+      <figcaption>假設一股拆四股，價格是編的。還原，就是把拆之前的每一天都乘 1/4。</figcaption>
+    </figure>
+    <p>0050 就拆過：一股拆成四股。拆之前最後交易日是 <span style="white-space:nowrap">2025-06-10</span>，<span style="white-space:nowrap">06-18</span> 恢復買賣。MoneyDJ 寫 <span style="white-space:nowrap">06-11</span>，是同一次。</p>
+    <p>回測有跨過這段，先看走勢圖。<b>2025 年 6 月突然掉一大截，就是沒還原。</b></p>
+    <p><b>配息也有落差。</b>除息日當天才買，就領不到這次配息。所以那天的<b>參考價</b>（當天漲停、跌停從這個價算）會先扣掉配息。</p>
+    <p>假設前一天收 100 元，配 2 元，參考價就是 98 元。還原，就是把前一天也乘 0.98：<b>100×0.98＝98</b>，兩天就接上了。</p>
+    <p>還原後的價格，<b>不是當年真的成交價</b>。查那天一股多少錢，看沒還原的。看一整段的變化，看有還原的。</p>
+    <details><summary>0.98 是怎麼算的？</summary>
+      <p>比例＝（除息前一天收盤 − 配息）÷ 除息前一天收盤<br>（100−2）÷100＝<b>0.98</b></p>
+      <p>常見的還原方法，是把除息前的每一天都乘這個比例。哪天除息，看<a href="33-ex-dividend.html" style="color:#ffcf98">除權息預告表</a>。</p>
+    </details>
+    <details><summary>這 3 個網站，有沒有還原？</summary>
+      <p><b>MoneyDJ 試算：</b>走勢圖在結果下面。分割有還原；配息沒還原，是另外算的。</p>
+      <p><b>StockCharts：</b>分割和配息，預設都還原。配息可以關掉，但分割還是會還原，所以看不到拆之前真正的成交價。</p>
+      <p><b>TradingView：</b>分割會把以前的價格重算。配息要到圖表設定裡，打開「Adjust data for dividends」（照配息調整）。</p>
+    </details>
+    <p class="oldnote"><b>常算錯：</b>用還原配息後的股價算，又把配息加一次。同一筆配息就算了兩次。</p>
+  </section>
+
+  <section class="step" id="table">
+    <h2><span>6</span>截圖存起來：先對這 5 格</h2>
+    <figure>
+      <svg viewBox="0 0 320 466" role="img" aria-label="總表。日期，看：從哪一天到哪一天，別看錯：日期不同，不能直接比。金額，看：每次多少錢、什麼幣別，別看錯：美元忘了改成台幣。配息，看：再買回去，還是領現金，別看錯：資產終值可能沒含。費用，看：手續費和稅有沒有算，別看錯：選「無」就是沒算。還原，看：分割、配息有沒有補平，別看錯：還原了，又加一次配息。平均成本等於總共花的錢除以總股數">
+        <rect x="1" y="1" width="318" height="464" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/>
+        <text class="m big" x="160" y="30">看回測數字前，先對這 5 格</text>
+        <path d="M14 44H306M14 110H306M14 176H306M14 242H306M14 308H306M14 374H306" stroke="#fff" stroke-opacity=".16"/>
+        <text class="a big" x="14" y="83">日期</text><text x="70" y="71" font-weight="700">看：從哪一天到哪一天</text><text x="70" y="95" style="fill:#ffcf98">別看錯：日期不同，不能直接比</text>
+        <text class="a big" x="14" y="149">金額</text><text x="70" y="137" font-weight="700">看：每次多少錢、什麼幣別</text><text x="70" y="161" style="fill:#ffcf98">別看錯：美元忘了改成台幣</text>
+        <text class="a big" x="14" y="215">配息</text><text x="70" y="203" font-weight="700">看：再買回去，還是領現金</text><text x="70" y="227" style="fill:#ffcf98">別看錯：資產終值可能沒含</text>
+        <text class="a big" x="14" y="281">費用</text><text x="70" y="269" font-weight="700">看：手續費和稅有沒有算</text><text x="70" y="293" style="fill:#ffcf98">別看錯：選「無」就是沒算</text>
+        <text class="a big" x="14" y="347">還原</text><text x="70" y="335" font-weight="700">看：分割、配息有沒有補平</text><text x="70" y="359" style="fill:#ffcf98">別看錯：還原了，又加一次配息</text>
+        <text class="m" x="160" y="400" font-weight="700">平均成本＝總共花的錢 ÷ 總股數</text>
+        <text class="m" x="160" y="424">回測算的是過去，不能預告以後</text>
+        <text class="m d" x="160" y="448">玉米 @eth_77777｜教學示範</text>
+        </svg>
+    </figure>
+  </section>
+
+  <section class="step" id="quiz">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details><summary>每個月花 6,000 元，3 個月的價格是 100、50、100 元。平均成本多少？</summary><p><b>75 元。</b>買到 60＋120＋60＝240 股，總共花 18,000 元，18,000÷240＝75。不是把價格平均的約 83.3 元。</p></details>
+    <details><summary>同一檔 ETF，兩個網站的回測結果不一樣。先檢查什麼？</summary><p><b>先對日期。</b>再看金額和幣別、配息、費用、有沒有還原，就是第 6 點那 5 格。設定不同，數字本來就會不同。</p></details>
+    <details><summary>某檔 ETF 一股拆成五股，圖上那天像少了 80%。你手上的總值也少 80% 嗎？</summary><p><b>不是。</b>1 股變 5 股，價格變五分之一，總值沒變。那張圖只是沒還原。</p></details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">5 個月的價格、一股拆四股的圖、配 2 元、最低收 20 元，都是假設的數字，圖和表單是自己畫的。試算頁是 <span style="white-space:nowrap">2026-12-19</span> 讀的，網站可能會改。0050 只是示範，不是推薦。</p>
+    <details><summary>定義和公式（11 筆，除了註明的，都是 2026-12-23 讀）</summary>
+      <ol class="src">
+        <li>定期定額的定義、價低買得多、5 個月平均成本的算法、第 1 個月一次買完的成本：<a href="https://www.schwab.com/learn/story/what-is-dollar-cost-averaging" target="_blank" rel="noopener">Charles Schwab 定期定額說明</a>（美國券商）</li>
+        <li>平均成本＝總共投入÷總股數，價格一路漲時單筆買到的股數比較多：<a href="https://www.fidelity.com/learning-center/trading-investing/dollar-cost-averaging" target="_blank" rel="noopener">Fidelity 定期定額說明</a>（美國券商）</li>
+        <li>台灣的定期定額：簽約、扣款、費用寫在契約裡：<a href="https://www.twse.com.tw/zh/products/system/ftfa-trading.html" target="_blank" rel="noopener">證交所 定期定額投資專區</a>投資人篇</li>
+        <li>回測是把規則套在過去的資料上，當時沒有真的用過：<a href="https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" target="_blank" rel="noopener">美國證管會規則 206(4)-1</a>第 (e)(8) 項</li>
+        <li>試算頁的格子、結果欄位、幣別、股利、手續費、休市順延、用收盤價算：<a href="https://www.moneydj.com/etf/x/Tool/Tool0001.xdjhtm" target="_blank" rel="noopener">MoneyDJ ETF 定期定額試算</a>（2026-12-19 讀）。選「否」時「資產終值」不含配息、「總報酬率」有含，還有走勢圖分割有還原、配息沒還原，是我們用那天的結果重新算過的</li>
+        <li>ETF 是什麼、買賣方式和股票相同；手續費 0.1425%、可以訂每筆最低費用；除息日當天起買的領不到這次股利，參考價是前一天收盤減現金股利，漲跌停用參考價算：證交所投資人知識網 投資 Q&amp;A <a href="https://investoredu.twse.com.tw/pages/TWSE_InvestmentQA.aspx?ID=1" target="_blank" rel="noopener">交易制度</a>、<a href="https://investoredu.twse.com.tw/pages/TWSE_InvestmentQA.aspx?ID=11" target="_blank" rel="noopener">ETF</a></li>
+        <li>買進的手續費要算進成本：<a href="https://www.irs.gov/taxtopics/tc703" target="_blank" rel="noopener">美國國稅局 Topic 703</a>（只引用成本的算法）</li>
+        <li>0050 分割後 2025-06-18 恢復買賣，恢復的參考價＝之前的收盤價÷分割比率（兩個價格相除是 4）：<a href="https://www.twse.com.tw/zh/announcement/split/twtcau.html" target="_blank" rel="noopener">證交所 ETF 分割恢復買賣參考價格</a>（查 2025 年 6 月）。06-10 之後，下一個交易日是 06-18：<a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20250601&amp;stockNo=0050&amp;response=html" target="_blank" rel="noopener">證交所 0050 個股日成交資訊</a>（2025 年 6 月）。一股拆四股、日期列 06-11：<a href="https://www.moneydj.com/ETF/X/Basic/Basic0006.xdjhtm?etfid=0050.TW" target="_blank" rel="noopener">MoneyDJ 分割合併頁</a>（2026-12-19 讀）</li>
+        <li>還原的比例、分割和配息都預設還原、關掉後分割照樣還原、還原價不是當年的買賣價：<a href="https://help.stockcharts.com/data-and-ticker-symbols/data-availability/price-data-adjustments" target="_blank" rel="noopener">StockCharts 價格調整說明</a></li>
+        <li>一股拆四股，以前的價格乘 0.25；配息的比例也是同一個算法：<a href="https://help.yahoo.com/kb/SLN28256.html" target="_blank" rel="noopener">Yahoo 調整後收盤價說明</a></li>
+        <li>TradingView 的<a href="https://www.tradingview.com/support/solutions/43000590597-how-to-adjust-data-for-dividends/" target="_blank" rel="noopener">配息調整</a>、<a href="https://www.tradingview.com/support/solutions/43000765406-what-are-stock-splits/" target="_blank" rel="noopener">分割調整</a>說明</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+</body>
+</html>

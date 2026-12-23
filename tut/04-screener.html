@@ -64,25 +64,24 @@
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>每天收盤後把台股掃一遍：<b>Stock Screener</b> 中文教學</h1>
   <p class="lead">Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它的每日版網站免費，手機就能用，不用註冊、不用安裝，介面是英文。先用現成的選股法把台股篩一遍，再看線圖、大盤和族群。</p>
-  <p class="lead">這頁的檔數是 2026-12-23 讀的，資料日 2026-12-22。每天會變，你看到的不一樣是正常的。</p>
+  <p class="lead">這頁的檔數是 2026-12-23 讀的，資料日 2026-12-22。每天會變，跟影片（2026-12-04 錄）或你看到的不一樣，是正常的。</p>
 
   <section class="step">
     <h2><span>1</span>打開掃描頁，點 Minervini</h2>
-    <p>按下面的按鈕，會直接到台股的掃描頁。點上面那排的 <b>Minervini</b>，它上面那格的數字從 725 變成 50：1,994 檔台股裡，有 50 檔符合這套條件。右上角綠框的 <b>Current</b> 後面是資料日，不一定是今天。</p>
+    <p>按下面的按鈕到台股掃描頁，剛打開會先寫 50，那是還在載入；等數字變成 725 左右、數字下面出現一排按鈕，再往下做。點那排的 <b>Minervini</b>（找均線往上排好、比七成台股強的），725 變成 50：1,994 檔台股裡有 50 檔符合。清單裡綠色是漲、紅色是跌，跟台灣相反。</p>
     <a class="link" style="margin:4px 0 12px" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
     <div class="copy"><code>https://xang1234.github.io/stock-screener/#/scan?market=TW</code><button type="button">複製</button></div>
-    <figure class="shot"><img src="../assets/tut/04-screener-1.webp?v=20261223" alt="掃描頁最上面，黃框圈著數字 50 和 Minervini 按鈕，右上角是資料日 2026-12-22" width="680" height="396" loading="lazy" decoding="async"><figcaption>黃框：點 Minervini，上面的數字變成 50。</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/04-screener-1.webp?v=20261223" alt="掃描頁最上面，黃框圈著數字 50 和 Minervini 按鈕，TW 右邊的綠框是資料日 2026-12-22" width="680" height="396" loading="lazy" decoding="async"><figcaption>黃框：點 Minervini，數字變成 50。綠框 Current 後面是資料日，不一定是今天。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>2</span>換別種選股法</h2>
-    <p>那排總共 28 種，手指往左滑看其他的，括號裡是符合的檔數。點一個就換成它，條件寫在下面 <b>Active</b> 那排；點最前面的 <b>All Stocks</b> 就取消。影片點的 <b>CANSLIM</b>（歐尼爾的選股法）現在是 0 檔，因為網站目前沒有台股的 EPS（每股盈餘）資料，不是你按錯。</p>
+    <p>那排總共 28 種，手指往左滑看其他的，括號裡是符合的檔數。點一個就換成它，條件寫在下面 <b>Active</b> 那排；點最前面的 <b>All Stocks</b> 就取消。影片點的 <b>CANSLIM</b>（歐尼爾的選股法）那時是 49 檔，現在是 0 檔：網站目前沒有台股的 EPS（每股盈餘）資料，不是你按錯。</p>
     <p>每一種在找什麼，有中文整理：<br><b><a href="h11-screener-28.html">28 種選股法，各在找什麼 →</a></b></p>
-    <figure class="shot"><img src="../assets/tut/04-screener-2.webp?v=20261223" alt="選股法那排滑到 New Highs，上面的數字是 196，下面 Active 那排是按下去之後的條件" width="680" height="298" loading="lazy" decoding="async"><figcaption>上面：滑過去點 New Highs。下面：它列出的條件（「離高點」那條目前沒作用）。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>3</span>點一檔，看線圖</h2>
-    <p>往下滑就是符合的股票，點代號會打開線圖。三條平滑的線是 10、20、50 天均線，K 線藍色是漲、粉紅色是跌，<b>Daily</b> 是日線、<b>Weekly</b> 是週線。看完按上面的 <b>✕</b> 回到清單；點了沒反應，是那檔沒有線圖。</p>
-    <figure class="shot"><img src="../assets/tut/04-screener-3.webp?v=20261223" alt="台積電的線圖，有三條均線和成交量，上面的黃框圈著關閉用的叉叉" width="680" height="905" loading="lazy" decoding="async"><figcaption>用台積電示範。黃框是關掉線圖的 ✕；橘色線是跟大盤比的強弱。</figcaption></figure>
+    <p>往下滑就是符合的股票，點代號會打開線圖，有時要等好幾秒。K 線藍色是漲、粉紅色是跌；亮綠線是 10 天均線、淺藍線 20 天、深綠線 50 天，橘色線是跟大盤比的強弱。看完按上面的 <b>✕</b> 回到清單；等了還是沒反應，才是那檔沒有線圖。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-3.webp?v=20261223" alt="台積電的線圖，有三條均線和成交量，上面的黃框圈著關閉用的叉叉" width="680" height="905" loading="lazy" decoding="async"><figcaption>用台積電示範。黃框是關掉線圖的 ✕；Daily 是日線，點 Weekly 換成週線。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>4</span>看大盤的分數</h2>
@@ -91,16 +90,21 @@
   </section>
   <section class="step">
     <h2><span>5</span>看族群排名</h2>
-    <p>點最下面那排的 <b>Groups</b>。<b>TOP GAINERS (1W)</b> 是這週名次進步最多的族群，<b>TOP LOSERS (1W)</b> 是退步最多的，再往下是全部 32 個族群的排名，點一個就看得到裡面有哪些股票。點上面的 <b>RRG</b> 會變成一張圖：右上是領先、右下轉弱、左下落後、左上改善。</p>
-    <figure class="shot"><img src="../assets/tut/04-screener-5.webp?v=20261223" alt="Groups 頁的族群名次表，黃框圈著 RRG 分頁" width="680" height="469" loading="lazy" decoding="async"><figcaption>RANK 是現在第幾名，不是漲跌幅。黃框是 RRG。</figcaption></figure>
+    <p>點最下面那排的 <b>Groups</b>，往下滑到 <b>CURRENT RANKINGS</b>，這張表是全部 32 個族群的排名。點一個族群，會跳出裡面有哪些股票，看完按右上角的 <b>✕</b>。最上面兩張小表是這週名次進步（<b>TOP GAINERS</b>）和退步（<b>TOP LOSERS</b>）最多的，點了不會有反應；進退幾名在 CHANGE 那欄，表格往左滑才看得到。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-5.webp?v=20261223" alt="Groups 頁往下滑看到的 CURRENT RANKINGS 表，黃框圈著表的標題和第 1 名的族群" width="680" height="462" loading="lazy" decoding="async"><figcaption>黃框：要點這張表裡的族群。RANK 是第幾名，不是漲跌幅。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>6</span>換成美股、日股</h2>
+    <h2><span>6</span>看族群的輪動圖</h2>
+    <p>滑回最上面點 <b>RRG</b>，把 <b>Labels</b> 打開，圓點旁邊才會出現族群名字；把 <b>Tails</b> 關掉，線會不見，比較好認。往下滑看整張圖：右上是領先、右下轉弱、左下落後、左上改善。手機上有些名字會被切掉，全名看第 5 步那張表。</p>
+    <figure class="shot"><img src="../assets/tut/04-screener-6.webp?v=20261223" alt="RRG 輪動圖，黃框圈著 RRG 分頁和打開的 Labels 開關，四格標著改善、領先、落後、轉弱" width="680" height="1109" loading="lazy" decoding="async"><figcaption>黃框：點 RRG，再打開 Labels。圖上四個中文字是我們加的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>換成美股、日股</h2>
     <p>點左上角的 <b>TW</b>，選單裡有 12 個市場，例如 United States（美國）、Japan（日本）、Hong Kong（香港）。點一個就換過去，要換回來再選 <b>Taiwan</b>。</p>
   </section>
   <section class="step">
-    <h2><span>7</span>先裝兩個東西（要用電腦）</h2>
-    <p>只想篩股，做到第 6 步就夠了。想用講的問 Claude，這一步起要用電腦，還要有付費的 Claude（Pro 以上），先照官方中文指南裝好 Claude Code。再打開終端機（Windows 按 Win＋X 選 Windows PowerShell 或 Terminal，Mac 打開 Terminal），貼上你那一行裝 uv，裝完關掉視窗。</p>
+    <h2><span>8</span>先裝兩個東西（要用電腦）</h2>
+    <p>只想篩股，做到第 7 步就夠了。想用講的問 Claude，這一步起要用電腦，還要有付費的 Claude（Pro 以上），先照官方中文指南裝好 Claude Code，第一次打 claude 會跳出瀏覽器要你登入。再打開終端機（Windows 按 Win＋X 選 Windows PowerShell 或 Terminal，Mac 打開 Terminal），貼上你那一行裝 uv（讓下一步那行指令能跑的小程式），裝完關掉視窗。</p>
     <a class="link alt" style="margin:4px 0 12px" href="https://code.claude.com/docs/zh-TW/terminal-guide" target="_blank" rel="noopener">打開 Claude Code 官方中文指南</a>
     <p style="margin:12px 0 6px"><b>Windows 貼這行</b></p>
     <div class="copy"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button type="button">複製</button></div>
@@ -108,21 +112,20 @@
     <div class="copy"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button type="button">複製</button></div>
   </section>
   <section class="step">
-    <h2><span>8</span>接上 Claude，直接問（要用電腦）</h2>
+    <h2><span>9</span>接上 Claude，直接問（要用電腦）</h2>
     <p>重開一個終端機，貼上這行，把 Stock Screener 接到 Claude，作者寫不用任何金鑰。在同一個視窗打 <b>claude</b> 按 Enter，就可以直接問，例如「今天台股有哪幾檔符合 Minervini 的條件？」。</p>
     <div class="copy"><code>claude mcp add stockscreen -- uvx stockscreen-mcp</code><button type="button">複製</button></div>
   </section>
 
   <a class="link" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
   <a class="link alt" href="https://github.com/xang1234/stock-screener" target="_blank" rel="noopener">原始專案（GitHub）</a>
-  <p class="note"><b>這幾種選股法在找什麼</b><br>檔數是 2026-12-22 的資料，下面只寫主要的條件。<br>Minervini（50 檔）：股價在 50、150、200 天均線上面，三條線由上往下排好，而且比七成的台股強。<br>New Highs（196 檔）：名字是創新高，但只有 45 檔真的離一年高點 5% 以內，那個條件沒作用；真的有篩的是成交量，平常的 1.3 倍以上。<br>Vol Breakout（37 檔）：最近 5 天內，出現一年或五年來最大的成交量。<br>Pocket Pivot（117 檔）：上漲那天的成交量，比前 10 天每一個下跌日都大。<br>IPOs（903 檔）：名字是新股，但老股票也會算進來，不要當成新股清單。</p>
-  <p class="note"><b>為什麼一開始是 725 檔</b><br>網站先幫你設了一個條件：平均每日成交值要超過 3,000 萬元（Active 那排的 Dollar Vol）。按它旁邊的小叉叉，就是全部 1,994 檔。</p>
+  <p class="note"><b>這幾種選股法在找什麼</b><br>檔數是 2026-12-22 的資料，下面只寫主要的條件。<br>Minervini（50 檔）：股價在 50、150、200 天均線上面，三條線由上往下排好，而且比七成的台股強。<br>New Highs（196 檔）：名字是創新高，但只有 45 檔真的離一年高點 5% 以內，那個條件沒作用；真的有篩的是成交量，平常的 1.3 倍以上。清單右邊的 52W 是離一年高點還差幾％，排在最上面的反而離最遠。<br>Vol Breakout（37 檔）：最近 5 天內，出現一年或五年來最大的成交量。<br>Pocket Pivot（117 檔）：上漲那天的成交量，比前 10 天每一個下跌日都大。<br>IPOs（903 檔）：名字是新股，但老股票也會算進來，不要當成新股清單。</p>
+  <p class="note"><b>為什麼一開始是 725 檔</b><br>網站先幫你設了一個條件：平均每日成交值要超過 3,000 萬元（Active 那排的 Dollar Vol）。按它旁邊的小叉叉，就是全部 1,994 檔（影片錄的時候是 1,987 檔）。</p>
   <p class="note"><b>族群的英文</b><br>Semiconductor 半導體、Shipping &amp; Transportation 航運、Financial Services 金融、Information Service 資訊服務、Communications &amp; Internet 通信網路、Computer &amp; Peripheral Equipment 電腦及週邊、Electronic Parts/Components 電子零組件、Optoelectronic 光電、Biotechnology &amp; Medical Care 生技醫療、Iron &amp; Steel 鋼鐵。</p>
-  <p class="note"><b>畫面上的顏色和標籤</b><br>清單和卡片是綠色漲、紅色跌，跟台灣看盤軟體相反。公司名是英文，用股票代號認比較快。Watch、Extended、Buy、Exit Risk，還有大盤那格的「Correction — In Cash」，都是網站用規則自動標的，不是我們的建議，也不是叫你買或賣。</p>
+  <p class="note"><b>畫面上的標籤</b><br>公司名是英文，用股票代號認比較快。Watch、Extended、Buy、Exit Risk，還有大盤那格的「Correction — In Cash」，都是網站用規則自動標的，不是我們的建議，也不是叫你買或賣。<br>線圖下面公司名旁邊的 Pass，是四個等級（Strong Buy、Buy、Watch、Pass）裡最低的一級，比較接近「略過」，不是「通過」；1,994 檔裡有 1,961 檔都是它。<br>代號旁邊橘色的 ⓘ 和數字，是這檔缺幾項資料（例如放空的資料），不是警告。</p>
   <p class="note"><b>卡住的時候</b><br>跳出 Failed to load the daily snapshot：點 Scan，再點回 Daily。<br>跳出 Background hydration failed，或看不到那排選股法：等半分鐘，點 Daily 再點回 Scan。<br>這兩個是 2026-12-23 凌晨遇到的，同一天下午再走就沒遇到。<br>資料日還是前一天：官方寫每天收盤後更新，但 2026-12-22 那份是隔天凌晨 1:49 才放上去（網站資料檔裡的時間，2026-12-23 讀），晚一點再看。</p>
-  <p class="note"><b>跟影片不一樣的地方</b><br>影片是 2026-12-04 錄的，那時台股是 1,987 檔、CANSLIM 是 49 檔；2026-12-23 讀到的是 1,994 檔和 0 檔。</p>
   <p class="note"><b>這是誰做的</b><br>Stock Screener 不是我們做的，是 xang1234 的開源專案（Apache-2.0，GitHub 459 顆星，2026-12-23 讀），我們沒有合作。這是工具介紹，不是投資建議；篩出來的只是符合條件的股票，不是推薦。</p>
-  <p class="note"><b>2026-12-23 照著走過一次</b><br>用電腦開手機大小的畫面，第 1 到第 6 步都實際點過，圖上的黃框是我們加的。沒走到的：第 7、8 步沒有安裝，也沒有實際問 Claude，指令是照官方網頁和作者的 GitHub 說明抄的；另外還沒用真的 iPhone、Android 手機開過，也沒試從 IG、LINE 裡面直接打開。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用電腦開手機大小的畫面，第 1 到第 7 步都實際點過，圖上的黃框和第 6 步圖上的四個中文字是我們加的。沒走到的：第 8、9 步沒有安裝，也沒有實際問 Claude，指令是照官方網頁和作者的 GitHub 說明抄的；另外還沒用真的 iPhone、Android 手機開過，也沒試從 IG、LINE 裡面直接打開。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>
