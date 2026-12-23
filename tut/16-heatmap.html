@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>股票市場熱圖 中文教學｜一張圖看完整個台股</title>
-<meta name="description" content="TradingView 的「股票市場熱圖」把一整個市場畫成一張圖：一格是一家公司，格子越大市值越大，顏色是漲跌。手機瀏覽器直接打開就能看，不用登入、不用下載，介面有中文。">
+<meta name="description" content="一格是一家公司，格子越大市值越大。手機打開就看得到整個台股，不用登入；換中文名字、換今年以來、換美股都有教。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="股票市場熱圖 中文教學｜一張圖看完整個台股">
-<meta property="og:description" content="TradingView 的「股票市場熱圖」把一整個市場畫成一張圖：一格是一家公司，格子越大市值越大，顏色是漲跌。手機瀏覽器直接打開就能看，不用登入、不用下載，介面有中文。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:description" content="一格是一家公司，格子越大市值越大。手機打開就看得到整個台股，不用登入；換中文名字、換今年以來、換美股都有教。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yu6896172-cell.github.io/tut/16-heatmap.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
 <style>
   :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
   * { box-sizing:border-box; }
@@ -63,37 +63,58 @@
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>一張圖看完整個台股：<b>TradingView 股票市場熱圖</b> 中文教學</h1>
-  <p class="lead">TradingView 的「股票市場熱圖」把一整個市場畫成一張圖：一格是一家公司，格子越大市值越大，顏色是漲跌。手機瀏覽器直接打開就能看，不用登入、不用下載，介面有中文。這份教學帶你切到台股、看懂顏色、換成今年以來的表現。</p>
+  <p class="lead">TradingView 的「股票市場熱圖」把一整個市場畫成一張圖，一格就是一家公司。手機瀏覽器打開就能看，介面是中文，不用登入、不用下載。先看台股，再換成今年以來、換成成交量，最後換美股、日股、港股。</p>
 
   <section class="step">
-    <h2><span>1</span>打開網頁，切到台股</h2>
-    <p>開下面這個網址，會直接是「所有台灣公司」。只開 tw.tradingview.com/heatmap/stock 的話，預設是美股 S&P 500，要自己點左上的資料來源選單，在「台灣」底下選「所有台灣公司」（也可以選 FTSE TWSE Taiwan 50 或 GreTai 50）。</p>
-    <div class="copy"><code>https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D</code><button type="button">複製</button></div>
+    <h2><span>1</span>打開網址，整個台股就出來</h2>
+    <p>按下面的按鈕，等幾秒，整張台股熱圖就出來了。<b>這裡綠色是漲、紅色是跌，跟台灣的看盤軟體相反</b>，最下面的色條就是顏色對照。如果下面跳出「透過 Google 登入」的白色卡片，按 ✕ 關掉就好，不用登入。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">打開台股熱圖</a>
+    <div class="copy"><code style="min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/16-heatmap-1.webp?v=20261224" alt="手機畫面：台股熱圖，橘框圈著左上角的所有台灣公司和最下面的色條，左邊紅色是跌、右邊綠色是漲" width="680" height="957" loading="lazy" decoding="async"><figcaption>上面橘框：要寫「所有台灣公司」，寫別的就點它換過來。下面橘框：顏色對照，中文字是我們加的。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>2</span>看懂這張圖</h2>
-    <p><b>一格是一家公司</b>，上面寫股票代號和漲跌幅。預設<b>格子大小是市值</b>，所以台積電（2330）一家就占了一大塊。格子按類股分區：電子科技、金融、生產製造……，區塊左上角有類股名稱。</p>
+    <h2><span>2</span>看懂格子</h2>
+    <p><b>格子越大，市值越大</b>（市值是整家公司在股市的總價），所以台積電（2330）一家就占了一大塊。格子裡的 % 是當天的漲跌，顏色越深漲跌越多，灰色是幾乎沒動。格子照類股分區，是 TradingView 自己的分法，跟台灣常看的不一樣，例如台積電在「電子科技」。</p>
   </section>
   <section class="step">
-    <h2><span>3</span>顏色：綠漲紅跌</h2>
-    <p><b>TradingView 是綠色漲、紅色跌，跟台灣的看盤軟體剛好相反</b>，第一次看很容易看反。最下面的色條寫了每個顏色代表多少 %，顏色越深漲跌越多。</p>
+    <h2><span>3</span>把代號換成中文名字</h2>
+    <p>點「股票市場熱圖」右邊的 <b>⋯</b>，下面會跳出選單，照著點「顯示設定」→「標題」→「商品名稱」。選好後，點上面的圖兩次，選單就會收起來。手機上可能只有台積電那格看得到名字，其他格太小，只剩標誌，這是正常的，下一步放大就會看到更多名字。</p>
+    <figure class="shot"><img src="../assets/tut/16-heatmap-3.webp?v=20261224" alt="照順序點：右上角三個點、顯示設定、標題、商品名稱；最下面台積電那格從 2330 變成台積電，旁邊的小格還是只有標誌" width="680" height="889" loading="lazy" decoding="async"><figcaption>照 1 到 4 的順序點，最下面是換好的樣子。重新打開網頁會變回代號，要再選一次。用電腦的話，直接點右上角的六角形，就是「顯示設定」。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>4</span>換成今年以來、換成成交量</h2>
-    <p>工具列上的<b>四色方塊</b>是「顏色來自」：可以換成漲跌 1h、4h、1D，或績效 1W、1月、3月、6月、YTD（今年以來）、1年。旁邊的<b>箭頭方框</b>是「大小來自」：可以換成成交量 1D、1W、1月，或讓每格一樣大。圓形那個是「群組由」，可以取消按類股分區。</p>
+    <h2><span>4</span>點類股，放大看</h2>
+    <p>格子太小看不清楚，就點類股的名字，例如「金融」，那一區會放大到整個畫面，公司名字也跟著出來（要找聯發科，點「電子科技」）。看完點圖左上角的「全部」回去。名字只剩「…」的那幾區也點得開。</p>
+    <figure class="shot"><img src="../assets/tut/16-heatmap-4.webp?v=20261224" alt="上半：橘框圈著金融兩個字。下半：金融那一區放大，看得到富邦金、國泰金等公司，左上角有全部" width="680" height="963" loading="lazy" decoding="async"><figcaption>1 點「金融」放大，2 點「全部」回到整張圖。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>5</span>換別的市場</h2>
-    <p>左上的資料來源選單可以切到美股（S&P 500）、日股（Japan 225）、港股（恆生指數）等等，選單裡有六十多個「所有某某公司」的選項。</p>
+    <h2><span>5</span>只有標誌的格子，點一下看代號</h2>
+    <p>放大了還是只有標誌，就點那一格，下面會跳出選單，裡面有它的股票代號。點「查看2330概覽」（數字是那一家的代號），會開新分頁看股價走勢和基本資料，那一頁的公司名是英文，看完把分頁關掉就回到熱圖。不想看就點上面的圖，選單會收起來（用電腦的話，滑鼠移上去就有代號，按右鍵開選單）。</p>
   </section>
   <section class="step">
-    <h2><span>6</span>要注意的地方</h2>
-    <p>左下角的「D」點下去會寫「數據延遲：15分鐘」，所以盤中看到的不是即時價。工具列最右邊的「在篩選器中開啟」要免費註冊才能用；右上角「立即開始」是付費方案，看熱力圖都不需要。</p>
+    <h2><span>6</span>顏色換成今年以來</h2>
+    <p>點上面那排的<b>四色方塊</b>，選「績效YTD, %」，顏色和數字就變成今年開始到現在的漲跌。想看一週、一個月、一年，選 1W、1月、1年；要換回當天，選「漲跌1D, %」。最下面色條的 % 也會跟著變，看顏色前先看一眼。</p>
+    <figure class="shot"><img src="../assets/tut/16-heatmap-6.webp?v=20261224" alt="上面那排按鈕標著大小、顏色、分組，橘框圈著顏色的四色方塊；下面選單圈著績效YTD" width="680" height="863" loading="lazy" decoding="async"><figcaption>上面那排由左到右：大小、顏色、分組。這一步按「顏色」，選 YTD（今年以來）。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>格子大小換成成交量</h2>
+    <p>點四色方塊<b>左邊那個四角框</b>，選「成交量1D」，當天成交股數越多，格子越大，誰最熱一眼就看到。想比成交金額，不是股數，就選「價格 * 成交價（成交量） 1D」。要換回來，選「市值」。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>換成美股、日股、港股</h2>
+    <p>點圖上面的「所有台灣公司」，在搜尋框打「美國」，選「S&amp;P 500指數」（美國 500 家大公司）。日股打「日本」，選「Japan 225指數」；港股打「香港」，選「恆生指數」。要換回來，打「台灣」，選「所有台灣公司」。</p>
+    <figure class="shot"><img src="../assets/tut/16-heatmap-8.webp?v=20261224" alt="點左上角的所有台灣公司，在搜尋框打美國，清單裡圈著 S&amp;P 500指數" width="680" height="617" loading="lazy" decoding="async"><figcaption>S&amp;P 500指數在清單比較下面，往下滑就有。第 3 步換過名字的話，港股是中文，美股、日股還是英文。</figcaption></figure>
   </section>
 
-  <a class="link" href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">打開台股熱力圖（所有台灣公司）</a>
-  <a class="link alt" href="https://tw.tradingview.com/heatmap/stock/" target="_blank" rel="noopener">股票市場熱圖首頁（預設美股 S&amp;P 500）</a>
-  <p class="note">股票市場熱圖是 TradingView 的網站，不是我們做的。影片裡的數字是 2026-12-04 台股收盤後讀的：當天漲跌 台積電（2330）−2.38%、聯發科（2454）−3.63%。你打開時會是當下的數字。這是看公開行情的工具，不是投資建議，也不代表之後會怎麼走。</p>
+  <a class="link" href="https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D" target="_blank" rel="noopener">打開台股熱圖</a>
+  <a class="link alt" href="https://tw.tradingview.com/heatmap/stock/" target="_blank" rel="noopener">直接看美股（S&amp;P 500）</a>
+  <p class="note"><b>資料晚 15 分鐘</b><br>點左下角的 D，會寫「數據延遲：15分鐘」，所以盤中看到的不是即時價。</p>
+  <p class="note"><b>怕把紅綠看反</b><br>點 ⋯ →「顯示設定」→「配色方案」→「色盲」，漲會變藍色，跌會變橘色和咖啡色。選好一樣點上面的圖兩次收起選單；要換回紅綠，同一個地方選「經典」。</p>
+  <p class="note"><b>顏色不能跨市場比</b><br>每個市場的色條不一樣：<span style="white-space:nowrap">2026-12-23</span> 晚上看，最深的紅在台股是 −8%，在 S&amp;P 500 是 −1.5%。</p>
+  <p class="note"><b>不想照類股分區</b><br>點四色方塊右邊緊鄰的圓圈（第 6 步圖上標「分組」的那個），選「沒有群組」，所有公司就排在一起；選「部門」換回來。</p>
+  <p class="note"><b>卡住的時候</b><br>跳出「透過 Google 登入 TradingView」的白色卡片：按 ✕ 關掉，不用登入，熱圖照樣能看。<br>格子排得跟圖不一樣：排法會跟著手機畫面高度變，內容一樣。<br>有一種顏色的股票不見了：你點到最下面的色條，那個顏色會先藏起來，再點一次就回來。<br>跳出「使用篩選器條件，進一步調整您的熱圖」：你點到那排最右邊像靶心的圓圖示（「在篩選器中開啟」），那個要免費註冊才能用，按右上角的 ✕ 關掉。<br>右上角的「立即開始」，看熱圖用不到，不用按。</p>
+  <p class="note"><b>這是誰做的</b><br>股票市場熱圖是 TradingView 的網站，不是我們做的，我們沒有合作。這頁只教工具怎麼按，不是投資建議。</p>
+  <p class="note"><b>影片裡的數字</b><br>影片裡的數字是 2026-12-04 台股收盤後讀的：當天漲跌 台積電（2330）−2.38%、聯發科（2454）−3.63%。你打開時會是當下的數字。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用電腦開手機大小的畫面走的，沒有登入。截圖是 <span style="white-space:nowrap">2026-12-23</span> 台股收盤後的數字，橘框、數字圈和「紅色＝跌」這類字是我們加的。沒試過：真的 iPhone 和 Android 手機、從 IG 或 LINE 裡面直接打開、註冊之後的樣子。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網頁3D建模中文教學｜SolidCraft：瀏覽器打開就能用的開源參數式 3D CAD</title>
+<meta name="description" content="手機打開就能改 3D 零件：螺絲孔 6 個改成 12 個，整圈自動重排。中文介面、免費、不用註冊。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="網頁3D建模中文教學｜SolidCraft：瀏覽器打開就能用的開源參數式 3D CAD">
+<meta property="og:description" content="手機打開就能改 3D 零件：螺絲孔 6 個改成 12 個，整圈自動重排。中文介面、免費、不用註冊。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/310-web-3d-cad.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>改一個數字，零件自己重算：<b>SolidCraft 怎麼玩</b></h1>
+  <p class="lead">影片裡的 3D 零件，手機打開網頁就能自己改，免費，不用註冊。影片裡是英文介面，中文手機打開會自動變成中文。<br><b>用手機</b>：看第 1 到 6 步，影片裡的動作手機都做得到。<br><b>用電腦</b>：步驟一樣，先看第 7 步的差別。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，點一個零件</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://app.solidcraft.io" target="_blank" rel="noopener">打開 SolidCraft</a>
+    <p><b>先連 Wi-Fi</b>：第一次要下載大約 98 MB（2026-12-23 我們量的；進度條寫的 277.9 MB 是解開後的大小）。舊手機可能跑不動，就改用電腦開。</p>
+    <p>進度條跑完，畫面只剩一行英文 <b>Starting…</b>，這是正常的，等它自己進去。</p>
+    <p>下面會跳出一塊英文通知，說會收集匿名的使用統計。不想給，就按它右上角的 <b>×</b>；按「確定」才會開始送。按 × 的話，下次打開還會再問一次。</p>
+    <p>畫面往上滑到「<b>示例</b>」（就是範例），點「<b>螺栓法蘭</b>」，零件就打開了。</p>
+    <figure class="shot"><img src="../assets/tut/310-web-3d-cad-1.webp?v=20261224" alt="左邊是示例清單，六個範例零件，螺栓法蘭用黃框圈起來；右邊是打開後的圓形零件，上面有 6 個螺絲孔" width="680" height="562" loading="lazy" decoding="async"><figcaption>點左下的螺栓法蘭，就會變成右邊這樣。黃色的字和框是我們加的，下面幾張也是。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>螺絲孔 6 個改成 12 個</h2>
+    <p>手指按著上面「模型、曲面」那排<b>字</b>往左滑，點「<b>管理</b>」（滑下面那排圖示不會動）。再點 <b>fx</b> 圖示，選「<b>更改參數</b>」。</p>
+    <p><b>bolts</b> 就是螺絲孔的數量。點那一格的最右邊，把 6 刪掉，打 <b>12</b>。看一眼，格子裡只能剩 12；多了別的字，就全部刪掉再打。</p>
+    <p>按「<b>確定</b>」，等一下，整圈孔就自動重新排好。視窗沒關，就再按一次「確定」；被手機鍵盤擋住，就先把鍵盤收起來。</p>
+    <figure class="shot"><img src="../assets/tut/310-web-3d-cad-2.webp?v=20261224" alt="照順序標了 1 到 6：把模型、曲面那排字往左滑、管理、fx 參數、更改參數、bolts 那一格打 12、確定。下面比較原本 6 個孔和改完 12 個孔" width="680" height="844" loading="lazy" decoding="async"><figcaption>照 1 到 6 做。最下面是改之前和改之後。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>按播放，看零件一步步長出來</h2>
+    <p>看最下面「<b>歷史</b>」那一排，先點最左邊的「回到最前面」。零件會先不見，只剩橘色方塊，這是正常的。</p>
+    <p>再點中間的三角形「<b>播放</b>」：先畫一個圓，變成圓盤，再長出中間凸起來的那一截，最後打孔。</p>
+    <figure class="shot"><img src="../assets/tut/310-web-3d-cad-3.webp?v=20261224" alt="四格畫面：一個圓、圓盤、中間長出一圈、打好 12 個孔。最下面是歷史那一排，回到最前面和播放兩個按鈕用黃框圈起來" width="680" height="523" loading="lazy" decoding="async"><figcaption>先點左邊的黃框，再點右邊的黃框。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>換通風板，一排多塞 3 個孔</h2>
+    <p>點最上面「檔案」左邊的<b>小房子</b>，回到有範例的那一頁，點「<b>通風板</b>」。</p>
+    <p>照第 2 步再做一次：往左滑、點「管理」、fx、「更改參數」。會看到三格，只改最上面和最下面：<br><b>cols</b>（一排幾個孔）6 改成 <b>9</b><br><b>pitch</b>（孔和孔的距離）16 mm 改成 <b>11</b></p>
+    <p>看一眼，格子裡只能剩 9 和 11，不用打 mm。按「<b>確定</b>」，每一排就從 6 個孔變成 9 個。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>用手指轉著看</h2>
+    <p>「歷史」上面還有一排灰色圖示，點最左邊的<b>彎箭頭</b>，再用一根手指在零件旁邊拖。</p>
+    <p>轉歪了，點彩色 X、Y、Z 左上角的小房子，就回到原來的角度。沒反應，就再點一次。</p>
+    <p><b>想用兩根手指放大再做，不做也行</b>：點右上角的齒輪，搜尋框打 <b>touch</b>，勾「<b>觸摸屏導航</b>」，按「確定」；視窗沒關，就再按一次。之後一根手指拖是轉，兩根手指張開是放大，兩根一起拖是移動。</p>
+    <figure class="shot"><img src="../assets/tut/310-web-3d-cad-5.webp?v=20261224" alt="最上面圈起歷史上面那排最左邊的彎箭頭，下面比較轉之前和一根手指往左下拖之後的角度。再下面標了 1 到 3：右上角齒輪、搜尋框打 touch、勾觸摸屏導航" width="680" height="960" loading="lazy" decoding="async"><figcaption>只想轉著看，點最上面的彎箭頭就好。1 到 3 是兩指放大的設定。圖裡是第 4 步改完的通風板。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>存起來，或拿去 3D 列印</h2>
+    <p><b>存起來</b>：點最上面的「檔案」，往下找「<b>下載設計</b>」，會存成 .sc 檔。下次用「檔案」→「開啟」再改。</p>
+    <p><b>3D 列印</b>：點「檔案」→「<b>導出</b>」（在「插入」下面）→「<b>網格</b>」，選 <b>STL</b> 或 <b>3MF</b>。跳出「另存為網格」，直接按右下藍色的「<b>儲存</b>」，就會下載，再用切片軟體（把模型變成列印步驟的軟體）打開。</p>
+    <p><b>檔案在哪裡</b>：打開手機的「<b>檔案</b>」App 找，iPhone 在裡面的「<b>下載項目</b>」。</p>
+    <p>「發送到切片軟體」在網頁版不能用，按了只會跳一行英文錯誤。</p>
+    <figure class="shot"><img src="../assets/tut/310-web-3d-cad-6.webp?v=20261224" alt="左邊是檔案選單，下載設計標「存起來」，導出標「3D 列印」。右邊由上到下：導出之後點網格、再點 STL、跳出另存為網格的視窗按儲存" width="680" height="903" loading="lazy" decoding="async"><figcaption>左邊往下找。點了「導出」，小選單會疊上來蓋住一些字，是正常的。</figcaption></figure>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">畫面怪怪的？點這裡</summary>
+    <p style="margin:0 0 10px"><b>很卡、跳掉，或一直停在 Starting…</b>：手機可能跑不動，改用電腦開。</p>
+    <p style="margin:0 0 10px"><b>在 IG 或 LINE 裡打不開</b>：複製下面的網址，改用 Chrome 或 Safari 打開。</p>
+    <p style="margin:0 0 10px"><b>介面是英文</b>：點右上角的齒輪 → <b>General</b>，往下滑一點，點 <b>Interface language</b> 右邊的格子。在跳出來的清單裡滑到最底，選「<b>繁體中文</b>」，畫面馬上變中文，再按「<b>確定</b>」。</p>
+    <p style="margin:0 0 10px"><b>跳出「恢復未儲存的設計？」</b>：上次改的沒有存。想接著改按「恢復」，不要了按「放棄」。</p>
+    <p style="margin:0 0 10px"><b>改壞了，想重來</b>：點「檔案」左邊的小房子，把範例再打開一次，就是原本的樣子。</p>
+    <div class="copy" style="margin:0 0 14px"><code>https://app.solidcraft.io</code><button type="button">複製</button></div>
+  </details>
+  <p class="note">第 7 步<b>要用電腦</b>。在電腦直接打開 <b>app.solidcraft.io</b> 就能玩。想在電腦上看這篇教學，把這頁的網址傳給自己：</p>
+  <div class="copy" style="margin:0 0 14px"><code>https://yu6896172-cell.github.io/tut/310-web-3d-cad.html</code><button type="button">複製</button></div>
+  <section class="step">
+    <h2><span>7</span>用電腦：少點一下，滑鼠更順手</h2>
+    <p>在電腦打開 <b>app.solidcraft.io</b>，前面的步驟都一樣。「<b>參數</b>」直接就在上面那排，不用先點「管理」。右上角的「捐贈」不用按，也能用。</p>
+    <p>按住滑鼠<b>右鍵</b>拖是轉，<b>滾輪</b>是放大縮小。改錯了，點「檔案」右邊往左彎的箭頭，就復原。</p>
+    <p>想裝成軟體，<b>Windows、macOS、Linux</b> 都有，從官方下載頁拿：</p>
+    <a class="link alt" style="margin:4px 0 6px" href="https://solidcraft.io/download/" target="_blank" rel="noopener">官方下載頁（英文）</a>
+  </section>
+
+  <a class="link" href="https://app.solidcraft.io" target="_blank" rel="noopener">打開 SolidCraft，自己改一個</a>
+  <a class="link alt" href="https://docs.solidcraft.io/guide/ui-tour.html" target="_blank" rel="noopener">官方教學：從空白畫一塊板子（英文）</a>
+  <a class="link alt" href="https://github.com/tangency-labs/solidcraft" target="_blank" rel="noopener">GitHub：程式碼和授權（英文）</a>
+  <p class="note"><b>要不要錢、能不能用</b><br>免費，打開也沒有叫我們註冊或登入。程式碼公開在 GitHub，授權是 MIT 或 Apache-2.0（官方說明，2026-12-23 讀），拿程式碼去用的人才要選，一般使用不用管。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>重要的零件，記得下載一份</b><br>官方文件寫它還在早期（SolidCraft is early），也寫清掉網站資料時，存在瀏覽器裡的設計可能會不見（2026-12-23 讀）。</p>
+  <p class="note"><b>數字哪來的</b><br>GitHub 上 22,695 顆星，2026-10-07 建立（GitHub API，2026-12-23 23:55 讀）。影片說的破 2 萬，是 12 月 16 日讀的 21,700 顆。</p>
+  <p class="note"><b>2026-12-24 照著走過一次</b><br>第 1 到 6 步用手機大小的畫面，第 7 步用電腦大小的畫面，都走得到。<br><b>沒走到的：</b>真的手機（鍵盤會不會擋住按鈕也沒看到）、從 IG 或 LINE 裡面打開、把下載的檔案打開或拿去 3D 列印、安裝電腦版。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="電路模擬中文教學｜BetterSPICE：瀏覽器打開就能用的免費電路模擬器">
 <meta property="og:description" content="會動的電路圖，看得到電流在線上跑，點一下開關燈就熄掉。手機打開就能玩，免費、不用登入。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yu6896172-cell.github.io/tut/312-circuit-sim.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
 <style>
   :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
   * { box-sizing:border-box; }
@@ -72,14 +72,14 @@
     <p>先等幾秒，電路會自己跑起來，中間跳出來的 Open file 不用按。<b>黃色小點</b>是電流；<b>線的顏色</b>是電壓，灰色是沒有電壓，越綠電壓越高。最右邊亮紅光的，是一顆 LED 燈。</p>
     <p><b>沒看到小點，或只看到一堆白框？</b>兩根手指放在最右邊那一排，一根在電路上面、一根在下面的空白處，輕輕張開一點，紅燈和小點就出來。</p>
     <p>移動和放大，都要用兩根手指。</p>
-    <figure class="shot"><img src="../assets/tut/312-circuit-sim-1.webp?v=20261223" alt="上下兩張比較：剛打開時線是綠色和灰色，沒有小點；兩指張開一點之後，線上出現一顆顆黃色小點，最右邊一顆 LED 亮紅光" width="680" height="630" loading="lazy" decoding="async"><figcaption>電流的小點。黃底的字是我們加的，下面幾張也是。</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-1.webp?v=20261224" alt="上下兩張比較：剛打開時線是綠色和灰色，沒有小點；兩指張開一點之後，線上出現一顆顆黃色小點，最右邊一顆 LED 亮紅光" width="680" height="630" loading="lazy" decoding="async"><figcaption>電流的小點。黃底的字是我們加的，下面幾張也是。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>2</span>點開關，燈馬上熄掉</h2>
     <p>兩根手指改放在綠色 <b>V rect</b> 標籤的左邊，一根在電路上面、一根在下面，輕輕張開，<b>SW1</b> 就在中間，那是開關。</p>
     <p>點字下面那條線（圖裡黃圈）：開關翹起來，紅燈熄掉。再點一次，燈亮回來。</p>
     <p>放太大、SW1 不見了：兩根手指一起往右移，或點上面四個角的方框重來。拖歪了就重新整理。下半頁的 Inspector 先不用管。</p>
-    <figure class="shot"><img src="../assets/tut/312-circuit-sim-2.webp?v=20261223" alt="上下兩張比較：點之前寫 SW1 Closed，最右邊的燈亮紅光；點之後寫 SW1 Open，開關翹起來，後面的線變灰，燈熄掉" width="680" height="749" loading="lazy" decoding="async"><figcaption>Closed 是接上，Open 是斷開。「點之後」這張已經把 Inspector 關掉。黃圈是我們加的。</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-2.webp?v=20261224" alt="上下兩張比較：點之前寫 SW1 Closed，最右邊的燈亮紅光；點之後寫 SW1 Open，開關翹起來，後面的線變灰，燈熄掉" width="680" height="749" loading="lazy" decoding="async"><figcaption>Closed 是接上，Open 是斷開。「點之後」這張已經把 Inspector 關掉。黃圈是我們加的。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>3</span>看示波器的三條線</h2>
@@ -88,21 +88,21 @@
       <b>綠線 V rect</b>：轉成同一個方向之後，剩小小的波浪<br>
       <b>橘線 V LDO</b>：壓平之後，一直是 5 V</p>
     <p>再把開關點掉，按 <b>×</b>，看到橘線貼在 0 就對了。</p>
-    <figure class="shot"><img src="../assets/tut/312-circuit-sim-3.webp?v=20261223" alt="示波器：黃線 V in 上下跳，綠線 V rect 和橘線 V LDO 在中間掉到 0" width="680" height="277" loading="lazy" decoding="async"><figcaption>開關點掉的那一刻，橘線掉到 0，黃線照跳。綠線也掉到 0，被橘線蓋住了。</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-3.webp?v=20261224" alt="示波器：黃線 V in 上下跳，綠線 V rect 和橘線 V LDO 在中間掉到 0" width="680" height="277" loading="lazy" decoding="async"><figcaption>開關點掉的那一刻，橘線掉到 0，黃線照跳。綠線也掉到 0，被橘線蓋住了。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>4</span>十顆燈，一顆接一顆亮</h2>
     <a class="link" style="margin:4px 0 12px" href="https://bspicesim.com/view/#u=examples/led-chaser-555-cd4017.bsc" target="_blank" rel="noopener">打開十顆燈的電路</a>
     <p><b>只看到一排白框、沒有燈在亮？</b>兩根手指放在最右邊那一排，一根在上面、一根在下面的空白處，輕輕張開，燈就會亮。還是白框，就再張開一點。</p>
     <p>燈一次亮一顆，亮完再從頭來。放太大了，點上面<b>四個角的方框</b>（圖裡黃圈），就回到整張圖；燈又變成白框的話，再張開一點就亮。</p>
-    <figure class="shot"><img src="../assets/tut/312-circuit-sim-4.webp?v=20261223" alt="上下兩張比較：剛打開時最右邊是一排白色空方框；兩指張開一點之後變成十顆燈，其中一顆亮藍光。最下面是上方工具列，四個角的方框圖示用黃圈圈起來" width="680" height="945" loading="lazy" decoding="async"><figcaption>燈在最右邊那一排。黃圈的按鈕在畫面上方，有時會跳到右邊。</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-4.webp?v=20261224" alt="上下兩張比較：剛打開時最右邊是一排白色空方框；兩指張開一點之後變成十顆燈，其中一顆亮藍光。最下面是上方工具列，四個角的方框圖示用黃圈圈起來" width="680" height="945" loading="lazy" decoding="async"><figcaption>燈在最右邊那一排。黃圈的按鈕在畫面上方，有時會跳到右邊。</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>5</span>拉一下滑桿，燈就變暗</h2>
     <a class="link alt" style="margin:4px 0 12px" href="https://bspicesim.com/view/#c=54TT7p1Vy27bMBD8FWLPW0OUaNnhMXHai5EULpocAh8YkXaIyqJCKgqCwJ_VH-iXFSRli3kdkhMhc3dmd3aWfoZbVwGnCI3YKeCwUlWnN1pZIhpJlotLQKhEp7bGPgGHn-ZRWeIe2rbWygGCVK6yuu20aYDDqdVyq4g9gCBhs4z8-_udWOWU7Y2OuIJMyZVHJ9LqXjdbIkhthIyXDVmeLybkWnTVHenuFLG6bWtFpHaibZWwRGw6ZcPVcnE5AQSnd8CfQXbAs0mWZVmO4FqlZPimCP1KNFsFnBZ7hFbYzgG_eQYtgcMVBYTuqfX99043gNDqxgfczJFma7zJM3-uEVrPInYtcJojbKy6Bz7N9nscoBYJlNRGKkDohdWi6YDDUZe3DHNkR3ztgFP17QShAU4nc4SdkaoGDvSCZdkMEr7iC3xl4Esa-gxh_lnCqF3Q8Gstsq8wlm-m9gnKs2SKlWhT6BKZRy49wwG5GkzHZiPEr-sEwz3qrrpLYU4CTJEnklS1cd6vdARZLUcMG9btAFDEOooXdVjgeZ6Y8cdFasdtI1MAGjKPsb9pSrV9oXEtTZLJskDN5vFgODsW8Ec38hjfO9UBnyL00niBCgRrHuKCThH0fVQtafcs_0j2aR7Ipvl7sqcQq-IjxaazCDF7pRjNEsWW56litUoVK2kAKCmejCWY2thAJRP7rPKPigjJAeOdsa0RHrWPD1vKMI9C-wNH3zFMzIODD_xSY2r7EqNFB6tiHDfGsWMx3PlsTOaJo84MR8EYDr2HPGQsZvvRpx-0xDigYVAYtR40x2PTtbhVte_SC2DNrYpPcfjZv8YkvMCDl3o_AtEBHx5KsGoDfFhtr_iY5p-CJPGQFyR6GRn_1l4Hhub36_1_" target="_blank" rel="noopener">回到第 1 步的電路</a>
     <p>先用兩根手指放大一點，點紅燈下面那顆<b>電阻</b>（旁邊寫 R2）。跳出 Inspector 後，把 <b>Resistance</b>（電阻）的橘色滑桿往右拉一點，再按右上角的 <b>×</b>。電阻變大，電流變小，紅燈就暗掉了。</p>
     <p>想還原，點上面的 <b>Revert edits</b>。</p>
-    <figure class="shot"><img src="../assets/tut/312-circuit-sim-5.webp?v=20261223" alt="左右兩張比較：拉之前 R2 是 220 Ω，紅燈很亮；拉之後 R2 是 6.67 kΩ，紅燈幾乎不亮。下面是 Resistance 滑桿" width="680" height="541" loading="lazy" decoding="async"><figcaption>從 220 Ω 拉到約 6.7 kΩ，燈幾乎不亮了。有時要按 × 才看得出來。</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/312-circuit-sim-5.webp?v=20261224" alt="左右兩張比較：拉之前 R2 是 220 Ω，紅燈很亮；拉之後 R2 是 6.67 kΩ，紅燈幾乎不亮。下面是 Resistance 滑桿" width="680" height="541" loading="lazy" decoding="async"><figcaption>從 220 Ω 拉到約 6.7 kΩ，燈幾乎不亮了。有時要按 × 才看得出來。</figcaption></figure>
   </section>
   <details class="note" style="margin:0 0 14px;padding:0 16px">
     <summary style="padding:10px 0;cursor:pointer;color:var(--text)">畫面怪怪的？點這裡</summary>
