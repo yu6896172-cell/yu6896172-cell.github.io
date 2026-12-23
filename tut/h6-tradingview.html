@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingView 不登入能用到哪｜哪裡能看、哪裡會被擋、用什麼補</title>
+<meta name="description" content="看台股的日 K、週 K、月 K 不用登入。畫線、加指標、比較、重播和分鐘 K 會跳框，每一個都有不用登入的補法。手機、電腦都試過，最後有一張可以存起來的總表。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/h6-tradingview.html">
+<meta property="og:title" content="TradingView 不登入能用到哪｜哪裡能看、哪裡會被擋、用什麼補">
+<meta property="og:description" content="看台股的日 K、週 K、月 K 不用登入。畫線、加指標、比較、重播和分鐘 K 會跳框，每一個都有不用登入的補法。手機、電腦都試過，最後有一張可以存起來的總表。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 14px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { border-radius:16px; color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff7466; --dn:#3ccf91; }
+  .lead b { color:var(--text); }
+  .step { scroll-margin-top:12px; }
+  .step .oldnote { margin:12px 0 2px; font-size:16px; line-height:1.6; }
+  .step .oldnote { color:#e8dccb; }
+  .step .oldnote b { color:var(--hi); }
+  .fm { margin:0 0 10px; padding:9px 12px; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; font-size:16px; line-height:1.65; color:var(--text); font-variant-numeric:tabular-nums; }
+  figure { margin:12px 0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  figcaption { margin-top:6px; color:var(--dim); font-size:14px; line-height:1.55; text-align:center; text-wrap:pretty; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--dn); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .big { font-size:17px; font-weight:700; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .qs a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:15px; color:#ffcf98; text-decoration:none; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .qs a:hover, .qs a:focus-visible { text-decoration:underline; }
+  .oldnote .ic { float:right; width:84px; height:auto; margin:2px 0 4px 12px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10px; font-size:16px; line-height:1.55; }
+  th, td { padding:9px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top; font-weight:400; color:var(--dim); }
+  th { width:4em; color:var(--text); font-weight:700; }
+  td b { color:var(--text); }
+  .brief th { width:4.2em; color:var(--hi); }
+  .brief td { color:var(--text); }
+  .set th { width:5.6em; padding-right:8px; }
+  .set th small { display:block; color:var(--dim); font-size:13px; font-weight:400; line-height:1.4; }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; color:var(--text); }
+  summary::marker { color:var(--hi); }
+  details p { padding:0 0 6px 20px; }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+  .num th { width:2em; color:var(--hi); }
+  .num td b { margin-right:6px; }
+  .fix { list-style:none; margin:0; padding:0; }
+  .fix > li { padding:13px 0 12px; border-top:1px solid var(--line); color:var(--dim); text-wrap:pretty; }
+  .fix > li > b:first-child { display:block; margin-bottom:2px; color:var(--text); font-size:18px; }
+  .fix > li > b:first-child i { margin-left:8px; color:var(--dim); font-size:14px; font-weight:400; font-style:normal; }
+  .fix b { color:var(--text); }
+  .fix a { white-space:nowrap; }
+  .fix figure { margin:10px 0 8px; }
+  .fix a, .in { color:#ffcf98; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .go { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 4px; }
+  .go a { display:inline-flex; align-items:center; min-height:44px; padding:0 14px; color:#ffcf98; font-size:16px; line-height:1.3; text-decoration:none; border:1px solid rgba(255,177,92,.45); border-radius:12px; background:rgba(255,177,92,.07); }
+  .brief th { width:4.6em; }
+  .nw, time { white-space:nowrap; }
+  svg .k { fill:#1b1206; }
+  .ig { display:inline-block; width:26px; height:26px; margin:0 1px; vertical-align:-7px; background:#0b0c0f; border:1px solid var(--line); border-radius:7px; }
+  .go3 { margin:6px 0 0; padding-left:24px; }
+  .go3 li::marker { color:var(--hi); font-weight:700; }
+  .fix p { margin:8px 0 0; }
+  .num th, .num td { padding:6px 0; }
+  #m { scroll-margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1><span class="nw">TradingView 不登入：</span><b>哪裡能看、哪裡會被擋、用什麼補</b></h1>
+  <p class="lead">看台股的<b>日 K、週 K、月 K</b>，不用登入，也不用錢。要動手，或要看<b>分鐘 K</b>，就會<b>跳框</b>：跳出一個視窗，要你註冊或付費。</p>
+
+  <section class="step">
+    <h2>30 秒先看完</h2>
+    <table class="brief">
+      <tr><th scope="row">可以用</th><td>看圖、換股票、換 K 線種類</td></tr>
+      <tr><th scope="row">會跳框</th><td>畫線、加指標、比較兩檔、K 線重播，還有台股的分鐘、小時 K</td></tr>
+      <tr><th scope="row">補法</th><td>Yahoo股市、Yahoo Finance，都不用登入，寫在第 5 點</td></tr>
+      <tr><th scope="row">顏色</th><td>綠是漲、紅是跌，和台灣相反</td></tr>
+    </table>
+    <p><b>日 K</b> 就是一天畫一根 <b>K 棒</b>，畫出當天的開盤、最高、最低、收盤。<a class="in" href="h1-kbar.html">一根怎麼看</a></p>
+    <div class="qs">
+      <a href="#sym">換股票</a>
+      <a href="#iv">分鐘 K 能看嗎</a>
+      <a href="#fix">被擋怎麼補</a>
+    </div>
+  </section>
+
+  <section class="step" id="open">
+    <h2><span>1</span>打開，先認 5 個地方</h2>
+    <div class="go"><a href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">打開台積電的圖（不用裝 App）</a></div>
+    <figure>
+      <svg viewBox="0 0 320 268" role="img" aria-label="手機上的 TradingView 示意圖。1 左上角的 2330 換股票，2 D 是週期，3 是 K 線種類，4 寫著 15 min delayed，晚 15 分鐘，5 左下角是日期範圍，這些不用登入。左邊那排下面的尺也不用登入。有鎖頭的 3 個會跳框：加號是比較，技術指標是加指標，左邊那排的線、筆、T 是畫線"><rect x="8" y="6" width="304" height="256" rx="16" fill="#0b0c0f" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><path d="M8 74H312M58 74V223M8 223H312" stroke="#fff" stroke-opacity=".16"/><rect x="18" y="16" width="62" height="28" rx="14" fill="#1d1b20" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="49" y="35" font-weight="700">2330</text><circle cx="108" cy="30" r="9.5" fill="none" stroke="#b3b0b8" stroke-width="1.6"/><path d="M103.500 30h9M108 25.500v9" stroke="#b3b0b8" stroke-width="1.6"/><text class="d" x="89" y="63">比較</text><g transform="translate(127 57) scale(0.85)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#b3b0b8"/><path d="M-3.5 -1v-3a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#b3b0b8" stroke-width="2"/></g><rect x="142" y="16" width="30" height="28" rx="8" fill="#1d1b20" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="157" y="35" font-weight="700">D</text><rect x="188" y="16" width="34" height="28" rx="8" fill="#1d1b20" stroke="#ffb15c" stroke-width="1.5"/><path d="M199 20v20M211 20v20" stroke="#f4f2ee" stroke-width="1.6"/><rect x="196" y="25" width="6" height="10" fill="#1d1b20" stroke="#f4f2ee" stroke-width="1.6"/><rect x="208" y="23" width="6" height="11" fill="#f4f2ee"/><path d="M258 37l7-9 6 5 9-12" stroke="#b3b0b8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text class="d" x="234" y="63">技術指標</text><g transform="translate(299 57) scale(0.85)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#b3b0b8"/><path d="M-3.5 -1v-3a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#b3b0b8" stroke-width="2"/></g><text class="m d" x="33" y="93">畫線</text><path d="M24 116L42 102M26 141c4-2 4-8 9-10l7-7" stroke="#b3b0b8" stroke-width="1.8" fill="none" stroke-linecap="round"/><text class="m d" x="33" y="162" style="font-size:17px">T</text><g transform="translate(33 175) scale(0.95)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#b3b0b8"/><path d="M-3.5 -1v-3a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#b3b0b8" stroke-width="2"/></g><path d="M18 190H48" stroke="#fff" stroke-opacity=".3"/><g transform="translate(25 210) rotate(-45) scale(1.0)" fill="none" stroke="#f4f2ee" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="-11" y="-4.5" width="22" height="9" rx="1.5"/><path d="M-6.5 -4.5v4M-2.2 -4.5v4M2.2 -4.5v4M6.5 -4.5v4"/></g><text class="a" x="39" y="216">尺</text><path d="M78 178V184M78 190V199" stroke="#ff7466" stroke-width="1.8"/><rect x="72.5" y="184" width="11" height="6" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M96.5 163V169M96.5 184V187" stroke="#ff7466" stroke-width="1.8"/><rect x="91" y="169" width="11" height="15" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M115 160V169M115 178V181" stroke="#3ccf91" stroke-width="1.8"/><rect x="109.5" y="169" width="11" height="9" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M133.5 172V178M133.5 193V196" stroke="#3ccf91" stroke-width="1.8"/><rect x="128" y="178" width="11" height="15" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M152 175V178M152 193V196" stroke="#ff7466" stroke-width="1.8"/><rect x="146.5" y="178" width="11" height="15" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M170.5 154V157M170.5 178V181" stroke="#ff7466" stroke-width="1.8"/><rect x="165" y="157" width="11" height="21" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M189 142V148M189 157V163" stroke="#ff7466" stroke-width="1.8"/><rect x="183.5" y="148" width="11" height="9" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M207.5 139V148M207.5 157V160" stroke="#3ccf91" stroke-width="1.8"/><rect x="202" y="148" width="11" height="9" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M226 151V157M226 169V172" stroke="#3ccf91" stroke-width="1.8"/><rect x="220.5" y="157" width="11" height="12" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M244.5 148V151M244.5 169V172" stroke="#ff7466" stroke-width="1.8"/><rect x="239" y="151" width="11" height="18" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M263 130V133M263 151V154" stroke="#ff7466" stroke-width="1.8"/><rect x="257.5" y="133" width="11" height="18" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M281.5 124V133M281.5 145V148" stroke="#3ccf91" stroke-width="1.8"/><rect x="276" y="133" width="11" height="12" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><rect x="68" y="82" width="118" height="24" rx="12" fill="#2a2118"/><text class="m" x="127" y="99" style="fill:#ffcf98">15 min delayed</text><rect x="66" y="230" width="98" height="26" rx="8" fill="#1d1b20" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="115" y="248">日期範圍 ⌄</text><circle cx="80" cy="46" r="10.5" fill="#ffb15c"/><text class="m k" x="80" y="51" font-weight="700">1</text><circle cx="172" cy="46" r="10.5" fill="#ffb15c"/><text class="m k" x="172" y="51" font-weight="700">2</text><circle cx="222" cy="46" r="10.5" fill="#ffb15c"/><text class="m k" x="222" y="51" font-weight="700">3</text><circle cx="200" cy="94" r="10.5" fill="#ffb15c"/><text class="m k" x="200" y="99" font-weight="700">4</text><circle cx="178" cy="243" r="10.5" fill="#ffb15c"/><text class="m k" x="178" y="248" font-weight="700">5</text></svg>
+      <figcaption>示意圖，股價是假的。鎖頭＝沒登入會跳框。左邊的線、筆、T 都是畫線，下面的尺沒擋。</figcaption>
+    </figure>
+    <table class="num">
+      <tr><th scope="row">1</th><td><b>換股票</b>現在看哪一檔</td></tr>
+      <tr><th scope="row">2</th><td><b>週期</b>一根 K 棒代表多久，D 是一天</td></tr>
+      <tr><th scope="row">3</th><td><b>K 線種類</b>同一份價格，換一種畫法</td></tr>
+      <tr><th scope="row">4</th><td><b>晚 15 分鐘</b>你看到的是 15 分鐘前的價格。<a class="in" href="h4-free-tools.html">什麼時候要在意</a></td></tr>
+      <tr><th scope="row">5</th><td><b>日期範圍</b>一次看多長一段</td></tr>
+    </table>
+    <p><b>顏色和台灣相反。</b>TradingView 是綠漲紅跌，這頁的圖照台灣畫。想改，用電腦按圖右下角的齒輪，選「更多設定」「商品」，把主體、邊框、燭芯（上下的細線）兩個顏色對調，按確認。重新整理後還在。手機沒試過。</p>
+    <p class="oldnote"><b>常遇到：</b>開著 5 分鐘左右，跳出一個關不掉的框，叫你註冊。重新整理網頁就好。</p>
+  </section>
+
+  <section class="step" id="sym">
+    <h2><span>2</span>換股票：要看右邊那幾個字</h2>
+    <p>點左上角的 2330，打代號或名字，再點清單裡那一列。<b>TWSE</b> 是台灣上市，<b>TPEX</b> 是台灣上櫃。</p>
+    <figure>
+      <svg viewBox="0 0 320 152" role="img" aria-label="打 2317 會出現好幾個：鴻海寫 TWSE 是台灣上市，Systena 寫 TSE 是日本，味丹國際寫 HKEX 是香港。要選右邊寫 TWSE 的"><rect x="1" y="1" width="318" height="150" rx="14" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/><circle cx="22" cy="19" r="6" fill="none" stroke="#b3b0b8" stroke-width="2"/><path d="M26.500 23.500l5 5" stroke="#b3b0b8" stroke-width="2"/><text class="big" x="42" y="26">2317</text><path d="M12 38H308" stroke="#fff" stroke-opacity=".16"/><rect x="8" y="44" width="304" height="32" rx="9" fill="#ffb15c" fill-opacity=".14" stroke="#ffb15c" stroke-width="2"/><text x="20" y="65" font-weight="700">2317</text><text x="64" y="65" font-weight="700">鴻海</text><text class="a" x="164" y="65">TWSE</text><text class="e" x="302" y="65">台灣上市</text><text class="d" x="20" y="100">2317</text><text class="d" x="64" y="100">Systena</text><text class="d" x="164" y="100">TSE</text><text class="e d" x="302" y="100">日本</text><text class="d" x="20" y="135">2317</text><text class="d" x="64" y="135">味丹國際</text><text class="d" x="164" y="135">HKEX</text><text class="e d" x="302" y="135">香港</text></svg>
+      <figcaption>同一個號碼，別的國家也有。<time>2026-12-23</time> 打 2317，前 3 個是這些。</figcaption>
+    </figure>
+    <p class="oldnote"><b>常用錯：</b>直接在圖上打 2330，會跳出「變更週期」。要先點左上角。</p>
+  </section>
+
+  <section class="step" id="iv">
+    <h2><span>3</span>換週期：台股能看日 K、週 K、月 K</h2>
+    <p>點上面的 D，選 <b>1W</b> 是週 K，選 <b>1月</b> 是月 K。選分鐘、小時會跳框，<b>註冊免費帳號也不行</b>，框裡寫要「升級方案」。<a class="in" href="#m">去哪看</a></p>
+    <figure>
+      <svg viewBox="0 0 320 196" role="img" aria-label="上半：按 D 打開的選單，是一根 K 棒代表多久。1分、5分、1h、4h 會跳框，1D、1W、1月 不用登入。下半：圖下面那排，手機要點日期範圍，是看多長一段。1天、5天、1月、3月、6月 用的是分鐘或小時 K，會跳框。YTD、1年、5年、全部 用日、週、月 K，不用登入"><text class="a" x="4" y="16">按上面的 D：一根代表多久</text><rect x="2" y="26" width="41" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="22.5" y="46">1分</text><rect x="45.5" y="26" width="41" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="66" y="46">5分</text><rect x="89" y="26" width="41" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="109.5" y="46">1h</text><rect x="132.5" y="26" width="41" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="153" y="46">4h</text><rect x="176" y="26" width="46" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="199" y="46" font-weight="700">1D</text><rect x="224.5" y="26" width="46" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="247.5" y="46" font-weight="700">1W</text><rect x="273" y="26" width="46" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="296" y="46" font-weight="700">1月</text><path d="M0 72H320" stroke="#fff" stroke-opacity=".16"/><text class="a" x="4" y="94">下面那排（手機點「日期範圍」）：看多長</text><rect x="2" y="104" width="32" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="18" y="124">1天</text><rect x="36.5" y="104" width="32" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="52.5" y="124">5天</text><rect x="71" y="104" width="32" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="87" y="124">1月</text><rect x="105.5" y="104" width="32" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="121.5" y="124">3月</text><rect x="140" y="104" width="32" height="30" rx="8" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="m d" x="156" y="124">6月</text><rect x="174.5" y="104" width="35" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="192" y="124" font-weight="700">YTD</text><rect x="212" y="104" width="32" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="228" y="124" font-weight="700">1年</text><rect x="246.5" y="104" width="32" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="262.5" y="124" font-weight="700">5年</text><rect x="281" y="104" width="35" height="30" rx="8" fill="#ffb15c" fill-opacity=".2" stroke="#ffb15c" stroke-width="1.5"/><text class="m" x="298.5" y="124" font-weight="700">全部</text><path d="M4 142v6H171v-6M177 142v6H317v-6" fill="none" stroke="#b3b0b8" stroke-width="1.5"/><g transform="translate(16 167) scale(1)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#b3b0b8"/><path d="M-3.5 -1v-3a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#b3b0b8" stroke-width="2"/></g><text class="d" x="30" y="172">會跳框</text><text class="d" x="30" y="191">分鐘、小時 K</text><path d="M185 167l4 4 8-9" fill="none" stroke="#ffb15c" stroke-width="2.4"/><text x="204" y="172">不用登入</text><text x="204" y="191">日、週、月 K</text></svg>
+      <figcaption>同樣寫 1月：上面是一根代表一個月，下面是最近一個月。YTD＝今年 1 月 1 日到現在。</figcaption>
+    </figure>
+    <p class="oldnote"><b>常用錯：</b>想看最近一個月，按下面的<span class="nw">「1月」</span>。那是 30 分鐘 K，會跳框。留在日 K，用滑鼠滾輪或兩指放大就好。</p>
+  </section>
+
+  <section class="step" id="style">
+    <h2><span>4</span>K 線種類：先會第一種就好</h2>
+    <p>按週期右邊的圖示就能換，都不用登入。</p>
+    <figure>
+      <svg viewBox="0 0 320 168" role="img" aria-label="同一份假資料的 4 種畫法，由左到右。第 1 種 K 線跟今天開盤比，最後一根是綠的。第 2 種線形圖只連收盤價。第 3 種空心K線跟前一天收盤比，最後一根是紅的實心。第 4 種平均K線算過平均，顏色比較不會一直換"><rect x="0.75" y="1" width="75.500" height="146" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/><text class="m" x="38.5" y="21" font-weight="700">K 線</text><text class="m d" x="38.5" y="164" style="font-size:13.5px">比今天開盤</text><path d="M9.5 104V111.8M9.5 127.3V130.5" stroke="#ff7466" stroke-width="1.5"/><rect x="6.6" y="111.8" width="5.8" height="15.5" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M19.2 104V111.8M19.2 119.6V127.3" stroke="#3ccf91" stroke-width="1.5"/><rect x="16.3" y="111.8" width="5.8" height="7.8" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.5"/><path d="M28.9 88.5V96.3M28.9 119.6V127.3" stroke="#ff7466" stroke-width="1.5"/><rect x="26" y="96.3" width="5.8" height="23.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M38.6 88.5V96.3M38.6 104V111.8" stroke="#3ccf91" stroke-width="1.5"/><rect x="35.7" y="96.3" width="5.8" height="7.8" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.5"/><path d="M48.3 80.7V88.5M48.3 111.8V119.6" stroke="#ff7466" stroke-width="1.5"/><rect x="45.4" y="88.5" width="5.8" height="23.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M58 73V80.7M58 88.5V104" stroke="#3ccf91" stroke-width="1.5"/><rect x="55.1" y="80.7" width="5.8" height="7.8" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.5"/><path d="M67.7 41.9V57.4M67.7 73V80.7" stroke="#3ccf91" stroke-width="1.5"/><rect x="64.8" y="57.4" width="5.8" height="15.5" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.5"/><rect x="60.7" y="35.9" width="14" height="50.8" rx="6" fill="none" stroke="#ffb15c" stroke-width="1.8"/><rect x="81.75" y="1" width="75.500" height="146" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/><text class="m" x="119.5" y="21" font-weight="700">線形圖</text><text class="m d" x="119.5" y="164" style="font-size:13.5px">只連收盤價</text><polyline points="90.5,111.8 100.2,119.6 109.9,96.3 119.6,104 129.3,88.5 139,88.5 148.7,73" fill="none" stroke="#f4f2ee" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90.5" cy="111.8" r="2.4" fill="#f4f2ee"/><circle cx="100.2" cy="119.6" r="2.4" fill="#f4f2ee"/><circle cx="109.9" cy="96.3" r="2.4" fill="#f4f2ee"/><circle cx="119.6" cy="104" r="2.4" fill="#f4f2ee"/><circle cx="129.3" cy="88.5" r="2.4" fill="#f4f2ee"/><circle cx="139" cy="88.5" r="2.4" fill="#f4f2ee"/><circle cx="148.7" cy="73" r="2.4" fill="#f4f2ee"/><rect x="162.75" y="1" width="75.500" height="146" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/><text class="m" x="200.5" y="21" font-weight="700">空心K線</text><text class="m d" x="200.5" y="164" style="font-size:13.5px">比前一天</text><path d="M171.5 104V111.8M171.5 127.3V130.5" stroke="#ff7466" stroke-width="1.5"/><rect x="168.6" y="111.8" width="5.8" height="15.5" fill="none" stroke="#ff7466" stroke-width="1.5"/><path d="M181.2 104V111.8M181.2 119.6V127.3" stroke="#3ccf91" stroke-width="1.5"/><rect x="178.3" y="111.8" width="5.8" height="7.8" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.5"/><path d="M190.9 88.5V96.3M190.9 119.6V127.3" stroke="#ff7466" stroke-width="1.5"/><rect x="188" y="96.3" width="5.8" height="23.3" fill="none" stroke="#ff7466" stroke-width="1.5"/><path d="M200.6 88.5V96.3M200.6 104V111.8" stroke="#3ccf91" stroke-width="1.5"/><rect x="197.7" y="96.3" width="5.8" height="7.8" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.5"/><path d="M210.3 80.7V88.5M210.3 111.8V119.6" stroke="#ff7466" stroke-width="1.5"/><rect x="207.4" y="88.5" width="5.8" height="23.3" fill="none" stroke="#ff7466" stroke-width="1.5"/><path d="M220 73V80.7M220 88.5V104" stroke="#ff7466" stroke-width="1.5"/><rect x="217.1" y="80.7" width="5.8" height="7.8" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M229.7 41.9V57.4M229.7 73V80.7" stroke="#ff7466" stroke-width="1.5"/><rect x="226.8" y="57.4" width="5.8" height="15.5" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><rect x="222.7" y="35.9" width="14" height="50.8" rx="6" fill="none" stroke="#ffb15c" stroke-width="1.8"/><rect x="243.75" y="1" width="75.500" height="146" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".16"/><text class="m" x="281.5" y="21" font-weight="700">平均K線</text><text class="m d" x="281.5" y="164" style="font-size:13.5px">算過平均</text><path d="M252.5 104V118.4M252.5 120.4V130.5" stroke="#ff7466" stroke-width="1.5"/><rect x="249.6" y="118.4" width="5.8" height="2" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M262.2 104V115.7M262.2 119V127.3" stroke="#ff7466" stroke-width="1.5"/><rect x="259.3" y="115.7" width="5.8" height="3.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M271.9 88.5V107.9M271.9 117.3V127.3" stroke="#ff7466" stroke-width="1.5"/><rect x="269" y="107.9" width="5.8" height="9.4" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M281.6 88.5V100.2M281.6 112.6V112.6" stroke="#ff7466" stroke-width="1.5"/><rect x="278.7" y="100.2" width="5.8" height="12.5" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M291.3 80.7V100.2M291.3 106.4V119.6" stroke="#ff7466" stroke-width="1.5"/><rect x="288.4" y="100.2" width="5.8" height="6.2" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M301 73V86.6M301 103.3V104" stroke="#ff7466" stroke-width="1.5"/><rect x="298.1" y="86.6" width="5.8" height="16.7" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/><path d="M310.7 41.9V63.2M310.7 94.9V94.9" stroke="#ff7466" stroke-width="1.5"/><rect x="307.8" y="63.2" width="5.8" height="31.7" fill="#ff7466" stroke="#ff7466" stroke-width="1.5"/></svg>
+      <figcaption>同一份假資料，紅綠照台灣畫，<b>TradingView 上相反</b>。圈起來的是同一天：前一天收 103，今天開 107、收 105。</figcaption>
+    </figure>
+    <table class="set">
+      <tr><th scope="row">K 線</th><td>比<b>今天開盤</b>，107→105 跌，綠</td></tr>
+      <tr><th scope="row">空心K線</th><td>比<b>前一天收盤</b>，103→105 漲，紅。收盤比今天開盤低，是<b>實心</b>；高的話，是<b>空心</b></td></tr>
+      <tr><th scope="row">平均K線</th><td>價格平均過再畫，顏色比較不會一直換。同樣 7 天，第 1 格換色 5 次，第 4 格 0 次</td></tr>
+    </table>
+    <p class="oldnote"><b>常用錯：</b>把平均K線的數字當收盤價。當天收 104，它可能畫 103。</p>
+  </section>
+
+  <section class="step" id="fix">
+    <h2><span>5</span>會跳框的 5 個，這樣補</h2>
+    <p><b>畫線、比較、重播的補法要用電腦。</b>指標和分鐘 K，手機就能看。</p>
+    <ul class="fix">
+      <li><b>畫線</b>
+        開 <a href="https://finance.yahoo.com/chart/2330.TW" target="_blank" rel="noopener">Yahoo Finance</a>（英文），先按圖下面的 1Y（一年）。點上面的<span class="nw">鉛筆 <svg class="ig" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#f4f2ee" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 19l1-4 9-9 3 3-9 9zM15 8l3 3"/></g></svg>，</span>左邊選斜線，再到圖上點兩下。
+        <p><b>只想量差幾 %？</b>TradingView 的<span class="nw">尺 <svg class="ig" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#f4f2ee" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(13 13) rotate(-45)"><rect x="-9.5" y="-4" width="19" height="8" rx="1.5"/><path d="M-5 -4v3.500M0 -4v3.500M5 -4v3.500"/></g></g></svg> </span>沒擋，在左邊那排、笑臉的下面。電腦：按尺，在圖上點兩下。手機：按尺，把十字拖到起點點一下，再拖到終點點一下。</p></li>
+      <li><b>加指標</b>
+        指標是用價格算出來的線，幫你看圖。沒登入，一個都加不了。改用 <a href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener">Yahoo股市 技術分析</a>，圖下面的選單有 KD、MACD、RSI。<a href="h2-indicators.html">這幾個怎麼看</a></li>
+      <li><b>比較兩檔</b>
+        也是 Yahoo Finance。點<span class="nw"> <svg class="ig" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#f4f2ee" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 6H7v14h3M16 6h3v14h-3"/><path d="M13 4v18" stroke-dasharray="2.500 3"/></g></svg>（Σ 左邊），</span>打 <span class="nw">2317.TW</span> 按 Enter，鴻海就疊上去。上櫃加 .TWO。</li>
+      <li><b>K 線重播</b>
+        把過去的走勢，一根一根重跑。用電腦在 TradingView 就能做：
+        <ol class="go3">
+          <li>按圖下面的<span class="nw">月曆 <svg class="ig" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#f4f2ee" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14 20h6V7H6v5M6 11h14M10 5v3.500M16 5v3.500M5 17h7M9.500 14.500L12 17l-2.500 2.500"/></g></svg>，</span>選一天。</li>
+          <li>把圖往右拖，讓那天貼到最右邊。</li>
+          <li>按鍵盤的 →，一次多一根。</li>
+        </ol>
+        <figure>
+          <svg viewBox="0 0 320 150" role="img" aria-label="三格示意。第一格把選的那天拖到圖的最右邊，第二格按一下右鍵多一根，第三格再按一下又多一根。右邊看不到的就是之後的走勢"><rect x="1" y="26" width="102" height="84" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><path d="M14 73.4V76.9M14 87.7V94.8" stroke="#ff7466" stroke-width="1.8"/><rect x="9.5" y="76.9" width="9" height="10.7" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M29.5 59.1V62.6M29.5 76.9V80.5" stroke="#ff7466" stroke-width="1.8"/><rect x="25" y="62.6" width="9" height="14.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M45 55.5V62.6M45 73.4V76.9" stroke="#3ccf91" stroke-width="1.8"/><rect x="40.5" y="62.6" width="9" height="10.7" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M60.5 66.2V73.4M60.5 87.7V91.3" stroke="#3ccf91" stroke-width="1.8"/><rect x="56" y="73.4" width="9" height="14.3" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M76 69.8V73.4M76 87.7V91.3" stroke="#ff7466" stroke-width="1.8"/><rect x="71.5" y="73.4" width="9" height="14.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M91.5 51.9V55.5M91.5 73.4V76.9" stroke="#ff7466" stroke-width="1.8"/><rect x="87" y="55.5" width="9" height="17.9" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M102.5 31V105" stroke="#ffb15c" stroke-width="3"/><text class="m" x="52" y="129" font-weight="700">那天放最右邊</text><rect x="109" y="26" width="102" height="84" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><path d="M122 59.1V62.6M122 76.9V80.5" stroke="#ff7466" stroke-width="1.8"/><rect x="117.5" y="62.6" width="9" height="14.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M137.5 55.5V62.6M137.5 73.4V76.9" stroke="#3ccf91" stroke-width="1.8"/><rect x="133" y="62.6" width="9" height="10.7" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M153 66.2V73.4M153 87.7V91.3" stroke="#3ccf91" stroke-width="1.8"/><rect x="148.5" y="73.4" width="9" height="14.3" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M168.5 69.8V73.4M168.5 87.7V91.3" stroke="#ff7466" stroke-width="1.8"/><rect x="164" y="73.4" width="9" height="14.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M184 51.9V55.5M184 73.4V76.9" stroke="#ff7466" stroke-width="1.8"/><rect x="179.5" y="55.5" width="9" height="17.9" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M199.5 48.3V55.5M199.5 66.2V69.8" stroke="#3ccf91" stroke-width="1.8"/><rect x="195" y="55.5" width="9" height="10.7" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M210.5 31V105" stroke="#ffb15c" stroke-width="3"/><text class="m" x="160" y="129" font-weight="700">按 1 下 →</text><text class="m d" x="160" y="147">多 1 根</text><rect x="217" y="26" width="102" height="84" rx="10" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><path d="M230 55.5V62.6M230 73.4V76.9" stroke="#3ccf91" stroke-width="1.8"/><rect x="225.5" y="62.6" width="9" height="10.7" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M245.5 66.2V73.4M245.5 87.7V91.3" stroke="#3ccf91" stroke-width="1.8"/><rect x="241" y="73.4" width="9" height="14.3" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M261 69.8V73.4M261 87.7V91.3" stroke="#ff7466" stroke-width="1.8"/><rect x="256.5" y="73.4" width="9" height="14.3" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M276.5 51.9V55.5M276.5 73.4V76.9" stroke="#ff7466" stroke-width="1.8"/><rect x="272" y="55.5" width="9" height="17.9" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M292 48.3V55.5M292 66.2V69.8" stroke="#3ccf91" stroke-width="1.8"/><rect x="287.5" y="55.5" width="9" height="10.7" fill="#3ccf91" stroke="#3ccf91" stroke-width="1.8"/><path d="M307.5 41.2V44.7M307.5 66.2V69.8" stroke="#ff7466" stroke-width="1.8"/><rect x="303" y="44.7" width="9" height="21.5" fill="#ff7466" stroke="#ff7466" stroke-width="1.8"/><path d="M318.5 31V105" stroke="#ffb15c" stroke-width="3"/><text class="m" x="268" y="129" font-weight="700">再按 1 下 →</text><text class="m d" x="268" y="147">再多 1 根</text><text class="d" x="2" y="16">示意</text><text class="e a" x="318" y="16">橘線右邊＝還沒看到的</text></svg>
+        </figure></li>
+      <li id="m"><b>台股分鐘、小時 K</b>
+        開 <a href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener">Yahoo股市 技術分析</a>，圖上面選 <span class="nw">5分、60分。</span>紅漲綠跌，和台灣一樣。</li>
+    </ul>
+  </section>
+
+  <section class="step" id="table">
+    <h2><span>6</span>截圖存起來：一張總表</h2>
+    <figure>
+      <svg viewBox="0 0 320 382" role="img" aria-label="總表。綠漲紅跌，和台灣相反。不用登入：換股票、日 K、週 K、月 K、線形圖、空心K線、平均K線、量距離的尺、用月曆跳到某一天。會跳框和補法：畫線，Yahoo Finance，用電腦；加指標，Yahoo股市，手機也行；比較兩檔，Yahoo Finance，用電腦；K 線重播，月曆＋鍵盤 →，用電腦；分鐘、小時 K，Yahoo股市，手機也行。跳出關不掉的框，重新整理"><rect x="1" y="1" width="318" height="380" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/><text class="m big" x="160" y="28">TradingView 不登入，看台股</text><text x="38" y="54" font-weight="700">顏色：<tspan class="g">綠漲</tspan>、<tspan class="u">紅跌</tspan>，和台灣相反</text><path d="M14 66H306" stroke="#fff" stroke-opacity=".16"/><path d="M16 82l4 4 8-9" fill="none" stroke="#ffb15c" stroke-width="2.4"/><text class="a" x="38" y="87">可以用</text><text x="38" y="108">換股票｜日 K、週 K、月 K</text><text x="38" y="128">線形圖、空心K線、平均K線</text><text x="38" y="148">量距離（尺）｜跳到某一天（月曆）</text><path d="M14 162H306" stroke="#fff" stroke-opacity=".16"/><g transform="translate(23 178) scale(1.05)"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#b3b0b8"/><path d="M-3.5 -1v-3a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#b3b0b8" stroke-width="2"/></g><text class="a" x="38" y="183">會跳框　→　不用登入的補法</text><text x="16" y="208" font-weight="700">畫線</text><text x="112" y="208">Yahoo Finance</text><text class="d e" x="306" y="208">用電腦</text><text x="16" y="234" font-weight="700">加指標</text><text x="112" y="234">Yahoo股市</text><text class="d e" x="306" y="234">手機也行</text><text x="16" y="260" font-weight="700">比較兩檔</text><text x="112" y="260">Yahoo Finance</text><text class="d e" x="306" y="260">用電腦</text><text x="16" y="286" font-weight="700">K 線重播</text><text x="112" y="286">月曆＋鍵盤 →</text><text class="d e" x="306" y="286">用電腦</text><text x="16" y="312" font-weight="700">分鐘、小時 K</text><text x="112" y="312">Yahoo股市</text><text class="d e" x="306" y="312">手機也行</text><path d="M14 328H306" stroke="#fff" stroke-opacity=".16"/><text class="m" x="160" y="349" style="fill:#ffcf98">跳出關不掉的框 → 重新整理</text><text class="m d" x="160" y="370">玉米 @eth_77777｜2026-12-23 試的</text></svg>
+    </figure>
+  </section>
+
+  <section class="step" id="quiz">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details><summary>在 TradingView 看到一根綠的，是漲還是跌？</summary><p><b>漲。</b>TradingView 是綠漲紅跌，和台灣相反。自己改過顏色的不算。</p></details>
+    <details><summary>打 2317 出現好幾個，要看台灣的鴻海，選哪一個？</summary><p><b>右邊寫 TWSE 的。</b>TSE 是日本，HKEX 是香港。上櫃的股票，要找 TPEX。</p></details>
+    <details><summary>想看台積電最近一年，按下面的「1年」會不會跳框？「3月」呢？</summary><p><b>1年 不會，3月 會。</b>1年 用的是日 K，3月 用的是小時 K。</p></details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">都是 <time>2026-12-23</time> 沒登入，用電腦的 Chrome 實測。手機是電腦模擬的畫面，不是實機。網站會改，以網站為準。</p>
+    <details><summary>11 筆出處（<time>2026-12-23</time> 讀）</summary>
+      <ol class="src">
+        <li>會跳的框，標題原文：「解鎖所有繪圖工具以進行分析」「訪問超過100,000個交易指標」「您可以隨意比較」「解鎖K線重播」「解鎖盤中時間週期」，在 <a href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">TradingView 圖表頁</a>。前 4 個寫「免費加入」，第 5 個寫「升級方案即可使用此功能」，免費的 Basic 方案打叉。</li>
+        <li>免費的 Basic 方案，盤中週期寫「Some exchanges」（部分交易所），一張圖最多 2 個指標：<a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">TradingView 方案表</a>。沒點名哪些交易所，台股不行是看框上寫的。我們沒有註冊，登入後的樣子沒試過。</li>
+        <li>手機尺寸試過：畫線、重播、5分、1h、範圍「1月」會跳框，尺和「1年」不會。加指標、比較會跳框，是用電腦試的。</li>
+        <li>沒有 × 的框「5 分鐘左右」跳出來：我們開了好幾次遇到的，最早一次是 4 分半，官方沒有寫。</li>
+        <li>K 棒的實體、影線，綠漲紅跌：<a href="https://www.tradingview.com/support/solutions/43000745269-candles-charts-what-you-need-to-know-and-how-to-use-them/" target="_blank" rel="noopener">TradingView K 線說明</a></li>
+        <li>線形圖預設連收盤價：<a href="https://www.tradingview.com/support/solutions/43000745271-learn-to-use-line-charts/" target="_blank" rel="noopener">TradingView 線形圖說明</a></li>
+        <li>空心K線的顏色和空心、實心怎麼分：<a href="https://www.tradingview.com/support/solutions/43000745270-hollow-candles-charts-how-to-configure-and-use-them/" target="_blank" rel="noopener">TradingView 空心K線說明</a></li>
+        <li>平均K線的收盤＝（開＋高＋低＋收）÷4，畫的是平均價，不是實際價格：<a href="https://www.tradingview.com/support/solutions/43000619436-heikin-ashi/" target="_blank" rel="noopener">TradingView 平均K線說明</a>。第 4 點的圖照這頁的公式算，換色次數是數圖上的。</li>
+        <li>K 線重播是什麼：<a href="https://www.tradingview.com/support/solutions/43000712747-bar-replay-how-and-why-to-test-a-strategy-in-the-past/" target="_blank" rel="noopener">TradingView 重播說明</a></li>
+        <li>上市 .TW、上櫃 .TWO：<a href="https://help.yahoo.com/kb/SLN2310.html" target="_blank" rel="noopener">Yahoo 交易所對照表</a></li>
+        <li>KD、MACD、RSI 和 5分、60分：<a href="https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis" target="_blank" rel="noopener">Yahoo股市 技術分析頁</a></li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+</body>
+</html>

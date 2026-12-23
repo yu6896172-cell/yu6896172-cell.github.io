@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火焰中文教學｜Ten Minute Physics 火焰模擬：免費、開源、不用登入，拖一下圓環整團火跟著跑</title>
+<meta name="description" content="一團火在網頁上燒，手指拖一下圓環，整團火跟著跑。手機打開就能玩，免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="火焰中文教學｜Ten Minute Physics 火焰模擬：免費、開源、不用登入，拖一下圓環整團火跟著跑">
+<meta property="og:description" content="一團火在網頁上燒，手指拖一下圓環，整團火跟著跑。手機打開就能玩，免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/327-fire-sim.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>10 萬個小格子算出來的火：<b>拖一下圓環，整團火跟著跑</b></h1>
+  <p class="lead">影片裡那團火，是一個網頁，手機打開就能玩。免費，不用登入。網頁是英文的，要按的字下面都有寫。<br><b>用手機</b>：每一步都能做，只有第 6 步的暫停鍵要用電腦。<br><b>用電腦</b>：一樣的做法，手指換成滑鼠。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網頁，火自己燒起來</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://matthias-research.github.io/pages/tenMinutePhysics/21-fire.html" target="_blank" rel="noopener">打開火焰模擬</a>
+    <p>什麼都不用按，圓環自己會著火，一路燒到最上面。火長滿要等一下，我們等了約 14 秒（2026-12-23 量）；火動得很慢，是算得比較慢，不是壞掉。</p>
+    <p>從 IG、LINE 點進來打不開，就按複製，貼到 Chrome 或 Safari。</p>
+    <div class="copy"><code>https://matthias-research.github.io/pages/tenMinutePhysics/21-fire.html</code><button type="button">複製</button></div>
+    <figure class="shot"><img src="../assets/tut/327-fire-sim-1.webp?v=20261223" alt="左右兩張比較：剛打開時只有灰色圓環邊邊著火，中間是黑的；等一下之後，圓環裡外都是黃色和橘色的火，一路燒到畫面最上面" width="680" height="754" loading="lazy" decoding="async"><figcaption>左：剛打開。右：過了約 14 秒。中文是我們加的，下面幾張也是。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>按住圓環往上拖，再拖回來</h2>
+    <p>手指按住，慢慢<b>往上拖</b>，火被一路拉高；再<b>拖回原位</b>，黑煙被捲進圓環。不用對得很準，手指按哪裡，圓環就跳到哪裡。</p>
+    <p>拖到太旁邊，火會黑一塊、出現方格，拖回中間就好。</p>
+    <figure class="shot"><img src="../assets/tut/327-fire-sim-2.webp?v=20261223" alt="左右兩張比較：圓環往上拖到畫面中間，火被拉到最上面，下面變黑；拖回原位之後，上面還有一大片火，圓環裡面上半部有黑色的煙" width="680" height="754" loading="lazy" decoding="async"><figcaption>右邊圓環裡黑黑的，就是被捲進去的煙。白色圓點是手指，我們加的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>勾 Swirls，看見火裡的漩渦</h2>
+    <p>點最上面那排 <b>Swirls</b>（漩渦）左邊的<b>小方框</b>，火裡就畫出一圈一圈的圓，每一圈是一個小漩渦。要點到方框，點字沒反應。再點一次，圓圈就不見。</p>
+    <figure class="shot"><img src="../assets/tut/327-fire-sim-3.webp?v=20261223" alt="最上面一排是 Floor、Ring、Swirls 三個小方框和一條滑桿，Swirls 的方框打勾，用橘圈圈起來；下面的火裡畫滿一圈一圈的圓" width="680" height="830" loading="lazy" decoding="async"><figcaption>點橘圈裡的小方框。上面那排我們放大過，橘圈也是我們加的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>拉滑桿，看沒有漩渦的火</h2>
+    <p>Swirls 右邊那條滑桿叫 <b>Probability</b>（機率），管漩渦多不多。手機直著拿，這個字會掉到下一行。</p>
+    <p><b>拉到最左</b>：沒有漩渦，火縮成一條，手機上還會歪一邊<br>
+      <b>拉到最右</b>：漩渦回來，火又變大、亂竄</p>
+    <figure class="shot"><img src="../assets/tut/327-fire-sim-4.webp?v=20261223" alt="左右兩張比較：滑桿拉到最左，火縮成一條往左邊歪；拉到最右，火又大又亂，燒到最上面" width="680" height="737" loading="lazy" decoding="async"><figcaption>同一團火，只差滑桿的位置。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>勾 Floor，整排地板燒起來</h2>
+    <p>點 <b>Floor</b>（地板）左邊的小方框，最下面整排都會燒。手機直著拿會被圓環擋住，把圓環往上拖就看得到；轉橫更好看，不過火會從頭燒。</p>
+    <p>只想看地板的火，就把 <b>Ring</b>（圓環）的勾點掉，圓環就不燒了。</p>
+    <figure class="shot"><img src="../assets/tut/327-fire-sim-5.webp?v=20261223" alt="手機轉橫的上下兩張比較：沒勾 Floor 時只有中間的圓環在燒；勾了 Floor 之後，最下面整排都燒起來" width="680" height="742" loading="lazy" decoding="async"><figcaption>手機轉橫的畫面。方框在最左上角，橘圈是我們加的。</figcaption></figure>
+  </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">火怪怪的？點這裡</summary>
+    <p style="margin:0 0 10px"><b>火像慢動作</b>：手機或電腦算不夠快。關掉其他分頁，或換一台電腦開。</p>
+    <p style="margin:0 0 10px"><b>火突然從頭燒</b>：手機轉方向、視窗變大變小，都會重來，是正常的。</p>
+    <p style="margin:0 0 10px"><b>玩壞了想重來</b>：重新整理網頁，圓環和勾選都會回到原樣。</p>
+    <p style="margin:0 0 10px"><b>圓環右邊被切掉一點</b>：手機直著拿就是這樣，轉橫就看得到整個圓環。</p>
+  </details>
+  <section class="step">
+    <h2><span>6</span>放大看那 10 萬個小格子</h2>
+    <p>每一格都在算氣流和溫度：黃色最熱，紅色其次，灰黑色是煙。手機截一張圖，到相簿放大火的邊緣，就看得到一格一格。</p>
+    <p><b>用電腦</b>可以先按鍵盤 <b>P</b> 停住再看，再按一次繼續（沒反應就切到英文小寫）。手機沒有暫停鍵。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>再玩兩個：水和布</h2>
+    <p>同一個作者做的，打開也是手指按住拖。水會被紅球撥開，紅布可以抓著甩。想看更多，點最下面的「作者的其他模擬」，有灰色 <b>Demo</b> 按鈕的就能打開玩。</p>
+    <a class="link alt" style="margin:4px 0 10px" href="https://matthias-research.github.io/pages/tenMinutePhysics/18-flip.html" target="_blank" rel="noopener">玩水：拖紅球撥水</a>
+    <a class="link alt" style="margin:0 0 4px" href="https://matthias-research.github.io/pages/tenMinutePhysics/14-cloth.html" target="_blank" rel="noopener">玩布：抓著紅布甩</a>
+  </section>
+
+  <a class="link" href="https://matthias-research.github.io/pages/tenMinutePhysics/21-fire.html" target="_blank" rel="noopener">打開火焰模擬</a>
+  <a class="link alt" href="https://github.com/matthias-research/pages/blob/master/tenMinutePhysics/21-fire.html" target="_blank" rel="noopener">看這團火的程式碼（英文）</a>
+  <a class="link alt" href="https://youtu.be/RsgmS3ZxDtc" target="_blank" rel="noopener">作者的教學影片（英文）</a>
+  <a class="link alt" href="https://matthias-research.github.io/pages/tenMinutePhysics/index.html" target="_blank" rel="noopener">作者的其他模擬（英文）</a>
+  <p class="note"><b>誰做的、能不能用</b><br>Matthias Müller 做的，他的教學叫 Ten Minute Physics。免費、不用註冊、不用登入。程式碼用 MIT 授權公開：可以免費用、改、分享，也能放進自己的作品，要留著原本的版權和授權那段字。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>數字哪來的</b><br>「10 萬個小格子」是網頁程式碼第 517 行寫的（numCells = 100000）；實際格數會跟著螢幕大小差一點，手機大小的畫面是 101,088 格。每畫一次只算 1/60 秒（第 64 行），所以算不夠快就變慢動作。整個程式就一個網頁檔，803 行。都是 2026-12-23 讀的。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 5 步和第 7 步用手機大小的畫面點過、拖過；第 6 步的 P 鍵用電腦大小的畫面按過。<br><b>沒走到的：</b>真的手機（順不順、會不會燙）、從 IG 或 LINE 裡面打開，作者的教學影片也沒有點開看。第 6 步的放大，是拿截圖在電腦上放大看的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
