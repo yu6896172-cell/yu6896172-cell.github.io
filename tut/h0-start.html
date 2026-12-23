@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一次看盤，照這個順序看：新手 6 站路線圖｜看盤教學講義</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h0-start.html">
+<meta name="description" content="沒買過股票，從這裡開始。一共 6 站，先看前 3 站就好，不用開戶、不用錢。每站看完，都有一個 1 分鐘的小練習。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="第一次看盤，照這個順序看：新手 6 站路線圖">
+<meta property="og:description" content="沒買過股票，從這裡開始。一共 6 站，先看前 3 站就好，不用開戶、不用錢。每站看完，都有一個 1 分鐘的小練習。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; --cream:#efe6d4; }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { margin:0; color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 14px; }
+  .lead b, .step p b { color:var(--text); }
+  .lead, .step p, .note, .st p { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border:1px solid var(--line); border-radius:18px; padding:16px 16px 14px; margin:0 0 14px; scroll-margin-top:12px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .oldnote { margin:0 0 18px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#e8dccb; font-size:16px; line-height:1.65; }
+  .oldnote b { color:var(--hi); }
+  .link { display:block; text-align:center; color:#fff; font-weight:700; text-decoration:none; border-radius:16px; padding:14px; margin:22px 0 14px; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .note { color:var(--dim); font-size:14px; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  figure { margin:0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .c { fill:var(--cream); font-weight:700; }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .s { font-size:13px; }
+  svg .b { font-size:15px; font-weight:700; }
+  svg .big { font-size:17px; font-weight:700; }
+  details { border-top:1px solid var(--line); }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; }
+  summary::marker { color:var(--hi); }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a, .in { color:#ffcf98; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .nw { white-space:nowrap; }
+  .zone { position:relative; margin:0; padding:0 0 14px 54px; }
+  .zone h2 { margin:0; font-size:18px; line-height:1.5; color:var(--hi); }
+  .zone p { margin:0; font-size:16px; line-height:1.6; color:var(--dim); }
+  .zone.z2 h2 { color:var(--cream); }
+  .route { list-style:none; margin:0; padding:0; }
+  .st { position:relative; padding:0 0 22px 54px; scroll-margin-top:12px; }
+  .rail { position:absolute; left:0; top:0; width:44px; height:100%; overflow:visible; pointer-events:none; }
+  .rail line { stroke:var(--hi); stroke-width:6; }
+  .rail .l2 { stroke:var(--cream); }
+  .route .rail .l3 { stroke:#8f8b96; stroke-width:3; stroke-dasharray:5 4; }
+  .rail circle { fill:var(--bg); stroke:var(--hi); stroke-width:4; }
+  .rail .ck { display:none; fill:none; stroke:#17120b; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .rail text { font-size:16px; font-weight:700; text-anchor:middle; }
+  .z2 ~ .route .rail line:not(.l3), .z2 ~ .route .rail circle { stroke:var(--cream); }
+  .st.done .rail circle { fill:var(--hi); }
+  .z2 ~ .route .st.done .rail circle { fill:var(--cream); }
+  .st.done .rail text { display:none; }
+  .st.done .rail .ck { display:block; }
+  .st h3 { margin:0; font-size:19px; line-height:1.55; }
+  .st p { margin:0 0 8px; font-size:16px; line-height:1.6; color:var(--dim); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .go, .tick { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; border-radius:12px; border:1px solid var(--line); }
+  .go { color:#ffcf98; font-weight:700; text-decoration:none; background:#0b0c0f; border-color:rgba(255,177,92,.5); }
+  .go:hover, .go:focus-visible { text-decoration:underline; }
+  .tick { gap:8px; color:var(--text); cursor:pointer; }
+  .tick input { width:20px; height:20px; margin:0; accent-color:#ffb15c; }
+  .try { border-top:0; }
+  .try summary { padding:9px 0 9px 20px; font-size:16px; color:var(--text); }
+  .try[open] { margin:4px -13px 0; padding:0 12px 6px; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .try ol { margin:0 0 8px; padding-left:22px; font-size:16px; line-height:1.65; color:var(--text); }
+  .try p b { color:var(--text); }
+  .prog { margin:0 0 14px; padding:8px 0; font-size:16px; line-height:1.6; color:var(--dim); }
+  .prog b { color:var(--text); }
+  .br { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 4px; }
+  .br a { display:block; min-height:44px; padding:8px 12px; font-size:16px; line-height:1.45; font-weight:700; color:#ffcf98; text-decoration:none; border:1px dashed rgba(255,255,255,.28); border-radius:12px; background:#0b0c0f; }
+  .br a:hover, .br a:focus-visible { text-decoration:underline; }
+  .br small { display:block; font-size:14px; font-weight:400; color:var(--dim); }
+  .br .help { border-style:solid; }
+  @media (max-width:599px) { h1 { font-size:24px; } }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>第一次看盤，<b>照這個順序看</b></h1>
+  <p class="lead">看盤，就是看股票的價格怎麼變。一共 6 站，<b>先看前 3 站就好</b>，一天看一站。</p>
+  <p class="oldnote">看懂之前，<b>不用急著開戶，也不用花錢買課。</b>這 6 站都免費。</p>
+
+  <p class="prog" id="prog" aria-live="polite">看完一站，就在「看完了」打勾。</p>
+
+  <div>
+    <div class="zone">
+      <h2>前 3 站：先學會看</h2>
+      <p>不用開戶，約 20 分鐘</p>
+    </div>
+    <ol class="route">
+      <li class="st" id="s1">
+        <svg class="rail" aria-hidden="true"><line x1="22" x2="22" y1="15" y2="100%"/><circle cx="22" cy="15" r="14"/><text x="22" y="21">1</text><path class="ck" d="M15 15.500l5 5 9-10"/></svg>
+        <h3>看懂 K 線和五檔</h3>
+        <p>看完你會：用 K 線看一天的 4 個價格，用五檔看誰在排隊買賣。</p>
+        <div class="row"><a class="go" href="h1-kbar.html">看講義，約 8 分</a><label class="tick"><input type="checkbox" value="s1">看完了</label></div>
+        <details class="try"><summary>看完試一下：今天是紅 K，還是綠 K？</summary>
+          <ol>
+            <li>打開<a class="in" href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">證交所，看台積電</a>。</li>
+            <li>往下滑，找「成交價」。不是有寫「試算」的那個。</li>
+            <li>往右滑，找「開盤」。</li>
+          </ol>
+          <p>成交價比開盤高，是<b>紅 K</b>。比開盤低，是<b>綠 K</b>。數字的顏色是跟前一天比，先不用管。「開盤」只有「-」，就是還沒開盤，下午再看。</p>
+        </details>
+      </li>
+      <li class="st" id="s2">
+        <svg class="rail" aria-hidden="true"><line x1="22" x2="22" y1="0" y2="100%"/><circle cx="22" cy="15" r="14"/><text x="22" y="21">2</text><path class="ck" d="M15 15.500l5 5 9-10"/></svg>
+        <h3>挑一個免費看盤網站</h3>
+        <p>看完你會：想看什麼，就知道要開哪個網站。</p>
+        <div class="row"><a class="go" href="h4-free-tools.html">看講義，約 9 分</a><label class="tick"><input type="checkbox" value="s2">看完了</label></div>
+        <details class="try"><summary>看完試一下：一天一根，換成一週一根</summary>
+          <ol>
+            <li>打開<a class="in" href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">台積電的 K 線圖</a>。</li>
+            <li>點最上面的 <b>D</b>。</li>
+            <li>選 <b>1W</b>。</li>
+          </ol>
+          <p>D 變成 W，一根棒子就是一週。這個網站<b>綠色是漲</b>，和台灣相反。</p>
+        </details>
+      </li>
+      <li class="st" id="s3">
+        <svg class="rail" aria-hidden="true"><line x1="22" x2="22" y1="0" y2="100%"/><circle cx="22" cy="15" r="14"/><text x="22" y="21">3</text><path class="ck" d="M15 15.500l5 5 9-10"/></svg>
+        <h3>自己篩一次股票</h3>
+        <p>看完你會：用免費工具，把一大堆股票變成一張短名單。</p>
+        <div class="row"><a class="go" href="04-screener.html">看前 3 步，約 2 分</a><label class="tick"><input type="checkbox" value="s3">看完了</label></div>
+        <details class="try"><summary>看完試一下：按一個鈕，剩下幾檔？</summary>
+          <ol>
+            <li>打開<a class="in" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">台股篩選工具</a>（英文）。</li>
+            <li>等一排按鈕出來，點 <b>Minervini</b>。</li>
+            <li>看按鈕上面的大數字，變少了嗎？</li>
+          </ol>
+          <p>一檔，就是一支股票。剩下的只是符合條件，<b>不是推薦</b>。</p>
+        </details>
+      </li>
+    </ol>
+  </div>
+
+  <div>
+    <div class="zone z2">
+      <svg class="rail" aria-hidden="true"><line class="l2" x1="22" x2="22" y1="0" y2="100%"/></svg>
+      <h2>後 3 站：想買之前再看</h2>
+      <p>還沒要買，停在這裡就好</p>
+    </div>
+    <ol class="route" start="4">
+      <li class="st" id="s4">
+        <svg class="rail" aria-hidden="true"><line x1="22" x2="22" y1="0" y2="100%"/><circle cx="22" cy="15" r="14"/><text x="22" y="21">4</text><path class="ck" d="M15 15.500l5 5 9-10"/></svg>
+        <h3>怎麼下單、為什麼沒成交</h3>
+        <p>看完你會：知道下單是在排隊，送出前要看哪 5 個地方。</p>
+        <div class="row"><a class="go" href="h15-orders.html">看講義，約 8 分</a><label class="tick"><input type="checkbox" value="s4">看完了</label></div>
+        <details class="try"><summary>看完試一下：想馬上買到，要填多少？</summary>
+          <ol>
+            <li>打開<a class="in" href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">證交所，看台積電</a>。</li>
+            <li>往下、往右滑，找「賣出價格」。</li>
+            <li>找裡面最小的數字。</li>
+          </ol>
+          <p>想馬上買到，限價<b>至少要填這個數字</b>。乘 1,000，就是買一張要多少錢。只有「-」，就晚點再看。看看就好，不用真的買。</p>
+        </details>
+      </li>
+      <li class="st" id="s5">
+        <svg class="rail" aria-hidden="true"><line x1="22" x2="22" y1="0" y2="100%"/><circle cx="22" cy="15" r="14"/><text x="22" y="21">5</text><path class="ck" d="M15 15.500l5 5 9-10"/></svg>
+        <h3>要付哪些錢、哪天扣款</h3>
+        <p>看完你會：算出買賣要付多少，知道錢哪天要準備好。</p>
+        <div class="row"><a class="go" href="h13-fees-settlement.html">看講義，約 6 分</a><label class="tick"><input type="checkbox" value="s5">看完了</label></div>
+        <details class="try"><summary>看完試一下：今天買到，哪天扣款？</summary>
+          <ol>
+            <li>打開手機的月曆。今天不算。</li>
+            <li>往後數 2 天。週末和<a class="in" href="https://www.twse.com.tw/zh/trading/holiday.html" target="_blank" rel="noopener">放假日</a>跳過。這張表要先選對年份。</li>
+          </ol>
+          <p>數到的那天，<b>早上 10 點前</b>錢要在戶頭裡。例如 2026 年 12/23 買，12/25 放假，所以 12/28 才扣。</p>
+        </details>
+      </li>
+      <li class="st" id="s6">
+        <svg class="rail" aria-hidden="true"><line x1="22" x2="22" y1="0" y2="15"/><line class="l3" x1="22" x2="22" y1="33" y2="100%"/><circle cx="22" cy="15" r="14"/><text x="22" y="21">6</text><path class="ck" d="M15 15.500l5 5 9-10"/></svg>
+        <h3>除權息：公司發錢給股東</h3>
+        <p>看完你會：知道公司發錢時，股價為什麼先變低。</p>
+        <div class="row"><a class="go" href="h14-dividend.html">看講義，約 7 分</a><label class="tick"><input type="checkbox" value="s6">看完了</label></div>
+        <details class="try"><summary>看完試一下：表上寫息，還是權？</summary>
+          <ol>
+            <li>打開<a class="in" href="https://www.twse.com.tw/zh/announcement/ex-right/twt48u.html" target="_blank" rel="noopener">證交所的預告表</a>。</li>
+            <li>點一下「除權除息日期」，照日期排。</li>
+            <li>看第一列：哪一天？寫息還是權？</li>
+          </ol>
+          <p><b>息</b>是發現金。<b>權</b>是發股票，或讓你花錢買新股。年份加 1911，就是西元年。只是練習看表，不是推薦。</p>
+        </details>
+      </li>
+    </ol>
+  </div>
+
+  <section class="step" id="branch">
+    <h2>支線：有興趣，再轉車</h2>
+    <div class="br">
+      <a href="h2-indicators.html">想看指標<small>均線、KD 在看什麼</small></a>
+      <a href="h3-earnings.html">想看財報<small>公司賺多少錢</small></a>
+      <a href="h7-etf-cost.html">想買 ETF<small>費用去哪裡查</small></a>
+      <a href="h5-us-stocks.html">看美股<small>幾點開、差在哪</small></a>
+      <a href="h10-institutional.html">三大法人<small>外資買賣多少</small></a>
+      <a class="help" href="h12-faq.html">服務台<small>打不開、看不懂英文</small></a>
+    </div>
+  </section>
+
+  <section class="step" id="map">
+    <h2>截圖存起來：路線圖</h2>
+    <figure>
+      <svg viewBox="0 0 320 512" role="img" aria-label="路線圖，一共 6 站，全部約 40 分鐘。先學會看，不用開戶：第 1 站，看懂 K 線和五檔，約 8 分。第 2 站，挑一個免費看盤網站，約 9 分。第 3 站，自己篩一次股票，約 2 分。想買之前再看：第 4 站，怎麼下單、為什麼沒成交，約 8 分。第 5 站，要付哪些錢、哪天扣款，約 6 分。第 6 站，除權息，約 7 分。支線：指標、財報、ETF、美股、三大法人。看懂之前，不用急著開戶、不用買課"><rect x="1" y="1" width="318" height="510" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/><text class="m big" x="160" y="30">第一次看盤，照這個順序</text><text class="m d" x="160" y="52">一天一站，全部約 40 分鐘</text><path d="M14 66H306" stroke="#fff" stroke-opacity=".16"/><path d="M32 116V238" stroke="#ffb15c" stroke-width="6"/><path d="M32 238V358" stroke="#efe6d4" stroke-width="6"/><path d="M32 358V412H46" fill="none" stroke="#8f8b96" stroke-width="3" stroke-dasharray="5 4"/><text class="a" x="56" y="90">先學會看，不用開戶</text><g fill="#0b0c0f" stroke="#ffb15c" stroke-width="4"><circle cx="32" cy="116" r="12"/><circle cx="32" cy="160" r="12"/><circle cx="32" cy="204" r="12"/></g><g fill="#0b0c0f" stroke="#efe6d4" stroke-width="4"><circle cx="32" cy="270" r="12"/><circle cx="32" cy="314" r="12"/><circle cx="32" cy="358" r="12"/></g><text class="m b" x="32" y="121">1</text><text class="m b" x="32" y="165">2</text><text class="m b" x="32" y="209">3</text><text class="m b" x="32" y="275">4</text><text class="m b" x="32" y="319">5</text><text class="m b" x="32" y="363">6</text><text class="b" x="56" y="115">看懂 K 線和五檔</text><text class="d s" x="56" y="133">一根棒子，就是 4 個價格</text><text class="e d s" x="306" y="115">約 8 分</text><text class="b" x="56" y="159">挑一個免費看盤網站</text><text class="d s" x="56" y="177">想看什麼，去哪裡</text><text class="e d s" x="306" y="159">約 9 分</text><text class="b" x="56" y="203">自己篩一次股票</text><text class="d s" x="56" y="221">名單變短，不是推薦</text><text class="e d s" x="306" y="203">約 2 分</text><text class="c" x="56" y="246">想買之前再看</text><text class="b" x="56" y="269">怎麼下單、為什麼沒成交</text><text class="d s" x="56" y="287">下單，就是去排隊</text><text class="e d s" x="306" y="269">約 8 分</text><text class="b" x="56" y="313">要付哪些錢、哪天扣款</text><text class="d s" x="56" y="331">買付一筆，賣付兩筆</text><text class="e d s" x="306" y="313">約 6 分</text><text class="b" x="56" y="357">除權息</text><text class="d s" x="56" y="375">公司發錢，股價先變低</text><text class="e d s" x="306" y="357">約 7 分</text><text class="d" x="56" y="407">支線，有興趣再看</text><text x="56" y="427">指標、財報、ETF、美股、三大法人</text><path d="M14 440H306" stroke="#fff" stroke-opacity=".16"/><text class="m" x="160" y="461">看懂之前，不用急著開戶、不用買課</text><text class="m d s" x="160" y="480">yu6896172-cell.github.io</text><text class="m d s" x="160" y="497">玉米 @eth_77777｜教學示範</text></svg>
+    </figure>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">練習用台積電，只是示範。這頁不推薦股票，也不推薦在哪裡開戶。</p>
+    <details><summary>時間怎麼估、練習怎麼來的</summary>
+      <ol class="src">
+        <li>時間：講義的字數，除以一分鐘 300 字，再進位。點開才看得到的字也有算，練習沒有算。300 字是我們自己抓的，看得慢沒關係。<span class="nw">2026-12-23</span> 數的</li>
+        <li>第 1、4 站的練習：證交所<a href="https://mis.twse.com.tw/stock/detail-item?id=tse_2330.tw&amp;ex=tse" target="_blank" rel="noopener">基本市況報導</a>，收盤後也看得到當天的數字</li>
+        <li>第 2 站的練習：<a href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener">TradingView</a>，台股晚 15 分鐘</li>
+        <li>第 3 站的練習：<a href="https://github.com/xang1234/stock-screener" target="_blank" rel="noopener">Stock Screener</a>，xang1234 的開源專案。<span class="nw">2026-12-23</span> 試，725 檔變 50 檔（資料日 <span class="nw">2026-12-22</span>），每天會變</li>
+        <li>第 5 站，第 2 個營業日早上 10 點前付錢：證交所<a href="https://www.twse.com.tw/zh/products/system/trading.html" target="_blank" rel="noopener">集中市場交易制度介紹</a>。放假日：<a href="https://www.twse.com.tw/zh/trading/holiday.html" target="_blank" rel="noopener">開休市日期</a></li>
+        <li>第 6 站的練習：證交所<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt48u.html" target="_blank" rel="noopener">除權除息預告表</a></li>
+        <li>6 個練習，<span class="nw">2026-12-23</span> 用電腦開手機大小的畫面，沒有登入，都照做過一次。這些網站不是我們做的，也沒有合作</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  // 打勾記進度：只存在這個瀏覽器。沒有 JS，格子一樣能勾，只是不會記住。
+  var KEY = 'yumi-h0', can = false, saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (!Array.isArray(saved)) saved = [];
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    can = true;
+  } catch (e) { saved = []; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.tick input'));
+  var prog = document.getElementById('prog');
+  function draw() {
+    var n = 0, next = null;
+    boxes.forEach(function (b) {
+      var st = document.getElementById(b.value);
+      st.classList.toggle('done', b.checked);
+      if (b.checked) n++; else if (!next) next = st;
+    });
+    prog.textContent = '';
+    if (!n) {
+      prog.textContent = '看完一站，就在「看完了」打勾。' + (can ? '下次用同一個瀏覽器打開，勾還在。' : '');
+      return;
+    }
+    var b = document.createElement('b');
+    b.textContent = '看完 ' + n + '／' + boxes.length + ' 站。';
+    prog.appendChild(b);
+    if (next) {
+      var a = document.createElement('a');
+      a.className = 'in';
+      a.href = '#' + next.id;
+      a.textContent = next.querySelector('h3').textContent;
+      prog.appendChild(document.createTextNode('下一站：'));
+      prog.appendChild(a);
+    } else {
+      prog.appendChild(document.createTextNode('全部走完了。想多學，看'));
+      var z = document.createElement('a');
+      z.className = 'in';
+      z.href = '#branch';
+      z.textContent = '支線';
+      prog.appendChild(z);
+      prog.appendChild(document.createTextNode('。'));
+    }
+  }
+  boxes.forEach(function (b) {
+    b.checked = saved.indexOf(b.value) > -1;
+    b.addEventListener('change', function () {
+      if (can) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; })));
+        } catch (e) {}
+      }
+      draw();
+    });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

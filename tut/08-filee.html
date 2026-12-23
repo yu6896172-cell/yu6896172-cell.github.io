@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filee 中文教學｜拖一下就轉檔，檔案不上傳</title>
+<meta name="description" content="Word 變 PDF、照片變 JPG、影片變 GIF，拖一下就好，檔案不上傳。手機打開就能先試，正式用要裝在電腦。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="Filee 中文教學｜拖一下就轉檔，檔案不上傳">
+<meta property="og:description" content="Word 變 PDF、照片變 JPG、影片變 GIF，拖一下就好，檔案不上傳。手機打開就能先試，正式用要裝在電腦。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/08-filee.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>拖一下就<b>轉檔</b>：Filee 中文教學</h1>
+  <p class="lead">影片裡的工具叫 Filee。免費、不用註冊，圖片、PDF、Word、影片都能轉，檔案在自己的電腦裡轉，不上傳。<br><b>手機不能裝，要用電腦。</b>但第 1、2 步用手機就能先試。</p>
+
+  <section class="step">
+    <h2><span>1</span>手機先玩一次：Word 變 PDF</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://filee.sh/zh-tw/" target="_blank" rel="noopener">打開 Filee 官網（中文）</a>
+    <p>往下滑到「<b>在這裡試試看</b>」。① 手指按住「報告.docx」拖一下，會跑出一圈格式。② 拖到 PDF 上放開，③ 下面就跳出「報告.pdf」。</p>
+    <p><b>畫面自己在動</b>：那是它先示範一次，等它停下來。結果裡多出來的「旅行.png」也是它示範的。<br><b>拖不動</b>：點一下檔案，再點 PDF，也可以。<br>這三個是官網的範例檔，不會真的存進你的手機。</p>
+    <figure class="shot"><img src="../assets/tut/08-filee-1.webp?v=20261223" alt="官網試玩區三段畫面：1 框住報告.docx；2 檔案拖到圓環上的 PDF，那一格變成紫色；3 轉換結果出現報告.pdf" width="680" height="1086" loading="lazy" decoding="async"><figcaption>① 按住拖動，② 放到 PDF，③ 就變好了。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>查你的檔案能不能轉</h2>
+    <p>同一頁再往下一點，找「<b>你想轉換什麼？</b>」。這裡只是選種類，不用上傳檔案。① 左邊選你的檔案，② 右邊選要變成什麼，③ 按「<b>查看方法</b>」。</p>
+    <p><b>① 裡面都是英文，照這個選</b><br>Word：DOCX（舊版的是 DOC）<br>Excel：XLSX<br>PowerPoint：PPTX<br>iPhone 的照片多半是 HEIC，影片是 MOV<br>其他照片多半是 JPG，影片是 MP4</p>
+    <p>看打開那頁最上面的第一個小標籤：<br>④ 寫 <b>FFmpeg</b> 這種英文，要多下載一個東西，看第 6 步。<br>⑤ 寫<b>內建</b>，裝好就能轉。</p>
+    <p>影片最後講的 AutoCAD 圖紙（DWG、DXF）和 3D 模型（STL、OBJ、GLB），選單裡也有，都寫「內建」。<br>選單裡找不到的，看<a href="https://filee.sh/zh-tw/formats/" target="_blank" rel="noopener" style="color:var(--hi)">格式目錄</a>。那頁很長，點最上面的分類，會直接跳過去。</p>
+    <figure class="shot"><img src="../assets/tut/08-filee-2.webp?v=20261223" alt="上面是你想轉換什麼的選單，1 選 MOV，2 選 GIF，3 是查看方法；下面兩頁的標籤，4 是 MOV 轉 GIF 寫 FFmpeg，5 是 DOCX 轉 PDF 寫內建" width="680" height="677" loading="lazy" decoding="async"><figcaption>影片轉 GIF 要多下載，Word 轉 PDF 是內建。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>裝到 Windows 電腦</h2>
+    <p><b>這一步要用電腦</b>，Windows 10 或 11。按複製，用 LINE 把網址傳給自己，再從電腦打開。</p>
+    <div class="copy"><code>https://filee.sh/zh-tw/</code><button type="button">複製</button></div>
+    <p style="margin-top:12px">按右上角紫色的 ①「<b>下載</b>」，會直接跳到「下載 Filee」。下面兩個選一個，不確定就選 ③：</p>
+    <p><b>② 下載 Windows 版</b>：檔案 136 MB，下載完打開，照畫面裝。要轉影片，先點安裝畫面的「選項」勾 FFmpeg；沒勾也行，第 6 步再下載。<br><b>③ Microsoft Store</b>（最簡單）：點進去，按「<b>安裝</b>」。</p>
+    <p>兩個都會問一次系統管理員權限，按「是」。</p>
+    <p><b>公司電腦要密碼、裝不了</b>：按 ④「<b>所有版本</b>」，在最上面那一版按「<b>Show all</b>」，下載檔名最後是 <b>win-Portable.zip</b> 的（171 MB）。解壓縮後點 Filee.exe，不用安裝。這種沒有右鍵選單，電腦重開後也要自己再打開。</p>
+    <figure class="shot"><img src="../assets/tut/08-filee-3.webp?v=20261223" alt="電腦畫面三段：1 是官網右上角紫色的下載按鈕；2 是下載 Windows 版，3 是 Microsoft Store，上面的選單是 Windows 10/11 x64；4 是所有版本的連結" width="680" height="716" loading="lazy" decoding="async"><figcaption>① 先按下載，再選 ② 或 ③。上面那個選單，一般電腦不用改。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>裝到 Mac（用 Windows 的跳過）</h2>
+    <p><b>這一步要用電腦</b>，macOS 13 以上，官網標明是「預覽版」。打開官網，按右上角紫色的「<b>下載</b>」，把選單改成 macOS。按「<b>下載預覽版</b>」，打開後把 Filee 拖進「應用程式」。</p>
+    <p><b>選單有兩個 macOS</b>：點螢幕左上角的蘋果，選「關於這台 Mac」。寫「晶片」的選 Apple 晶片，寫「處理器」的選 Intel。<br><b>第一次打開被擋</b>：到「系統設定 → 隱私權與安全性」，往下滑，按「<b>強制打開</b>」或「<b>仍要打開</b>」。<br><b>打開了，拖檔案卻沒反應</b>：同一個地方點「輔助使用」，把 Filee 打開。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>轉你自己的檔案</h2>
+    <p><b>這一步要用電腦</b>。① <b>按住 Ctrl</b>（Mac 是 Option），拖桌面或資料夾裡的檔案，游標旁邊會跑出一圈格式。② 放到你要的那格，新檔案就在原本的檔案旁邊。</p>
+    <p><b>沒跑出圓圈（Windows）</b>：Filee 要開著才拖得動。看右下角時鐘旁邊有沒有它的圖示，沒看到先點「^」找。<br>沒有圖示：從「開始」選單再打開 Filee。<br>有圖示：對它按右鍵，看到「<b>恢復快捷操作</b>」就點一下。</p>
+    <p><b>還是不行，或不想按 Ctrl</b>：對檔案按右鍵，選「<b>用 Filee 轉換</b>」。Windows 11 沒看到，先點「顯示更多選項」。</p>
+    <p><b>關視窗時</b>：它會問要不要繼續執行，選「<b>保留在系統匣</b>」，之後才拖得動。電腦重開後，它預設會自己打開。</p>
+    <p><b>很多個</b>：先一起選起來，再一次拖。iPhone 的 HEIC 照片可以整批變 JPG。<br><b>拖錯了</b>：放到圓圈正中間，就取消。</p>
+    <figure class="shot"><img src="../assets/tut/08-filee-5.webp?v=20261223" alt="電腦畫面：一張 HEIC 照片拖到圓環的 JPG 那格，1 是亮起來的 Ctrl，2 是 JPG" width="680" height="644" loading="lazy" decoding="async"><figcaption>① 按住 Ctrl 不放，② 拖到 JPG 再放開。這是官網試玩區的畫面，不是裝好以後的。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>影片、音樂、舊版 Word：先多下載一次</h2>
+    <p>第一次轉影片或音樂，Filee 會請你下載 <b>FFmpeg</b>。它是免費的，約 100 MB，下載一次就好。影片轉 GIF 也要它，做出來最寬 480 像素。</p>
+    <p><b>沒跳出下載視窗</b>：到 Filee 的「設定 → 轉換引擎」自己下載。<br><b>舊版的 .doc、.ppt</b>：要下載的是 LibreOffice，約 420 MB。<br><b>.docx、.xlsx、.pptx</b>：不用下載，電腦沒裝 Office 也能轉。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>網頁上的圖，直接拖出來轉</h2>
+    <p>Chrome、Edge、Firefox、Safari 都行。按住 Ctrl（Mac 是 Option），把網頁上的圖片拖出來，放到要的格式上。原圖和轉好的檔案，會一起存進「下載」資料夾。</p>
+    <p>要登入才看得到的檔案，可能抓不到。先自己下載，再照第 5 步轉。</p>
+  </section>
+
+  <a class="link" href="https://filee.sh/zh-tw/" target="_blank" rel="noopener">打開 Filee 官網</a>
+  <a class="link alt" href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener">Filee 原始頁面（GitHub）</a>
+  <p class="note"><b>要不要錢</b><br>免費，不用註冊。官網寫沒有廣告、沒有浮水印，也不限檔案數量和大小。這是 KnifeLemon 做的開源軟體（MIT 授權），不是我們做的，也沒有合作。</p>
+  <p class="note"><b>檔案會不會被傳出去</b><br>官網寫：「不上傳任何檔案。」只有檢查更新，或下載 FFmpeg 這類東西時才會連上網路。這是官網自己說的。</p>
+  <p class="note"><b>裝好了卻打不開</b><br>按了沒有視窗，也沒有錯誤訊息，通常是 Windows 10 太久沒更新。先跑一次 Windows Update，再打開。</p>
+  <p class="note"><b>習慣打指令的人</b><br>Windows 也可以這樣裝：按「開始」，輸入 PowerShell，按 Enter。貼上這行，再按 Enter。一般人用第 3 步就好。</p>
+  <div class="copy"><code style="word-break:normal">winget install KnifeLemon.Filee</code><button type="button">複製</button></div>
+  <p class="note"><b>影片裡的數字</b><br>影片是 2026-12-04 讀的：255 種格式，GitHub 33,647 顆星。2026-12-23 再讀：官網寫 300+ 種，其中 215 種裝好就能用；GitHub 38,753 顆星。18 大類沒有變。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1、2 步用手機大小的畫面做過，第 1 步也用電腦大小的畫面按 Ctrl 拖過。下載頁、Microsoft Store 的頁面和指令都打開核對過。<br><b>沒走到的：</b>沒有安裝，也沒有用真的手機和 Mac 試。第 3 到第 7 步裝好以後的樣子，是照官網和 GitHub 上的資料寫的。圖是把幾個畫面拼在一起，黃框和數字是我們加的。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
