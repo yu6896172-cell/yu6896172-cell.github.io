@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通膨中文教學｜FRED：美國年通膨率 1960 年到現在</title>
+<meta name="description" content="近 60 年美國通膨，全年平均最高是 1980 年的 13.5%。免費網站、不用登入，手機點一下圖就有數字。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="通膨中文教學｜FRED：美國年通膨率 1960 年到現在">
+<meta property="og:description" content="近 60 年美國通膨，全年平均最高是 1980 年的 13.5%。免費網站、不用登入，手機點一下圖就有數字。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/147-us-inflation.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>美國通膨最高到過多少？看 FRED 的<b>年通膨率</b></h1>
+  <p class="lead">美國聖路易聯邦準備銀行的 FRED 資料庫有一頁「Inflation, consumer prices for the United States (FPCPITOTLZGUSA)」，資料來自世界銀行（Source: World Bank），把美國每年的消費者物價漲幅從 1960 年畫到現在。2026-12-08 讀：最新一筆是 2024: 2.94953（單位 %）；1980 年是 13.54920、2022 年是 8.00280。電腦或手機都能開，免費、不用登入。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開 FRED 的這一頁</h2>
+    <p>用瀏覽器開下面這個網址。最上面會看到最新一筆（2026-12-08 讀是「2024: 2.94953」，Updated: Oct 13, 2026），單位是 Percent（%），一年一筆（Annual）。</p>
+    <div class="copy"><code>https://fred.stlouisfed.org/series/FPCPITOTLZGUSA</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>手指按住圖，看某一年的數字</h2>
+    <p>手機用手指按住圖、電腦把滑鼠移到圖上，會跳出那一年的數字。影片裡按的幾年：1960: 1.45798、1974: 11.05480、1979: 11.25447、1980: 13.54920、1981: 10.33472、2009: -0.35555、2015: 0.11863、2021: 4.69786、2022: 8.00280、2023: 4.11634。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>看它在算什麼</h2>
+    <p>頁面下面的 Notes 寫：Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services（一般消費者買「一籃」商品和服務，一年貴了幾 %）。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看資料從哪來</h2>
+    <p>Source: World Bank；Release: World Development Indicators；Notes 也寫了 International Monetary Fund, International Financial Statistics and data files。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>注意</h2>
+    <p>這裡只講 FRED 網頁上的歷史數字和說明。「1979 到 1981 年都超過 10%」是我們看過網頁的資料表確認的。不預測通膨會升會降，也不推薦任何股票、債券或 ETF。工具示範・不是投資建議。</p>
+  </section>
+
+  <a class="link" href="https://fred.stlouisfed.org/series/FPCPITOTLZGUSA" target="_blank" rel="noopener">打開 FRED 的美國年通膨率</a>
+  <p class="note">美國聖路易聯邦準備銀行的 FRED，不是我們做的，我們也沒有合作；資料來源是 World Bank，網頁標示 Public Domain: Citation Requested。影片是 2026-12-08 錄的；最新數字以網站為準。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
