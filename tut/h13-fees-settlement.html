@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>買賣台股要付哪些錢、哪天扣款｜手續費、證交稅、交割、零股</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h13-fees-settlement.html">
+<meta name="description" content="買股票付手續費，賣股票付手續費加證交稅。錢在成交後第 2 個營業日早上 10 點前扣。用週曆看星期四買、星期五買、碰到放假各是哪天扣，還有買很少時最低手續費為什麼會很貴。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="買賣台股要付哪些錢、哪天扣款｜手續費、證交稅、交割、零股">
+<meta property="og:description" content="買股票付手續費，賣股票付手續費加證交稅。錢在成交後第 2 個營業日早上 10 點前扣。用週曆看星期四買、星期五買、碰到放假各是哪天扣，還有買很少時最低手續費為什麼會很貴。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 14px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { border-radius:16px; color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff7466; --dn:#3ccf91; }
+  .lead b { color:var(--text); }
+  .step { scroll-margin-top:12px; }
+  .step .oldnote { margin:12px 0 2px; font-size:16px; line-height:1.6; }
+  .step .oldnote { color:#e8dccb; }
+  .step .oldnote b { color:var(--hi); }
+  .fm { margin:0 0 10px; padding:9px 12px; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; font-size:16px; line-height:1.65; color:var(--text); font-variant-numeric:tabular-nums; }
+  figure { margin:12px 0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  figcaption { margin-top:6px; color:var(--dim); font-size:14px; line-height:1.55; text-align:center; text-wrap:pretty; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--dn); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .big { font-size:17px; font-weight:700; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .qs a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:15px; color:#ffcf98; text-decoration:none; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .qs a:hover, .qs a:focus-visible { text-decoration:underline; }
+  .oldnote .ic { float:right; width:84px; height:auto; margin:2px 0 4px 12px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10px; font-size:16px; line-height:1.55; }
+  th, td { padding:9px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top; font-weight:400; color:var(--dim); }
+  th { width:4em; color:var(--text); font-weight:700; }
+  td b { color:var(--text); }
+  .brief th { width:4.2em; color:var(--hi); }
+  .brief td { color:var(--text); }
+  .set th { width:5.6em; padding-right:8px; }
+  .set th small { display:block; color:var(--dim); font-size:13px; font-weight:400; line-height:1.4; }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; color:var(--text); }
+  summary::marker { color:var(--hi); }
+  details p { padding:0 0 6px 20px; }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+  .nw { white-space:nowrap; }
+  svg .k { fill:#17120b; }
+  .in { color:#ffcf98; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .set th { width:6.4em; }
+  .dft th { width:4.2em; }
+  .tax th { width:auto; padding-right:10px; }
+  .tax td { white-space:nowrap; padding-right:10px; }
+  .tax td:last-child { padding-right:0; text-align:right; }
+  .tax td b { color:var(--hi); }
+  .pt, .ask { margin:0 0 10px; padding-left:22px; color:var(--dim); }
+  .ask { color:var(--text); }
+  .pt li, .ask li { margin-bottom:3px; text-wrap:pretty; }
+  .pt li::marker, .ask li::marker { color:var(--hi); font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>買賣台股要付哪些錢、<b>哪天扣款</b></h1>
+  <p class="lead">先講結論：買股票的錢<b>不是當天扣</b>。成交（真的買到）之後，再數 2 個<b>營業日</b>才扣，週末和放假不算。</p>
+
+  <section class="step">
+    <h2>30 秒先看完</h2>
+    <table class="brief">
+      <tr><th scope="row">買</th><td>付手續費</td></tr>
+      <tr><th scope="row">賣</th><td>付手續費，再加證交稅</td></tr>
+      <tr><th scope="row">扣款</th><td>第 2 個營業日，早上 10 點前</td></tr>
+      <tr><th scope="row">買很少</th><td>手續費可能佔很多</td></tr>
+    </table>
+    <div class="qs">
+      <a href="#small">買很少</a>
+      <a href="#when">哪天扣</a>
+      <a href="#short">錢不夠</a>
+      <a href="#odd">零股</a>
+    </div>
+  </section>
+
+  <section class="step" id="fee">
+    <h2><span>1</span>買付一筆，賣付兩筆</h2>
+    <figure>
+      <svg viewBox="0 0 320 124" role="img" aria-label="買的時候，付手續費給券商，不用付稅。賣的時候，付手續費給券商，再付證交稅給政府">
+        <g fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"><rect x="1" y="1" width="154" height="122" rx="12"/><rect x="165" y="1" width="154" height="122" rx="12"/></g>
+        <text class="m big" x="78" y="28">買的時候</text><text class="m big" x="242" y="28">賣的時候</text>
+        <g fill="#efe6d4"><rect x="11" y="39" width="134" height="33" rx="8"/><rect x="175" y="39" width="134" height="33" rx="8"/></g>
+        <rect x="175" y="80" width="134" height="33" rx="8" fill="#ffb15c"/>
+        <g font-weight="700"><text class="m k" x="78" y="61">手續費，給券商</text><text class="m k" x="242" y="61">手續費，給券商</text><text class="m k" x="242" y="102">證交稅，給政府</text></g>
+        <text class="m d" x="78" y="102">不用付稅</text>
+      </svg>
+    </figure>
+    <p><b>券商</b>是幫你買賣股票的公司，<b>手續費由它自己訂</b>。要收超過 0.1425%（1 萬元約 14 元），得先告訴你。打折也是它訂，有的先收全額，之後再退。</p>
+    <p><b>證交稅</b>照賣掉的金額算：</p>
+    <table class="tax">
+      <tr><th scope="row">股票</th><td><b>0.3%</b></td><td>賣 1 萬元，付 30 元</td></tr>
+      <tr><th scope="row">股票當沖</th><td><b>0.15%</b></td><td>賣 1 萬元，付 15 元</td></tr>
+      <tr><th scope="row">股票型 ETF</th><td><b>0.1%</b></td><td>賣 1 萬元，付 10 元</td></tr>
+    </table>
+    <p><b>當沖</b>是同一天買又賣同一檔，股票的稅減半，到 <span class="nw">2027-12-31</span>。<b>ETF</b> 是一次買一籃子股票的基金，<a class="in" href="h7-etf-cost.html">每年還有別的費用</a>。</p>
+    <p class="oldnote"><b>常看錯：</b>以為賠錢賣就不用付稅。它只看你賣了多少錢，賠錢也要付。</p>
+  </section>
+
+  <section class="step" id="calc">
+    <h2><span>2</span>實際算一次：買 1 張再賣掉</h2>
+    <p>1 張是 1,000 股，假設股價 40 元。</p>
+    <figure>
+      <svg viewBox="0 0 320 286" role="img" aria-label="範例。買進：股票 40 元乘 1,000 股是 40,000 元，手續費 57 元，要付 40,057 元。賣出，價格一樣：股票 40,000 元，扣手續費 57 元，扣證交稅 120 元，拿回 39,823 元。買賣同價，總共付出 234 元">
+        <rect x="1" y="1" width="318" height="102" rx="12" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/>
+        <rect x="1" y="112" width="318" height="126" rx="12" fill="#0b0c0f" stroke="#fff" stroke-opacity=".2"/>
+        <g font-weight="700"><text x="14" y="25">買 1 張</text><text class="e d" x="306" y="25" font-weight="400">範例</text><text x="14" y="136">賣 1 張，價格一樣</text></g>
+        <g><text class="d" x="14" y="48">40 元 × 1,000 股</text><text class="e" x="306" y="48">40,000</text><text class="d" x="14" y="70">手續費 0.1425%</text><text class="e" x="306" y="70">＋57</text></g>
+        <path d="M14 78H306M14 213H306" stroke="#fff" stroke-opacity=".18"/>
+        <text x="14" y="96" font-weight="700">你要付</text><text class="e a big" x="306" y="97">40,057 元</text>
+        <g><text class="d" x="14" y="159">40 元 × 1,000 股</text><text class="e" x="306" y="159">40,000</text><text class="d" x="14" y="181">手續費 0.1425%</text><text class="e" x="306" y="181">−57</text><text class="d" x="14" y="203">證交稅 0.3%</text><text class="e" x="306" y="203">−120</text></g>
+        <text x="14" y="231" font-weight="700">你拿回</text><text class="e a big" x="306" y="232">39,823 元</text>
+        <text class="m" x="160" y="260">57＋57＋120</text>
+        <text class="m big a" x="160" y="282">股價沒動，還是付了 234 元</text>
+      </svg>
+    </figure>
+    <p id="small" style="scroll-margin-top:12px"><b>買很少，手續費會變很貴。</b>券商可以訂「每筆最低收多少」。假設是 20 元，買 1,000 元照算才 1 元多，還是收 20 元。</p>
+    <figure>
+      <svg viewBox="0 0 320 142" role="img" aria-label="範例，假設每筆最低 20 元。買 1,000 元，25 股，收 20 元，佔 2%。買 4,000 元，100 股，收 20 元，佔 0.5%。買 40,000 元，1 張，收 57 元，佔 0.1425%">
+        <g font-weight="700"><text x="2" y="15">買 1,000 元（25 股）</text><text x="2" y="64">買 4,000 元（100 股）</text><text x="2" y="113">買 40,000 元（1 張）</text></g>
+        <g><text class="e" x="318" y="15">收 20 元</text><text class="e" x="318" y="64">收 20 元</text><text class="e" x="318" y="113">收 57 元</text></g>
+        <rect x="2" y="22" width="248" height="20" rx="3" fill="#ffb15c"/><rect x="2" y="71" width="62" height="20" rx="3" fill="#efe6d4"/><rect x="2" y="120" width="17.700" height="20" rx="3" fill="#efe6d4"/>
+        <text class="big a" x="258" y="38">佔 2%</text><text class="big" x="72" y="87">佔 0.5%</text><text class="big" x="28" y="136">佔 0.1425%</text>
+      </svg>
+      <figcaption>最低 20 元是證交所舉的例子，每家不同。照 0.1425% 算，買到約 14,000 元才滿 20 元。</figcaption>
+    </figure>
+    <p class="oldnote"><b>常用錯：</b>把 4,000 元拆 4 次買，要付 4 次 20 元。一次買只付 1 次。</p>
+  </section>
+
+  <section class="step" id="when">
+    <h2><span>3</span>哪天扣款：往後數 2 個營業日</h2>
+    <p>成交那天不算，從下一個營業日數 1、2。<b>數到 2 那天，早上 10 點前</b>錢要在戶頭裡。</p>
+    <figure>
+      <svg viewBox="0 0 320 182" role="img" aria-label="週曆。第 1 個例子，1 月 7 日星期四買，1 月 11 日星期一扣款。第 2 個例子，1 月 8 日星期五買，1 月 12 日星期二扣款。第 3 個例子，12 月 31 日星期四買，1 月 1 日股市放假，1 月 5 日星期二扣款">
+        <text class="m d" x="26" y="14">一</text><text class="m d" x="78" y="14">二</text><text class="m d" x="130" y="14">三</text><text class="m d" x="182" y="14">四</text><text class="m d" x="234" y="14">五</text><text class="m d" x="276" y="14">六</text><text class="m d" x="305" y="14">日</text>
+        <rect x="1" y="22" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="26" y="40">12/28</text><rect x="53" y="22" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="78" y="40">29</text><rect x="105" y="22" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="130" y="40">30</text><rect x="158" y="23" width="48" height="48" rx="7" fill="#0b0c0f" stroke="#ffb15c" stroke-width="2"/><text class="m" x="182" y="40">31</text><text class="m a" x="182" y="62" font-weight="700">③ 買</text><rect x="209" y="22" width="50" height="50" rx="6" fill="#2c2930"/><text class="m d" x="234" y="40">1/1</text><text class="m d" x="234" y="62">放假</text><rect x="262" y="22" width="28" height="50" rx="6" fill="#2c2930"/><text class="m d" x="276" y="40">2</text><rect x="291" y="22" width="28" height="50" rx="6" fill="#2c2930"/><text class="m d" x="305" y="40">3</text>
+        <rect x="1" y="76" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="26" y="94">4</text><rect x="53" y="76" width="50" height="50" rx="7" fill="#ffb15c"/><text class="m k" x="78" y="94">5</text><text class="m k" x="78" y="116" font-weight="700">③ 扣</text><rect x="105" y="76" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="130" y="94">6</text><rect x="158" y="77" width="48" height="48" rx="7" fill="#0b0c0f" stroke="#ffb15c" stroke-width="2"/><text class="m" x="182" y="94">7</text><text class="m a" x="182" y="116" font-weight="700">① 買</text><rect x="210" y="77" width="48" height="48" rx="7" fill="#0b0c0f" stroke="#ffb15c" stroke-width="2"/><text class="m" x="234" y="94">8</text><text class="m a" x="234" y="116" font-weight="700">② 買</text><rect x="262" y="76" width="28" height="50" rx="6" fill="#2c2930"/><text class="m d" x="276" y="94">9</text><rect x="291" y="76" width="28" height="50" rx="6" fill="#2c2930"/><text class="m d" x="305" y="94">10</text>
+        <rect x="1" y="130" width="50" height="50" rx="7" fill="#ffb15c"/><text class="m k" x="26" y="148">11</text><text class="m k" x="26" y="170" font-weight="700">① 扣</text><rect x="53" y="130" width="50" height="50" rx="7" fill="#ffb15c"/><text class="m k" x="78" y="148">12</text><text class="m k" x="78" y="170" font-weight="700">② 扣</text><rect x="105" y="130" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="130" y="148">13</text><rect x="157" y="130" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="182" y="148">14</text><rect x="209" y="130" width="50" height="50" rx="7" fill="#0b0c0f" stroke="#fff" stroke-opacity=".18"/><text class="m d" x="234" y="148">15</text><rect x="262" y="130" width="28" height="50" rx="6" fill="#2c2930"/><text class="m d" x="276" y="148">16</text><rect x="291" y="130" width="28" height="50" rx="6" fill="#2c2930"/><text class="m d" x="305" y="148">17</text>
+      </svg>
+      <figcaption>2026/12 到 2027/1。橘框是買，橘底是扣款。</figcaption>
+    </figure>
+    <table class="set">
+      <tr><th scope="row">① 週四買</th><td>週五數 1，<b>下週一</b>數 2</td></tr>
+      <tr><th scope="row">② 週五買</th><td>下週一數 1，<b>下週二</b>數 2</td></tr>
+      <tr><th scope="row">③ 碰到放假</th><td>1/1 不算，1/4 數 1，<b>1/5</b> 數 2</td></tr>
+    </table>
+    <p><b>要放多少？</b>股票的錢加手續費，像上面的 40,057 元。放在<b>交割戶頭</b>，就是開戶時跟券商配好的銀行戶頭。券商也可以在你下單時就先收。</p>
+    <p><b>賣掉的錢</b>也是數到 2 那天，早上 11 點後進來。同一天有買有賣，只算差額。</p>
+    <p class="oldnote"><b>常用錯：</b>週一買、週二賣，以為不用放錢。買的週三就扣，賣的週四才進來。</p>
+    <details style="margin-top:8px"><summary>過年前也這樣數嗎？</summary>
+      <p>過年前有兩天股市沒開，但照樣扣款，這兩天要算。2027 年是 2/2 和 2/3。所以 2/1 買，2/3 早上 10 點前扣款，不是年後。</p>
+      <p>每年放假日看證交所的<a class="in" href="https://www.twse.com.tw/zh/trading/holiday.html" target="_blank" rel="noopener">開休市日期</a>。颱風天股市停一天，扣款也往後延。</p>
+    </details>
+  </section>
+
+  <section class="step" id="short">
+    <h2><span>4</span>戶頭錢不夠，會怎樣</h2>
+    <p><b>先做這件事：</b>還沒到 10 點，馬上存錢。來不及，立刻打給你的券商。</p>
+    <p>付錢、拿股票，叫<b>交割</b>。時間到了錢不夠，叫<b>違約交割</b>。證交所的規定：</p>
+    <table class="set dft">
+      <tr><th scope="row">通報</th><td>券商要報給證交所</td></tr>
+      <tr><th scope="row">違約金</th><td>最多是成交金額的 7%。買 40,000 元，最多 2,800 元</td></tr>
+      <tr><th scope="row">股票</th><td>會被賣掉抵你欠的錢。有剩還你，不夠你要補</td></tr>
+      <tr><th scope="row">補救</th><td>通報後 3 個營業日內還清，券商可以讓你留著帳戶</td></tr>
+      <tr><th scope="row">沒還清</th><td>帳戶會被取消。沒結清又沒滿 5 年，每家券商都不能讓你下單</td></tr>
+    </table>
+    <p class="oldnote"><b>常看錯：</b>以為那天有存就好，其實是<b>早上 10 點前</b>。下單前就先放好，最簡單。</p>
+  </section>
+
+  <section class="step" id="odd">
+    <h2><span>5</span>一張、零股，差在哪</h2>
+    <p><b>一張</b>是 1,000 股。<b>零股</b>是 1 到 999 股，買不起一張也能買，分兩個時段：</p>
+    <figure>
+      <svg viewBox="0 0 320 160" role="img" aria-label="時間軸。一張，8:30 到 13:30 可以下單，9:00 開始成交。盤中零股，也是 8:30 到 13:30 下單，9:00 開始成交。盤後零股，13:40 到 14:30 下單，14:30 一次成交">
+        <g font-weight="700"><text x="2" y="15">一張</text><text x="2" y="69">盤中零股</text><text x="2" y="123">盤後零股</text></g>
+        <g><text class="e a" x="318" y="15">8:30–13:30</text><text class="e a" x="318" y="69">8:30–13:30</text><text class="e a" x="318" y="123">13:40–14:30</text></g>
+        <g fill="#fff" fill-opacity=".07"><rect x="2" y="22" width="316" height="26" rx="5"/><rect x="2" y="76" width="316" height="26" rx="5"/><rect x="2" y="130" width="316" height="26" rx="5"/></g>
+        <g fill="#57525e"><rect x="2" y="22" width="26" height="26" rx="5"/><rect x="2" y="76" width="26" height="26" rx="5"/></g>
+        <g fill="#efe6d4"><rect x="29" y="22" width="236" height="26" rx="3"/><rect x="29" y="76" width="236" height="26" rx="3"/></g>
+        <rect x="274" y="130" width="44" height="26" rx="5" fill="#ffb15c"/>
+        <g font-weight="700"><text class="m k" x="147" y="40">9:00 開始成交</text><text class="m k" x="147" y="94">9:00 開始成交</text></g>
+        <text class="e" x="266" y="148">14:30 一次成交</text>
+      </svg>
+      <figcaption>橘字是下單時間。灰色小段先收單，還沒成交。</figcaption>
+    </figure>
+    <ul class="pt">
+      <li>稅、扣款日和一張一樣，最低手續費可能不同。</li>
+      <li>要自己填價格，不能當沖。</li>
+      <li>盤中沒成交，不會留到盤後。</li>
+      <li>盤中只能用電子下單，像 App、網頁。</li>
+    </ul>
+    <p>舊文章寫盤中零股 9:00 才能下單，<b><span class="nw">2026-12-07</span> 起改成 8:30</b>，和一張一樣。</p>
+    <p class="oldnote"><b>常用錯：</b>股價 40 元，買 5 股是 200 元，按成 5 張是 20 萬元。先看單位。</p>
+  </section>
+
+  <section class="step" id="mine">
+    <h2><span>6</span>查自己的手續費是多少</h2>
+    <p><b>已經買過：</b>看券商當天通知你的<b>買賣報告書</b>，上面要寫手續費、稅、哪天交割、付多少。App 裡找不到，就問券商。</p>
+    <div class="fm">手續費 ÷ 成交金額＝你的費率<br>例：57 ÷ 40,000＝0.1425%</div>
+    <p><b>還沒開戶，或看不懂：</b>直接問這 4 句。</p>
+    <ol class="ask">
+      <li>我的手續費率是多少？有打折嗎？</li>
+      <li>打折是當下少收，還是之後才退？</li>
+      <li>買一張和買零股，每筆最低各收多少？</li>
+      <li>扣款的是哪個戶頭？最晚幾點要有錢？</li>
+    </ol>
+  </section>
+
+  <section class="step" id="table">
+    <h2><span>7</span>截圖存起來：一張總表</h2>
+    <figure>
+      <svg viewBox="0 0 320 424" role="img" aria-label="總表。買：付手續費。賣：付手續費和證交稅，股票 0.3%，股票型 ETF 0.1%，當沖股票 0.15% 到 2027 年底。扣款：成交後第 2 個營業日，早上 10 點前。週四買，下週一扣；週五買，下週二扣；放假不算。賣掉的錢，同一天早上 11 點過後進來。零股 1 到 999 股，盤中 8:30 到 13:30，盤後 13:40 到 14:30。別踩：買太少，最低手續費很傷；週一買週二賣，還是要先準備錢；錢不夠，馬上打給券商">
+        <rect x="1" y="1" width="318" height="422" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/>
+        <text class="m big" x="160" y="30">買賣台股，付多少、哪天扣</text>
+        <path d="M14 43H306M14 77H306M14 157H306M14 237H306M14 293H306M14 386H306" stroke="#fff" stroke-opacity=".16"/>
+        <g><text class="a big" x="14" y="66">買</text><text class="a big" x="14" y="101">賣</text><text class="a big" x="14" y="181">扣款</text><text class="a big" x="14" y="261">零股</text></g>
+        <g font-weight="700"><text x="66" y="65">手續費（券商自己訂）</text><text x="66" y="100">手續費＋證交稅</text><text x="66" y="180">第 2 個營業日，早上 10 點前</text><text x="66" y="260">1 到 999 股</text></g>
+        <g><text x="66" y="123">股票 0.3%｜股票型 ETF 0.1%</text><text class="d" x="66" y="146">股票當沖 0.15%，到 2027 年底</text>
+        <text x="66" y="203">週四買→下週一｜週五買→下週二</text><text class="d" x="66" y="226">賣掉的錢，那天 11 點過後進來</text>
+        <text x="66" y="283">盤中 8:30–13:30｜盤後 13:40–14:30</text></g>
+        <text x="14" y="317" font-weight="700" style="fill:#ffcf98">記住 3 件事</text>
+        <g><text x="14" y="337">1. 買太少，手續費佔很多</text><text x="14" y="357">2. 放假不算，扣款會往後延</text><text x="14" y="377">3. 錢不夠，馬上打給你的券商</text></g>
+        <text class="m d" x="160" y="409">2026-12-23 查｜玉米 @eth_77777</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="step" id="quiz">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details><summary>星期五買，錢最晚什麼時候要在？</summary><p><b>下星期二早上 10 點前。</b>下星期一數 1，星期二數 2。中間有放假，就再往後。</p></details>
+    <details><summary>賣 50,000 元的股票，稅多少？</summary><p><b>150 元。</b>50,000 × 0.3%。如果賣的是股票型 ETF，是 50 元。手續費另外算。</p></details>
+    <details><summary>最低收 20 元，買 500 元佔幾 %？</summary><p><b>4%。</b>20 ÷ 500。買 40,000 元，照 0.1425% 算，才佔 0.1425%。</p></details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+  <p class="note" style="text-align:center">第一次看盤，先看<a class="in" href="h1-kbar.html">K 線、成交量、五檔</a>。</p>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">都是 <span class="nw">2026-12-23</span> 在官方網站讀的。股價 40 元、最低 20 元是範例。扣款和零股的時間，上市、上櫃都一樣。沒找到官方比較每家費率的網頁，這裡也不推薦哪一家。</p>
+    <details><summary>定義和數字（12 筆，2026-12-23 讀）</summary>
+      <ol class="src">
+        <li>第 2 個營業日、早上 10 點前付、11 點後拿到、買賣相抵、一張和零股的時間、颱風天順延：證交所<a href="https://www.twse.com.tw/zh/products/system/trading.html" target="_blank" rel="noopener">集中市場交易制度介紹</a></li>
+        <li>星期一買、星期三早上 10 點前付的例子，交割戶頭：證交所證好學<a href="https://academy.twse.com.tw/page/library/trade/3.html" target="_blank" rel="noopener">成交了！然後呢？</a>。開戶時配好銀行：<a href="https://academy.twse.com.tw/page/library/trade/1.html" target="_blank" rel="noopener">怎麼委託買賣？</a></li>
+        <li>手續費券商自己訂、可以打折和訂每筆最低、超過 0.1425% 要先通知、之後再退的做法：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007304" target="_blank" rel="noopener">證交所營業細則</a>第 94 條</li>
+        <li>最低 20 元、買 1,000 元佔 2% 的例子，零股是 1 到 999 股，小心單位差 1,000 倍：證交所<a href="https://www.twse.com.tw/market_insights/zh/detail/ff8080818bf08529018bf6c8a5690016" target="_blank" rel="noopener">投資新利器－盤中零股交易</a>（2023 年的文章，時間是舊的，只用手續費的例子）</li>
+        <li>證交稅 0.3%、0.1%，當沖 0.15% 到民國 116 年 12 月 31 日，向賣的人收：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340078" target="_blank" rel="noopener">證券交易稅條例</a>第 2、2-2 條。債券 ETF 另有規定，在第 2-1 條，這頁沒講</li>
+        <li>ETF 賣出時 0.1%：證交所投資人知識網<a href="https://investoredu.twse.com.tw/pages/TWSE_InvestmentQA.aspx?ID=11" target="_blank" rel="noopener">ETF 問答</a></li>
+        <li>2027 年放假日，2/2、2/3 只辦交割：證交所<a href="https://www.twse.com.tw/zh/trading/holiday.html" target="_blank" rel="noopener">開休市日期</a></li>
+        <li>違約金上限 7%（當沖的算法不同）、股票賣掉抵、3 個營業日、取消帳戶，下單時可以先收錢，成交當天通知買賣報告書：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007113" target="_blank" rel="noopener">證券經紀商受託契約準則</a>第 11、12、19 條。沒結清、沒滿 5 年不能開戶：營業細則第 76 條。還清以後，有一段時間下單要先付錢，也在第 76 條</li>
+        <li>券商原則上要在當天早上 11 點前通報：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007074" target="_blank" rel="noopener">遲延交割及違約案件處理作業要點</a>第 2 點。因為銀行作業才發現錢不夠，最晚到晚上 8 點</li>
+        <li>違約嚴重到「足以影響市場秩序」，另外有刑責：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001" target="_blank" rel="noopener">證券交易法</a>第 155、171 條</li>
+        <li>零股照一般交割，12/07 起 8:30 開始：<a href="https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007115" target="_blank" rel="noopener">上市股票零股交易辦法</a>第 3、9 條。上櫃的時間：櫃買中心<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/rules/system.html" target="_blank" rel="noopener">交易系統簡介</a>、<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/rules/odd-lot.html" target="_blank" rel="noopener">盤中零股專區</a></li>
+        <li>買賣報告書要寫哪些欄位：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400008" target="_blank" rel="noopener">委託書、買賣報告書及對帳單的記載準則</a>第 6 條</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+</body>
+</html>

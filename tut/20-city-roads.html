@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Roads 中文教學｜把你住的城市每一條路畫成海報</title>
-<meta name="description" content="City Roads 是一個開源網站：打一個城市的名字，它就把那個城市裡的每一條路一次畫出來。可以換顏色，存成圖片或向量檔，拿去印海報。不用註冊、不用付錢。">
+<meta name="description" content="點一下，你住的城市每條路就畫出來。能換顏色、改字、存成桌布。免費，不用註冊，手機可以做。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="City Roads 中文教學｜把你住的城市每一條路畫成海報">
-<meta property="og:description" content="City Roads 是一個開源網站：打一個城市的名字，它就把那個城市裡的每一條路一次畫出來。可以換顏色，存成圖片或向量檔，拿去印海報。不用註冊、不用付錢。">
+<meta property="og:description" content="點一下，你住的城市每條路就畫出來。能換顏色、改字、存成桌布。免費，不用註冊，手機可以做。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,35 +62,86 @@
 <body>
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
-  <h1>把城市的每一條路畫成海報：<b>City Roads</b> 中文教學</h1>
-  <p class="lead">City Roads 是一個開源網站：打一個城市的名字，它就把那個城市裡的每一條路一次畫出來。可以換顏色，存成圖片或向量檔，拿去印海報。不用註冊、不用付錢。</p>
+  <h1>點一下，<b>你住的城市每一條路都畫出來</b></h1>
+  <p class="lead">影片裡那張台北海報，是 City Roads 這個網站畫的。免費，不用註冊，不用登入。<br><b style="color:var(--text)">用手機</b>：第 1 到 5 步都做得到，存下來可以當桌布。<br><b style="color:var(--text)">要印大張海報</b>：最後的第 6 步要用電腦。</p>
 
   <section class="step">
-    <h2><span>1</span>打開網站，打城市名字</h2>
-    <p>開下面這個網址，在「Enter a city name to start」的框裡打城市名字，中文、英文都可以（例如「台北」「臺南市」「臺中市」）。按「<b>Find City Bounds</b>」，會列出找到的地方，點後面寫「<b>(administrative)</b>」的那一行，那是城市的行政區界。</p>
+    <h2><span>1</span>點你的城市，圖自己跑出來</h2>
+    <p>點一個城市，等幾秒，它的路就全部畫出來。</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 14px">
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E8%87%BA%E5%8C%97%E5%B8%82&amp;areaId=3601293250&amp;auto=1" target="_blank" rel="noopener">台北市</a>
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E8%87%BA%E4%B8%AD%E5%B8%82&amp;areaId=3602921154&amp;auto=1" target="_blank" rel="noopener">台中市</a>
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E8%87%BA%E5%8D%97%E5%B8%82&amp;areaId=3602418506&amp;auto=1" target="_blank" rel="noopener">台南市</a>
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E9%AB%98%E9%9B%84%E5%B8%82&amp;areaId=3602127079&amp;auto=1" target="_blank" rel="noopener">高雄市</a>
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E6%96%B0%E7%AB%B9%E5%B8%82&amp;areaId=3602849488&amp;auto=1" target="_blank" rel="noopener">新竹市</a>
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E5%9F%BA%E9%9A%86%E5%B8%82&amp;areaId=3601296154&amp;auto=1" target="_blank" rel="noopener">基隆市</a>
+      <a class="link" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/?q=%E5%98%89%E7%BE%A9%E7%B8%A3&amp;areaId=3602908173&amp;auto=1" target="_blank" rel="noopener">嘉義縣</a>
+      <a class="link alt" style="margin:0;padding:12px 6px" href="https://anvaka.github.io/city-roads/" target="_blank" rel="noopener">其他縣市</a>
+    </div>
+    <p>高雄打開會像空白，基隆會縮在左下角，都沒有壞，看第 3 步。上面沒有你的縣市，看第 2 步。</p>
+    <figure class="shot"><img src="../assets/tut/20-city-roads-1.webp?v=20261223" alt="手機畫面，米色的底，台北市的路用黑色細線全部畫出來，上面是 Customize 和 Try another city 兩顆按鈕" width="560" height="890" loading="lazy" decoding="async"><figcaption>點「台北市」之後看到的畫面。</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>2</span>沒有你的縣市，自己打名字</h2>
+    <p><b>①</b> 打開下面的網址，打<b>全名</b>，最後的「市」「縣」「區」不能省<br>
+      <b>②</b> 點右邊的 <b>Find City Bounds</b>（找城市範圍）<br>
+      <b>③</b> 點寫著「臺灣」和 <b>(administrative)</b>（行政區）的那一行</p>
     <div class="copy"><code>https://anvaka.github.io/city-roads/</code><button type="button">複製</button></div>
+    <p style="margin-top:10px">打「新北」會跑到中國，要打「新北市」；「板橋區」會先列出東京的，看清楚再點。</p>
+    <p>只畫一個區也可以，例如「左營區」，我們等了 13 秒；新北市比較大，等了 2 分鐘。</p>
+    <figure class="shot"><img src="../assets/tut/20-city-roads-2.webp?v=20261223" alt="上面是搜尋框，打了嘉義市，標 1；右邊的 Find City Bounds 標 2；下面的結果清單，寫著嘉義市、臺灣、administrative 的那一行標 3，再下面一行是越南的" width="680" height="666" loading="lazy" decoding="async"><figcaption>打全名，點有「臺灣」的那一行。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>2</span>等它把路載完</h2>
-    <p>上面會顯示「Loaded …%」，載完整張圖就出來了。網站自己寫：大城市可能要下載 200MB 以上的資料，也比較吃電腦，<b>建議用電腦開</b>，手機可能會卡。有些城市網站沒有現成的資料，要即時跟 OpenStreetMap 要，伺服器忙的時候會一直顯示「Trying a different server」，過一陣子再試。載完以後，用滑鼠滾輪或兩隻手指縮放，按住拖曳可以移動。有些城市的行政區很大（包含山區或外島），整張圖會變很小，放大到你要的範圍再存就好。</p>
+    <h2><span>3</span>放大到你家附近</h2>
+    <p>兩根手指張開是放大，往內捏是縮小，一根手指按住可以拖。放大之後，連巷子都看得到。</p>
+    <p><b>高雄</b>：東沙島和太平島也算在高雄裡面，所以路縮成右上角一小團。往左下拖到中間，再放大就有了。基隆是往右上拖。</p>
+    <figure class="shot"><img src="../assets/tut/20-city-roads-3.webp?v=20261223" alt="左邊是剛打開的高雄，畫面空白，右上角一小團黑色用黃圈圈起來，箭頭往左下；右邊是拖過來再放大，高雄的路出現了" width="680" height="536" loading="lazy" decoding="async"><figcaption>高雄的路躲在右上角，拖過來就看得到。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>3</span>換顏色</h2>
-    <p>按左上「<b>Customize...</b>」，Colors 那一排有三格：<b>lines</b> 是路的顏色、<b>background</b> 是底色、<b>labels</b> 是右下城市名字的顏色。點色塊會跳出選色器，可以直接打色碼。片裡的深藍底金線：background 打 <b>0B1D33</b>，lines 打 <b>F2C46D</b>，labels 也打 <b>F2C46D</b>。</p>
+    <h2><span>4</span>換成深藍底、金色的路</h2>
+    <p><b>①</b> 點左上角的 <b>Customize...</b>（自己調）<br>
+      <b>②</b> 點 <b>lines</b>（路）上面那格顏色<br>
+      <b>③</b> 把 <b>Hex</b> 那格的字刪掉，貼上金色的色碼，再點旁邊空白的地方</p>
+    <div class="copy"><code>F2C46D</code><button type="button">複製</button></div>
+    <p style="margin-top:10px">再用一樣的方法，把 <b>background</b>（底色）換成深藍，<b>labels</b>（右下角的字）換成金色。</p>
+    <div class="copy"><code>0B1D33</code><button type="button">複製</button></div>
+    <p style="margin-top:10px">不想打色碼，就點下面那兩排小色塊。</p>
+    <figure class="shot"><img src="../assets/tut/20-city-roads-4.webp?v=20261223" alt="Customize 標 1；lines 上面的色塊標 2；跳出來的調色盤，Hex 那格寫 F2C46D，標 3；下面的台北已經變成深藍底、金色的路" width="680" height="1037" loading="lazy" decoding="async"><figcaption>三格都換好，就是影片裡的顏色。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>4</span>存成圖片或向量檔</h2>
-    <p>同一個 Customize 面板往下看 Export：<br>「<b>As an image (.png)</b>」：把現在螢幕上看到的範圍存成圖片，發社群、當桌布用這個。<br>「<b>As a vector (.svg)</b>」：存成向量檔，放大不會糊，要印大張海報用這個。整個城市的 SVG 檔會很大，用電腦開比較順。<br>「Onto a mug」是印在馬克杯上的付費服務，不用也可以存圖。</p>
+    <h2><span>5</span>改名字，存成圖片</h2>
+    <p><b>①</b> 點右下角的城市名，會出現虛線框。<b>再點一下</b>可以改字，按住可以搬位置<br>
+      <b>②</b> 回到 <b>Customize...</b>，點 <b>As an image (.png)</b>（存成圖片）</p>
+    <p>存下來的就是螢幕上的畫面，按鈕不會印進去。</p>
+    <p>右下角的 data © OpenStreetMap 是地圖資料的出處，會一起存進去，留著就好。</p>
+    <figure class="shot"><img src="../assets/tut/20-city-roads-5.webp?v=20261223" alt="上面是右下角的城市名，已經改成我住的台北，標 1；下面是 Customize 面板，As an image (.png) 標 2" width="680" height="721" loading="lazy" decoding="async"><figcaption>字可以改成你要的，再存成圖片。</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>5</span>拿去印海報</h2>
-    <p>存好的 SVG 或 PNG 可以拿去影印店或線上印刷印。路的資料來自 OpenStreetMap（開放街圖），印出來或分享的時候，記得在角落寫「<b>data © OpenStreetMap contributors</b>」。</p>
+    <h2><span>6</span>要印大張海報，用電腦存</h2>
+    <p><b>這一步要用電腦。</b>手機換好的顏色不會帶過來，所以在電腦上打開同一個城市，把第 4、5 步再做一次。</p>
+    <p>滾輪放大，按住滑鼠拖，把畫面排好，最後點 <b>As a vector (.svg)</b>（存成向量檔）。這種檔放多大都不會糊。</p>
+    <p>先問印刷店收不收 SVG，再請他們把這個網址印在角落，這是 OpenStreetMap 請大家做的：</p>
+    <div class="copy"><code>https://www.openstreetmap.org/copyright</code><button type="button">複製</button></div>
   </section>
+  <details class="note" style="margin:0 0 14px;padding:0 16px">
+    <summary style="padding:10px 0;cursor:pointer;color:var(--text)">卡住了，或想要最新的路？點這裡</summary>
+    <p style="margin:0 0 10px"><b>顏色換好又不見了</b>：重新整理、換別的城市，都會變回米色。換好就先存圖。</p>
+    <p style="margin:0 0 10px"><b>一直在轉，或跳出 servers are busy</b>：地圖的伺服器在忙。點 <b>Retry</b>（再試一次），或過幾分鐘再來。</p>
+    <p style="margin:0 0 10px"><b>放大之後一片空白</b>：放過頭了，兩根手指往內捏就回來。</p>
+    <p style="margin:0 0 10px"><b>手機很卡，或網頁自己關掉</b>：城市太大了，改打一個區的名字。</p>
+    <p style="margin:0 0 10px"><b>SVG 檔太大打不開</b>：整個台北市是 14 MB，放大到只剩一小塊再存，就不到 1 MB（2026-12-23 用電腦試的）。</p>
+    <p style="margin:0 0 10px"><b>存不了圖</b>：如果是從 IG 或 LINE 裡面打開的，複製網址，改用 Chrome 或 Safari 開。</p>
+    <p style="margin:0 0 10px"><b>找不到新開的路</b>：第 1 步那七個縣市，用的是網站 2020 年 11 月 2 日存好的資料。想要現在的路，在網址最後面加上 <b>&amp;cache=0</b>。台北可以直接點下面這顆，我們等了 1 分鐘。</p>
+    <a class="link alt" style="margin:4px 0 14px" href="https://anvaka.github.io/city-roads/?q=%E8%87%BA%E5%8C%97%E5%B8%82&amp;areaId=3601293250&amp;auto=1&amp;cache=0" target="_blank" rel="noopener">台北市，現在的路</a>
+  </details>
 
-  <a class="link" href="https://anvaka.github.io/city-roads/" target="_blank" rel="noopener">打開 City Roads</a>
+  <a class="link" href="https://anvaka.github.io/city-roads/" target="_blank" rel="noopener">打開 City Roads，打你的城市</a>
   <a class="link alt" href="https://github.com/anvaka/city-roads" target="_blank" rel="noopener">原始碼（GitHub：anvaka/city-roads）</a>
   <a class="link alt" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 的資料授權說明</a>
-  <p class="note">City Roads 是 Andrei Kashcha（GitHub @anvaka）做的開源網站（MIT 授權），不是我們做的；路的資料來自 OpenStreetMap。影片裡的數字是 2026-12-04 讀的：GitHub 9,857 顆星（會變）。片裡的城市是臺北市、臺南市、臺中市。</p>
+  <p class="note"><b>要不要錢</b><br>不用。畫圖、換顏色、存圖都沒有要我們付錢或登入（2026-12-23）。頁面上的 buy me a coffee 是贊助作者，Onto a mug 是訂做馬克杯，都不用點。</p>
+  <p class="note"><b>誰做的</b><br>Andrei Kashcha（GitHub 帳號 anvaka），程式碼公開，MIT 授權，GitHub 9,879 顆星（2026-12-23 讀）。影片裡的 9,857 是 2026-12-04 讀的。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>路的資料哪裡來</b><br>OpenStreetMap（開放街圖），一張大家一起畫的地圖。第 1 步的七個縣市，是網站在 2020 年 11 月 2 日存好的；第 2 步自己打的其他縣市和區，是當場去跟 OpenStreetMap 要的。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>用手機大小的畫面，第 1 到 5 步都做出來了，七個縣市的網址都打開過。第 6 步用電腦大小的畫面做過。等幾秒是我們那時候的，網路和電腦不同會差很多。圖上的黃框、數字和箭頭是我們加的。<br><b>沒走到的：</b>沒有拿真的手機試，也沒有從 IG、LINE 裡面打開試。圖片和 SVG 有檢查內容，但沒有真的存進手機，存到哪裡要看你的手機。伺服器忙的畫面沒遇到，寫法是照網站的程式碼。沒有真的拿去印。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

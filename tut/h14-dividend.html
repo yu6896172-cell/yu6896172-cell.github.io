@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>除權息怎麼看｜除息股價為什麼會掉、哪天以前買、殖利率</title><meta property="og:url" content="https://yu6896172-cell.github.io/tut/h14-dividend.html">
+<meta name="description" content="除息那天股價變低，是因為公司把錢發給你。7 張圖講清楚參考價怎麼算、哪天以前買才領得到、填息是什麼、殖利率高為什麼不一定比較好，還有會扣哪些錢、去哪裡查。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="除權息怎麼看｜除息股價為什麼會掉、哪天以前買、殖利率">
+<meta property="og:description" content="除息那天股價變低，是因為公司把錢發給你。7 張圖講清楚參考價怎麼算、哪天以前買才領得到、填息是什麼、殖利率高為什麼不一定比較好，還有會扣哪些錢、去哪裡查。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 14px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .link { border-radius:16px; color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  :root { --up:#ff7466; --dn:#3ccf91; }
+  .lead b { color:var(--text); }
+  .step { scroll-margin-top:12px; }
+  .step .oldnote { margin:12px 0 2px; font-size:16px; line-height:1.6; }
+  .step .oldnote { color:#e8dccb; }
+  .step .oldnote b { color:var(--hi); }
+  .fm { margin:0 0 10px; padding:9px 12px; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; font-size:16px; line-height:1.65; color:var(--text); font-variant-numeric:tabular-nums; }
+  figure { margin:12px 0; }
+  figure svg { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
+  figcaption { margin-top:6px; color:var(--dim); font-size:14px; line-height:1.55; text-align:center; text-wrap:pretty; }
+  svg text { font-family:inherit; font-size:14px; fill:var(--text); font-variant-numeric:tabular-nums; }
+  svg .d { fill:var(--dim); }
+  svg .a { fill:var(--hi); font-weight:700; }
+  svg .u { fill:var(--up); }
+  svg .g { fill:var(--dn); }
+  svg .m { text-anchor:middle; }
+  svg .e { text-anchor:end; }
+  svg .big { font-size:17px; font-weight:700; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .qs a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:15px; color:#ffcf98; text-decoration:none; border:1px solid var(--line); border-radius:12px; background:#0b0c0f; }
+  .qs a:hover, .qs a:focus-visible { text-decoration:underline; }
+  .oldnote .ic { float:right; width:84px; height:auto; margin:2px 0 4px 12px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 10px; font-size:16px; line-height:1.55; }
+  th, td { padding:9px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top; font-weight:400; color:var(--dim); }
+  th { width:4em; color:var(--text); font-weight:700; }
+  td b { color:var(--text); }
+  .brief th { width:4.2em; color:var(--hi); }
+  .brief td { color:var(--text); }
+  .set th { width:5.6em; padding-right:8px; }
+  .set th small { display:block; color:var(--dim); font-size:13px; font-weight:400; line-height:1.4; }
+  details { border-top:1px solid var(--line); }
+  details:first-of-type { border-top:0; }
+  summary { padding:11px 0 11px 20px; text-indent:-20px; cursor:pointer; line-height:1.6; color:var(--text); }
+  summary::marker { color:var(--hi); }
+  details p { padding:0 0 6px 20px; }
+  .src { margin:0 0 10px; padding-left:22px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .src li { margin-bottom:6px; overflow-wrap:anywhere; }
+  .src a { color:#ffcf98; }
+  .set th { width:5.6em; }
+  .step p a, td a { color:#ffcf98; }
+  .nw { white-space:nowrap; }
+  .days th { width:5.4em; }
+  .days th small { display:block; color:var(--dim); font-size:14px; font-weight:400; line-height:1.4; }
+  .why { margin:0 0 10px; padding-left:24px; color:var(--dim); }
+  .why li { margin-bottom:6px; text-wrap:pretty; }
+  .why li::marker { color:var(--hi); font-weight:700; }
+  .why b { color:var(--text); }
+  svg .k { fill:#1b1206; }
+  svg .s { font-size:13.3px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>除權息：<b>股價為什麼會掉、怎麼查、殖利率怎麼看</b></h1>
+  <p class="lead">先講結論：除息那天股價變低，是因為公司要<b>把錢發給你</b>，加起來沒有變多。想領，最晚要在除息日的<b>前一個交易日</b>買。</p>
+
+  <section class="step">
+    <h2>30 秒先看完</h2>
+    <table class="brief">
+      <tr><th scope="row">除息</th><td>公司發現金，股價先扣掉。發的錢叫<b>現金股利</b>，也叫配息</td></tr>
+      <tr><th scope="row">除權</th><td>公司發股票，每股變便宜。發的股票叫<b>股票股利</b>，也叫配股</td></tr>
+      <tr><th scope="row">殖利率</th><td>一年的股利 ÷ 股價。很高，也可能只是股價掉了</td></tr>
+    </table>
+    <div class="qs">
+      <a href="#day">哪天買</a>
+      <a href="#fill">填息</a>
+      <a href="#fee">會扣多少</a>
+      <a href="#where">去哪查</a>
+    </div>
+  </section>
+
+  <section class="step" id="why">
+    <h2><span>1</span>除息：錢從左口袋，搬到右口袋</h2>
+    <figure>
+      <svg viewBox="0 0 320 198" role="img" aria-label="左口袋是股票，除息前 100 元，除息後 95 元。右口袋是現金，除息前 0 元，除息後 5 元。5 元從左口袋搬到右口袋，加起來除息前後都是 100 元"><path d="M6 40H132V124Q132 140 110 142L69 146L28 142Q6 140 6 124Z" fill="#0b0c0f" stroke="#b3b0b8" stroke-width="2" stroke-linejoin="round"/><path d="M12 48H126" stroke="#b3b0b8" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M188 40H314V124Q314 140 292 142L251 146L210 142Q188 140 188 124Z" fill="#0b0c0f" stroke="#ffb15c" stroke-width="2" stroke-linejoin="round"/><path d="M194 48H308" stroke="#ffb15c" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 4"/><text class="m" x="69" y="20" font-weight="700">左口袋：股票</text><text class="m" x="251" y="20" font-weight="700">右口袋：現金</text><path d="M137 92H177M170 85l8 7-8 7" fill="none" stroke="#ffb15c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="159" cy="65" r="18" fill="#ffb15c"/><text class="m k" x="159" y="70" font-weight="700">5 元</text><text class="d" x="20" y="80">前一天</text><text class="e" x="118" y="80">100 元</text><text x="20" y="114">除息後</text><text class="e big" x="118" y="115">95 元</text><text class="d" x="202" y="80">前一天</text><text class="e" x="300" y="80">0 元</text><text x="202" y="114">除息後</text><text class="e a big" x="300" y="115">5 元</text><path d="M6 160H314" stroke="#fff" stroke-opacity=".16"/><text class="m" x="160" y="184"><tspan font-weight="700">加起來：</tspan>前一天 100 元，除息後還是 100 元</text></svg>
+      <figcaption>假設每股發 5 元，沒算稅。發放日才會拿到。</figcaption>
+    </figure>
+    <div class="fm">除息參考價＝前一天收盤價 − 現金股利<br>100 − 5＝95 元</div>
+    <p>那天的漲停、跌停，用<b>參考價</b>來算。真的開在多少，還是看大家怎麼買賣。</p>
+    <p class="oldnote"><b>最常看錯 1：</b>早上打開 App，股價少了 5 元，以為賠了。先查那天是不是除息日。</p>
+    <p style="margin-top:14px"><b>除權：發的是股票，</b>像蛋糕多切一塊：</p>
+    <figure>
+      <svg viewBox="0 0 320 156" role="img" aria-label="除權前 10 格，1,000 股，每股 110 元。除權後變 11 格，1,100 股，每股 100 元。每一格變小，整條一樣長，都是 110,000 元"><text x="6" y="17"><tspan font-weight="700">前一天</tspan>　1,000 股 × 110 元</text><g fill="#57525e"><rect x="6.0" y="28" width="28.8" height="28" rx="3"/><rect x="36.8" y="28" width="28.8" height="28" rx="3"/><rect x="67.6" y="28" width="28.8" height="28" rx="3"/><rect x="98.4" y="28" width="28.8" height="28" rx="3"/><rect x="129.2" y="28" width="28.8" height="28" rx="3"/><rect x="160.0" y="28" width="28.8" height="28" rx="3"/><rect x="190.8" y="28" width="28.8" height="28" rx="3"/><rect x="221.6" y="28" width="28.8" height="28" rx="3"/><rect x="252.4" y="28" width="28.8" height="28" rx="3"/><rect x="283.2" y="28" width="28.8" height="28" rx="3"/></g><text x="6" y="87"><tspan font-weight="700">除權後</tspan>　1,100 股 × <tspan class="a">100 元</tspan></text><g fill="#57525e"><rect x="6.0" y="98" width="26.0" height="28" rx="3"/><rect x="34.0" y="98" width="26.0" height="28" rx="3"/><rect x="62.0" y="98" width="26.0" height="28" rx="3"/><rect x="90.0" y="98" width="26.0" height="28" rx="3"/><rect x="118.0" y="98" width="26.0" height="28" rx="3"/><rect x="146.0" y="98" width="26.0" height="28" rx="3"/><rect x="174.0" y="98" width="26.0" height="28" rx="3"/><rect x="202.0" y="98" width="26.0" height="28" rx="3"/><rect x="230.0" y="98" width="26.0" height="28" rx="3"/><rect x="258.0" y="98" width="26.0" height="28" rx="3"/><rect x="286.0" y="98" width="26.0" height="28" rx="3" fill="#ffb15c"/></g><text class="m" x="160" y="150">假設 1,000 股配 100 股，總共一樣是 110,000 元</text></svg>
+    </figure>
+    <div class="fm">除權參考價＝收盤價 ÷（1＋配股率）<br>110 ÷（1＋0.1）＝100 元</div>
+    <details><summary>配股率 0.1 怎麼來的？</summary><p>1,000 股配 100 股，100 ÷ 1,000＝<b>0.1</b>。公告如果寫「股票股利 1 元」，面額 10 元的股票，1 ÷ 10 也是 0.1。同一天發現金又發股票，先減現金，再除。</p></details>
+    <details><summary>表上寫「權」，一定是免費的嗎？</summary><p><b>不一定。</b>也可能是<b>現金增資</b>，要自己花錢買新股。看「無償配股率」那欄，大於 0 才有免費配的。</p></details>
+  </section>
+
+  <section class="step" id="day">
+    <h2><span>2</span>四個日子：哪天以前買才領得到</h2>
+    <figure>
+      <svg viewBox="0 0 320 259" role="img" aria-label="台積電的月曆。2026 年 12 月 9 日星期三是最晚買的一天，9 日以前買，領得到。12 月 10 日星期四是除息日，10 日以後才買，這次領不到。12 月 12 日到 16 日停止過戶。2027 年 1 月 7 日星期四是發放日"><text x="6" y="18" font-weight="700">2026 年 12 月</text><text class="d e" x="314" y="18">例：台積電</text><text class="m d s" x="28" y="42">日</text><text class="m d s" x="72" y="42">一</text><text class="m d s" x="116" y="42">二</text><text class="m d s" x="160" y="42">三</text><text class="m d s" x="204" y="42">四</text><text class="m d s" x="248" y="42">五</text><text class="m d s" x="292" y="42">六</text><rect x="139" y="50" width="42" height="44" rx="8" fill="#ffb15c" fill-opacity="1"/><rect x="183" y="50" width="42" height="44" rx="8" fill="#0b0c0f" fill-opacity="1" stroke="#ff7466" stroke-width="1.5"/><text class="m d" x="28" y="70">6</text><text class="m d" x="72" y="70">7</text><text class="m d" x="116" y="70">8</text><text class="m k" x="160" y="70" font-weight="700">9</text><text class="m" x="204" y="70" font-weight="700">10</text><text class="m d" x="248" y="70">11</text><text class="m d" x="292" y="70">12</text><text class="m k s" x="160" y="87" font-weight="700">最晚買</text><text class="m u s" x="204" y="87" font-weight="700">除息日</text><path d="M178 108H152M42 108H12M18 102l-7 6 7 6" fill="none" stroke="#ffb15c" stroke-width="2"/><path d="M186 108H198M294 108H308M302 102l7 6-7 6" fill="none" stroke="#ff7466" stroke-width="2"/><text class="m a" x="97" y="113">買了，領得到</text><text class="m u" x="246" y="113">買了，領不到</text><path d="M6 122H314" stroke="#fff" stroke-opacity=".12"/><rect x="7" y="130" width="174" height="44" rx="8" fill="#57525e" fill-opacity=".55"/><text class="m d" x="28" y="149">13</text><text class="m d" x="72" y="149">14</text><text class="m d" x="116" y="149">15</text><text class="m d" x="160" y="149">16</text><text class="m d" x="204" y="149">17</text><text class="m d" x="248" y="149">18</text><text class="m d" x="292" y="149">19</text><text class="m s" x="94" y="167">停止過戶，12 日到 16 日</text><text x="6" y="203" font-weight="700">2027 年 1 月</text><rect x="183" y="213" width="42" height="44" rx="8" fill="#ffb15c" fill-opacity="0.18"/><rect x="183" y="213" width="42" height="44" rx="8" fill="none" stroke="#ffb15c" stroke-width="1.5"/><text class="m d" x="28" y="233">3</text><text class="m d" x="72" y="233">4</text><text class="m d" x="116" y="233">5</text><text class="m d" x="160" y="233">6</text><text class="m" x="204" y="233" font-weight="700">7</text><text class="m d" x="248" y="233">8</text><text class="m d" x="292" y="233">9</text><text class="m a s" x="204" y="250">發放日</text></svg>
+      <figcaption>台積電第 2 季的股利。只是示範，不是推薦。</figcaption>
+    </figure>
+    <table class="days">
+      <tr><th scope="row">最後買進日<small>12/9</small></th><td>除息日的<b>前一個交易日</b>。零股也領得到</td></tr>
+      <tr><th scope="row">除息日<small>12/10</small></th><td>這天才買，領不到。之前就有的，這天賣掉，一樣領得到</td></tr>
+      <tr><th scope="row">停止過戶<small>12/12–16</small></th><td>公司在整理股東名單。過戶不用你自己辦</td></tr>
+      <tr><th scope="row">發放日<small>隔年 1/7</small></th><td>錢匯給你，或寄支票。這次隔了快一個月</td></tr>
+    </table>
+    <details><summary>為什麼要提早一天買？</summary><p>買了股票，成交後第 2 個營業日，才算到你手上。12/9 買，12/11 到，剛好趕上 12/12 開始整理的名單。</p></details>
+    <p class="oldnote"><b>最常看錯 2：</b>除息日當天才買。除息日是星期一，最晚<b>上星期五</b>就要買。</p>
+  </section>
+
+  <section class="step" id="fill">
+    <h2><span>3</span>填息、貼息是什麼</h2>
+    <figure>
+      <svg viewBox="0 16 320 146" role="img" aria-label="示意圖。除息前股價 100 元，除息日從 95 元開始算。之後回到 100 元，叫填息。在 95 到 100 元中間，是還沒填息。比 95 元還低，叫貼息"><path d="M44 44H306M44 98H306" stroke="#fff" stroke-opacity=".28" stroke-dasharray="4 4"/><text class="e d" x="38" y="49">100</text><text class="e d" x="38" y="103">95</text><path d="M48 44H112" stroke="#f4f2ee" stroke-width="3" stroke-linecap="round"/><path d="M112 50V88M106 82l6 8 6-8" fill="none" stroke="#f4f2ee" stroke-width="2"/><text class="m" x="80" y="32">除息前</text><text class="m" x="86" y="120">除息日</text><circle cx="112" cy="98" r="4.5" fill="#f4f2ee"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M112 98L150 84L176 66L206 44" stroke="#ff7466"/><path d="M112 98L150 92L178 84L206 74" stroke="#b3b0b8"/><path d="M112 98L150 116L178 126L206 144" stroke="#3ccf91"/></g><text class="u big" x="216" y="38">填息</text><text class="d" x="216" y="79">還沒填息</text><text class="g big" x="216" y="150">貼息</text></svg>
+      <figcaption>假設的數字。後面走哪一條，沒有人知道。</figcaption>
+    </figure>
+    <p><b>填息</b>：股價回到除息前的價格。<b>貼息</b>：沒回來，還比參考價更低。</p>
+    <p>沒填息，領到的只是自己的錢換口袋。</p>
+  </section>
+
+  <section class="step" id="yield">
+    <h2><span>4</span>殖利率：高，不一定比較好</h2>
+    <div class="fm">殖利率＝一年的每股股利 ÷ 股價 × 100%</div>
+    <figure>
+      <svg viewBox="0 0 320 168" role="img" aria-label="甲，股價 100 元，股利 5 元，殖利率 5%。甲的股價掉到 50 元，股利還是 5 元，殖利率變成 10%。黃色的股利一樣長，股價那條變短"><text x="6" y="17"><tspan font-weight="700">原本</tspan>　股價 100 元，股利 5 元</text><rect x="6" y="26" width="220" height="30" rx="4" fill="#57525e"/><rect x="6" y="26" width="11" height="30" rx="3" fill="#ffb15c"/><text class="e a" x="314" y="49" style="font-size:22px">5%</text><text x="6" y="87"><tspan font-weight="700">股價掉一半</tspan>　50 元，股利還是 5 元</text><rect x="6" y="96" width="110" height="30" rx="4" fill="#57525e"/><rect x="6" y="96" width="11" height="30" rx="3" fill="#ffb15c"/><path d="M118 97H225V125H118" fill="none" stroke="#b3b0b8" stroke-opacity=".6" stroke-dasharray="4 4"/><text class="e a" x="314" y="119" style="font-size:22px">10%</text><rect x="6" y="148" width="11" height="14" rx="3" fill="#ffb15c"/><text x="24" y="160">股利</text><rect x="70" y="148" width="22" height="14" rx="3" fill="#57525e"/><text x="99" y="160">股價</text><text class="e d" x="314" y="160">殖利率</text></svg>
+      <figcaption>假設的數字。公司沒有多發，殖利率卻變兩倍。</figcaption>
+    </figure>
+    <p><b>看到很高，先問 3 件事：</b></p>
+    <ol class="why">
+      <li><b>是不是股價掉了？</b>像上面那張圖。</li>
+      <li><b>是不是只有那年多發？</b>表上算的是「股利年度」那年，明年不一定一樣多。</li>
+      <li><b>ETF 的錢從哪來？</b>它發的錢，不一定都是賺來的。</li>
+    </ol>
+    <details><summary>收益平準金是什麼？</summary><p>配息前突然很多人買，同一筆股利要分給更多人，每個人會變少。所以新買的人付的錢，會先撥一小部分，記在<b>收益平準金</b>，配息時拿來補。證交所說，它<b>不是額外的獲利</b>，目的是公平，不是把配息衝高。</p></details>
+    <details><summary>配息來自本金，是什麼意思？</summary><p><b>就是把你投進去的錢，還一部分給你。</b>有的基金可以這樣配。照規定，名字後面要寫「基金之配息來源可能為本金」，看到就知道。</p></details>
+    <p class="oldnote"><b>最常看錯 3：</b>把殖利率當成一年賺多少。它沒算股價漲跌，也沒扣稅。</p>
+  </section>
+
+  <section class="step" id="fee">
+    <h2><span>5</span>會扣哪些錢</h2>
+    <p><b>補充保費</b>（健保）：一次領的股利<b>滿 2 萬元</b>，扣 2.11%。假設每股發 5 元：</p>
+    <figure>
+      <svg viewBox="0 0 320 124" role="img" aria-label="每股發 5 元。3 張發 15,000 元，不扣補充保費。4 張發 20,000 元，扣 422 元"><text x="6" y="17"><tspan font-weight="700">3 張</tspan>（3,000 股）發 15,000 元</text><rect x="6" y="26" width="32" height="26" rx="4" fill="#57525e"/><text class="m s" x="22" y="44">1 張</text><rect x="42" y="26" width="32" height="26" rx="4" fill="#57525e"/><text class="m s" x="58" y="44">1 張</text><rect x="78" y="26" width="32" height="26" rx="4" fill="#57525e"/><text class="m s" x="94" y="44">1 張</text><text class="e big" x="314" y="45">不扣</text><path d="M6 64H314" stroke="#fff" stroke-opacity=".14"/><text x="6" y="84"><tspan font-weight="700">4 張</tspan>（4,000 股）發 20,000 元</text><rect x="6" y="93" width="32" height="26" rx="4" fill="#ffb15c"/><text class="m k s" x="22" y="111">1 張</text><rect x="42" y="93" width="32" height="26" rx="4" fill="#ffb15c"/><text class="m k s" x="58" y="111">1 張</text><rect x="78" y="93" width="32" height="26" rx="4" fill="#ffb15c"/><text class="m k s" x="94" y="111">1 張</text><rect x="114" y="93" width="32" height="26" rx="4" fill="#ffb15c"/><text class="m k s" x="130" y="111">1 張</text><text class="e a big" x="314" y="112">扣 422 元</text></svg>
+      <figcaption>20,000 × 2.11%＝422。滿了，整筆都算。</figcaption>
+    </figure>
+    <p><b>所得稅</b>：每年報稅時才算。兩種選一種，全家要一樣。哪種少，要自己算。</p>
+    <table class="set">
+      <tr><th scope="row">合併計稅</th><td>和薪水一起算，稅再減<b>股利的 8.5%</b>（一家一年最多 8 萬）</td></tr>
+      <tr><th scope="row">分開計稅</th><td>股利自己算，稅是 <b>28%</b></td></tr>
+    </table>
+    <p><b>匯費</b>：匯錢給你的手續費，可能從股利扣，看<b>股利通知書</b>的「郵匯費」。</p>
+    <details><summary>一年加起來滿 2 萬，要扣嗎？</summary><p><b>現在不用，看的是一次。</b>「一年加起來算」是 2025 年 11 月提過的想法，已經暫緩。同一次又發現金又發股票，要合起來算。低收入戶可以不扣，中低收入戶等身分，門檻比較高，都要先給證明。</p></details>
+    <details><summary>ETF 的配息，也這樣扣嗎？</summary><p>要看錢從哪來。<b>股利、利息</b>那幾種才算補充保費，不是整筆都算。每次的比例，看下面第 6 點的「ETF 錢從哪來」。</p></details>
+  </section>
+
+  <section class="step" id="where">
+    <h2><span>6</span>自己查：4 件事，去哪一頁</h2>
+    <p><b>上市</b>的看證交所，<b>上櫃</b>的看櫃買中心，不確定就兩邊找。免費，不用登入。</p>
+    <table class="set">
+      <tr><th scope="row">哪天除息<small>發多少</small></th><td>上市：<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt48u.html" target="_blank" rel="noopener">證交所預告表</a>　<a href="33-ex-dividend.html">怎麼按</a><br>上櫃：<a href="https://www.tpex.org.tw/zh-tw/announce/market/ex/announce.html" target="_blank" rel="noopener">櫃買中心預告表</a></td></tr>
+      <tr><th scope="row">哪天發錢</th><td><a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">公開資訊觀測站</a>。選上市或上櫃，兩格代號打一樣的，年度打 115（2026 年），按查詢。放大找「現金股利發放日」</td></tr>
+      <tr><th scope="row">殖利率</th><td>上市：<a href="https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html" target="_blank" rel="noopener">證交所每日表</a>　<a href="161-pe-yield.html">怎麼看</a><br>上櫃：<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/info/daily-pe.html" target="_blank" rel="noopener">櫃買中心每日表</a></td></tr>
+      <tr><th scope="row">ETF<small>錢從哪來</small></th><td>上市的 ETF：<a href="https://www.twse.com.tw/zh/ETFortune/dividendList" target="_blank" rel="noopener">證交所 e添富</a>。找到那一檔，按「詳細資料」，往下滑看「占比」</td></tr>
+    </table>
+  </section>
+
+  <section class="step" id="table">
+    <h2><span>7</span>截圖存起來：一張看完</h2>
+    <figure>
+      <svg viewBox="0 0 320 408" role="img" aria-label="總表。股價為什麼掉：股價先扣掉要發的股利，錢搬到現金，沒有變多。哪天要買：最晚：除息日的前一個交易日，除息日才買，這次領不到。填息：股價回到除息前的價格，會不會發生，沒有人能保證。殖利率：一年股利 ÷ 股價 × 100%，股價掉了，它也會變高。會扣的錢：一次滿 2 萬：補充保費 2.11%，報稅：減 8.5%，或另外算 28%。去哪查：除權除息預告表，上市：證交所。上櫃：櫃買中心"><rect x="1" y="1" width="318" height="406" rx="14" fill="#0b0c0f" stroke="#ffb15c" stroke-opacity=".45"/><text class="m big" x="160" y="30">除權息，一張看完</text><path d="M14 44H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="66">股價為什</text><text class="a" x="14" y="86">麼會掉</text><text x="84" y="66" font-weight="700">股價先扣掉要發的股利</text><text class="d" x="84" y="86">錢搬到現金，沒有變多</text><path d="M14 96H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="128">哪天要買</text><text x="84" y="118" font-weight="700">最晚：除息日的前一個交易日</text><text class="d" x="84" y="138">除息日才買，這次領不到</text><path d="M14 148H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="180">填息</text><text x="84" y="170" font-weight="700">股價回到除息前的價格</text><text class="d" x="84" y="190">會不會發生，沒有人能保證</text><path d="M14 200H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="232">殖利率</text><text x="84" y="222" font-weight="700">一年股利 ÷ 股價 × 100%</text><text class="d" x="84" y="242">股價掉了，它也會變高</text><path d="M14 252H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="284">會扣的錢</text><text x="84" y="274" font-weight="700">一次滿 2 萬：補充保費 2.11%</text><text class="d" x="84" y="294">報稅：減 8.5%，或另外算 28%</text><path d="M14 304H306" stroke="#fff" stroke-opacity=".16"/><text class="a" x="14" y="336">去哪查</text><text x="84" y="326" font-weight="700">除權除息預告表</text><text class="d" x="84" y="346">上市：證交所。上櫃：櫃買中心</text><path d="M14 356H306" stroke="#fff" stroke-opacity=".16"/><text class="m d" x="160" y="377">2026 年 12 月 23 日讀到的規定</text><text class="m d" x="160" y="397">玉米 @eth_77777｜教學示範</text></svg>
+    </figure>
+  </section>
+
+  <section class="step" id="quiz">
+    <h2>小考 3 題（點一下看答案）</h2>
+    <details><summary>收盤 80 元，隔天除息 4 元，參考價？</summary><p><b>76 元。</b>80 − 4。少掉的 4 元，會變成現金發給你。</p></details>
+    <details><summary>除息日早上才買，領得到嗎？</summary><p><b>這次領不到。</b>最晚要在前一個交易日買。</p></details>
+    <details><summary>前一天買，除息日賣，白賺嗎？</summary><p><b>不會。</b>領到 5 元，股價也先扣 5 元。買和賣，還要付手續費和稅。</p></details>
+  </section>
+
+  <a class="link" href="https://www.youtube.com/playlist?list=PLBIryvlDWx90" target="_blank" rel="noopener">看影片：看盤教學播放清單</a>
+  <p class="note" style="text-align:center">接著看：<a href="h7-etf-cost.html" style="color:#ffcf98">ETF 費用率</a>、<a href="h3-earnings.html" style="color:#ffcf98">財報先看 3 個數字</a></p>
+
+  <section class="step" id="source">
+    <h2>資料出處</h2>
+    <p class="note">都是 2026-12-23 讀的，之後可能會改，以官方為準。這裡不是稅務建議。</p>
+    <details><summary>17 筆出處（2026-12-23 讀）</summary>
+      <ol class="src">
+        <li>除息日當天買領不到、當天賣領得到、零股也算、除息參考價：證交所<a href="https://investoredu.twse.com.tw/pages/TWSE_InvestmentQA.aspx?ID=1" target="_blank" rel="noopener">投資人知識網 Q&amp;A</a></li>
+        <li>除權參考價的公式、先減現金再除、成交後第 2 個營業日交割：證交所<a href="https://investoredu.twse.com.tw/FileSystem/eBook/12_%E8%82%A1%E7%A5%A8%E9%99%A4%E6%AC%8A%E9%99%A4%E6%81%AF%E5%8F%83%E8%80%83%E5%83%B9%E8%A8%88%E7%AE%97%E8%AA%AA%E6%98%8E.pdf" target="_blank" rel="noopener">除權除息參考價計算說明</a>（PDF）</li>
+        <li>參考價用來算漲停、跌停，不是成交價：金管會<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0,2&amp;mcustomize=news_view.jsp&amp;dataserno=201508180005&amp;toolsflag=Y&amp;dtable=News" target="_blank" rel="noopener">新聞稿</a>（2015-08-18）</li>
+        <li>分派股利的基準日前 5 日內，不能改股東名單：<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0080001&amp;flno=165" target="_blank" rel="noopener">公司法第 165 條</a></li>
+        <li>台積電的除息日 12/10、停止過戶 12/12–12/16、發放日 2027/1/7：公開資訊觀測站，台積電 2026-08-11 公告；除息日和發放日也在<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">除權息公告</a></li>
+        <li>過戶不用自己辦：集保<a href="https://www.tdcc.com.tw/portal/zh/investor/securitiesQA" target="_blank" rel="noopener">權益證券服務 Q&amp;A</a>。股利也有寄支票的：集保<a href="https://www.tdcc.com.tw/portal/zh/cbcsStock/stockQA" target="_blank" rel="noopener">股務 Q&amp;A</a></li>
+        <li>填息的意思：證交所證好學<a href="https://academy.twse.com.tw/article/8a8221128df92773018e5ff3c1510010" target="_blank" rel="noopener">投資高股息 ETF 的幾個迷思</a>。貼息沒查到官方寫的定義，這裡寫的是一般說法</li>
+        <li>沒有填息，只是資金換地方；收益平準金不是額外獲利：證交所<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69d2e8217019d3e64583a0054.pdf" target="_blank" rel="noopener">2026-03-30 新聞稿</a>（PDF）</li>
+        <li>收益平準金的目的、配息率高不代表績效好：證交所<a href="https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69e6379f4019e730ff47e0096.pdf" target="_blank" rel="noopener">2026-05-29 新聞稿</a>（PDF）</li>
+        <li>殖利率的公式、股利年度不是即時的：證交所<a href="https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html" target="_blank" rel="noopener">個股日本益比、殖利率及股價淨值比</a>。它把股票股利也算進去。上櫃的表寫明用前一年度的股利：<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/info/daily-pe.html" target="_blank" rel="noopener">櫃買中心</a></li>
+        <li>配息來自本金、來自收益平準金，要在基金名字後面加註：<a href="https://www.selaw.com.tw/Chinese/RegulatoryInformationResult?sysNumber=LW10845413" target="_blank" rel="noopener">投信投顧公會廣告行為規範</a>第 10 條（2026-01-13 修正）</li>
+        <li>8.5%、8 萬元、28%：<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&amp;flno=15" target="_blank" rel="noopener">所得稅法第 15 條</a></li>
+        <li>單次滿 2 萬元才扣、同一次的現金和股票合起來算、誰可以不扣：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060027" target="_blank" rel="noopener">全民健康保險扣取及繳納補充保險費辦法</a>第 4、5、7 條</li>
+        <li>費率 2.11%，2026 年還是這個數字：健保署<a href="https://www.nhi.gov.tw/ch/dl-26432-f744a781bf4043618d0bd5b4a4c5518a-1.pdf" target="_blank" rel="noopener">補充保險費常見 Q&amp;A</a>（2026-01-05 版，PDF）。2027 年的費率，還沒查到公告</li>
+        <li>「一年加起來算」已經暫緩：<a href="https://tfc-taiwan.org.tw/fact-check-reports/nhia-supplementary-premium-reform-postponed/" target="_blank" rel="noopener">台灣事實查核中心</a>（2026-01-06）。2026-12-23 讀到的法規，還是看單次</li>
+        <li>股利通知書有「郵匯費」這欄、股利會用匯款發：集保<a href="https://m.tdcc.com.tw/TDCCWEB/upload/4028979565fb649f01673530509d4160.pdf" target="_blank" rel="noopener">通知電子化研究報告</a>（2018 年 10 月，PDF）。各家收多少，沒查到官方統一的數字</li>
+        <li>ETF 哪幾種來源要算補充保費、每次的占比：證交所<a href="https://www.twse.com.tw/zh/ETFortune/dividendList" target="_blank" rel="noopener">e添富配息清單</a>的詳細資料和警語</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>教學示範，不是投資建議<br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海面中文教學｜three.js 官方範例：免費、不用登入，拖一條滑桿，太陽從海平面升到頭頂</title>
+<meta name="description" content="打開網頁就是一片海，拖一條滑桿，太陽從海平面升到頭頂。免費、不用安裝、不用登入，手機就能玩。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="海面中文教學｜three.js 官方範例：免費、不用登入，拖一條滑桿，太陽從海平面升到頭頂">
+<meta property="og:description" content="打開網頁就是一片海，拖一條滑桿，太陽從海平面升到頭頂。免費、不用安裝、不用登入，手機就能玩。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/328-ocean.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261223" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>拖一條滑桿，<b>太陽從海平面升到頭頂</b></h1>
+  <p class="lead">影片裡那片海是一個網頁，打開就能玩：拖一條滑桿，太陽從海平面升到頭頂。免費，不用安裝、不用登入，手機就能用。網站是英文的，要按的字下面都有寫。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開，把太陽滑出來</h2>
+    <a class="link" style="margin:4px 0 12px" href="https://threejs.org/examples/webgl_shaders_ocean.html" target="_blank" rel="noopener">打開這片海</a>
+    <p>打開就是日落前的海。太陽在畫面右邊外面，手指按住海，<b>往右滑一點點</b>，它就進來了。</p>
+    <p>黑色方塊是範例自己放的，不是壞掉。兩根手指往中間捏，方塊會變小、海變寬。</p>
+    <p>擋住海的那塊是面板，點最上面的 <b>Controls</b>（控制面板）收起來，再點一次打開。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-1.webp?v=20261223" alt="兩張手機畫面。左：剛打開，海上有一個大黑方塊，左下角是英文面板，紅框圈著最上面的 Controls。右：太陽在畫面中間，方塊變小，面板收成左下角一條" width="680" height="723" loading="lazy" decoding="async"><figcaption>手機大小的畫面（2026-12-23 截）。紅框和中文是我們加的，紅框就是要點的地方</figcaption></figure>
+  </section>
+  <div style="margin:0 4px 14px">
+    <p class="note" style="margin:0 0 8px"><b>從 IG、LINE 點進來打不開</b>：複製網址，貼到 Safari 或 Chrome。</p>
+    <div class="copy"><code>https://threejs.org/examples/webgl_shaders_ocean.html</code><button type="button">複製</button></div>
+    <p class="note" style="margin:10px 0 0"><b>用電腦</b>：面板在右上角，太陽一打開就看得到。按住滑鼠左右拖是轉方向，滾輪往下滾，海變寬。</p>
+  </div>
+  <section class="step">
+    <h2><span>2</span>拖 elevation，太陽升到頭頂</h2>
+    <p>打開面板，<b>Sky</b>（天空）下面第一條是 <b>elevation</b>（太陽高度）。按住灰色那一格，往右拖到底，就是正午。</p>
+    <p>往左拖到底，就是日落。</p>
+    <p>格子很小，拖不準就點右邊的數字，刪掉再打：<b>0</b> 是貼著海面，<b>90</b> 是頭頂。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-2.webp?v=20261223" alt="左：elevation 拖到最左邊，數字 0.2，太陽貼著海平線，天空橘紅。右：拖到最右邊，數字 90，白天的淺藍天空和藍色的海" width="680" height="563" loading="lazy" decoding="async"><figcaption>同一片海，只動 elevation 這一條（2026-12-23 截）。最下面那排是放大的，紅框和中文是我們加的</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>調成影片裡那個日落</h2>
+    <p>先重新整理網頁。把 elevation 的數字改成 <b>0.5</b>，<b>azimuth</b>（太陽方位）改成 <b>-160</b>，太陽就貼在海平線上。</p>
+    <p>把 azimuth 依序打 <b>-170</b>、<b>-165</b>、<b>-155</b>，太陽會沿著海平線，從右邊走到左邊。</p>
+    <p>用拖的很容易拖過頭，畫面整個變黑，是太陽跑到你背後了，打回 -160 就好。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-3.webp?v=20261223" alt="左：elevation 0.5、azimuth -160，太陽貼著海平線，天空橘紅。右：azimuth 拖到中間，數字 15.4，畫面整個黑掉" width="680" height="458" loading="lazy" decoding="async"><figcaption>左邊照著打這兩個數字；右邊是拖過頭的樣子（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+  </section>
+  <p class="note" style="margin:0 4px 14px"><b>鍵盤找不到負號？</b>azimuth 留在 180 不用改，照第 1 步把海往右滑一點點，也是這個日落。</p>
+  <section class="step">
+    <h2><span>4</span>畫面白成一片，改 exposure</h2>
+    <p>太陽在半空的時候（elevation 大約 5 到 45），畫面會白掉，不是壞了。</p>
+    <p>把第三條 <b>exposure</b>（曝光）的數字改成 <b>0.03</b>，就清楚多了；還太白，打 0.02。這條很難拖，直接打數字。</p>
+    <p>正午也可以改成 0.03，天空會更藍。要回到原本的亮度，打 <b>0.1</b>。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-4.webp?v=20261223" alt="左：exposure 是 0.1，畫面白成一片。右：exposure 改成 0.03，看得到太陽、雲和海面" width="680" height="408" loading="lazy" decoding="async"><figcaption>太陽高度都是 10，只改 exposure（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>換海浪，換雲</h2>
+    <p>先調成正午，看得最清楚。手指按住面板左邊的英文字往上滑，下面還有三組。</p>
+    <p><b>Water</b>（海水）的 <b>size</b>：數字越大，浪越細。<br><b>Clouds</b>（雲）的 <b>coverage</b>（雲量）：0 是沒有雲，越大雲越多。<br>Clouds 裡也有一條 <b>elevation</b>，那是雲的，不是太陽的；打 1，會變成很多小朵雲。</p>
+    <p>調亂了，重新整理網頁，全部回到一開始。</p>
+    <figure class="shot"><img src="../assets/tut/328-ocean-5.webp?v=20261223" alt="四張正午的海。上排：size 打 0.1 浪很大片，size 打 10 浪很細。下排：coverage 打 0 沒有雲，雲的 elevation 打 1 有很多小朵雲" width="680" height="554" loading="lazy" decoding="async"><figcaption>都是正午、exposure 0.03（2026-12-23 截）。一次只改一個數字，中文是我們加的</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>想拿來做自己的網頁（這一步要用電腦）</h2>
+    <p>會寫網頁的人，可以直接拿這一頁的程式碼去改。</p>
+    <a class="link alt" style="margin:4px 0 12px" href="https://github.com/mrdoob/three.js/blob/master/examples/webgl_shaders_ocean.html" target="_blank" rel="noopener">看這一頁的程式碼（GitHub，英文）</a>
+    <p>MIT 授權：可以免費用、修改、商用，轉發程式碼時，要留著原本的授權聲明。</p>
+  </section>
+
+  <a class="link" href="https://threejs.org/examples/webgl_shaders_ocean.html" target="_blank" rel="noopener">打開這片海</a>
+  <a class="link alt" href="https://threejs.org/examples/" target="_blank" rel="noopener">看其他 three.js 範例（英文，有縮圖）</a>
+  <p class="note"><b>誰做的</b><br>這一頁是 three.js 的官方範例，叫 webgl ocean。three.js 是免費開源的工具，用來在網頁上畫 3D。海浪不是影片，是瀏覽器當場畫出來的。不是我們做的，也沒有合作。</p>
+  <p class="note"><b>影片說的「超過 12 萬星」</b><br>是 three.js 整個專案在 GitHub 的星數，不是這一頁的。GitHub 2026-12-22 讀是 121,915 顆，2026-12-23 讀是 122,202 顆。</p>
+  <p class="note"><b>面板上沒講到的</b><br>Bloom 是光暈，strength 拉大會整片發白。distortionScale 是海面倒影扭曲的程度，拉到底也看不太出差別。左上角藍色小框是每秒畫幾張，不用理它。</p>
+  <p class="note"><b>2026-12-23 照著走過一次</b><br>第 1 到 5 步，用手機大小的畫面滑過、拖過、打過數字；電腦大小的看過第 1、2 步。沒走到的：真的 iPhone 和 Android 手機、從 IG 或 LINE 裡面直接打開、第 6 步拿程式碼去改。順不順沒有量，看你的手機。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
