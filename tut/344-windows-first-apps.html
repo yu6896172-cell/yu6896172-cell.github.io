@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重灌中文教學｜重灌完先裝這 5 個，一段指令一次裝好（winstall）</title>
+<meta name="description" content="Windows 重灌完或買新電腦，先裝這五個免費軟體。整段指令可以直接複製，附每一步的中文說明。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="重灌中文教學｜重灌完先裝這 5 個，一段指令一次裝好（winstall）">
+<meta property="og:description" content="Windows 重灌完或買新電腦，先裝這五個免費軟體。整段指令可以直接複製，附每一步的中文說明。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/344-windows-first-apps.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>重灌完先裝這 5 個，<b>一段指令一次裝好</b></h1>
+  <p class="lead">winstall（https://winstall.app ）把 Windows 內建的 winget 套件庫做成網頁：搜尋、打勾，它給你一段指令，貼進電腦就會一個一個裝。免費、不用登入。這頁是我們挑的五個免費軟體，和照微軟說明整理的做法。</p>
+
+  <section class="step">
+    <h2><span>1</span>先給名單：這五個都免費，都有繁體中文</h2>
+    <p><b>Everything</b>：打檔名，馬上找到檔案（voidtools）<br><b>7-Zip</b>：解壓縮，不會催你付錢（Igor Pavlov）<br><b>VLC</b>：影片幾乎都能播（VideoLAN）<br><b>LibreOffice</b>：開 Word、Excel，免費（The Document Foundation）<br><b>ShareX</b>：截圖、錄螢幕都行（ShareX Team）</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>懶人做法：直接複製這五行指令</h2>
+    <p>這是 winstall 網站 2026-12-25 產生的原文。先看一遍：每一行開頭都是 winget install，後面是軟體的 ID。看不懂的指令就不要貼。</p>
+    <div class="copy"><code>winget install --id=voidtools.Everything -e --silent ;
+winget install --id=7zip.7zip -e --silent ;
+winget install --id=VideoLAN.VLC -e --silent ;
+winget install --id=TheDocumentFoundation.LibreOffice -e --silent ;
+winget install --id=ShareX.ShareX -e --silent</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>3</span>開終端機（系統管理員），貼上，按 Enter</h2>
+    <p>照微軟說明：在「開始」按右鍵，選「終端機（系統管理員）」（Windows 10 叫「Windows PowerShell（系統管理員）」），貼上剛剛那五行，按 Enter。這段我們沒有在電腦上實際跑過，是照微軟說明寫的。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>中間可能會問你同不同意</h2>
+    <p>照微軟說明：第一次用 winget，可能會問你同不同意來源的條款，看過再按 Y。沒用系統管理員開的話，Windows 會跳出「要不要允許」，確認是你剛剛貼的軟體再按是。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>想自己挑：在 winstall 搜尋、打勾</h2>
+    <p>打開 https://winstall.app ，搜尋軟體名字，按卡片右上角的圓圈打勾，下面那條會多一顆圖示。勾完按下面的 <b>Install</b>，再按 <b>PowerShell</b>，按 <b>Copy</b>，就拿到跟上面一樣格式的指令。不用登入。同一頁的 Download installer、Download .ps1 會下載檔案，我們沒試過。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>認清楚本尊：看卡片第二行的作者名字</h2>
+    <p>同名的改版很多。<b>7-Zip 要找第二行寫 Igor Pavlov 的那張</b>，搜 7-zip 時排第一的 7-Zip ZS 和 NanaZip 這些是別人做的改版。其他四個：Everything 是 voidtools、VLC 是 VideoLAN、LibreOffice 是 The Document Foundation、ShareX 是 ShareX Team。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>說找不到 winget</h2>
+    <p>照微軟說明：winget 內建在 Windows 11 和 Windows 10（1809 以後）。剛重灌第一次登入，要等微軟商店在背景把它弄好，等一下再試；或到微軟商店更新「應用程式安裝程式」。微軟說明頁連結在下面。Mac 不能用。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>裝完第一次打開</h2>
+    <p>照各家官網說明：Everything 第一次打開要先建檔案清單，跑完就能用檔名搜。LibreOffice 裡 Writer 是文書（像 Word）、Calc 是試算表（像 Excel）；能開、能存 docx、xlsx，但版面複雜的可能會跑掉，巨集多半不能用。</p>
+  </section>
+
+  <a class="link" href="https://winstall.app" target="_blank" rel="noopener">打開 winstall（免費、不用登入）</a>
+  <a class="link alt" href="https://learn.microsoft.com/zh-tw/windows/package-manager/winget/" target="_blank" rel="noopener">微軟 winget 說明頁</a>
+  <p class="note">winstall 由 Splashtop 經營（網站使用條款寫的），不是我們做的，也不是微軟官方，沒有合作。winstall 上有 17,647 個軟體、指令原文是 2026-12-25 讀的；五個軟體的繁體中文是照各官網語言清單寫的。第 3、4、7、8 步是照微軟和各家官網的說明整理，我們沒有在電腦上實際跑過；網站和指令之後可能會改。只適用 Windows 10（1809 以後）和 Windows 11。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
