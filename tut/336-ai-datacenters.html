@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機房中文教學｜Epoch AI 機房地圖：免費、不用登入，看全世界大型 AI 機房在哪、有多大</title>
+<meta name="description" content="免費、不用登入，看全世界大型 AI 機房在哪、有多大。照著按：關掉 Cookie 視窗、點圈看卡片、把還在蓋的也算進來。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="機房中文教學｜Epoch AI 機房地圖：免費、不用登入，看全世界大型 AI 機房在哪、有多大">
+<meta property="og:description" content="免費、不用登入，看全世界大型 AI 機房在哪、有多大。照著按：關掉 Cookie 視窗、點圈看卡片、把還在蓋的也算進來。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/336-ai-datacenters.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>一張地球，<b>看 AI 的機房在哪裡</b></h1>
+  <p class="lead">Epoch AI 的「AI data centers」地圖，把它追蹤的全世界大型 AI 機房畫在一顆地球上：一個圈是一座，圈越大越會算。打開就能用，不用註冊、不用登入，整個網站是英文。下面照影片裡的順序整理，英文旁邊附中文；括號裡的說明是我們加的，以網站為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網址</h2>
+    <p>手機或電腦用瀏覽器打開下面的網址，不用登入。地圖要等十幾秒才會出來。</p>
+    <div class="copy"><code>https://epoch.ai/data/ai-data-centers/map</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>跳出 Cookie 視窗，按 Reject All</h2>
+    <p>下面會跳出「We value your privacy」，按「Reject All」（拒絕非必要 Cookie）就能用。</p>
+    <figure class="shot"><img src="../assets/tut/336-ai-datacenters-2.webp?v=20261224" alt="We value your privacy 視窗，下面有綠色的 Accept All 和白底的 Reject All 兩個按鈕" width="780" height="640" loading="lazy" decoding="async"><figcaption>按下面白底的 Reject All（2026-12-24 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>3</span>轉地球、放大</h2>
+    <p>一根手指拖曳可以轉地球；手機用兩指放大，電腦用滑鼠滾輪。地圖右上角四個箭頭是全螢幕。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看懂圈圈</h2>
+    <p>一個圈是一座機房，圈越大越會算（預設 Size by：Compute）。藍綠色是已經在用，灰色是還在蓋（按左上角 Legend 看得到說明）。</p>
+    <figure class="shot"><img src="../assets/tut/336-ai-datacenters-4.webp?v=20261224" alt="灰色地球上有大小不同的圈，美國東部最密；左上角 Legend，右上角是加號、減號、四個箭頭，最下面是綠色的 Customize map" width="780" height="1240" loading="lazy" decoding="async"><figcaption>藍綠色是已經在用，灰色是還在蓋（2026-12-24 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>點一個圈，看卡片</h2>
+    <p>點一下圈，會跳出卡片：機房名字、在哪、誰的、多大。卡片上半部是衛星照片（Epoch AI 用的別家衛星公司的圖）。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>把還在蓋的也算進來</h2>
+    <p>按地圖下面的「Customize map」打開設定。最上面「Time period」選「Projected」，再按最下面的「Apply」，圈圈會照已經公布的蓋法變大。等地圖完全出來再按，太早按圈圈可能不會變。</p>
+    <figure class="shot"><img src="../assets/tut/336-ai-datacenters-6.webp?v=20261224" alt="Settings 設定頁，最上面 Time period 選了 Projected，最下面是綠色的 Apply 按鈕" width="780" height="1688" loading="lazy" decoding="async"><figcaption>選 Projected，再按最下面的 Apply（2026-12-24 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>只看某一家公司</h2>
+    <p>同一個設定裡，「Filter by user」（誰在用）或「Filter by chip owner」（晶片是誰的）選一家公司，按 Apply，地圖上就只剩那家的圈。新聞說誰又要蓋機房，可以來這裡對。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>想看用電（照網站說明，我們沒有實際操作）</h2>
+    <p>把「Size by」改成「IT Power」，圈的大小就改成用電量。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>只看某個地區</h2>
+    <p>地圖下面有 United States、China、Europe、Southeast Asia 四個地區的連結。只看東南亞可以直接開：https://epoch.ai/data/ai-data-centers/map/southeast-asia</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>單位看不懂沒關係</h2>
+    <p>H100e 是「等於幾顆 NVIDIA H100 晶片」，k 是千，例如 253k 就是二十五萬三千顆。MW 是百萬瓦，GW 是十億瓦。</p>
+  </section>
+  <section class="step">
+    <h2><span>11</span>知道它的限制</h2>
+    <p>這些數字是 Epoch AI 用衛星照片、許可文件和公開資料估出來的，不是各公司公布的。名單先收算力最大的，2026-12-24 網站估計大約涵蓋全世界 AI 算力的 44%（90% 信賴區間 29%–79%），所以名單上沒有的地方不代表沒有機房，例如台灣在這份名單上是 0 座。</p>
+  </section>
+
+  <a class="link" href="https://epoch.ai/data/ai-data-centers/map" target="_blank" rel="noopener">打開 Epoch AI 機房地圖</a>
+  <a class="link alt" href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">Epoch AI「AI data centers」資料頁（說明、下載檔、授權）</a>
+  <p class="note">免費、不用註冊、不用登入（2026-12-24 實測）。Epoch AI 不是我們做的，也沒有合作。資料：Epoch AI, 'AI data centers', epoch.ai，依 Creative Commons Attribution（CC BY）授權引用。片中數字 2026-12-24 讀（網站更新日 2026-12-22）：101 座、美國 79 座、馬來西亞 4 座、台灣 0 座（美國、馬來西亞、台灣的座數是我們用網站的下載檔數的）；最大的 Colossus 2 用電 1,246 MW（Epoch AI 估算）；現在 16.5 GW，名單上的機房全部照公布的蓋法蓋完約 41.6 GW（我們用網站的時程下載檔加總，最晚到 2030 年 3 月）。網站常常更新，數字可能已經不一樣。這是工具示範，不是投資建議。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
