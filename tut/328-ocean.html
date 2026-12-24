@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="海面中文教學｜three.js 官方範例：免費、不用登入，拖一條滑桿，太陽從海平面升到頭頂">
 <meta property="og:description" content="打開網頁就是一片海，拖一條滑桿，太陽從海平面升到頭頂。免費、不用安裝、不用登入，手機就能玩。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yu6896172-cell.github.io/tut/328-ocean.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
 <style>
   :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
   * { box-sizing:border-box; }
@@ -72,7 +72,7 @@
     <p>中間的黑色方塊會自己浮上來、沉下去，大約 6 秒一次，不是壞掉；<b>擋住太陽，等幾秒就好</b>。</p>
     <p>兩根手指往中間<b>捏小</b>，方塊變小、海變寬，就不太會擋住了。</p>
     <p>太陽在畫面右邊外面：手指按住海，<b>往右滑一點點</b>，它就進來；滑過頭，往左滑回來。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-1.webp?v=20261224" alt="兩張手機畫面。左：剛打開，大黑方塊浮上來，擋住大半個天空，左下角是英文面板，紅框圈著最上面的 Controls。右：方塊變小、沉到海裡，太陽在畫面中間，面板收成左下角一條" width="680" height="723" loading="lazy" decoding="async"><figcaption>左邊是方塊浮到最高的時候，等幾秒就沉下去。紅框是收起、打開面板的地方（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/328-ocean-1.webp?v=20261225" alt="兩張手機畫面。左：剛打開，大黑方塊浮上來，擋住大半個天空，左下角是英文面板，紅框圈著最上面的 Controls。右：方塊變小、沉到海裡，太陽在畫面中間，面板收成左下角一條" width="680" height="723" loading="lazy" decoding="async"><figcaption>左邊是方塊浮到最高的時候，等幾秒就沉下去。紅框是收起、打開面板的地方（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
   </section>
   <div style="margin:0 4px 14px">
     <p class="note" style="margin:0 0 8px"><b>面板擋住海</b>：點最上面的 Controls（控制面板）收起來，再點一次打開。</p>
@@ -85,7 +85,7 @@
     <p>面板裡 <b>Sky</b>（天空）下面第一條是 <b>elevation</b>（太陽高度）。按住中間那一格灰色，往左拖到底是日落，往右拖到底是正午。</p>
     <p>拖到一半會先變白，是正常的，第 4 步教你調。</p>
     <p>到正午，太陽在你頭頂正上方，<b>畫面裡看不到</b>，天空和海變藍就對了。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-2.webp?v=20261224" alt="左：elevation 拖到最左邊，數字 0，太陽一半在海平線上，天空橘紅。右：拖到最右邊，數字 90，淺藍色的天空和藍色的海，看不到太陽，方塊變成白色" width="680" height="563" loading="lazy" decoding="async"><figcaption>同一片海，只動 elevation 這一條，正午看不到太陽是對的（2026-12-23 截）。最下面那排是放大的，紅框和中文是我們加的</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/328-ocean-2.webp?v=20261225" alt="左：elevation 拖到最左邊，數字 0，太陽一半在海平線上，天空橘紅。右：拖到最右邊，數字 90，淺藍色的天空和藍色的海，看不到太陽，方塊變成白色" width="680" height="563" loading="lazy" decoding="async"><figcaption>同一片海，只動 elevation 這一條，正午看不到太陽是對的（2026-12-23 截）。最下面那排是放大的，紅框和中文是我們加的</figcaption></figure>
   </section>
   <p class="note" style="margin:0 4px 14px"><b>拖不準？</b>點右邊的數字，刪掉再打：0 是貼著海面，90 是頭頂。打完把手機鍵盤收起來（按「完成」或打勾），再看海。</p>
   <section class="step">
@@ -93,7 +93,7 @@
     <p>先重新整理網頁，兩根手指再捏小一次。</p>
     <p>點數字，把 elevation 改成 <b>0.5</b>，<b>azimuth</b>（太陽方位）改成 <b>-160</b>，太陽就貼在海平線上。看不到太陽，先等方塊沉下去。</p>
     <p>想看太陽沿著海平線走：azimuth 改成 <b>-170</b>，太陽在右邊；改成 <b>-155</b>，在左邊。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-3.webp?v=20261224" alt="左：elevation 0.5、azimuth -160，太陽貼著海平線，天空橘紅。右：azimuth 拖到中間，數字 15.4，畫面整個黑掉" width="680" height="458" loading="lazy" decoding="async"><figcaption>左邊照著打這兩個數字；右邊是拖過頭的樣子（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/328-ocean-3.webp?v=20261225" alt="左：elevation 0.5、azimuth -160，太陽貼著海平線，天空橘紅。右：azimuth 拖到中間，數字 15.4，畫面整個黑掉" width="680" height="458" loading="lazy" decoding="async"><figcaption>左邊照著打這兩個數字；右邊是拖過頭的樣子（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
   </section>
   <div style="margin:0 4px 14px">
     <p class="note" style="margin:0 0 8px"><b>畫面整個變黑？</b>azimuth 拖過頭，太陽跑到你背後了，打回 -160 就好。</p>
@@ -104,7 +104,7 @@
     <p>太陽在半空的時候（elevation 大約 10 到 30），畫面會白掉，不是壞了。</p>
     <p>把第三條 <b>exposure</b>（曝光）的數字改成 <b>0.02</b>，太陽和雲就出來了。這條很難拖，直接打數字。</p>
     <p>正午改成 <b>0.03</b>，天空會更藍。要回到原本的亮度，打 <b>0.1</b>。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-4.webp?v=20261224" alt="左：exposure 是 0.1，畫面白成一片。右：exposure 改成 0.02，左上方看得到太陽，也看得到雲和海面" width="680" height="408" loading="lazy" decoding="async"><figcaption>太陽高度都是 10，只改 exposure；右圖左上那個亮點就是太陽（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/328-ocean-4.webp?v=20261225" alt="左：exposure 是 0.1，畫面白成一片。右：exposure 改成 0.02，左上方看得到太陽，也看得到雲和海面" width="680" height="408" loading="lazy" decoding="async"><figcaption>太陽高度都是 10，只改 exposure；右圖左上那個亮點就是太陽（2026-12-23 截，紅框和中文是我們加的）</figcaption></figure>
   </section>
   <p class="note" style="margin:0 4px 14px"><b>太陽中間有一個黑點？</b>不是你弄壞的。我們的電腦不開顯示卡時也會這樣，開顯示卡錄的影片就沒有。把 elevation 改回 0.5 就不見了。</p>
   <section class="step">
@@ -112,7 +112,7 @@
     <p>先把 Sky 的 elevation 打 <b>90</b>、exposure 打 <b>0.03</b>，看得最清楚。手指按住面板左邊的英文字往上滑，下面還有三組。</p>
     <p><b>Water</b>（海水）的 <b>size</b>：數字越大，浪越細。<br><b>Clouds</b>（雲）的 <b>coverage</b>（雲量）：0 是沒有雲，越大雲越多。<br>Clouds 裡也有一條 <b>elevation</b>，那是雲的，不是太陽的；打 1，會變成很多小朵雲。</p>
     <p>改完點 <b>Controls</b> 收起面板，再看海。調亂了，重新整理網頁，全部回到一開始。</p>
-    <figure class="shot"><img src="../assets/tut/328-ocean-5.webp?v=20261224" alt="四張正午的海。上排：size 打 0.1 浪很大片，size 打 10 浪很細。下排：coverage 打 0 沒有雲，雲的 elevation 打 1 有很多小朵雲" width="680" height="554" loading="lazy" decoding="async"><figcaption>都是正午、exposure 0.03，面板收起來拍的（2026-12-23 截）。一次只改一個數字，中文是我們加的</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/328-ocean-5.webp?v=20261225" alt="四張正午的海。上排：size 打 0.1 浪很大片，size 打 10 浪很細。下排：coverage 打 0 沒有雲，雲的 elevation 打 1 有很多小朵雲" width="680" height="554" loading="lazy" decoding="async"><figcaption>都是正午、exposure 0.03，面板收起來拍的（2026-12-23 截）。一次只改一個數字，中文是我們加的</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>6</span>想拿來做自己的網頁（這一步要用電腦）</h2>

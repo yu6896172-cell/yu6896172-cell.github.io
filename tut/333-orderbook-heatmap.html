@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="掛單中文教學｜OrderBook Heatmap：免費、不用登入，把買賣掛單變成熱力圖">
 <meta property="og:description" content="哪個價錢排最多單、剛剛誰在成交，一張圖看到。看加密貨幣的，不是股票；免費、不用登入，手機橫著拿就能看。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yu6896172-cell.github.io/tut/333-orderbook-heatmap.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
 <style>
   :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
   * { box-sizing:border-box; }
@@ -73,7 +73,7 @@
     <a class="link" style="margin:12px 0 10px" href="https://elenchev.github.io/order-book-heatmap/" target="_blank" rel="noopener">打開掛單熱力圖</a>
     <div class="copy"><code>https://elenchev.github.io/order-book-heatmap/</code><button type="button">複製</button></div>
     <p class="note" style="margin-top:12px">畫面不會轉？iPhone 打開控制中心，把紅色的「鎖定旋轉」點成灰色；Android 打開「自動旋轉」。從 IG 或 LINE 點進來還是轉不了，就複製上面的網址，貼到 Safari 或 Chrome 開。</p>
-    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-1.webp?v=20261224" alt="手機橫放的整個畫面：左邊大圖上面紅色是想賣、下面藍色是想買，大圖右邊是價格，再右邊是成交紀錄和長條圖；最下面是放大的選單，白框圈著 bid/ask levels，選的是 10" width="680" height="485" loading="lazy" decoding="async"><figcaption>上面是整個畫面，下面那條是把最上面的選單放大給你看。白框就是要改的地方，這張已經改成 10（2026-12-24 07:03 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-1.webp?v=20261225" alt="手機橫放的整個畫面：左邊大圖上面紅色是想賣、下面藍色是想買，大圖右邊是價格，再右邊是成交紀錄和長條圖；最下面是放大的選單，白框圈著 bid/ask levels，選的是 10" width="680" height="485" loading="lazy" decoding="async"><figcaption>上面是整個畫面，下面那條是把最上面的選單放大給你看。白框就是要改的地方，這張已經改成 10（2026-12-24 07:03 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>2</span>紅的想賣，藍的想買</h2>
@@ -83,25 +83,25 @@
     <h2><span>3</span>越亮的橫線，掛得越多</h2>
     <p>亮的那排，代表那個價錢排了很多單；暗的，代表很少。想知道多少，就<b>點一下那排</b>，會跳出一個小框：bid 是買單、ask 是賣單，後面是幾顆。小框不會自己關，數字也不會更新，再點別排，它就移過去。</p>
     <p class="note">這是那個價錢全部加起來的量，看不出是一張大單，還是很多小單。小框寫 0，是點到黑色那排，那裡沒人掛單。整張圖突然一起變亮或變暗，是網站重新配色，不一定是單子變了。</p>
-    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-3.webp?v=20261224" alt="點 42.07 那排亮藍色的橫線，跳出小框寫 bid: 519.43" width="680" height="611" loading="lazy" decoding="async"><figcaption>點 42.07 那排，跳出買單 519.43 顆（LTC，2026-12-24 07:04 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-3.webp?v=20261225" alt="點 42.07 那排亮藍色的橫線，跳出小框寫 bid: 519.43" width="680" height="611" loading="lazy" decoding="async"><figcaption>點 42.07 那排，跳出買單 519.43 顆（LTC，2026-12-24 07:04 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>4</span>圓點是真的成交</h2>
     <p>橫線只是在排隊，<b>圓點才是真的成交了</b>，圓點越大，成交越多。<b>藍綠色</b>是急著買的比較多，<b>橘黃色</b>是急著賣的比較多。點一下圓點，會寫總共成交幾顆（traded）、買幾顆（bought）、賣幾顆（sold），contracts 就是「顆」。</p>
     <p class="note">急著買，就是不排隊，直接照別人開的賣價買；急著賣反過來。</p>
     <p class="note">右上角的表是成交紀錄，紅的是賣，藍的是買，特別亮的是比較大筆的。Size 是幾顆，Price 是價錢，Time 是時間。剛打開時，同一筆會重複列好幾次，不是真的成交那麼多次。</p>
-    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-4.webp?v=20261224" alt="白圈圈著最大的黃色圓點，點開後小框寫 27.81 contracts traded、0 contracts bought (0) orders、27.81 contracts sold (4) orders" width="680" height="272" loading="lazy" decoding="async"><figcaption>白圈那顆圓點，成交 27.81 顆，分 4 筆，全部是賣（LTC，2026-12-24 07:04 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-4.webp?v=20261225" alt="白圈圈著最大的黃色圓點，點開後小框寫 27.81 contracts traded、0 contracts bought (0) orders、27.81 contracts sold (4) orders" width="680" height="272" loading="lazy" decoding="async"><figcaption>白圈那顆圓點，成交 27.81 顆，分 4 筆，全部是賣（LTC，2026-12-24 07:04 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>5</span>亮線不一定算數，隨時能撤</h2>
     <p>掛單在成交前都能取消，所以亮線會突然不見。看下面這張：42.07 那排掛了 644.82 顆，1 秒後只剩 91.13 顆，可是那 1 秒全部才成交 3.18 顆，其他是被撤掉的。所以亮線只代表「現在有人掛在這裡」，不代表價格會停在那裡。</p>
-    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-5.webp?v=20261224" alt="42.07 那排左邊很亮，掛 644.82 顆；1 秒後變暗，剩 91.13 顆；上面那顆圓點寫只成交 3.18 顆" width="680" height="599" loading="lazy" decoding="async"><figcaption>左邊亮的那段，1 秒後就變暗（LTC，2026-12-24 07:03 到 07:04）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-5.webp?v=20261225" alt="42.07 那排左邊很亮，掛 644.82 顆；1 秒後變暗，剩 91.13 顆；上面那顆圓點寫只成交 3.18 顆" width="680" height="599" loading="lazy" decoding="async"><figcaption>左邊亮的那段，1 秒後就變暗（LTC，2026-12-24 07:03 到 07:04）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>6</span>下單前，看右下的長條圖</h2>
     <p>長條圖是<b>現在這一刻</b>，每個價錢各掛多少：藍色是買單，紅色是賣單，越高越多。同一個價錢，先掛的先成交，所以很高的那根，前面已經排了很多單，你現在才去排，通常比較慢輪到。被切到的話，把畫面往上推一點，就看得到最下面。</p>
     <p class="note">長條下面的價錢會差一點點。要看是哪個價錢，對照左邊大圖最右邊、最亮的那幾排。</p>
-    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-6.webp?v=20261224" alt="右下角的長條圖，左半藍色是買單、右半紅色是賣單，最高的一根是 548.77 顆" width="680" height="401" loading="lazy" decoding="async"><figcaption>最高那根是買單，掛了 548.77 顆（LTC，2026-12-24 07:04 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-6.webp?v=20261225" alt="右下角的長條圖，左半藍色是買單、右半紅色是賣單，最高的一根是 548.77 顆" width="680" height="401" loading="lazy" decoding="async"><figcaption>最高那根是買單，掛了 548.77 顆（LTC，2026-12-24 07:04 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>7</span>換別的幣，手機上看不清楚</h2>
