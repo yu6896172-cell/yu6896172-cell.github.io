@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>披薩中文教學｜一萬顆比特幣買披薩，那筆交易現在還查得到（mempool.space）</title>
+<meta name="description" content="貼上比特幣交易編號，就看得到錢從哪來、到哪去、有沒有確認。用一萬顆換兩個披薩那筆示範。免費、不用登入，按鈕附中英對照。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="披薩中文教學｜一萬顆比特幣買披薩，那筆交易現在還查得到（mempool.space）">
+<meta property="og:description" content="貼上比特幣交易編號，就看得到錢從哪來、到哪去、有沒有確認。用一萬顆換兩個披薩那筆示範。免費、不用登入，按鈕附中英對照。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/343-pizza-bitcoin.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>一萬顆比特幣買披薩，<b>那筆交易現在還查得到</b></h1>
+  <p class="lead">mempool.space（https://mempool.space ）是免費、開源的比特幣區塊鏈查詢網站，不用登入。比特幣的每一筆轉帳都記在公開帳本上，貼上交易編號，就看得到錢從哪來、到哪去。這頁用 2010 年 5 月 22 日那筆「一萬顆比特幣換兩個披薩」示範。網站沒有繁體中文，台灣手機打開多半是簡體，所以每個按鈕都寫英文和簡體兩種。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網址，就是披薩那筆，不用登入</h2>
+    <p>https://mempool.space/tx/a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d?mode=details 「Timestamp（时间戳）」寫的是時間。台灣手機會顯示 2010-05-23 02:16:31，就是美國的 5/22。想看跟影片一樣的時間，滑到網頁最底下，時區選單改成 UTC。語言也在那裡換。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>看錢怎麼走：滑到 Flow（流向），按 Show more（展示更多）</h2>
+    <p>左邊每一條線是他用掉的一筆，總共 131 條。右邊粗的那條是付出去的一萬顆，細的那條是手續費。圖沒出來就等一下，這筆的線特別多。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>追下一手：10,000 BTC 右邊有紅色箭頭，點下去</h2>
+    <p>在流向圖下面的「Inputs & Outputs（输入与输出）」，最後一列就是一萬顆。點紅色箭頭會跳到下一筆：5,777 顆和 4,223 顆，時間只差約十分鐘。想看完整的 131 筆，按「Show all（显示所有）」。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>查別筆：交易編號貼進最上面的搜尋框，按放大鏡</h2>
+    <p>交易編號是一串 64 個字的英文加數字，也叫 TXID。整串複製貼上，不要自己打。拿這串練習：a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d 別人要轉比特幣給你，就請他把這一串傳來。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>有綠色標籤就是已確認，再對收款地址和數量</h2>
+    <p>綠色標籤在右上角，寫「confirmations（确认）」，前面的數字越大，越不可能被改掉。接著看「Inputs & Outputs」下半部：收款地址是不是你給他的那個，數量對不對。三樣都對才算收到。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>看到紅色 Unconfirmed（未确认）：還沒寫進帳本，等一下再看</h2>
+    <p>比特幣平均約 10 分鐘出一個區塊，但不保證，有時更久。bitcoin.org 建議，大額的至少等到 6 個確認。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>別人直接給你連結：先看到大勾勾，按最下面 See more details（查看更多详细信息）</h2>
+    <p>手機直接點交易連結，會先看到簡單版。中間有白色大勾勾、寫「Your transaction is confirmed!（您的交易已确认！）」，就是已確認。要對地址和數量，再按最下面那顆藍色按鈕。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>查不到的時候：先確認是不是比特幣</h2>
+    <p>這個網站只查比特幣。別的幣查不到，同一個平台裡面互轉也常常查不到。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>用之前記兩件事</h2>
+    <p>帳本上沒有名字，只有代號。知道代號是誰的人，才看得到那個人的進出。所以自己的收款地址，不要跟真名一起公開貼出來。</p>
+  </section>
+
+  <a class="link" href="https://mempool.space/tx/a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d?mode=details" target="_blank" rel="noopener">打開網站：披薩那筆交易（mempool.space）</a>
+  <p class="note">mempool.space 不是我們做的，也沒有合作。開源授權 GNU AGPL v3。工具介紹，不是投資建議。教學是 2026-12-23 讀的，網站之後可能會改。資料出處：交易內容（131 筆進、1 筆出 10,000 顆、2010-05-22 18:16:31 UTC、下一筆 18:26:08 UTC 拆成 5,777 和 4,223）來自 mempool.space 和 blockstream.info，2026-12-23 讀；故事（論壇開價、三天後問是不是太少、十九歲網友幫他訂披薩）來自美聯社（Fortune 轉載）和 Wikipedia「History of bitcoin」；確認數和出塊時間來自 bitcoin.org「Some things you need to know」。影片裡的披薩、論壇對話、送披薩和聊天畫面是我們畫的示意。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
