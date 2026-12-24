@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寫字中文教學｜手寫字變成電腦字型（手寫字型產生器 by 字嗨）</title>
+<meta name="description" content="打開網頁，一格寫一個字，下載裝進電腦，打出來就是你的筆跡。免費、不用登入，繁體中文介面。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="寫字中文教學｜手寫字變成電腦字型（手寫字型產生器 by 字嗨）">
+<meta property="og:description" content="打開網頁，一格寫一個字，下載裝進電腦，打出來就是你的筆跡。免費、不用登入，繁體中文介面。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/341-handwriting-font.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>寫 14 個字，<b>電腦就有你的手寫字</b></h1>
+  <p class="lead">手寫字型產生器 by 字嗨（https://buttaiwan.github.io/writemyfont/ ）是一個免費網頁，不用登入，繁體中文介面，程式碼開放（MIT）。一格寫一個字，寫完下載一個字型檔（.otf），裝進電腦後，選這個字型打字，打出來就是你的筆跡。沒寫到的字會先用電腦字代替，之後想到再補。</p>
+
+  <section class="step">
+    <h2><span>1</span>用 Safari 或 Chrome 打開網站，不用登入</h2>
+    <p>https://buttaiwan.github.io/writemyfont/ 不要直接在 IG、LINE、FB 裡面開，網站自己也會提醒你換掉。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>填字型名字，英文名全用大寫</h2>
+    <p>第一次打開會跳出設定。英文名只能用英文、數字和空格，填中文會被清掉。例如英文名「MYHAND」、中文名「我的字」，之後都能改。格線可以選「米字格」。按右上角的叉叉關掉。為什麼要大寫：這個網站把小寫字母當快捷鍵，取名字的時候也會按到。小寫 n 會打開筆壓（線會忽粗忽細），小寫 c 會變成橡皮擦，小寫 x 會清掉正在寫的字。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>先把筆寬拉到 24</h2>
+    <p>格子下面那條拉桿，預設是 12，打出來會很細。這個要在寫之前改，寫完再改就要重寫。線忽粗忽細，就是筆壓開了：按畫筆左邊那顆波浪線，圖案的線變一樣粗，就是關了。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>找字、寫字</h2>
+    <p>按放大鏡，打一個字，格子就跳到那個字。照平常寫就好，寫在中間。寫完自動存，最下面的數字會加一。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>先寫這 14 個字</h2>
+    <p>新、年、快、樂、恭、喜、發、財、生、日、謝、你、我、愛。寫完能打：新年快樂、恭喜發財、生日快樂、謝謝你、我愛你。想寫給爸媽，再加「爸」「媽」。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>字太小，拉縮放率</h2>
+    <p>按齒輪，縮放率拉到 125%，再勾「中文字不等寬」，比較像手寫。這個寫完再調也可以，不用重寫。要直著排的話，不要勾不等寬。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>下載字型檔，順便備份</h2>
+    <p>按磁片，按「下載字型OTF檔案」，等幾秒。「測試輸出」留著打勾，字型名字後面會自動加 1、2、3，電腦才不會抓到舊的。同一頁再按「備份工作中的字型資料」，會存一個 .txt，留好。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>裝進電腦（Windows）</h2>
+    <p>建議直接用電腦寫，手機寫完再傳到電腦這一段我們還沒試過。對檔案按右鍵，選「安裝」。問你要不要允許，按「是」。字型清單裡會多一個你取的名字，後面多一個數字，例如「我的字1」。要用這個字型的軟體本來就開著的話，關掉再開。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>想加字，回來繼續寫</h2>
+    <p>用同一台、同一個瀏覽器打開，沒被瀏覽器清掉的話，之前寫的都還在。補完再下載、再裝一次，選新的那個編號。Safari 要注意：連續用了 7 天、都沒再碰這個網站，寫的字可能會被清掉，所以每次寫完都要備份。</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>字不見了、要換電腦</h2>
+    <p>按磁片，用「匯入先前備份的資料」，選之前存的 .txt。匯入會蓋掉現在寫的。清瀏覽器紀錄之前，一定要先備份。</p>
+  </section>
+  <section class="step">
+    <h2><span>11</span>爸媽在旁邊的話</h2>
+    <p>先幫他們把筆寬拉好、字找好，他們只要寫。網站一次只存一套字。換人寫之前先備份，再按齒輪，拉到最下面按「清除字型資料」，這個沒辦法復原。</p>
+  </section>
+
+  <a class="link" href="https://buttaiwan.github.io/writemyfont/" target="_blank" rel="noopener">手寫字型產生器 by 字嗨（點這裡打開）</a>
+  <p class="note">網站不是我們做的，也沒有合作。作者自己提醒，這個字型檔不是標準的中文字型格式，Adobe 的軟體可能認不出來。「裝進電腦」那步照微軟說明寫的（https://support.microsoft.com/zh-tw/office/新增字型-b7c5f17c-4426-4b53-967f-455339c564c1 ，2026-12-24 讀），我們還沒真的裝過；Mac 和手機沒試。「清除字型資料」只看過按鈕和說明，沒按過。Safari 7 天：https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/ （2026-12-24 讀）。影片裡的示範筆跡是程式照筆順畫的，筆順骨架來自 hanzi-writer-data 2.0.1（Arphic 公眾授權）。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
