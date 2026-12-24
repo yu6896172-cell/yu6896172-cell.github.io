@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唱歌中文教學｜play_music_theory：在網頁上畫畫，畫出來的線就會變成音樂</title>
+<meta name="description" content="免費、不用登入，在網頁上畫線就會發出聲音。照著按：畫一條線、按播放、換顏色換聲音，還能放照片照著描，用連結傳給朋友。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="唱歌中文教學｜play_music_theory：在網頁上畫畫，畫出來的線就會變成音樂">
+<meta property="og:description" content="免費、不用登入，在網頁上畫線就會發出聲音。照著按：畫一條線、按播放、換顏色換聲音，還能放照片照著描，用連結傳給朋友。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/337-draw-music.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>畫一隻貓，<b>它就唱歌給你聽</b></h1>
+  <p class="lead">play_music_theory 是美國動畫藝術家 Tala Rae Schlossberg 做的網頁樂器：在畫布上畫線，一條白線從左掃到右，掃到哪一條線，那條線就響。打開就能畫，不用下載、不用註冊、不用登入，介面是英文。下面照影片裡的順序整理；括號裡的說明是我們加的，以網站為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網址</h2>
+    <p>手機或電腦用瀏覽器打開下面的網址，不用下載、不用登入。橘色「App Store」是另外的付費 App，不用點。</p>
+    <div class="copy"><code>https://playmusictheory.net/play</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>畫一條線</h2>
+    <p>最上面那塊白板就是畫布，手指（電腦用滑鼠）直接畫。先畫一條線試試。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>按播放</h2>
+    <p>按下面的三角形播放：一條白線會從左掃到右，掃到你的線就響。再按一次是暫停。</p>
+    <figure class="shot"><img src="../assets/tut/337-draw-music-3.webp?v=20261224" alt="天空底的畫布上有一條橘色斜線，一條白色直線正在往右掃；下面有畫筆、九個顏色圓點和播放鍵" width="780" height="1387" loading="lazy" decoding="async"><figcaption>白線掃到哪一條，那條就響（2026-12-24 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>4</span>線越高，聲音越高</h2>
+    <p>線畫高一點聲音就高，畫低一點聲音就低；畫一條斜斜的線，會聽到聲音滑上去。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>換顏色＝換聲音</h2>
+    <p>中間那排九個圓點，每一個顏色是一種聲音。同一條線換顏色重畫，聽起來就不一樣。線不要畫太多，四、五種顏色、十條線左右最好聽。</p>
+    <figure class="shot"><img src="../assets/tut/337-draw-music-5.webp?v=20261224" alt="畫布上七條不同顏色的短線，下面一排九個顏色圓點，選到淺藍色" width="780" height="794" loading="lazy" decoding="async"><figcaption>九個圓點就是九種聲音（2026-12-24 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>6</span>加伴奏</h2>
+    <p>最下面一排的「•」是貝斯、「••」是鼓、「•••」是琶音，可以一起開。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>不會畫：放張照片照著描</h2>
+    <p>按右下角的雲朵，選「＋」放自己手機裡的照片，照片會變成背景，照著描就好。選天空圖示可以換成天空背景。（隱私頁寫照片只留在你的裝置上。）</p>
+    <figure class="shot"><img src="../assets/tut/337-draw-music-7.webp?v=20261224" alt="右下角按了雲朵，上面跳出天空圖示和加號" width="780" height="664" loading="lazy" decoding="async"><figcaption>按右下角的雲朵，再按加號選照片（2026-12-24 截）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>8</span>畫錯了</h2>
+    <p>橡皮擦旁邊的彎箭頭是退一步，圓圈箭頭是整張重來。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>調快慢</h2>
+    <p>播放鍵右邊的橫桿，往左慢、往右快。</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>傳給別人</h2>
+    <p>按紙飛機，會得到一條連結（手機會跳出分享選單），貼到 LINE。對方打開看到你的圖，點一下螢幕就開始唱。<b>照片背景不會跟著傳，只傳線條。</b></p>
+  </section>
+  <section class="step">
+    <h2><span>11</span>想存成影片</h2>
+    <p>網頁版沒有錄影鍵，用手機自己的螢幕錄影就行。</p>
+  </section>
+  <section class="step">
+    <h2><span>12</span>什麼要錢</h2>
+    <p>畫、播放、伴奏、換背景、傳連結都免費。「The instrument」（換調、匯出 WAV／MIDI 音檔）要付費，2026-12-24 網站標示 4.99 美元；不用買也能玩。</p>
+  </section>
+
+  <a class="link" href="https://playmusictheory.net/play" target="_blank" rel="noopener">打開 play_music_theory</a>
+  <p class="note">免費、不用註冊、不用登入（2026-12-24 實測）。play_music_theory 是 Tala Rae Schlossberg 的作品，不是我們做的，也沒有合作。片中貓的照片：Wikimedia Commons「Cat face in sunlight (Unsplash).jpg」，作者 Alicja Koczaska，CC0。價格是 2026-12-24 網站標示，可能會變。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
