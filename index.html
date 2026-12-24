@@ -366,6 +366,12 @@ h1{filter:none}
 </header>
 <div class="wrap">
 <main>
+<section id="new" style="padding-bottom:64px" aria-labelledby="new-h">
+  <div class="ph-row"><h2 id="new-h">剛看完影片？工具在這</h2></div>
+  <p class="sub">最新的 3 支，點「看教學」就有網址。</p>
+  <ul class="list" id="newest"></ul>
+</section>
+
 <section id="line" aria-labelledby="line-h">
   <div class="ph">
     <img class="ph-obj o-line" src="assets/c4d/ico-chat.webp?v=20261225" width="560" height="486" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -642,6 +648,19 @@ h1{filter:none}
     window.addEventListener("scroll", function(){ if (vis.length) later(); }, { passive: true });
   }
   document.addEventListener("visibilitychange", function(){ if (document.hidden) clips.forEach(function(c){ c.pause(); }); });
+  D.items.filter(function(v){ return v.tut && v.d; }).sort(function(a, b){ return a.d < b.d ? 1 : -1; }).slice(0, 3).forEach(function(v){
+    var li = el("li", "row"), info = el("div", "info"), meta = el("div", "meta");
+    meta.appendChild(el("span", "kwc", v.kw));
+    meta.appendChild(el("strong", null, v.tool));
+    info.appendChild(meta);
+    info.appendChild(el("span", "tt", v.title));
+    if (v.num_src) info.appendChild(el("span", "nsrc", "來源：" + v.num_src));
+    li.appendChild(info);
+    var go = el("a", "btn btn-go", "看教學");
+    go.href = v.tut; go.target = "_blank"; go.rel = "noopener"; go.setAttribute("aria-label", "看教學：" + v.tool);
+    li.appendChild(go);
+    byId("newest").appendChild(li);
+  });
   var list = byId("list");
   var rows = [];
   var all = D.items.filter(function(v){ return v.tut; }).sort(function(a, b){ var x = a.d || "", y = b.d || ""; return x < y ? 1 : x > y ? -1 : 0; });   
