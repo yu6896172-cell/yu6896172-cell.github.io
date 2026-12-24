@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排水中文教學｜手機喇叭進水，試著用聲音震出來（Speaker Cleaner）</title>
+<meta name="description" content="聲音糊糊的時候按一顆，放兩分鐘低音。免費、不用裝 App；整支泡水的先關機送檢，不要按。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="排水中文教學｜手機喇叭進水，試著用聲音震出來（Speaker Cleaner）">
+<meta property="og:description" content="聲音糊糊的時候按一顆，放兩分鐘低音。免費、不用裝 App；整支泡水的先關機送檢，不要按。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/339-speaker-water.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261224" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>手機喇叭進水，<b>試著用聲音震出來</b></h1>
+  <p class="lead">Speaker Cleaner（https://speakercleaner.io/ ）是一個免費網頁，不用登入、不用裝 App。按一顆綠色按鈕，它放 120 秒的低音，試著把喇叭孔附近的小水滴震出來。網站自己寫：不保證效果，也沒有公布任何手機的實測。充電孔、按鍵、SIM 卡槽裡的水震不出來。下面照網站和 Apple、三星台灣官網整理，以官方為準。</p>
+
+  <section class="step">
+    <h2><span>1</span>先看你是哪一種</h2>
+    <p><b>整支掉進水裡：不要按，先關機，送去檢查。</b>開不了機：直接送檢。發燙、跳出進水警告：拔線，先別按。只是濺到水、聲音糊糊的，才往下做。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>拔線、拿掉手機殼，外面擦乾</h2>
+    <p>用不掉毛的軟布。不要拿棉花棒或衛生紙塞進充電孔。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>關藍牙、關靜音</h2>
+    <p>藍牙連著耳機，聲音會跑到耳機去。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>打開網站</h2>
+    <p>https://speakercleaner.io/ ，不用登入、不用裝。最上面要停在「Water」（有水滴那個），本來就在那裡。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>音量開到舒服就好</h2>
+    <p>不用開到最大聲。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>喇叭孔向下，對著乾布</h2>
+    <p>手機的喇叭通常在底部和頂部。找不到就放首歌，用手指輕輕遮，變小聲的那邊就是。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>按綠色的「Eject water」（排水）</h2>
+    <p>會聽到嗡嗡的低音，中間數字從 0% 開始跑，120 秒到 100%。跑的時候不要切到別的 App。想停就按 Stop。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>放一首歌聽聽看</h2>
+    <p>清楚了就好。有變好但還有點糊，再跑一次就好。完全沒變就別再放，等它乾。不是跑越多次越好。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>測左邊、右邊</h2>
+    <p>https://speakercleaner.io/speaker-test ，選「Left」再按綠色按鈕，換「Right」再按一次，每次 4 秒。只有一邊聲音糊，那邊可能還沒乾。有些手機只有一顆喇叭，左右聽起來會差不多，這步可以跳過。</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>放在通風的地方等它乾</h2>
+    <p>水還沒全乾，聲音就不會完全恢復。別用吹風機，也別埋進米裡。</p>
+  </section>
+  <section class="step">
+    <h2><span>11</span>先別插線充電，至少等 5 小時</h2>
+    <p>這是 Apple 對 iPhone 的建議。別的牌子，等完全乾了再插。</p>
+  </section>
+  <section class="step">
+    <h2><span>12</span>乾了還是糊，就送修</h2>
+    <p>有雜音、破音、完全沒聲音，也一樣。</p>
+  </section>
+
+  <a class="link" href="https://speakercleaner.io/" target="_blank" rel="noopener">Speaker Cleaner 網站（點這裡打開）</a>
+  <p class="note">有一點用，不是萬能：國外 iFixit 替 The Verge 泡了四支手機，放 YouTube 上類似的排水聲音，每支都噴出水珠，但很快就停，充電孔、按鍵、SIM 卡槽的水出不來（測的不是這個網站）。網站只有英文和簡體中文，沒有繁體；認得綠色那顆「Eject water」就好。 網站不是我們做的，沒有合作。效果沒人保證。資料來源：speakercleaner.io（首頁、/water-eject、/methodology、/terms）、Apple 台灣官網（support.apple.com/zh-tw/108039、/102643）、三星台灣官網、The Verge（2024-08-27），2026-12-24 讀。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
