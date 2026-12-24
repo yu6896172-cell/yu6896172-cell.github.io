@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>掛單中文教學｜OrderBook Heatmap：免費、不用登入，把買賣掛單變成熱力圖</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="OrderBook Heatmap 是開源的加密貨幣掛單熱力圖網頁（不是股票），打開就會自己跑，不用註冊、不用登入；這頁教你看懂紅藍顏色、亮線和圓點。">
+<meta name="description" content="哪個價錢排最多單、剛剛誰在成交，一張圖看到。看加密貨幣的，不是股票；免費、不用登入，手機橫著拿就能看。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="掛單中文教學｜OrderBook Heatmap：免費、不用登入，把買賣掛單變成熱力圖">
-<meta property="og:description" content="OrderBook Heatmap 是開源的加密貨幣掛單熱力圖網頁（不是股票），打開就會自己跑，不用註冊、不用登入；這頁教你看懂紅藍顏色、亮線和圓點。">
+<meta property="og:description" content="哪個價錢排最多單、剛剛誰在成交，一張圖看到。看加密貨幣的，不是股票；免費、不用登入，手機橫著拿就能看。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,40 +64,60 @@
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>看懂掛單熱力圖，<b>只要 3 件事</b></h1>
-  <p class="lead">這是 OrderBook Heatmap（D3 OrderBook Heatmap），作者 Ivo Elenchev 放在 GitHub 上的開源專案（Elenchev/order-book-heatmap，BSD 2-Clause 授權），網頁版放在作者自己的 GitHub Pages。打開網頁就會自己跑，不用註冊、不用登入、沒有廣告。看的是加密貨幣的掛單，不是股票。<small style="display:block;font-size:13px;margin:6px 0">資料來源：幣安（Binance）公開的即時掛單和成交，網站自己接，我們沒有合作。</small>介面是英文，下面的順序跟影片一樣，英文旁邊附中文；括號裡的說明是我們加的，以網站為準。</p>
+  <p class="lead">每個價錢，現在有多少顆排隊等著賣、等著買，這張圖每半秒更新一次。打開網頁就自己跑，免費、不用註冊、不用登入。看的是加密貨幣的掛單，不是股票。<small style="display:block;font-size:13px;margin:6px 0">資料來源：幣安（Binance）公開的即時掛單和成交，網站自己接，我們沒有合作。</small><b>掛單</b>就是先寫好「多少錢、買（賣）幾顆」，排隊等成交。介面只有英文，要看、要按的字，下面都寫了中文。3 件事就是第 2、3、4 步。</p>
+
 
   <section class="step">
-    <h2><span>1</span>打開網頁</h2>
-    <p>用瀏覽器打開下面的網址，電腦螢幕比較寬、看得最清楚。手機也能開，但整頁會縮得很小，要自己把畫面放大，才看得到價格和上面那排選單。打開後等它跑一下：預設每 0.5 秒（update every 500ms）加一格，最新的在最右邊；剛打開時格子比較寬，資料越積越多格子會變窄，大約 50 秒後固定保留 100 格（max heatmap size 100 periods），之後最舊的一格從左邊移出去。介面只有英文。連線大約 1 小時會斷（README：connections will time out after 1 hour，2026-12-22 讀），畫面沒在動就重新整理網頁。</p>
+    <h2><span>1</span>打開網頁，手機橫著拿</h2>
+    <p>按下面的按鈕，把手機<b>橫過來</b>，等幾秒，圖就會自己開始跑。看到的是 LTC（萊特幣），最新的在最右邊。字擠在一起，就點最上面的「<b>bid/ask levels</b>」（上下各看幾個價錢），把 20 改成 <b>10</b>，每一排就變高。</p>
+    <a class="link" style="margin:12px 0 10px" href="https://elenchev.github.io/order-book-heatmap/" target="_blank" rel="noopener">打開掛單熱力圖</a>
     <div class="copy"><code>https://elenchev.github.io/order-book-heatmap/</code><button type="button">複製</button></div>
+    <p class="note" style="margin-top:12px">畫面不會轉？iPhone 打開控制中心，把紅色的「鎖定旋轉」點成灰色；Android 打開「自動旋轉」。從 IG 或 LINE 點進來還是轉不了，就複製上面的網址，貼到 Safari 或 Chrome 開。</p>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-1.webp?v=20261224" alt="手機橫放的整個畫面：左邊大圖上面紅色是想賣、下面藍色是想買，大圖右邊是價格，再右邊是成交紀錄和長條圖；最下面是放大的選單，白框圈著 bid/ask levels，選的是 10" width="680" height="485" loading="lazy" decoding="async"><figcaption>上面是整個畫面，下面那條是把最上面的選單放大給你看。白框就是要改的地方，這張已經改成 10（2026-12-24 07:03 截）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>2</span>上面紅的想賣，下面藍的想買</h2>
-    <p>熱力圖的每一橫列是一個價位，價格寫在圖的右邊。紅色是還沒成交的賣單（ask），在上面；藍色是還沒成交的買單（bid），在下面；中間紅藍交界附近就是現在的成交價。</p>
+    <h2><span>2</span>紅的想賣，藍的想買</h2>
+    <p>上面<b>紅色</b>是賣單（英文寫 ask），等著賣；下面<b>藍色</b>是買單（英文寫 bid），等著買。一橫排就是一個價錢，寫在大圖的右邊，單位是 USDT（價值接近 1 美元的幣）。紅藍交界的地方，大約就是現在的價格；黑色那排，是還沒有人掛單。</p>
   </section>
   <section class="step">
-    <h2><span>3</span>越亮的橫線，那個價掛得越多</h2>
-    <p>顏色越亮，代表那個價位掛的單越多（README：Brighter colors represent higher liquidity at that price）。一條很亮的橫線一直往右延伸，就是那個價位一直掛著很多單（這是那個價位全部掛單的加總，看不出是一筆大單還是很多小單）。</p>
+    <h2><span>3</span>越亮的橫線，掛得越多</h2>
+    <p>亮的那排，代表那個價錢排了很多單；暗的，代表很少。想知道多少，就<b>點一下那排</b>，會跳出一個小框：bid 是買單、ask 是賣單，後面是幾顆。小框不會自己關，數字也不會更新，再點別排，它就移過去。</p>
+    <p class="note">這是那個價錢全部加起來的量，看不出是一張大單，還是很多小單。小框寫 0，是點到黑色那排，那裡沒人掛單。整張圖突然一起變亮或變暗，是網站重新配色，不一定是單子變了。</p>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-3.webp?v=20261224" alt="點 42.07 那排亮藍色的橫線，跳出小框寫 bid: 519.43" width="680" height="611" loading="lazy" decoding="async"><figcaption>點 42.07 那排，跳出買單 519.43 顆（LTC，2026-12-24 07:04 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>4</span>圓點是真的成交</h2>
-    <p>熱力圖上的圓點是那一段時間真的成交的單：圓點越大，成交量越多（README：The circle size depends on the total number of traded contracts）。藍綠色偏買方成交多、橘黃色偏賣方成交多。</p>
+    <p>橫線只是在排隊，<b>圓點才是真的成交了</b>，圓點越大，成交越多。<b>藍綠色</b>是急著買的比較多，<b>橘黃色</b>是急著賣的比較多。點一下圓點，會寫總共成交幾顆（traded）、買幾顆（bought）、賣幾顆（sold），contracts 就是「顆」。</p>
+    <p class="note">急著買，就是不排隊，直接照別人開的賣價買；急著賣反過來。</p>
+    <p class="note">右上角的表是成交紀錄，紅的是賣，藍的是買，特別亮的是比較大筆的。Size 是幾顆，Price 是價錢，Time 是時間。剛打開時，同一筆會重複列好幾次，不是真的成交那麼多次。</p>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-4.webp?v=20261224" alt="白圈圈著最大的黃色圓點，點開後小框寫 27.81 contracts traded、0 contracts bought (0) orders、27.81 contracts sold (4) orders" width="680" height="272" loading="lazy" decoding="async"><figcaption>白圈那顆圓點，成交 27.81 顆，分 4 筆，全部是賣（LTC，2026-12-24 07:04 截）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>5</span>掛單隨時能撤</h2>
-    <p>掛單在成交前可以隨時取消，所以亮線可能一下子就不見了。亮線只代表「現在有人掛在那裡」，不代表價格一定會停在那裡。</p>
+    <h2><span>5</span>亮線不一定算數，隨時能撤</h2>
+    <p>掛單在成交前都能取消，所以亮線會突然不見。看下面這張：42.07 那排掛了 644.82 顆，1 秒後只剩 91.13 顆，可是那 1 秒全部才成交 3.18 顆，其他是被撤掉的。所以亮線只代表「現在有人掛在這裡」，不代表價格會停在那裡。</p>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-5.webp?v=20261224" alt="42.07 那排左邊很亮，掛 644.82 顆；1 秒後變暗，剩 91.13 顆；上面那顆圓點寫只成交 3.18 顆" width="680" height="599" loading="lazy" decoding="async"><figcaption>左邊亮的那段，1 秒後就變暗（LTC，2026-12-24 07:03 到 07:04）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>6</span>右下長條圖：每個價位現在掛多少</h2>
-    <p>畫面右下的長條圖（Bar chart）是現在這一刻，買賣價附近每個價位各掛了多少；藍色是買單、紅色是賣單。下單前先看一眼哪個價位排最多。右上的成交紀錄（Size／Price／Time）是最近的成交，最大的前 10% 會標亮（README：top 10% of orders (by size)，2026-12-23 讀）。剛打開時可能是空的；成交還不多的時候，同一批成交會重複列出好幾次，不是真的成交了那麼多次。</p>
+    <h2><span>6</span>下單前，看右下的長條圖</h2>
+    <p>長條圖是<b>現在這一刻</b>，每個價錢各掛多少：藍色是買單，紅色是賣單，越高越多。同一個價錢，先掛的先成交，所以很高的那根，前面已經排了很多單，你現在才去排，通常比較慢輪到。被切到的話，把畫面往上推一點，就看得到最下面。</p>
+    <p class="note">長條下面的價錢會差一點點。要看是哪個價錢，對照左邊大圖最右邊、最亮的那幾排。</p>
+    <figure class="shot"><img src="../assets/tut/333-orderbook-heatmap-6.webp?v=20261224" alt="右下角的長條圖，左半藍色是買單、右半紅色是賣單，最高的一根是 548.77 顆" width="680" height="401" loading="lazy" decoding="async"><figcaption>最高那根是買單，掛了 548.77 顆（LTC，2026-12-24 07:04 截）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>7</span>上面一排可以換設定</h2>
-    <p>最上面一排有 6 個選單：symbol 換幣種；update every 更新速度；max heatmap size 熱力圖保留幾格；bid/ask levels 上下各顯示幾個價位；color scale 顏色比例（linear 線性／log2 對數）；heatmap theme 配色（紅藍／黑白）。幣種只有 ETH、ADA、LTC、XRP、LINK、BCH 這 6 個（沒有比特幣），都是用 USDT 報價，預設是 LTC。2026-12-23 實測換成 ETH 時，成交紀錄的 Size 大多顯示 0，想看清楚就先用 LTC。每換一次設定，畫面會清空重新累積。作者在 README 寫：行情變化很快的時候，熱力圖會不好看（highly volatile instruments don't work well），這是作者幾天寫出來的實驗專案。</p>
+    <h2><span>7</span>換別的幣，手機上看不清楚</h2>
+    <p>點左上角的「<b>symbol</b>」可以換幣，只有 6 種：ETH、ADA、LTC、XRP、LINK、BCH，沒有比特幣。<b>用手機看，留在 LTC 最清楚</b>：換成 ADA、XRP、LINK、BCH，只剩幾條線，其他都是黑的，不是網頁壞掉。想看這幾種，<b>這一步要用電腦</b>：bid/ask levels 用 20，一樣只有幾條線，但是價錢看得清楚。</p>
+    <p class="note">在手機上，把 bid/ask levels 改成 40 也沒用：只多幾條細線，右邊的價錢還會疊在一起。</p>
+    <p class="note">換幣前，先重新整理網頁。不然剛剛點出來的小框會一直留在圖上，寫的是舊的數字。重新整理後會回到 LTC 和 20，要再改一次。</p>
+    <p class="note">換完等 10 秒左右，圖才會變成新的幣。右上角的成交紀錄更慢，要等新的幣有人成交，才會換掉。</p>
+    <p class="note">ETH 用手機看得到，bid/ask levels 一樣用 10；不過它跳得很快，成交紀錄的 Size 很多會寫 0。其他選單不用動。</p>
   </section>
 
-  <a class="link" href="https://elenchev.github.io/order-book-heatmap/" target="_blank" rel="noopener">打開 OrderBook Heatmap</a>
-  <p class="note">免費、不用註冊、不用登入（2026-12-22 實測）。步驟裡的預設值、選單名稱和秒數是 2026-12-22、2026-12-23 讀的，網站改版後可能不一樣。OrderBook Heatmap 不是我們做的，也沒有合作；程式碼是 Ivo Elenchev 的開源專案（BSD 2-Clause）。畫面上的掛單和成交都是即時的，每半秒都會變。影片裡把價格藏起來了，網站上看得到。只是工具示範，不是投資建議。</p>
+  <a class="link" href="https://elenchev.github.io/order-book-heatmap/" target="_blank" rel="noopener">打開掛單熱力圖</a>
+  <p class="note"><b>只看得到一家交易所</b><br>這張圖只接一家交易所的掛單，別家排的單不一樣。作者也寫，價格跳得很快的時候，這張圖不好用。</p>
+  <p class="note"><b>畫面停住不動</b><br>重新整理網頁就好。作者寫，連線 1 小時會斷。</p>
+  <p class="note"><b>和影片不一樣的地方</b><br>影片裡的價錢是我們藏起來的，網站上看得到。影片把大圖放大過，手機打開會小很多，所以要橫著拿。</p>
+  <p class="note"><b>這是誰做的</b><br>OrderBook Heatmap，作者 Ivo Elenchev，程式碼公開在 GitHub。不是我們做的，也沒有合作。圖的看法照作者寫的說明，2026-12-24 讀。這頁只教怎麼看圖，不是投資建議。</p>
+  <p class="note"><b>2026-12-24 照著走過一次</b><br>用電腦開手機大小的畫面，7 步都走過，沒有登入。第 7 步另外用電腦寬的畫面看過 LTC 以外的 5 種幣。圖是那天早上 7 點多的 LTC，白框和中文字是我們加的，你打開的數字會不一樣。<br>沒走到的：真的手機、從 IG 或 LINE 裡面直接打開、放著 1 小時會不會斷線。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>

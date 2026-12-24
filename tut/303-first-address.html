@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中本聰中文教學｜比特幣第一個地址查詢</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="用免費的區塊瀏覽器 mempool.space 查比特幣第一個地址現在有多少、收過幾筆，不用登入。">
+<meta name="description" content="比特幣第一個地址現在有幾顆、有沒有人動過、最早那 50 顆在哪裡，用 mempool.space 自己看。免費、不用登入，手機就能查。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="中本聰中文教學｜比特幣第一個地址查詢">
-<meta property="og:description" content="用免費的區塊瀏覽器 mempool.space 查比特幣第一個地址現在有多少、收過幾筆，不用登入。">
+<meta property="og:description" content="比特幣第一個地址現在有幾顆、有沒有人動過、最早那 50 顆在哪裡，用 mempool.space 自己看。免費、不用登入，手機就能查。">
 <meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,38 +64,58 @@
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>比特幣第一個地址有幾顆？<b>用 mempool.space 自己查</b></h1>
-  <p class="lead">比特幣第一個區塊的 50 顆獎勵，給了地址 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa。用免費的區塊瀏覽器 mempool.space 就能查它現在有多少、收過幾筆，不用登入（2026-12-15 讀）。下面整理網站寫了什麼，括號裡的中文是我們加的，以網站為準。手機或瀏覽器語言是中文的話，mempool.space 會自動變成簡體中文版（2026-12-23 實測），沒有繁體；下面每個英文欄位都附了簡體版的寫法。只講顆數，不講價格。</p>
+  <p class="lead">中本聰是發明比特幣的人用的名字，他是誰，到現在沒人知道。比特幣第一個區塊的獎勵給了一個地址，裡面有幾顆、有沒有人動過，打開網頁自己就能看。免費、不用登入；手機是中文的話，網站會變成簡體字，下面括號裡是英文版的字。</p>
+  <p class="oldnote">影片裡講的 57 顆多，沒有包含最早那 50 顆，第 6 步帶你看。</p>
 
   <section class="step">
-    <h2><span>1</span>打開這個地址的頁面</h2>
-    <p>用手機或電腦的瀏覽器開下面的網址，不用登入。</p>
-    <div class="copy"><code>https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</code><button type="button">複製</button></div>
+    <h2><span>1</span>打開，看現在有幾顆</h2>
+    <p>按下面的按鈕，等幾秒。第一行「<b>已确认余额</b>」（Confirmed balance）就是這個地址現在有幾顆：57.93939083 顆（2026-12-24 10:02 讀）。它下面那行綠色的，是網站換算的美元，不用管。</p>
+    <a class="link" style="margin:12px 0 10px" href="https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">打開比特幣第一個地址</a>
+    <figure class="shot"><img src="../assets/tut/303-first-address-1.webp?v=20261224" alt="地址頁的表格：已确认余额和总接收量兩行用黃框框起來，都是 57.93939083 BTC" width="680" height="712" loading="lazy" decoding="async"><figcaption>兩個黃框的數字一樣。綠色的美元我們藏起來了（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>2</span>看餘額和總共收到</h2>
-    <p>2026-12-15 中午讀：Confirmed balance（已確認餘額，簡體版寫「已确认余额」）57.86190357 BTC、Total received（總共收到，簡體版寫「总接收量」）57.86190357 BTC。兩個一樣，代表收到的都還在、沒有轉出去過。餘額不是剛好 50 顆，是因為之後一直有人把幣轉進這個地址。數字會一直變，以網站為準。</p>
+    <h2><span>2</span>有沒有人轉出去？比兩個數字</h2>
+    <p>看上面那張圖的兩個黃框。「<b>总接收量</b>」（Total received）是從以前到現在總共收到幾顆，它和「已确认余额」一模一樣，就是<b>收到的都還在，一顆都沒轉出去</b>。哪天「已确认余额」比「总接收量」少，就是有人轉出去了。</p>
   </section>
   <section class="step">
-    <h2><span>3</span>看收過幾筆</h2>
-    <p>2026-12-15 中午讀：50 of 67,910 transactions（畫面一次列 50 筆，一共 67,910 筆交易；這個 50 和那 50 顆無關；簡體版寫成「50 笔交易，共…笔」）。Balance History（簡體版寫「余额历史记录」）是餘額走勢圖。</p>
+    <h2><span>3</span>往下滑，看收過幾筆</h2>
+    <p>黃色那張圖是最近一個月的顆數，線一直往上，是一直有人轉幣進來。圖下面的「<b>共68,089笔</b>」（of 68,089 transactions），是到現在總共的筆數（2026-12-24 讀）。前面的「50 笔交易」只是畫面先列出 50 筆，跟那 50 顆獎勵沒有關係。</p>
+    <figure class="shot"><img src="../assets/tut/303-first-address-3.webp?v=20261224" alt="余额历史记录的黃色圖，從 57.7 多一路往上到 57.94；下面黃框裡寫 50 笔交易，共68,089笔" width="680" height="1003" loading="lazy" decoding="async"><figcaption>圖上是顆數，不是價格；美元的刻度我們蓋掉了（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>4</span>看第 0 號區塊</h2>
-    <p>打開下面的網址，網站寫 Genesis 0（第 0 號區塊，簡體版寫「创世纪 0」）、Timestamp（時間，簡體版寫「时间戳」）2009-01-04 02:15:05，這是台灣時間，網站會照你所在的時區顯示；往下滑一點有 Subsidy + fees（區塊獎勵加手續費，簡體版寫「补贴+费用」）50.00 BTC。</p>
-    <div class="copy"><code>https://mempool.space/block/0</code><button type="button">複製</button></div>
+    <h2><span>4</span>看第 0 號區塊：哪一天、挖出幾顆</h2>
+    <p>按下面的按鈕，「<b>创世纪 0</b>」（Genesis 0）就是比特幣的第一個區塊。「<b>时间戳</b>」（Timestamp）寫 2009-01-04 02:15:05，是台灣時間。往下滑一點，「<b>补贴+费用</b>」（Subsidy + fees）寫 50.00 BTC，就是挖出來的獎勵。</p>
+    <a class="link alt" style="margin:12px 0 10px" href="https://mempool.space/block/0" target="_blank" rel="noopener">打開第 0 號區塊</a>
+    <figure class="shot"><img src="../assets/tut/303-first-address-4.webp?v=20261224" alt="第 0 號區塊：上面黃框是时间戳 2009-01-04 02:15:05，下面黃框是补贴+费用 50.00 BTC" width="680" height="501" loading="lazy" decoding="async"><figcaption>兩行中間隔了幾行，我們把它們拼在一起（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>5</span>看 Bitcoin Wiki 怎麼寫</h2>
-    <p>Bitcoin Wiki 的 Genesis block 頁（https://en.bitcoin.it/wiki/Genesis_block ）寫：The first 50 BTC block reward went to address 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa, though this reward can't be spent due to a quirk in the way that the genesis block is expressed in the code（這 50 顆因為程式的寫法花不掉）；it is unknown if Satoshi Nakamoto has the private key for this particular address, if one existed at all（不知道中本聰有沒有這個地址的私鑰，連私鑰存不存在都不知道）；區塊裡還放了一句報紙標題 The Times 03/Jan/2009 Chancellor on brink of second bailout for banks（英國《泰晤士報》2009 年 1 月 3 日的標題，意思是財政大臣快要第二次出手救銀行）。</p>
+    <h2><span>5</span>滑到下面，藏了一句報紙標題</h2>
+    <p>同一頁繼續往下滑，會經過一大塊深色的空格子，不是壞掉，滑到「<b>1笔交易</b>」（1 transaction）就對了。黃框裡那行小字是英國《泰晤士報》的標題：<b>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</b>，意思是財政大臣快要第二次出手救銀行。手機上後面會被「…」切掉，最前面多的 E 不用管。</p>
+    <p class="note">報紙是 1 月 3 日，區塊寫 1 月 4 日，是因為時差：台灣凌晨 2 點，英國還是前一天傍晚 6 點。</p>
+    <figure class="shot"><img src="../assets/tut/303-first-address-5.webp?v=20261224" alt="第 0 號區塊最下面：黃框裡是 The Times 03/Jan/2009 那行小字，黃圈裡是藍色的 04678a…6bf11d5f，右邊寫 50.00000000 BTC" width="680" height="582" loading="lazy" decoding="async"><figcaption>黃框是報紙標題，黃圈是第 6 步要點的。「Coinbase」在這裡是指新挖出來的幣</figcaption></figure>
   </section>
   <section class="step">
-    <h2><span>6</span>查別的地址</h2>
-    <p>在 mempool.space 最上面的輸入框（簡體版裡面寫「体验完整的比特币生态」，右邊有放大鏡）貼上比特幣地址，再點下面跳出來的那一行，就能看到它的餘額和紀錄（2026-12-23 用地址試過，交易編號這次沒試）。區塊鏈上的紀錄是公開的。</p>
+    <h2><span>6</span>點 04678a，那 50 顆在這裡</h2>
+    <p>在第 0 號區塊那一頁，點藍字「<b>04678a…6bf11d5f</b>」（上面那張圖的黃圈），會打開另一頁，寫 50.01 顆：50 顆是最早的獎勵，0.01 顆是後來別人轉進來的（2026-12-24 讀）。第 1 步的 57.9 顆<b>沒有包含這 50 顆</b>：04678a 那一長串叫公鑰，1A1z 開頭的地址是從它算出來的，這個網站把兩個分開算。有的網站會加在一起，寫 107.9 顆（例如 blockchain.info，2026-12-24 讀），不是誰寫錯。</p>
+    <a class="link alt" style="margin:12px 0 10px" href="https://mempool.space/address/04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f" target="_blank" rel="noopener">點不到？直接打開那 50 顆</a>
+  </section>
+  <section class="step">
+    <h2><span>7</span>那 50 顆，誰都花不掉</h2>
+    <p>Bitcoin Wiki 寫，因為程式的寫法，這 50 顆不能花，是故意的還是不小心，沒人知道。中本聰有沒有這個地址的鑰匙，甚至有沒有這把鑰匙，也沒人知道。想看原文按下面的按鈕，找「<b>Block reward</b>」那一段；整頁是英文，手機上字很小，用兩指放大。</p>
+    <a class="link alt" style="margin:12px 0 10px" href="https://en.bitcoin.it/wiki/Genesis_block#Block_reward" target="_blank" rel="noopener">打開 Bitcoin Wiki（英文）</a>
+  </section>
+  <section class="step">
+    <h2><span>8</span>換一個地址查</h2>
+    <p>在 mempool.space 的任何一頁，把比特幣地址貼進最上面的輸入框，按右邊紫色的<b>放大鏡</b>。手邊沒有地址，就複製下面這個來練習：名字裡寫著 DontSend（別轉進來），兩個數字都是 13.43 顆，也是只進不出（2026-12-24 讀）。誰的地址都能這樣查，所以你把地址給別人，對方也看得到裡面有幾顆。</p>
+    <div class="copy"><code>1BitcoinEaterAddressDontSendf59kuE</code><button type="button">複製</button></div>
+    <p class="note" style="margin-top:12px">這裡只查比特幣。0x 開頭的地址是別的鏈，貼了按放大鏡不會有反應。</p>
+    <figure class="shot"><img src="../assets/tut/303-first-address-8.webp?v=20261224" alt="上面是輸入框貼了練習地址，紫色放大鏡用黃框框起來；下面是結果，已确认余额和总接收量都是 13.43359730 BTC" width="680" height="898" loading="lazy" decoding="async"><figcaption>上：貼好按放大鏡，或點「打开…」那一行。下：查到的結果（2026-12-24 截）</figcaption></figure>
   </section>
 
   <a class="link" href="https://mempool.space/address/1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" target="_blank" rel="noopener">打開 mempool.space：比特幣第一個地址</a>
-  <a class="link alt" href="https://en.bitcoin.it/wiki/Genesis_block" target="_blank" rel="noopener">打開 Bitcoin Wiki：Genesis block</a>
-  <p class="note">mempool.space 和 Bitcoin Wiki（en.bitcoin.it，內容授權 CC BY 3.0）都不是我們做的，我們也沒有合作。內容是 2026-12-15 讀的；簡體版的寫法是 2026-12-23 讀的，網站改版後可能不一樣，以網站為準；中文是我們翻譯的。影片裡的黃框和放大是我們加的；網頁沒有改任何內容，什麼都沒按，只捲動；mempool 標誌和右上角切換網路的小按鈕、美元換算金額、走勢圖的 USD 圖例、交易清單（裡面有別人的地址），和 Bitcoin Wiki 的標誌、左邊選單、上方分頁和登入連結、泰晤士報頭版照片只改顯示藏起來。這不是投資建議，也不報價格。</p>
+  <p class="note">mempool.space 是開源網站（GitHub 上的 mempool/mempool），它和 Bitcoin Wiki（內容授權 CC BY 3.0）都不是我們做的，也沒有合作。數字一直在變，以你打開的為準；影片是 2026-12-15 錄的，那時是 57.86 顆、67,910 筆。這裡只講顆數，不講價格，也不是投資建議。</p>
+  <p class="note">出處：中本聰的身分，看 Bitcoin Wiki「Satoshi Nakamoto」；報紙標題、50 顆花不掉、鑰匙，看「Genesis block」。都是 2026-12-24 讀的，中文是我們翻的。</p>
+  <p class="note">2026-12-24 照著走過一次，用的是手機尺寸的 Chrome，不是真的手機。沒走到的：iPhone、從 IG 或 LINE 裡直接打開。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
 </main>
