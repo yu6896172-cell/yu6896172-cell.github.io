@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股牧場中文教學｜全台股 2,346 檔變成一座 3D 牧場（cow-pasture）</title>
+<meta name="description" content="一塊田就是一檔台股，跌越多草越高、牛越多，漲的那天牛會背行李離開。打代號就能找到自己那塊，免費、不用登入，全中文。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="台股牧場中文教學｜全台股 2,346 檔變成一座 3D 牧場（cow-pasture）">
+<meta property="og:description" content="一塊田就是一檔台股，跌越多草越高、牛越多，漲的那天牛會背行李離開。打代號就能找到自己那塊，免費、不用登入，全中文。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/348-stock-cow-pasture.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>台股一漲，<b>牛就沒草吃</b></h1>
+  <p class="lead">cow-pasture（https://malilion.github.io/cow-pasture/ ）是免費網站，不用登入，整個網站都是繁體中文。它把上市、上櫃和 ETF 共 2,346 檔（2026-12-25 讀）做成一座 3D 牧場：一塊田就是一檔，綠色是跌、紅色是漲，跌得越多草越高、牛越多；整個市場漲的那天，牛會背著行李離開。資料來自證交所和櫃買中心。網站是台灣工程師 malilion 的個人開源專案（MIT），不是我們做的，也沒有合作。</p>
+
+  <section class="step">
+    <h2><span>1</span>手機打開網址，不用登入</h2>
+    <p>https://malilion.github.io/cow-pasture/ 手機、電腦都能開，免費，不用登入，整個網站就是中文。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>先看最上面的資料時間</h2>
+    <p>「牧場觀測站」那格寫資料時間，先確定是最近一個交易日。盤中大約一兩分鐘更新一次，不是即時報價，下單還是看券商。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>往下滑到「今日牧場實況」</h2>
+    <p>這就是 3D 牧場，一塊田就是一檔。手指拖曳可以轉，旁邊有「＋」「－」放大縮小，「↺」回到原本的角度。※ 照網站說明：兩根手指也可以放大（我們沒用真手機試）。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>綠色是跌，紅色是漲</h2>
+    <p>顏色越深、田越高，代表那一檔今天動得越多，最高只畫到 10%。跌的多，草就長得多、牛就來；漲的多，牛會背著行李離開。牧場上面那行字會寫今天幾頭牛、牧草茂盛度幾 %。</p>
+    <figure class="shot"><img src="../assets/tut/348-pasture-1.webp?v=20261225" alt="3D 牧場近看：紅色和綠色的小方塊一塊一塊排開，兩三頭乳牛站在中間" width="760" height="605" loading="lazy" decoding="async"><figcaption>一塊就是一檔，紅的是漲、綠的是跌（2026-12-25 截，12/24 收盤資料）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>找自己的股票：打代號或名字</h2>
+    <p>按最上面的「找股票」，在搜尋框打代號或名字（例如 0050），點出來的那一筆就會打開明細。※ 照網站說明：網址後面加 ?q=0050 也能直接打開（我們沒試）。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>五顆氣氛鈕只換牧場的樣子</h2>
+    <p>牧場下面有「實際、小跌、大跌、平盤、大漲」。後面四顆是預覽，畫面會寫「預覽模式」，只換牧場的樣子，不會改報價。看完記得按回「實際」。</p>
+    <figure class="shot"><img src="../assets/tut/348-pasture-2.webp?v=20261225" alt="按下大跌的預覽模式，地面變成草地，回來了十幾頭牛" width="760" height="570" loading="lazy" decoding="async"><figcaption>按「大跌」看到的樣子。這是預覽，不是真的行情</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>全市場田地圖是平面的版本</h2>
+    <p>牧場再往下是「全市場田地圖」，同一批股票照產業排成方格。※ 照網站說明：點一格就會打開那一檔（我們沒試）。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>觀察名單只存在這支手機</h2>
+    <p>明細上面有「加入觀察」。※ 照網站說明：名單只存在你這支手機的瀏覽器，換手機就沒有了（我們沒試）。</p>
+  </section>
+  <section class="step">
+    <h2><span>9</span>手機太舊會看到平面的牧場</h2>
+    <p>要能用 3D（WebGL2）才會出現立體的牛；不行的話網站會換成平面的備援版，寫「2D 備援牧場」，報價和搜尋一樣能用。</p>
+  </section>
+  <section class="step">
+    <h2><span>10</span>拿來看氣氛，不是買賣建議</h2>
+    <p>網站不是我們做的，也沒有合作。工具示範，不是投資建議。</p>
+  </section>
+
+  <a class="link" href="https://malilion.github.io/cow-pasture/" target="_blank" rel="noopener">cow-pasture（點這裡打開）</a>
+  <p class="note">資料來源：證交所、櫃買中心（cow-pasture 網站整理）。網站是台灣工程師 malilion 的個人開源專案（MIT），不是我們做的，也沒有合作。數字是 2026-12-25 讀的（12/24 收盤資料），以證交所、櫃買中心的公告為準。拿來看氣氛，看不出股票好不好；工具示範，不是投資建議，也不是推薦。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
