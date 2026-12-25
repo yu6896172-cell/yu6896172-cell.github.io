@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF轉文字中文教學｜PDF 先變文字，再給 AI（LiteParse 網頁版）</title>
+<meta name="description" content="純文字的 PDF 先變成文字再貼給 AI，它就不用每頁再看一次圖。50 頁不到一秒，免費、不用登入。也寫清楚哪兩種 PDF 不要轉。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="PDF轉文字中文教學｜PDF 先變文字，再給 AI（LiteParse 網頁版）">
+<meta property="og:description" content="純文字的 PDF 先變成文字再貼給 AI，它就不用每頁再看一次圖。50 頁不到一秒，免費、不用登入。也寫清楚哪兩種 PDF 不要轉。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/349-pdf-to-text.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>PDF 先變文字，<b>再給 AI</b></h1>
+  <p class="lead">LiteParse 網頁版（https://www.llamaindex.ai/liteparse-demo ）是免費網站，不用登入，在你的瀏覽器裡就把 PDF 轉成文字。為什麼要先轉：Claude 的開發文件寫，PDF 每一頁會變成一張圖，文字也一起給，等於每頁讀字又看圖；純文字的 PDF 先變成文字再貼，AI 只要讀字。有圖表、掃描的不要轉，直接丟原檔。網站是美國舊金山 LlamaIndex 做的開源專案（Apache-2.0），不是我們做的，也沒有合作。</p>
+
+  <section class="step">
+    <h2><span>1</span>先看你的 PDF：整頁都是字才轉</h2>
+    <p>合約、講義、規約這種整頁都是字的才轉。有圖表、掃描、拍照的，不要轉，直接看「有圖表或掃描的：直接丟原檔」那步。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>打開網站，等到綠字 Ready</h2>
+    <p>https://www.llamaindex.ai/liteparse-demo 免費、不用登入，介面是英文。看到綠色的「Ready. Drop a PDF to parse.」就可以開始。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>點虛線框選檔案，或把 PDF 拖進去</h2>
+    <p>虛線框寫「Drop a PDF here or click to browse」。網頁寫檔案留在你的瀏覽器裡（Your PDF stays in your browser），我們把網路關掉也轉得出來。上面 npm install 那行旁邊的 COPY 是給工程師的，不用按。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看到 Parsed 幾 pages 就轉好了</h2>
+    <p>我們 50 頁的中文示範檔（內容虛構），2026-12-25 測是 0.17 秒（網頁寫 Parsed 50 pages in 0.17s），每台電腦會不一樣。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>OUTPUT 選 Markdown</h2>
+    <p>意思是用 # 標標題、用直線畫表格，AI 看得懂。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>看一下結果：標題在不在、表格有沒有對齊</h2>
+    <p>字太長看不到，就把 Wrap 按成 On，會自動換行。我們的示範檔 50 個條目、50 張表格都在。</p>
+    <figure class="shot"><img src="../assets/tut/349-pdf-1.webp?v=20261225" alt="上面是 PDF 裡的收費表格，下面是轉出來的文字，四欄都對得上" width="760" height="566" loading="lazy" decoding="async"><figcaption>上面是 PDF 原檔，下面是轉出來的文字。空白的那格也還在（2026-12-25 錄，內容虛構）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>按結果上面的 Copy，出現 Copied!</h2>
+    <p>是結果框右上那顆 Copy，不是最上面全大寫那顆 COPY。※ 貼到 AI 的對話框，後面打：「上面是一份文件，請用三點告訴我重點，每點附上是第幾條。」（貼進 AI 這步我們沒有親手做，要登入）</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>有圖表或掃描的：直接丟原檔</h2>
+    <p>※ 直接把原檔傳給 AI。我們試過：長條圖轉成文字，數字順序會亂掉（一月是 42，轉完 90 跑到最前面）；掃描檔轉出來是空的，網頁寫 OCR is off。</p>
+    <figure class="shot"><img src="../assets/tut/349-pdf-2.webp?v=20261225" alt="上面的長條圖一月是 42，下面轉成文字後 90 排在最前面" width="760" height="792" loading="lazy" decoding="async"><figcaption>有圖表的就會這樣：原本一月是 42，轉完變成 90 在最前面</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>9</span>貼不下就分兩次貼</h2>
+    <p>※ 第一次先說「我還有下半份，先不要回答」，第二次再貼下半份。</p>
+  </section>
+
+  <a class="link" href="https://www.llamaindex.ai/liteparse-demo" target="_blank" rel="noopener">LiteParse 網頁版（點這裡打開）</a>
+  <p class="note">2026-12-25 讀：Claude 開發文件（https://platform.claude.com/docs/en/build-with-claude/pdf-support ）寫每頁變成一張圖、文字一起給；Claude 說明中心寫網頁版 100 頁以內的 PDF 讀字也看圖，101 到 1,000 頁只讀文字；OpenAI 的開發文件也寫文字和每頁的圖會一起放進去。網頁版轉完差多少，官方沒有寫，我們也沒有貼進 AI 比過。直書、台灣公文我們還沒試。轉的時候檔案留在你的裝置裡；貼給 AI 之後，就是 AI 那邊會看到，身分證、帳號這些先刪掉再貼。※ 的步驟我們沒有親手做（要登入 AI）。網站不是我們做的，也沒有合作。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
