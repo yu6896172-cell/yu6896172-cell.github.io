@@ -66,6 +66,13 @@
   <p class="lead">Stock Screener 是 xang1234 做的開源選股工具（Apache-2.0 授權）。它的每日版網站免費，手機就能用，不用註冊、不用安裝，介面是英文。先用現成的選股法把台股篩一遍，再看線圖、大盤和族群。</p>
   <p class="lead">這頁的檔數是 2026-12-23 讀的，資料日 2026-12-22。每天會變，跟影片（2026-12-04 錄）或你看到的不一樣，是正常的。</p>
 
+  <section class="step" id="score">
+    <h2>想查你手上那檔幾分，先看這裡</h2>
+    <p>打開台股掃描頁，等按鈕都跑出來，點 <b>FUNDAMENTAL</b> 展開，在 <b>Symbol</b> 那格打股票代號，例如 2330。再點 <b>Filters</b> 那排最右邊的小箭頭收起來，下面就剩你那一檔，股價上面那個數字就是分數。2026-12-24 收盤的資料，台積電是 42.3 分。</p>
+    <a class="link" style="margin:4px 0 12px" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
+    <p>查不到的話，把 <b>Dollar Vol</b> 旁邊的小叉叉按掉，成交值比較小的股票才會出現。ETF（像 0050）這裡沒有。</p>
+    <p>這個分數（Composite score）滿分 100，是把網站上幾套選股法各自打的分數平均起來，看的是符合那些條件多少，不是預測會漲會跌。旁邊的 Extended、Exit Risk 這些標籤，也是網站照規則自動標的。要換下一檔，按 <b>Reset</b> 再重打。</p>
+  </section>
   <section class="step">
     <h2><span>1</span>打開掃描頁，點 Minervini</h2>
     <p>按下面的按鈕到台股掃描頁，剛打開會先寫 50，那是還在載入；等數字變成 725 左右、數字下面出現一排按鈕，再往下做。點那排的 <b>Minervini</b>（找均線往上排好、比七成台股強的），725 變成 50：1,994 檔台股裡有 50 檔符合。清單裡綠色是漲、紅色是跌，跟台灣相反。</p>
