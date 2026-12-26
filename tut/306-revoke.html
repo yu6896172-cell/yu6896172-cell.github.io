@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="玉米 @eth_77777">
 <meta property="og:title" content="錢包授權中文教學｜revoke.cash 查錢包授權過哪些合約">
 <meta property="og:description" content="revoke.cash 是開源的網頁工具，貼上錢包地址就能看這個地址授權過哪些合約；只查看不用連錢包、不用登入。">
-<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261225">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261226">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yu6896172-cell.github.io/tut/306-revoke.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/avatar.webp?v=20261225" type="image/webp">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261226" type="image/webp">
 <style>
   :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
   * { box-sizing:border-box; }
@@ -75,20 +75,20 @@
     <p class="note">最上面跳出<b>紅框</b>，先看第 8 步。</p>
     <p class="note">右邊變成紅色的「✕」，就是這種地址查不到。這裡只查 0x 開頭的地址和 .eth 這種名字，波場（Tron，T 開頭）和 Solana 的不行。錢包裡有好幾個地址，就複製 Ethereum 那個。</p>
     <p class="note">只要貼地址就好。不管哪個網站，要你打<b>助記詞</b>（開錢包時抄下來的 12 或 24 個英文字）或<b>私鑰</b>（能直接動用錢包的一長串代碼），都不要打。</p>
-    <figure class="shot"><img src="../assets/tut/306-revoke-1.webp?v=20261225" alt="上面是搜尋框，打了 revoke.eth，右邊圓圈裡的箭頭用黃圈圈起來；下面是結果，授权 9，存在风险金额 $0，用黃框框起來" width="680" height="565" loading="lazy" decoding="async"><figcaption>這是 revoke.eth 的畫面，它買了付費版，所以每條鏈一次列完，也沒有第 2 步的選單。你的地址一次看一條（2026-12-24 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/306-revoke-1.webp?v=20261226" alt="上面是搜尋框，打了 revoke.eth，右邊圓圈裡的箭頭用黃圈圈起來；下面是結果，授权 9，存在风险金额 $0，用黃框框起來" width="680" height="565" loading="lazy" decoding="async"><figcaption>這是 revoke.eth 的畫面，它買了付費版，所以每條鏈一次列完，也沒有第 2 步的選單。你的地址一次看一條（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>2</span>換一條鏈，再看一次</h2>
     <p><b>鏈</b>就是你轉幣時選的那個「網路」，每一條的授權分開算。這裡一次只看得到一條，一開始是 Ethereum；點「<b>在以下网络上查看地址</b>」（Viewing address on）下面那一格，就能換成 BNB Chain、Polygon 這些。你用過哪幾條，就每一條都看一次。</p>
     <p class="note"><b>不知道用過哪幾條？</b>把選單最上面 7 條都看一次，從 Ethereum 到 Polygon（2026-12-24 的順序）。要找別條，可以在選單裡打名字。</p>
     <p class="note">「授权」是 0、下面寫「未找到授权」（No approvals found），就是這條鏈沒有。「升级至 Premium」（Upgrade to Premium）是付費版，不用買，一條一條看是免費的。</p>
-    <figure class="shot"><img src="../assets/tut/306-revoke-2.webp?v=20261225" alt="同一個地址的兩個畫面：左邊選 Ethereum，授权 25；右邊選 Polygon，授权 77" width="680" height="258" loading="lazy" decoding="async"><figcaption>點黃框就能換鏈。這是公開的測試帳號，所以金額是 $0；後面寫 + NFTs，是還有 NFT 也動得到（2026-12-24 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/306-revoke-2.webp?v=20261226" alt="同一個地址的兩個畫面：左邊選 Ethereum，授权 25；右邊選 Polygon，授权 77" width="680" height="258" loading="lazy" decoding="async"><figcaption>點黃框就能換鏈。這是公開的測試帳號，所以金額是 $0；後面寫 + NFTs，是還有 NFT 也動得到（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>3</span>把危險的排到最上面</h2>
     <p>往下滑，點「<b>排序</b>」（Sort），選「<b>风险: 从高到低</b>」（Risk: High to Low）。想先看動得到比較多錢的，就選「存在风险金额: 从高到低」（Value at Risk: High to Low）。</p>
     <p class="note">懷疑自己剛剛按錯同意？不用改排序，原本就是最新的在最上面。一頁列 25 筆，超過就按表格右上角的「&gt;」。</p>
-    <figure class="shot"><img src="../assets/tut/306-revoke-3.webp?v=20261225" alt="點開排序的選單，有上次更新、存在风险金额、风险、资产名称，风险: 从高到低 用黃框框起來" width="680" height="528" loading="lazy" decoding="async"><figcaption>選黃框那一個</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/306-revoke-3.webp?v=20261226" alt="點開排序的選單，有上次更新、存在风险金额、风险、资产名称，风险: 从高到低 用黃框框起來" width="680" height="528" loading="lazy" decoding="async"><figcaption>選黃框那一個</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>4</span>往左滑，看授權給誰、風險多高</h2>
@@ -96,7 +96,7 @@
     <p class="note"><b>授权金额</b>（Approved Amount）：能動多少。寫「<b>无限</b>」（Unlimited）就是沒有上限。<br><b>被授权人（Spender）</b>（Approved Spender）：<b>你授權給誰</b>。有的會寫名字，沒有名字的只有 0x 開頭的代碼，看不懂很正常。<br><b>风险</b>（Risk）：高（High）、中（Medium）、未知（Unknown）。未知是網站判斷不出來，不代表安全。</p>
     <p class="note"><b>跳出來的原因是什麼意思</b><br><b>外部拥有账户</b>（Externally Owned Account）：你授權的對象是別人的錢包，不是合約。<br><b>危险或恶意</b>（Dangerous or malicious）：有別的網站回報它有問題。<br><b>可疑地址</b>（Suspicious-looking address）：代碼開頭和結尾都是一串 0，正常的很少這樣。<br><b>到期时间过长</b>（Excessive expiration）：這筆授權超過一年才到期。<br><b>闭源</b>（Closed source）：它的程式沒有公開，外人看不到內容。</p>
     <p class="note">往左滑之後看不到幣的名字，先記住是第幾列，再滑回去對。</p>
-    <figure class="shot"><img src="../assets/tut/306-revoke-4.webp?v=20261225" alt="表格往左滑之後，看到被授权人和风险兩欄；點了一個紅色的高，跳出小框寫外部拥有账户、危险或恶意、可疑地址、到期时间过长" width="680" height="636" loading="lazy" decoding="async"><figcaption>「被授权人」下面那串 0x 代碼，就是你授權給誰。點黃圈的「高」，就跳出原因；這一筆有三個網站都說它有問題（2026-12-24 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/306-revoke-4.webp?v=20261226" alt="表格往左滑之後，看到被授权人和风险兩欄；點了一個紅色的高，跳出小框寫外部拥有账户、危险或恶意、可疑地址、到期时间过长" width="680" height="636" loading="lazy" decoding="async"><figcaption>「被授权人」下面那串 0x 代碼，就是你授權給誰。點黃圈的「高」，就跳出原因；這一筆有三個網站都說它有問題（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>5</span>決定哪些要收回</h2>
@@ -114,7 +114,7 @@
     <p class="note"><b>不要按到表格左上角的「撤销所选」</b>（Revoke Selected）。那是勾很多筆一次收的，免費版每次要多付 <b>1.5 美元</b>，有些鏈不用。一筆一筆收，網站不收錢（網站問答，2026-12-24 讀）。</p>
     <p class="note"><b>付錢前，先看錢包跳出來的標題。</b>以 MetaMask 手機版來說：<br>寫「<b>去除许可</b>」（Remove permission），就是收回，可以按確認。<br>寫「<b>支出上限请求</b>」（Spending cap request）或「<b>提取请求</b>」（Withdrawal request），是在<b>給</b>授權，按取消。</p>
     <p class="note">舊版沒有這些標題，才要點「编辑权限」（Edit Permission）看數量，<b>是 0 才是收回</b>。別的錢包寫法不一樣，看不懂就先按取消，不會少錢。</p>
-    <figure class="shot"><img src="../assets/tut/306-revoke-6.webp?v=20261225" alt="上半是表格左上角的撤销所选按鈕，標著不要按這顆；下半是表格滑到最右邊，每一筆後面都有撤销按鈕，用黃框框起來，點下去跳出：请连接钱包继续下一步" width="680" height="650" loading="lazy" decoding="async"><figcaption>還沒連錢包時，「撤销」是灰色的，點了會叫你先連錢包（2026-12-24 截）</figcaption></figure>
+    <figure class="shot"><img src="../assets/tut/306-revoke-6.webp?v=20261226" alt="上半是表格左上角的撤销所选按鈕，標著不要按這顆；下半是表格滑到最右邊，每一筆後面都有撤销按鈕，用黃框框起來，點下去跳出：请连接钱包继续下一步" width="680" height="650" loading="lazy" decoding="async"><figcaption>還沒連錢包時，「撤销」是灰色的，點了會叫你先連錢包（2026-12-24 截）</figcaption></figure>
   </section>
   <section class="step">
     <h2><span>7</span>斷開連線，不算收回</h2>

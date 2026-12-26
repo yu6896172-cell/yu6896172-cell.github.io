@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本機AI能跑哪些中文教學｜你的電腦跑得動哪個 AI（CanIRun.ai）</title>
+<meta name="description" content="用電腦打開，它自己讀你的顯卡，把免費 AI 模型排好分數，S 最順、F 跑不動。不用註冊、不用安裝，也寫好三個普通電腦能試的小模型。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="本機AI能跑哪些中文教學｜你的電腦跑得動哪個 AI（CanIRun.ai）">
+<meta property="og:description" content="用電腦打開，它自己讀你的顯卡，把免費 AI 模型排好分數，S 最順、F 跑不動。不用註冊、不用安裝，也寫好三個普通電腦能試的小模型。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261226">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/350-can-i-run-ai.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261226" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>你的電腦，<b>跑得動哪個 AI</b></h1>
+  <p class="lead">CanIRun.ai（https://canirun.ai/ ）是免費網站，不用註冊、不用安裝。用電腦打開，它會讀你的顯示卡，把開放模型照「跑不跑得動」排好分數（S 最順，F 太重跑不動）。分數和速度都是網站估的，不是我們實測。網站不是我們做的，也沒有合作。</p>
+
+  <section class="step">
+    <h2><span>1</span>用電腦打開網站</h2>
+    <p>一定要用電腦開。用手機開會抓到手機的晶片，或抓錯（我們 2026-12-26 用手機畫面試，顯卡記憶體被寫成 32 GB，其實是 6 GB）。免費、不用註冊、不用裝東西，介面是英文。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>看「Your hardware」抓到哪張顯卡</h2>
+    <p>寫「Detected in your browser」就是它自己讀到的。下面的 VRAM 是顯卡記憶體，越大能跑的越多。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>抓錯了，點 GPU 那格自己選</h2>
+    <p>點型號旁邊的小箭頭，從清單選你的顯卡（例如 RTX 4060 (8 GB)），VRAM、速度會跟著換。沒有獨立顯卡的筆電也列得出來，只是比較慢。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看分數：S 最順，F 跑不動</h2>
+    <p>S、A、B 跑得動；C、D 很勉強；F 太重（網站寫 Too heavy）。右邊的 tok/s 是估的速度，數字越大越快。</p>
+    <figure class="shot"><img src="../assets/tut/350-canirun-1.webp?v=20261226" alt="分數從 S 到 F，由綠到紅排成一排" width="760" height="521" loading="lazy" decoding="async"><figcaption>S 最順，F 跑不動。這是 RTX 4060（8 GB）的分數，網站估的（2026-12-26 錄）</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>5</span>8 GB 顯卡可以看這頁</h2>
+    <p>https://canirun.ai/vram/8gb 會列出 8 GB 放得下的模型（Q4 壓縮）。2026-12-26 讀是 52 個，網站會一直更新。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>我們挑的三個小模型</h2>
+    <p>Ministral 3 3B（Mistral AI，Apache 2.0，2.0 GB）、Gemma 4 E2B IT（Google，Gemma 授權，3.1 GB）、Granite 4.1 3B（IBM，Apache 2.0，2.0 GB）。2026-12-26 在 RTX 4060（8 GB）讀：Ministral 是 S、Runs great ~95 t/s；Gemma 是 A、Runs well ~61 t/s；Granite 模型頁寫 Runs great ~95 t/s。</p>
+    <figure class="shot"><img src="../assets/tut/350-canirun-2.webp?v=20261226" alt="三張模型卡：Ministral 3 3B、Gemma 4 E2B IT、Granite 4.1 3B，寫著大小和速度" width="760" height="1177" loading="lazy" decoding="async"><figcaption>三個普通電腦能試的小模型，下面寫公司、授權和大小</figcaption></figure>
+  </section>
+  <section class="step">
+    <h2><span>7</span>記下名字，再去下載</h2>
+    <p>分數是估的，先從最小的（2.0 GB）試。下載和安裝要用你自己選的軟體，下載前看清楚授權（Gemma 是 Google 自己的授權，不是 Apache 2.0）。我們沒有幫你下載或安裝任何東西。</p>
+  </section>
+
+  <a class="link" href="https://canirun.ai/" target="_blank" rel="noopener">CanIRun.ai（點這裡打開）</a>
+  <p class="note">2026-12-26 讀：canirun.ai 8 GB 頁「52 MODELS AT Q4 · 8 GB BUDGET」；Hugging Face 模型列表頁最上面 3,362,195 個（是 Hugging Face 全部的模型，跟這個網站收的不是同一份清單）。分數和速度都是網站估的，我們沒有在自己電腦跑過這三個模型。網站不是我們做的，也沒有合作。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具</footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
