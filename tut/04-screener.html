@@ -57,6 +57,8 @@
   :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
   @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
   @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  .linebox { border-color:rgba(12,156,73,.7); }
+  .linebox .link { margin:12px 0 8px; border-color:rgba(160,255,200,.45); background:linear-gradient(180deg,#0c9c49,#067c37); box-shadow:inset 0 1px 0 rgba(220,255,235,.4); }
 </style>
 </head>
 <body>
@@ -118,6 +120,14 @@
   </section>
 
   <a class="link" href="https://xang1234.github.io/stock-screener/#/scan?market=TW" target="_blank" rel="noopener">打開台股掃描頁</a>
+  <section class="step linebox">
+    <h2>台股一點半收盤，晚上還有兩個市場在動</h2>
+    <p>我這邊有一個 <b>AI 看盤</b>：每小時掃一遍加密貨幣和美股，你有空再看結果就好，現在免費。</p>
+    <p>想先把線圖看懂，打「<b>講義</b>」，四本直接拿。</p>
+    <a class="link" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener">加 LINE，打「2」開始</a>
+    <p class="note" style="margin:0">要先辦一個交易所帳號才能用，步驟在 LINE 裡一步一步寫。AI 也會看錯，不是投資建議。LINE 打不開就搜尋 ID：@662vkzls</p>
+  </section>
+
   <a class="link alt" href="https://github.com/xang1234/stock-screener" target="_blank" rel="noopener">原始專案（GitHub）</a>
   <p class="note"><b>這幾種選股法在找什麼</b><br>檔數是 2026-12-22 的資料，下面只寫主要的條件。<br>Minervini（50 檔）：股價在 50、150、200 天均線上面，三條線由上往下排好，而且比七成的台股強。<br>New Highs（196 檔）：名字是創新高，但只有 45 檔真的離一年高點 5% 以內，那個條件沒作用；真的有篩的是成交量，平常的 1.3 倍以上。清單右邊的 52W 是離一年高點還差幾％，排在最上面的反而離最遠。<br>Vol Breakout（37 檔）：最近 5 天內，出現一年或五年來最大的成交量。<br>Pocket Pivot（117 檔）：上漲那天的成交量，比前 10 天每一個下跌日都大。<br>IPOs（903 檔）：名字是新股，但老股票也會算進來，不要當成新股清單。</p>
   <p class="note"><b>為什麼一開始是 725 檔</b><br>網站先幫你設了一個條件：平均每日成交值要超過 3,000 萬元（Active 那排的 Dollar Vol）。按它旁邊的小叉叉，就是全部 1,994 檔（影片錄的時候是 1,987 檔）。</p>
