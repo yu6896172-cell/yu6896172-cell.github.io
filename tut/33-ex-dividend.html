@@ -59,6 +59,9 @@
   @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
   .linebox { border-color:rgba(12,156,73,.7); }
   .linebox .link { margin:12px 0 8px; border-color:rgba(160,255,200,.45); background:linear-gradient(180deg,#0c9c49,#067c37); box-shadow:inset 0 1px 0 rgba(220,255,235,.4); }
+  .lineup { display:block; margin:0 0 22px; padding:12px 16px; border:1px solid rgba(12,156,73,.8); border-radius:14px; color:inherit; text-decoration:none; line-height:1.5; }
+  .lineup b { display:block; color:#6be3a0; }
+  .lineup span { font-size:14px; opacity:.85; }
 </style>
 </head>
 <body>
@@ -68,6 +71,7 @@
   <p class="lead">證交所官網有一張表，列出接下來哪些上市股票和 ETF 要除息、哪一天、每股配多少。手機瀏覽器打開就能看，免費、不用登入。<b>這是工具示範，不是推薦任何一檔。</b></p>
   <p class="oldnote">影片裡的日期已經過了，這張表一樣能查之後的除息。</p>
   <p class="lead">這頁的例子是 2026-12-24 凌晨讀的。表每天會更新，你看到的檔數和金額會不一樣。</p>
+  <a class="lineup" data-line="ti/p/@662vkzls" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener"><b>不想自己盯盤？AI 每小時幫你掃一遍</b><span>加密貨幣、美股都看，現在免費。點這裡加 LINE，打「2」</span></a>
 
   <section class="step">
     <h2><span>1</span>打開表，「每頁」改成「全部」</h2>
@@ -121,7 +125,7 @@
     <h2>台股收盤後，晚上誰幫你看？</h2>
     <p>我這邊有一個 <b>AI 看盤</b>：每小時掃一遍加密貨幣和美股，你有空再看結果就好，現在免費。</p>
     <p>想先把線圖看懂，打「<b>講義</b>」，四本直接拿。</p>
-    <a class="link" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener">加 LINE，打「2」開始</a>
+    <a class="link" data-line="ti/p/@662vkzls" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener">加 LINE，打「2」開始</a>
     <p class="note" style="margin:0">要先辦一個交易所帳號才能用，步驟在 LINE 裡一步一步寫。AI 也會看錯，不是投資建議。LINE 打不開就搜尋 ID：@662vkzls</p>
   </section>
 
@@ -167,5 +171,6 @@
   });
 })();
 </script>
+<script>if(/Android/i.test(navigator.userAgent||""))[].forEach.call(document.querySelectorAll("[data-line]"),function(a){a.href="intent://"+a.getAttribute("data-line")+"#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url="+encodeURIComponent(a.href)+";end";a.removeAttribute("target")});</script>
 </body>
 </html>
