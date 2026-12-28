@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三句指令中文教學｜ChatGPT 的記憶</title>
+<meta name="description" content="三句可以複製的指令，看 ChatGPT 記得你什麼、怎麼刪、怎麼關。要登入，記憶有打開才有。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="三句指令中文教學｜ChatGPT 的記憶">
+<meta property="og:description" content="三句可以複製的指令，看 ChatGPT 記得你什麼、怎麼刪、怎麼關。要登入，記憶有打開才有。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261228">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/404-chatgpt-memory.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261228" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>聊天刪了，<b>它不一定就忘了你</b></h1>
+  <p class="lead">ChatGPT 有「記憶」功能，存下來的記憶和聊天紀錄是分開的。下面三句指令可以複製貼上，看它記了你什麼。<b>要登入，而且記憶有打開才有。</b>這三句是我們寫的提示詞，不是官方功能；它答得多完整，要看它記了多少，也不一定列得出每一個細節。</p>
+
+  <section class="step">
+    <h2><span>1</span>先登入，確認記憶有打開</h2>
+    <p>打開 ChatGPT 並登入，到<b>設定 → 個人化 → 記憶</b>（官方英文：Settings → Personalization → Memory）。選單名稱會因方案、地區、平台不同。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>第一句：看它記得什麼</h2>
+    <p>貼進對話框送出。回答是它自己整理的，可能漏掉，也可能講錯。</p>
+    <div class="copy"><code>把你記得關於我的事，一條一條列出來。每條標明是我叫你記的，還是你從聊天整理的。不知道的就寫不知道，不要猜。</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>3</span>第二句：指出盲點</h2>
+    <p>聊過的東西很少的話，它可能舉不出例子。</p>
+    <div class="copy"><code>根據你對我的了解，直接指出我最常犯的三個錯或盲點。每個舉一個我們聊過的例子，沒有例子就不要講，不用安慰我。</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>4</span>第三句：寫成搬家用的自我介紹</h2>
+    <p>拿去貼給另一個 AI，就不用從頭講。<b>貼出去或截圖前，自己先看一遍有沒有個資。</b></p>
+    <div class="copy"><code>把你對我的了解整理成200字以內的自我介紹，讓我貼給另一個AI：我在做什麼、我喜歡怎麼回答、要避免什麼。拿掉姓名、電話、地址、公司名。</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>5</span>怎麼看、怎麼刪一條</h2>
+    <p>到<b>設定 → 個人化 → 記憶</b>看它記的內容，把不想留的那一條刪掉。官方寫：只刪聊天，<b>不一定</b>會刪掉另外存的記憶。要刪乾淨，<b>那條記憶和你當初講這件事的那段聊天，兩個都要刪</b>。找不到可以刪的那一條，就直接跟它說「忘記我講過的○○」。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>只關掉，和連記憶一起刪，是兩件事</h2>
+    <p><b>只想關掉：</b>到<b>設定 → 個人化 → 記憶</b>，把記憶的開關關掉。官方寫關掉後不會再建立、也不會使用記憶；過去的聊天還在。</p>
+    <p><b>想連記住的一起刪：</b>在記憶摘要的「•••」選單按 <b>Delete and turn off memory</b>（刪除並關閉記憶）。它會刪掉摘要裡顯示的內容，再把記憶關掉。說明頁沒寫能不能復原，按之前先想好；過去的聊天要另外刪。有的帳號沒有這個選項，就照第 5 步一條一條刪。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>這次不想被記</h2>
+    <p>用<b>臨時聊天</b>（Temporary Chat）。官方寫臨時聊天不會新增或更新記憶。</p>
+  </section>
+
+  <a class="link" href="https://chatgpt.com" target="_blank" rel="noopener">打開 ChatGPT</a>
+  <a class="link alt" href="https://help.openai.com/zh-hant/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener">OpenAI 記憶說明頁（官方中文）</a>
+  <p class="note">2026-12-28 讀 OpenAI 說明頁。功能和選單之後可能改，以官網現在寫的為準。中文選單名稱照 OpenAI 官方中文說明頁，沒有在實機核對。我們和 OpenAI 沒有合作。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
