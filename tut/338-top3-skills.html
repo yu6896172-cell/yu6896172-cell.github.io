@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>必裝中文教學｜skills.sh 前 100 名，先裝這 3 個 AI 技能：grill-me、handoff、teach</title>
 <meta name="description" content="會反問你的 grill-me、幫你交接對話的 handoff、分好幾次教你的 teach。三個都免費，照著貼指令就裝好。">
@@ -58,61 +59,80 @@
   :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
   @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
   @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="../index.html#find">← 回到全部工具教學</a>
   <h1>AI 技能前 100 名，<b>先裝這 3 個</b></h1>
-  <p class="lead">skills.sh 是 Vercel 做的 AI 技能排行榜。前 100 名裡有 34 個是同一個人 Matt Pocock 做的（2026-12-24 讀）；他在自己的說明裡把 7 個標成「General workflow tools, not code-specific.」（不限寫程式），照安裝次數取前 3 個：grill-me、handoff、teach。三個都在 https://github.com/mattpocock/skills ，MIT 授權、免費。下面照官方說明整理；括號裡是我們加的，以官方為準。</p>
+  <p class="lead">skills.sh 是 Vercel 做的 AI 技能排行榜。前 100 名裡有 34 個是同一個人 Matt Pocock 做的（2026-12-28 15:21 讀）；他在自己的說明裡把 7 個標成「General workflow tools, not code-specific.」（不限寫程式）。這裡挑 3 個：grill-me（排行榜第 6，裝了 1,775,085 次）、handoff（第 14）、teach（第 20）。三個都在 https://github.com/mattpocock/skills ，MIT 授權、免費。下面照官方說明整理；括號裡是我們加的，以官方為準。</p>
 
   <section class="step">
-    <h2><span>1</span>先確認電腦有這兩樣</h2>
-    <p>要用電腦做。需要一個裝在電腦上的 AI（Claude Code、Codex 或 Cursor，網頁聊天的不行），還有 Git 和 Node.js，都免費。</p>
-    <p><b>都還沒裝？</b>先照這頁的第 3 到第 6 步做，做完再回來：</p>
+    <h2><span>1</span>先確認電腦有這三樣</h2>
+    <p>要用電腦做。需要一個裝在電腦上的 AI（Claude Code、Codex 或 Cursor），還有 Git 和 Node.js，這兩個都免費。下面那行指令裝不進網頁聊天。</p>
+    <p><b>Node.js 要 22.20 以上。</b>在終端機打 node -v 就看得到版本，太舊就裝新的。</p>
+    <p><b>都還沒裝？</b>先照下面這頁的第 3、第 4 步做，做完再回來（第 5 步是裝另一個技能，不用做）：</p>
     <a class="link" style="margin:4px 0 12px" href="11-find-skills.html">一步一步裝好（中文）</a>
   </section>
   <section class="step">
-    <h2><span>2</span>打開終端機，一行一行貼：grill-me</h2>
-    <p>專門反問你：你說想做的事，它一輪一輪問，每題先給建議答案。</p>
-    <div class="copy"><code>npx skills add https://github.com/mattpocock/skills --skill grill-me</code><button type="button">複製</button></div>
+    <h2><span>2</span>打開終端機，貼這一行，四個一次裝好</h2>
+    <div class="copy"><code>npx skills add https://github.com/mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill teach</code><button type="button">複製</button></div>
+    <p style="margin-top:12px"><b>grill-me</b>：專門反問你。你說想做的事，它一輪一輪問，每題先給建議答案。</p>
+    <p><b>grilling</b>：grill-me 要靠它才能動，一定要一起裝。</p>
+    <p><b>handoff</b>：聊太長時，把目前的對話整理成一份交接文件。</p>
+    <p><b>teach</b>：想學什麼，它分好幾次教你，會記你學到哪、下次接著教。</p>
   </section>
   <section class="step">
-    <h2><span>3</span>grilling（一定要一起裝）</h2>
-    <p><b>grill-me 要靠它，一定要一起裝。</b>grill-me 的內容只有一句，叫 grilling 出來做事。</p>
-    <div class="copy"><code>npx skills add https://github.com/mattpocock/skills --skill grilling</code><button type="button">複製</button></div>
+    <h2><span>3</span>它會問裝在哪裡</h2>
+    <p>預設只裝在你現在的資料夾，換一個資料夾就用不到。<b>想整台電腦都能用</b>，就在那行最後空一格，加上 <b>-g</b>。</p>
+    <p>最後會問 <b>Proceed with installation anyway?</b>（還要裝嗎），一開始停在 No。要裝就用方向鍵移到 Yes 再按 Enter，直接按 Enter 會取消。會多問這句，是因為 grilling 和 teach 有一家檢查顯示 Warn（看第 8 步）。</p>
   </section>
   <section class="step">
-    <h2><span>4</span>handoff</h2>
-    <p>聊太長時，它把目前的對話整理成一份交接文件，讓新的對話接手。</p>
-    <div class="copy"><code>npx skills add https://github.com/mattpocock/skills --skill handoff</code><button type="button">複製</button></div>
-  </section>
-  <section class="step">
-    <h2><span>5</span>teach</h2>
-    <p>想學什麼，它分好幾次教你，會記你學到哪、下次接著教。</p>
-    <div class="copy"><code>npx skills add https://github.com/mattpocock/skills --skill teach</code><button type="button">複製</button></div>
-  </section>
-  <section class="step">
-    <h2><span>6</span>用 Claude Code 也可以一次裝整包</h2>
-    <p>這是作者的整包（不只這三個）。</p>
+    <h2><span>4</span>用 Claude Code，也可以改裝作者的整包</h2>
+    <p><b>跟第 2 步二選一，不要兩種都裝</b>，不然每個技能會出現兩份。整包不只這幾個技能，之後會自己更新。</p>
     <div class="copy"><code>claude plugin install mattpocock-skills@claude-plugins-official</code><button type="button">複製</button></div>
   </section>
   <section class="step">
-    <h2><span>7</span>怎麼用</h2>
-    <p>用 Claude Code：打 <b>/grill-me</b>，後面接你想做的事。handoff、teach 一樣，打 /handoff、/teach。</p>
-    <p>用別的 AI：直接說「用 grill-me 這個技能，問我開店要先想什麼」，換成你要做的事。</p>
+    <h2><span>5</span>怎麼叫出來用</h2>
+    <p><b>Claude Code</b>：打 <b>/grill-me</b>，後面接你想做的事。handoff、teach 一樣，打 /handoff、/teach。</p>
+    <p><b>Codex</b>：打 <b>$grill-me</b>，或打 /skills 再從清單裡選。handoff、teach 一樣，打 $handoff、$teach。</p>
+    <p><b>Cursor</b>：在 Agent 對話框打 <b>/grill-me</b>，後面接你想做的事。handoff、teach 一樣，打 /handoff、/teach。</p>
+    <p><b>別的 AI</b>：直接說「用 grill-me 這個技能，問我開店要先想什麼」，換成你要做的事。</p>
   </section>
   <section class="step">
-    <h2><span>8</span>teach 先開一個新的空資料夾</h2>
-    <p>teach 會把課程和學習紀錄存在你打開的資料夾裡，先開一個新的空資料夾再用。</p>
+    <h2><span>6</span>handoff 寫好的檔，要自己交給新對話</h2>
+    <p>它把檔案存在電腦的暫存資料夾，不在你的資料夾裡，新對話也不會自動去讀。</p>
+    <p>請它把檔案位置給你，再開一個新對話，說「讀這個檔，接著做」，貼上位置。暫存的檔可能會被清掉，要留就先複製出來。</p>
   </section>
   <section class="step">
-    <h2><span>9</span>裝之前看一眼三家檢查</h2>
-    <p>每個技能頁下面有 Agent Trust Hub、Socket、Snyk 三家檢查。2026-12-24 讀到：grill-me、handoff 三家都 Pass；grilling、teach 是兩家 Pass、Snyk 顯示 Warn。</p>
+    <h2><span>7</span>teach 先開一個新的空資料夾</h2>
+    <p>teach 會把課程和學習紀錄存在你打開的資料夾裡，先開一個新的空資料夾再用。第 2 步沒加 -g 的話，要在這個新資料夾裡再貼一次那行。</p>
+  </section>
+  <section class="step">
+    <h2><span>8</span>裝之前看一眼三家檢查</h2>
+    <p>每個技能頁下面有 Agent Trust Hub、Socket、Snyk 三家檢查。2026-12-28 讀到：grill-me、handoff 三家都 Pass；grilling、teach 是兩家 Pass、Snyk 顯示 Warn。</p>
   </section>
 
   <a class="link" href="https://www.skills.sh/mattpocock/skills/grill-me" target="_blank" rel="noopener">打開 grill-me 技能頁</a>
-  <p class="note">官方說明是英文，沒寫中文效果，這點查不到。排名、安裝數、三家檢查是 2026-12-24 在 skills.sh 讀的，會變。skills.sh 是 Vercel 的網站、技能是 Matt Pocock 做的，都不是我們做的，也沒有合作。</p>
+  <p class="note">官方說明是英文，沒寫中文效果，這點查不到。排名、安裝數、三家檢查是 2026-12-28 在 skills.sh 讀的，會變。安裝和叫出技能的方法，是 2026-12-28 照官方說明整理的，我們沒有實際裝過一次。skills.sh 是 Vercel 的網站、技能是 Matt Pocock 做的，都不是我們做的，也沒有合作。</p>
 
   <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
 </main>
