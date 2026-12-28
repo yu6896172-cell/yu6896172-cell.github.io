@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太空站對接模擬器中文教學｜SpaceX，免費、不用登入</title>
+<meta name="description" content="SpaceX 的太空站對接模擬器中文教學：左右兩組按鈕各管什麼、怎麼對準、最後五公尺怎麼放慢。免費、不用登入。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="太空站對接模擬器中文教學｜SpaceX，免費、不用登入">
+<meta property="og:description" content="SpaceX 的太空站對接模擬器中文教學：左右兩組按鈕各管什麼、怎麼對準、最後五公尺怎麼放慢。免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261228">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/412-dock-iss.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261228" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>換你把太空船<b>停進太空站</b></h1>
+  <p class="lead">這是 SpaceX 的 ISS Docking Simulator（國際太空站對接模擬器），免費、不用登入，打開網頁就能玩。網站寫，操作方式照 NASA 太空人手動開載人龍飛船用的介面。<b>建議用電腦玩</b>，介面是英文，照下面按就好。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開網站，按 BEGIN（開始）</h2>
+    <p>第一次載入要等 15 到 20 秒，看到 <b>BEGIN</b> 再按。先跑一段穿越動畫，操作畫面才會出來。下面的 <b>INSTRUCTIONS</b> 是網站自己的英文說明。</p>
+    <div class="copy"><code>https://iss-sim.spacex.com/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>先認左右兩組按鈕</h2>
+    <p><b>右下那組管「角度」：</b>四個大鍵管上下仰（PITCH）和左右偏（YAW），上面兩個彎箭頭管歪不歪（ROLL）。</p>
+    <p><b>左下那組管「位置」：</b>四個大鍵是上、下、左、右，上面的 <b>+</b> 是往前、<b>−</b> 是往後（也就是煞車）。</p>
+    <p>順序是<b>先右邊、再左邊</b>，網站自己也這樣教。按一下就會一直動，要按反方向才會停。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>右邊那組：把三個角度轉到 0</h2>
+    <p>圓圈<b>上面</b>是 ROLL、<b>右邊</b>是 PITCH、<b>下面</b>是 YAW，綠色數字就是還差幾度。快到 0 就按反方向煞住。</p>
+    <p>用鍵盤的話：<br>PITCH 負的按 <b>↑</b>、正的按 <b>↓</b><br>YAW 負的按 <b>←</b>、正的按 <b>→</b><br>ROLL 正的按 <b>.</b>（句號）、負的按 <b>,</b>（逗號）</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>左邊那組：把綠色菱形移到正中間</h2>
+    <p>角度轉正以後，<b>菱形在左邊就按左，在上面就按上</b>，往它那邊靠過去。</p>
+    <p>用鍵盤的話：<b>A</b> 左、<b>D</b> 右、<b>W</b> 上、<b>S</b> 下。看圓圈左邊的數字，<b>Y</b> 是左右差多少、<b>Z</b> 是上下差多少，都要到 0。</p>
+    <p>網站預設有開重力，太空船會慢慢往下掉。Z 變成負的，就補按一下上。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>往前靠近，最後五公尺放慢</h2>
+    <p>按 <b>+</b>（鍵盤 <b>E</b>）往前，按 <b>−</b>（鍵盤 <b>Q</b>）煞車。速度會一直疊上去，加速按幾下，就要按回幾下才停得住。</p>
+    <p>圓圈裡左下角的 <b>RANGE</b> 是離多遠，右下角的 <b>RATE</b> 是速度，負的代表正在靠近。<b>剩 5 公尺以內，RATE 要壓在每秒 0.2 公尺以內</b>，比走路還慢。</p>
+    <p>兩組按鈕正中間那顆可以切換大步、小步。網站預設是小步，靠近時不要切成大步。</p>
+  </section>
+  <section class="step">
+    <h2><span>6</span>怎樣算停好</h2>
+    <p>畫面中間的<b>綠色數字全部低於 0.2</b>，速度也低於每秒 0.2 公尺，就會跳出 <b>SUCCESS</b>（成功）。</p>
+    <p>撞到、角度沒對準或太快，會跳出 <b>FAIL</b>（失敗），按 <b>PLAY AGAIN</b> 再玩一次。</p>
+  </section>
+  <section class="step">
+    <h2><span>7</span>想重來，或關掉重力</h2>
+    <p>左上角三個圖示：<b>?</b> 是說明，繞圈的箭頭是回到起點，齒輪是設定。覺得太難，可以在設定把 <b>GRAVITY</b>（重力）關掉。</p>
+  </section>
+
+  <a class="link" href="https://iss-sim.spacex.com/" target="_blank" rel="noopener">打開太空站對接模擬器</a>
+  <a class="link alt" href="https://www.nasa.gov/history/SP-4225/multimedia/progress-collision.htm" target="_blank" rel="noopener">1997 年和平號被撞的經過（NASA，英文）</a>
+  <p class="note">2026-12-28 開網站讀的，電腦版的鍵盤和按鈕都操作過；沒有用真的手機試過。這是模擬器，不是真實事故。1997 年被撞的是俄國的和平號，不是現在的國際太空站。網站不是我們做的，跟 SpaceX、NASA 沒有合作。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
