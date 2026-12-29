@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查颱風過山前後剩幾級｜中央氣象署颱風資料庫</title>
+<meta name="description" content="用氣象署颱風資料庫查每個颱風幾點登陸、有沒有出海、過山前後剩幾級風。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="查颱風過山前後剩幾級｜中央氣象署颱風資料庫">
+<meta property="og:description" content="用氣象署颱風資料庫查每個颱風幾點登陸、有沒有出海、過山前後剩幾級風。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261229">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/422-typhoon-record.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261229" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>查一個颱風<b>過山前後剩幾級</b></h1>
+  <p class="lead">中央氣象署的颱風資料庫，1958 年起發過警報的颱風都在裡面：幾點登陸、從哪裡出海、每一報是幾級風。免費，不用登入。這是政府網站，不是我們做的。</p>
+
+  <section class="step">
+    <h2><span>1</span>打開颱風資料庫</h2>
+    <p>右上角有登入按鈕，不用按。</p>
+    <div class="copy"><code>https://rdc28.cwa.gov.tw/TDB/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>挑一個颱風</h2>
+    <p>點右上角選單 →「有發警報颱風列表」，選年份，再點藍色的颱風編號。八八風災在裡面叫 <b>莫拉克</b>（2009 年）。影片裡的山陀兒直接開這個網址。</p>
+    <div class="copy"><code>https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202418</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>3</span>看它有沒有出海</h2>
+    <p>點 <b>颱風概況表</b>，看「動態」那一格：幾點在哪裡登陸、幾點從哪裡出海。山陀兒那格寫的是「4日清晨減弱為熱帶性低氣壓」，沒有出海時間。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看過山前後剩幾級</h2>
+    <p>點 <b>觀測資料</b> → <b>颱風警報單</b>，打開 PDF。找登陸前和出海後那兩報，看「近中心最大風速」相當於幾級風。檔案有幾十頁，用手機開要等一下。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>看你家附近</h2>
+    <p>同一頁往下，點 <b>各測站最大平均風與最大陣風長條圖</b>，找離你家最近的站。本島加外島二十幾個站，一個站的數字不代表整個縣市。</p>
+  </section>
+
+  <a class="link" href="https://rdc28.cwa.gov.tw/TDB/" target="_blank" rel="noopener">打開颱風資料庫（點這裡）</a>
+  <p class="note">2026-12-29 實際打開操作過，不用登入。影片數字：尼伯特 2016/7/8 05:30 是 16 級（每秒 53 公尺），17:30 出海後 13 級（每秒 40 公尺）；山陀兒 2024/10/3 12:40 登陸高雄小港，10/4 05:00 減弱為熱帶性低氣壓；莫拉克 2009/8/5 20:00–8/10 05:00 總雨量，阿里山 2,858.5、台北 156.5 毫米。颱風變弱不全是山的關係，離開海面少了水氣也會變弱。資料來源：中央氣象署。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

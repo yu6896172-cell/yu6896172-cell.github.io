@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北回歸線中文教學｜國土測繪圖資服務雲：查你在線的哪一邊，免費、不用登入</title>
+<meta name="description" content="用內政部的地圖網站按一下 GPS，看你的緯度在北回歸線的南邊還是北邊。免費、不用登入，每一步都有中文說明。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="北回歸線中文教學｜國土測繪圖資服務雲：查你在線的哪一邊，免費、不用登入">
+<meta property="og:description" content="用內政部的地圖網站按一下 GPS，看你的緯度在北回歸線的南邊還是北邊。免費、不用登入，每一步都有中文說明。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261229">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/415-tropic-line.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261229" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>北回歸線跑掉了，<b>查你在線的哪一邊</b></h1>
+  <p class="lead">嘉義的北回歸線紀念碑還在原地，線自己往南移了：不是當年蓋錯，是地軸角度慢慢在變。用內政部國土測繪中心的圖台，按一下就看得到你所在位置的緯度。免費、不用登入。這是政府的網站，我們只是整理步驟，沒有合作。</p>
+
+  <section class="step">
+    <h2><span>1</span>手機打開圖台</h2>
+    <p>網站一打開就會找你的位置，瀏覽器問要不要給位置時按 <b>允許</b>。跳出「提醒您」視窗時，按 <b>關閉</b>。</p>
+    <div class="copy"><code>https://maps.nlsc.gov.tw/T09/mobilemap.action</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>按右下角的 GPS</h2>
+    <p>右下角三顆按鈕<b>最下面那顆</b>：藍色方塊、準星圖示、下面寫 <b>GPS</b>。如果這時瀏覽器才問要不要給位置，一樣按<b>允許</b>。這一步會用到你自己的位置，沒有允許就不會顯示。中間那顆「點選」是查地號用的，這裡用不到。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>看左下角的「緯度」</h2>
+    <p>緯度<b>比 23.44 小</b>，代表在北回歸線的南邊，天文上算熱帶；比 23.44 大就在北邊。「熱帶」在這裡是天文定義（兩條回歸線之間），不是氣候分類。23.44 是我們把現值取兩位的門檻，很靠近線的地方不要只看這個數字。影片裡的 22.63 是高雄中央公園站的模擬定位。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>看完關掉，不要分享位置</h2>
+    <p>再按一次 GPS 就收起來。左下角的經緯度是你自己的位置，<b>不要截圖分享</b>。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>看紀念碑站在哪</h2>
+    <p>在上面的搜尋框打字，下拉選單點 <b>北回歸線標誌</b>，地圖會跳到嘉義的紀念碑。中央氣象局估計，線每年往南約 14.46 公尺（長期平均，人間福報 2008 年報導）。照這個速度，1908 到 2026 年約 1.7 公里，所以影片說「超過一公里半」。嘉義縣北回國小網站 2016 年寫的是約一公里半、每年約 15 公尺。現在站在那裡的是第五代標誌，不是 1908 年那一座。圖台上沒有畫出北回歸線。</p>
+    <div class="copy"><code>北回歸線標誌</code><button type="button">複製</button></div>
+  </section>
+
+  <a class="link" href="https://maps.nlsc.gov.tw/T09/mobilemap.action" target="_blank" rel="noopener">打開國土測繪圖資服務雲</a>
+  <a class="link alt" href="https://www.bhps.cyc.edu.tw/modules/tadnews/index.php?nsn=25" target="_blank" rel="noopener">嘉義縣北回國小網站的說明</a>
+  <p class="note">來源：內政部國土測繪中心 國土測繪圖資服務雲（maps.nlsc.gov.tw）。圖台 2026-12-28 查；每年 14.459 公尺引自人間福報 2008-04-20 報導的中央氣象局說法，1.7 公里是我們用它乘 118 年算的；一公里半引自嘉義縣北回國小網站（2016-08-19 的頁面）。都是 2026-12-28 讀。1908 年立碑、北回歸線 2025 年約 23 度 26 分 18 秒、各代標誌引自中研院人社中心；IAU 的值約 23 度 26 分 11 秒，兩個取兩位都是 23.44。圖台內容僅供參考，不能作為法律證明文件。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
