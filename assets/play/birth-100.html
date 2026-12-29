@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你出生那年的 100 元，現在是多少？｜物價換算</title>
+<meta name="description" content="打你出生的年份，看那年的 100 元等於現在多少。主計總處消費者物價指數，免費、不用登入。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="你出生那年的 100 元，現在是多少？">
+<meta property="og:description" content="打你出生的年份，看那年的 100 元等於現在多少。主計總處消費者物價指數，免費、不用登入。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg">
+<meta property="og:url" content="https://yu6896172-cell.github.io/assets/play/birth-100.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/avatar.webp" type="image/webp">
+<style>
+  :root { --bg:#000; --card:#131114; --line:rgba(255,255,255,.14); --text:#f4f2ee; --dim:#e9dcc4; --hi:#ff7a1f; --ink:#140b05; }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:var(--bg) url(../../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:16px 18px 56px; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  main > .back:first-child { margin:-8px 0 0 -12px; }
+  h1 { font-size:26px; line-height:1.35; margin:2px 0 14px; color:var(--dim); padding-right:56px; word-break:keep-all; overflow-wrap:anywhere; }
+  h1 b { color:var(--hi); white-space:nowrap; }
+  h2 { font-size:19px; margin:30px 0 10px; color:var(--dim); }
+  form { display:flex; gap:8px; margin:0; }
+  input { flex:1; min-width:0; height:58px; padding:0 14px; font-family:inherit; font-size:24px; font-weight:700; color:var(--text); background:var(--card); border:2px solid var(--hi); border-radius:14px; -webkit-appearance:none; appearance:none; }
+  input::placeholder { color:#8f8a80; font-weight:400; font-size:18px; }
+  button { font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:rgba(255,122,31,.3); touch-action:manipulation; }
+  .go { flex:none; min-width:84px; height:58px; border:0; border-radius:14px; background:var(--hi); color:var(--ink); font-size:20px; font-weight:800; }
+  .safe { margin:6px 0 0; font-size:13px; color:#a8a39a; }
+  #out { scroll-margin-top:10px; }
+  .msg { margin:12px 0 0; padding:10px 14px; border:1px solid rgba(255,122,31,.6); border-radius:12px; color:var(--dim); }
+  .msg button { display:inline-block; min-height:44px; margin:8px 8px 0 0; padding:0 18px; border:0; border-radius:10px; background:var(--hi); color:var(--ink); font-weight:800; font-size:17px; }
+  .small { margin:6px 0 0; font-size:14px; color:var(--dim); }
+  footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); color:#b9b3a8; font-size:14px; }
+  footer p { margin:0 0 12px; overflow-wrap:anywhere; }
+  footer .warn { color:var(--dim); }
+  footer .warn b { display:block; color:#fff; }
+  footer .end { text-align:center; }
+  :focus-visible { outline:3px solid var(--dim); outline-offset:2px; }
+  h1 { margin:0 0 4px; }
+  .top-warn { margin-bottom:6px !important; }
+  .top-warn { margin:0 0 10px; font-size:12px; line-height:1.5; color:var(--dim); }
+  input { height:64px; font-size:32px; }
+  input::placeholder { font-size:19px; }
+  .go { height:64px; }
+  .hint { margin:2px 0 0; font-size:14px; color:#a8a39a; }
+  .amt { display:flex; gap:6px; align-items:center; margin:10px 0 0; }
+  .amt button { flex:none; min-width:58px; height:50px; padding:0 8px; border:2px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); font-size:19px; font-weight:800; }
+  .amt button[aria-pressed="true"] { border-color:var(--hi); background:var(--hi); color:var(--ink); }
+  .amt input { height:50px; padding:0 8px; font-size:20px; border-width:2px; border-color:var(--line); border-radius:12px; text-align:center; }
+  .amt input::placeholder { font-size:15px; }
+  .res { margin:8px 0 0; padding:8px 12px; background:var(--card); border:1px solid var(--line); border-radius:18px; text-align:center; }
+  .of { margin:0; font-size:19px; font-weight:700; }
+  .now { margin:6px 0 0; font-size:22px; font-weight:800; color:var(--dim); line-height:1.3; }
+  .big { margin:0; font-weight:900; line-height:1.1; color:var(--hi); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .big small { font-size:30px; margin-left:6px; color:var(--dim); }
+  .base { margin:0; font-size:13px; color:#a8a39a; }
+  .two { display:flex; gap:8px; margin:6px 0 0; }
+  .two > * { flex:1; min-width:0; margin:0; padding:8px 4px; border:1px solid var(--line); border-radius:14px; background:transparent; color:var(--text); font-family:inherit; line-height:1.35; }
+  .two span { display:block; font-size:15px; color:var(--dim); }
+  .two strong { display:block; font-size:30px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .two strong.long { font-size:22px; }
+  .two em { display:block; font-style:normal; font-size:17px; font-weight:800; color:var(--hi); }
+  .yoy { margin:6px 0 0; font-size:20px; font-weight:800; }
+  .yoy b { color:var(--hi); font-size:26px; }
+  .only { margin:8px 0 0; padding:8px 12px; border:2px solid var(--hi); border-radius:14px; text-align:center; font-size:19px; font-weight:800; }
+  .only small { display:block; font-size:14px; font-weight:400; color:var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../../index.html#find">← 回到全部工具教學</a>
+  <h1>你出生那年的 <b>100 元</b><br>現在是多少？</h1>
+  <p class="top-warn">不是投資建議｜過去績效不代表未來成效｜僅供參考｜本作品僅分享工具內容</p>
+  <form id="f" autocomplete="off">
+    <input id="q" type="text" inputmode="numeric" enterkeyhint="search" maxlength="9" autocomplete="off" placeholder="打年份，例如 63 或 1974" aria-label="出生年份，民國或西元">
+    <button class="go" type="submit">查</button>
+  </form>
+  <p class="hint">民國、西元都可以。打的字只在這支手機裡算。</p>
+  <noscript><p class="msg">這一頁要打開 JavaScript 才能算。</p></noscript>
+  <div class="amt" role="group" aria-label="金額">
+    <button type="button" data-v="100" aria-pressed="true">100</button>
+    <button type="button" data-v="600" aria-pressed="false">600</button>
+    <button type="button" data-v="1000" aria-pressed="false">1,000</button>
+    <input id="money" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="自己打金額" aria-label="自己打金額">
+  </div>
+  <div id="out" aria-live="polite"></div>
+  <p class="only">只算物價，不算薪水<small id="period"></small></p>
+
+  <h2>怎麼算的</h2>
+  <p class="small">現在的錢＝那年的錢 × 現在的物價指數 ÷ 那年的物價指數，四捨五入到元。用的是全年平均，不是你出生那一天。薪水變多沒有算進去，所以不代表以前比較好過或難過。</p>
+
+  <footer>
+    <p class="warn"><b>投資警語</b>不是投資建議｜過去績效不代表未來成效｜僅供參考｜本作品僅分享工具內容</p>
+    <p>行政院主計總處 [2026]「消費者物價指數」（民國 70 年起見資料集「消費者物價基本分類指數」，48 到 69 年取自「消費者物價指數漲跌及購買力換算」網頁）。此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：https://data.gov.tw/license</p>
+    <p>官方換算網頁：<a href="https://www.stat.gov.tw/CPI2.aspx?n=4583" style="color:var(--dim)">www.stat.gov.tw/CPI2.aspx?n=4583</a></p>
+    <p class="end"><a class="back" href="../../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777</p>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  /*DATA-START*/var DATA = {"last":115,"months":11,"idx":[10.57,12.53,13.51,13.83,14.13,14.11,14.1,14.38,14.87,16.04,16.86,17.46,17.94,18.48,19.99,29.48,31.02,31.8,34.03,36.0,39.51,47.02,54.7,56.32,57.09,57.07,56.98,57.38,57.67,58.41,60.99,63.51,65.81,68.75,70.77,73.67,76.37,78.72,79.43,80.77,80.91,81.92,81.92,81.76,81.53,82.84,84.75,85.26,86.79,89.86,89.07,89.93,91.21,92.97,93.71,94.83,94.54,95.86,96.45,97.76,98.3,98.07,100.0,102.95,105.51,107.81,109.6,111.77]};/*DATA-END*/
+  var FIRST = 48, LAST = DATA.last, amount = 100;
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $("q"), out = $("out"), money = $("money");
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function add(p) { for (var i = 1; i < arguments.length; i++) p.appendChild(typeof arguments[i] === "string" ? document.createTextNode(arguments[i]) : arguments[i]); return p; }
+  /* 指數是兩位小數，換成整數再算，四捨五入才會跟官方一樣 */
+  function cents(y) { return Math.round(DATA.idx[y - FIRST] * 100); }
+  function worth(y) { return Math.floor((amount * cents(LAST) * 2 + cents(y)) / (cents(y) * 2)); }
+  function half(s) { return s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }); }
+  var span = DATA.months < 12 ? "（1 到 " + DATA.months + " 月）" : "（1 到 12 月）";
+  var NOW = LAST + " 年平均" + span;
+  function parse() {
+    var v = half(q.value).replace(/[\s\u3000年]|民國|西元/g, "");
+    if (!/^\d{1,4}$/.test(v)) return { raw:v, year:null };
+    var n = +v;
+    return { raw:v, year: v.length === 4 ? n - 1911 : n };
+  }
+  function side(y, label, mine) {
+    if (y < FIRST || y > LAST) {
+      var none = el("div"); add(none, el("span", "", label), el("span", "", y < FIRST ? "資料從 " + FIRST + " 年開始" : "資料只到 " + LAST + " 年")); return none;
+    }
+    var v = worth(y), d = v - mine, b = el("button"), s = el("strong", "", fmt(v) + " 元");
+    if (fmt(v).length > 6) s.className = "long";
+    b.type = "button";
+    add(b, el("span", "", label + " " + y + " 年"), s, el("em", "", d === 0 ? "一樣多" : (d > 0 ? "多 " : "少 ") + fmt(Math.abs(d)) + " 元"));
+    b.onclick = function () { q.value = y; show(true); };
+    return b;
+  }
+  function show(done) {
+    var p = parse(), y = p.year;
+    out.textContent = "";
+    if (y === null || y < FIRST || y > LAST) {
+      if (!done) return;
+      var t = !p.raw ? "先打出生年份，例如 63 或 1974。"
+        : y === null ? "只要打數字就好，例如 63 或 1974。"
+        : y < FIRST ? "物價指數從民國 " + FIRST + " 年（1959）才開始有，更早的算不出來。可以打 " + FIRST + " 當參考。"
+        : "資料只到民國 " + LAST + " 年（" + (LAST + 1911) + "）。民國打 " + FIRST + " 到 " + LAST + "，西元打 " + (FIRST + 1911) + " 到 " + (LAST + 1911) + "。";
+      out.appendChild(el("p", "msg", t)); return;
+    }
+    if (!amount) { out.appendChild(el("p", "msg", "金額打大於 0 的整數。")); return; }
+    var mine = worth(y), c = el("section", "res");
+    add(c, el("p", "of", "民國 " + y + " 年（" + (y + 1911) + "）的 " + fmt(amount) + " 元"));
+    var big = add(el("p", "big", fmt(mine)), el("small", "", "元"));
+    var len = fmt(mine).length;
+    big.style.fontSize = "min(" + (len <= 3 ? 112 : len <= 5 ? 96 : len <= 7 ? 72 : len <= 10 ? 54 : 40) + "px," + Math.floor(120 / Math.max(len, 4)) + "vw)";
+    add(c, el("p", "now", "等於現在的"), big, el("p", "base", "現在＝" + NOW));
+    add(c, add(el("div", "two"), side(y - 1, "前一年", mine), side(y + 1, "後一年", mine)));
+    if (y > FIRST) {
+      var r = (cents(y) / cents(y - 1) - 1) * 100;
+      var line = el("p", "yoy");
+      if (Math.abs(r) < 0.005) line.textContent = "那一年物價跟前一年一樣";
+      else add(line, "那一年物價比前一年" + (r > 0 ? "漲 " : "跌 "), el("b", "", Math.abs(r).toFixed(2) + "%"));
+      add(c, line);
+    } else add(c, el("p", "yoy", FIRST + " 年是第一年，沒有前一年可以比"));
+    out.appendChild(c);
+  }
+  var presets = Array.prototype.slice.call(document.querySelectorAll(".amt button"));
+  function mark() { presets.forEach(function (b) { b.setAttribute("aria-pressed", !money.value && +b.dataset.v === amount); }); }
+  function refresh() { mark(); if (q.value) show(true); }
+  presets.forEach(function (b) { b.onclick = function () { money.value = ""; amount = +b.dataset.v; refresh(); }; });
+  money.addEventListener("input", function () {
+    var v = half(money.value).replace(/[,，\s元]/g, "");
+    amount = !v ? 100 : /^\d{1,9}$/.test(v) ? +v : 0;
+    refresh();
+  });
+  q.addEventListener("input", function () { show(false); });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); show(true); q.blur(); });
+  $("period").textContent = "資料期間：民國 " + FIRST + " 年到 " + LAST + " 年（全年平均）。" + LAST + " 年平均目前是 " + (DATA.months < 12 ? "1 到 " + DATA.months + " 月。" : "1 到 12 月。");
+})();
+</script>
+</body>
+</html>
