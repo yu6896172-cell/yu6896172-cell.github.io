@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盯盤中文教學｜跌破就叫你的手機提醒＋貼給 AI 的那句話</title>
+<meta name="description" content="免費設一個跌破就響的手機提醒，再加一句早上貼給 AI 的話，請它把昨晚每小時寫一行。附真的盯一晚的八行原文和真的價格。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="盯盤中文教學｜跌破就叫你的手機提醒＋貼給 AI 的那句話">
+<meta property="og:description" content="免費設一個跌破就響的手機提醒，再加一句早上貼給 AI 的話，請它把昨晚每小時寫一行。附真的盯一晚的八行原文和真的價格。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261230">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/417-ai-night-watch.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261230" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; margin:0 0 12px; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  .linebox { border-color:rgba(12,156,73,.7); }
+  .linebox .link { margin:12px 0 8px; border-color:rgba(160,255,200,.45); background:linear-gradient(180deg,#0c9c49,#067c37); box-shadow:inset 0 1px 0 rgba(220,255,235,.4); }
+  .lineup { display:block; margin:0 0 22px; padding:12px 16px; border:1px solid rgba(12,156,73,.8); border-radius:14px; color:inherit; text-decoration:none; line-height:1.5; }
+  .lineup b { display:block; color:#6be3a0; }
+  .lineup span { font-size:14px; opacity:.85; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>你在睡覺，<b>價錢跌破就叫你</b></h1>
+  <p class="lead">兩樣東西，都不用錢：① 大跌時叫醒你的手機提醒，② 早上貼給 AI 的那句話。先做 ①，它才會在半夜響；② 是早上用的，不會叫你。</p>
+  <a class="lineup" data-line="ti/p/@662vkzls" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener"><b>不想自己盯盤？AI 每小時幫你掃一遍</b><span>加密貨幣、美股都看，現在免費。點這裡加 LINE，打「2」</span></a>
+
+  <section class="step">
+    <h2><span>1</span>手機提醒：價錢跌破就響</h2>
+    <p>用的是 <b>TradingView</b>（看盤網站，有中文）。官方價格頁寫 Basic 方案 0 元、不用信用卡，可以同時開 <b>3 個價格提醒</b>，每個最多維持 <b>1 個月</b>，到期要重設。要先註冊帳號。</p>
+    <p><b>1.</b> 手機下載 TradingView App，登入，允許它傳通知。<br><b>2.</b> 打開你在看的那張圖，美股、黃金、石油、比特幣都是一樣的做法：快訊跟著圖上那個商品走。<br><b>3.</b> 建立快訊，填一個你自己的價錢，條件選「往下跌破」的那一種。<br><b>4.</b> 通知方式勾「在 App 上通知」。用手機 App 建的，這項預設就是開的。</p>
+    <p>價錢填多少要你自己決定，這裡不給建議。官方頁舉的例子是比特幣和 NVDA，另一頁寫它的期貨裡有石油和黃金；我們沒有登入帳號一個一個試，選單上的字也可能不一樣，設完請自己確認清單裡有出現。</p>
+    <p><b>最容易漏的一步</b>：手機睡覺時常常開勿擾或專注模式，通知會來但不會響。到手機設定裡，把 TradingView 加進「允許通知」的名單。</p>
+  </section>
+  <section class="step">
+    <h2><span>2</span>手動貼圖（免費，現在就能做）</h2>
+    <p>這是最簡單的做法，不用寫程式：你自己截圖、自己貼。AI 不會自己半夜去看盤，你貼它才看。</p>
+    <p>早上打開 1 小時 K 線圖，<b>截一張圖</b>，傳給 ChatGPT 或你在用的 AI，再貼這句（ChatGPT 官方說明頁寫免費版也能傳圖，張數有限制）：</p>
+    <div class="copy"><code>這是昨晚的 K 線圖，每小時寫一行。最右邊那根是早上 7 點到 8 點，從它往左數，一共 8 根，由早到晚寫。每行 20 字以內，只寫圖上發生什麼事，不要猜接下來的漲跌，看不清楚就說看不清楚。</code><button type="button">複製</button></div>
+    <p>句子裡的「7 點到 8 點」要改成你圖上最右邊那一根的時間。</p>
+    <p><b>我們試過兩次</b>，用的是一張比特幣小時圖，AI 是 Claude：第一種寫法沒講最右邊是幾點，它把時間寫錯一格；改成上面這句之後，8 行的漲跌方向跟真的價格都對得上（之後又縮短幾個字，意思一樣，沒有再試）。美股和黃金的圖沒有另外試這一句，也沒有在免費版 ChatGPT 上試過，所以時間和數字請自己對一下圖。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>自動（要自己寫程式）</h2>
+    <p>影片裡那一晚用的是這種，整晚沒有人動手：</p>
+    <p><b>1.</b> 計時器：每個整點過 40 秒，叫醒 AI。<br><b>2.</b> 小程式：去抓公開的 1 小時價格，畫成一張 K 線圖（是畫出來的，不是截圖）。<br><b>3.</b> AI：看那張圖，寫一行字，存起來。</p>
+    <p>這不是裝好就能用的現成工具，要自己寫一支小程式，電腦整晚開著、不能睡眠，AI 也要能執行程式（我們用的是 Claude）。不會寫程式，用第 2 步手動貼圖就好，早上一次看完。</p>
+    <p>兩種做法 AI 都只寫發生了什麼事，不會叫醒你。會響的是第 1 步的手機提醒。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>影片裡那八行，和真的價格</h2>
+    <p>這八行是<b>真的盯了一晚</b>：2026-12-29 晚上 11 點到 12-30 早上 6 點，每個整點由小程式抓價格、畫一張美股和黃金的 1 小時 K 線圖，Claude 當下看、當下寫一行。左邊是它寫完的時間，原文一個字都沒改。影片的動畫是示意。</p>
+    <div style="overflow-x:auto;margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5"><tr><th style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">寫完時間</th><th style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">AI 寫的</th><th style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股那一小時</th><th style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">黃金那一小時</th></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">23:00:53</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股彈回679，黃金摔到兩天最低</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">漲 0.16%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.35%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">00:00:53</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股小回678，黃金繼續摔到3570</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.08%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.33%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">01:00:52</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股再滑到678，黃金又跌到3560</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.09%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.28%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">02:00:50</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股掉到677，黃金只小跌到3557</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.15%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.08%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">03:00:51</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股又掉到675，黃金慢慢滑到3553</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.21%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.10%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">04:00:49</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股再跌到675，黃金又滑到3548</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.13%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.14%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">05:00:50</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股止跌回675，黃金也站住3550</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">漲 0.11%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">漲 0.01%</td></tr><tr><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">06:00:51</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">美股在675小晃，黃金小彈到3551</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">跌 0.04%</td><td style="padding:6px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left">漲 0.06%</td></tr></table></div>
+    <p>從晚上 10 點算到早上 6 點，美股 −0.43%，黃金 −1.19%。單一小時動最多的是黃金 22:00 到 23:00，−0.35%。</p>
+    <p>我們在盯之前就先定好：有一個小時漲或跌到 0.5%，影片才會停下來講那一格。這一晚沒有，所以影片說「沒有大跌」。但黃金連著 6 個小時往下，加起來超過 1%，一格一格看不大，整晚看就不小。</p>
+    <p>AI 的用字會比數字重。它寫「摔」的那一小時，真的是 −0.35%，請看數字。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>影片裡的數字怎麼算的</h2>
+    <p><b>美股一晚 −6.4%</b>：那斯達克 100 指數，2026-11-04 收盤 28,437.17，2026-11-05 收盤 26,629.81（台灣時間 11-06 清晨 5 點）。資料：FRED／Nasdaq 每日收盤，2026-12-29 讀。</p>
+    <p><b>黃金一小時 −5.4%</b>：黃金合約 XAUUSDT，台灣時間 2026-01-29 晚上 11 點到 12 點，5,503.79 到 5,207.36 美元。</p>
+    <p><b>七成以上在晚上十點後</b>：那斯達克 100 ETF 合約 QQQUSDT，2026-04-06 到 12-29，每小時的動＝（最高 − 最低）÷ 開盤。動最大的 100 個小時，有 77 個落在台灣時間 22:00 到 08:00。這 10 個小時本來就占一天的 42%，所以 77 個比平均多。</p>
+    <p>合約 24 小時都有價格，跟美股本身的開盤時間不一樣，漲跌也可能差一點。</p>
+    <p>合約價資料：幣安公開資料。只當資料來源，不是推薦。</p>
+  </section>
+
+  <a class="link" href="https://tw.tradingview.com/support/solutions/43000520149/" target="_blank" rel="noopener">官方說明：怎麼建立快訊</a>
+  <section class="step linebox">
+    <h2>自動那種要自己寫程式，懶得弄？</h2>
+    <p>我這邊有一個 <b>AI 看盤</b>：每小時掃一遍加密貨幣和美股，你有空再看結果就好，現在免費。</p>
+    <a class="link" data-line="ti/p/@662vkzls" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener">加 LINE，打「2」開始</a>
+    <p class="note" style="margin:0">要先辦一個交易所帳號才能用，步驟在 LINE 裡一步一步寫。AI 也會看錯，不是投資建議。LINE 打不開就搜尋 ID：@662vkzls</p>
+  </section>
+
+  <a class="link alt" href="https://tw.tradingview.com/support/solutions/43000764889/" target="_blank" rel="noopener">官方說明：期貨有哪些（石油、黃金）</a>
+  <p class="note">⚠️ 不是投資建議，過去績效不代表未來成效，僅供參考，本作品僅分享工具內容。<br><br>官方頁 2026-12-28 讀，方案內容可能會改，以官方頁為準。我們跟 TradingView、OpenAI、Anthropic 都沒有合作。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+<script>if(/Android/i.test(navigator.userAgent||""))[].forEach.call(document.querySelectorAll("[data-line]"),function(a){a.href="intent://"+a.getAttribute("data-line")+"#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url="+encodeURIComponent(a.href)+";end";a.removeAttribute("target")});</script>
+</body>
+</html>
