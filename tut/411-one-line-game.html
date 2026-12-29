@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一句話做遊戲中文教學｜Claude，免費版就能做</title>
+<meta name="description" content="片中那個金牛小遊戲打開就能玩，附上做出它的那一句話，跟自己做一個的步驟。Claude 免費版就有這功能，要登入、滿 18 歲。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="一句話做遊戲中文教學｜Claude，免費版就能做">
+<meta property="og:description" content="片中那個金牛小遊戲打開就能玩，附上做出它的那一句話，跟自己做一個的步驟。Claude 免費版就有這功能，要登入、滿 18 歲。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261229">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/411-one-line-game.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261229" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>打一句話，<b>做出自己的小遊戲</b></h1>
+  <p class="lead">影片裡的「金牛飛K線」是打一句話請 AI（Claude）做的，第一次做出來就是這樣，沒有改過。先玩，再自己做一個。</p>
+
+  <a class="link" href="https://yu6896172-cell.github.io/assets/play/gold-bull.html" target="_blank" rel="noopener">先玩影片裡這一個（免費、不用登入）</a>
+  <p class="note">手機點一下畫面，牛就往上跳。撞到 K 棒就結束，再點一下重來。K 線只是遊戲造型，不是真的行情。</p>
+
+  <section class="step">
+    <h2><span>1</span>複製這句話</h2>
+    <p>一個字都不用改，影片裡打的就是這句。</p>
+    <div class="copy"><code>做一個手機小遊戲：一隻金色的牛在K線裡往前飛，點一下往上跳，撞到K棒就結束，越後面越快。</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>登入 Claude，打開開關</h2>
+    <p>到 claude.ai 登入，<b>免費版就有做小程式的功能</b>，有用量上限。帳號要滿 18 歲。</p>
+    <p>到 <b>設定 → Capabilities</b>（功能），把 <b>Create and edit files（有的帳號顯示 Cloud code execution and file creation）</b>（建立和編輯檔案）打開。</p>
+    <div class="copy"><code>https://claude.ai/</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>3</span>貼上去，送出</h2>
+    <p>等它做好就能玩。<b>每次做出來都不一樣</b>，你的不會跟影片裡一模一樣。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>想做別的，換掉那幾個字</h2>
+    <p>把「金色的牛」和「K線」換成你想要的，例如橘色的貓、紙箱堆。</p>
+    <div class="copy"><code>做一個手機小遊戲：一隻橘色的貓在紙箱堆裡往前飛，點一下往上跳，撞到紙箱就結束，越後面越快。</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>5</span>不滿意，再打一句叫它改</h2>
+    <p>哪裡不對就直接講，例如「牛飛慢一點」、「撞到的時候加音效」。</p>
+  </section>
+
+  <p class="note">2026-12-28 讀 Claude 說明中心（Artifacts 說明）、claude.com/pricing 和 Anthropic 使用條款，方案和選單可能會改，以官網為準。免費版有這功能是官方寫的，我們沒有另外用免費帳號試過這一句。第 4 步那句是範例，還沒有做過。影片裡的遊戲畫面是程式自動操作的示範。網站上這一份只在下面多了一行提醒和回網站的連結，遊戲沒有改。Claude 是 Anthropic 的服務，我們沒有合作。</p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
