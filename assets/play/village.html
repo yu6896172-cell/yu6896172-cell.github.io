@@ -59,6 +59,7 @@
   .beat { margin:8px 0 10px; font-size:21px; font-weight:800; }
   .beat b { color:var(--hi); font-size:30px; }
   .two { display:flex; gap:10px; }
+  .rank + .two { margin-top:14px; }
   .two div { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:14px; }
   .two span { display:block; font-size:14px; color:var(--dim); }
   .two strong { display:block; font-size:34px; line-height:1.25; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -150,7 +151,7 @@
     var r = add(el("p", "rank"), "第", el("b", "", fmt(o.rank)), "名");
     add(c, el("p", "lab", "全國名次（照中位數）"), add(r, el("small", "", "全台 " + fmt(N) + " 個村里")));
     var p = beat(o.med);
-    add(c, add(el("p", "beat"), "贏過全台 ", el("b", "", p < 1 ? "不到 1%" : p + "%"), " 的村里"));
+    if (o.rank * 2 <= ALL.length) add(c, add(el("p", "beat"), "贏過全台 ", el("b", "", p < 1 ? "不到 1%" : p + "%"), " 的村里"));
     function cell(label, v) { return add(el("div"), el("span", "", label), add(el("strong", "", wan(v)), el("small", "", "萬"))); }
     add(c, add(el("div", "two"), cell("中位數（中間那戶）", o.med), cell("平均", o.avg)));
     if (o.avg >= o.med * 1.8) add(c, el("p", "note", "平均比中位數高很多：少數幾戶把平均拉高了，看中位數比較接近一般那一戶。"));

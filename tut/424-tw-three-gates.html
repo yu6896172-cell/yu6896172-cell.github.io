@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股三關中文教學｜門檻自己拉，剩幾檔馬上算</title>
+<meta name="description" content="將近兩千檔台股，三個門檻自己拉。免費、不用登入，中文。不是投資建議。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="台股三關中文教學｜門檻自己拉，剩幾檔馬上算">
+<meta property="og:description" content="將近兩千檔台股，三個門檻自己拉。免費、不用登入，中文。不是投資建議。">
+<meta property="og:image" content="https://yu6896172-cell.github.io/assets/img/og7.jpg?v=20261230">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yu6896172-cell.github.io/tut/424-tw-three-gates.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.webp?v=20261230" type="image/webp">
+<style>
+  :root { --bg:#0e0f12; --card:#181a20; --line:#2a2d36; --text:#f2f2f2; --dim:#a4a8b3; --hi:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  h1 { font-size:26px; line-height:1.35; margin:0 0 8px; }
+  h1 b { color:var(--hi); }
+  .lead { color:var(--dim); margin:0 0 24px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:0 0 14px; }
+  .step h2 { font-size:18px; margin:0 0 6px; }
+  .step h2 span { color:var(--hi); margin-right:8px; }
+  .step p { margin:0 0 10px; color:var(--dim); }
+  .copy { display:flex; gap:8px; align-items:stretch; }
+  .copy code { flex:1; background:#0b0c0f; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:15px/1.5 Consolas,Menlo,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .copy button { border:0; border-radius:10px; padding:0 14px; background:var(--hi); color:#111; font-weight:700; font-size:15px; }
+  .link { display:block; text-align:center; background:var(--hi); color:#111; font-weight:700; text-decoration:none; border-radius:12px; padding:14px; margin:22px 0 10px; }
+  .note { color:var(--dim); font-size:14px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; text-align:center; }
+  .step p b { color:var(--text); }
+  .link.alt { background:transparent; color:var(--hi); border:1px solid var(--hi); margin-top:0; }
+  .back { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--dim); text-decoration:none; border-radius:10px; }
+  .back:hover, .back:focus-visible { color:var(--text); text-decoration:underline; }
+  main > .back:first-child { margin:-12px 0 6px -12px; }
+  section p a:not([class]) { color:#ffb15c; }
+  :root { --bg:#07070a; --card:#131114; --line:rgba(255,255,255,.13); --text:#f4f2ee; --dim:#b3b0b8; --hi:#ffb15c; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; }
+  body { background:var(--bg) url(../assets/c4d/ico-search.webp) no-repeat right -18px top -26px/104px auto; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; }
+  h1 { color:#f3e6cc; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead, .step p, .note { text-wrap:pretty; overflow-wrap:anywhere; }
+  .step { border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%),var(--card); box-shadow:inset 0 1px 0 rgba(255,255,255,.13); }
+  .copy button, .link { color:#fff; border:1px solid rgba(255,210,160,.55); background:linear-gradient(180deg,#bd7026,#92501a); box-shadow:inset 0 1px 0 rgba(255,235,205,.5); cursor:pointer; }
+  .link { border-radius:16px; }
+  .link.alt { color:#ffcf98; border-color:rgba(255,177,92,.5); box-shadow:none; background:linear-gradient(180deg,rgba(255,177,92,.14),rgba(255,177,92,.04)); }
+  .oldnote { margin:-12px 0 22px; padding:10px 14px; border:1px solid rgba(255,177,92,.45); border-radius:12px; color:#ffcf98; font-size:15px; }
+  .shot { margin:16px 0 4px; }
+  .shot img { display:block; width:auto; max-width:min(100%,340px); height:auto; max-height:560px; border-radius:16px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:8px; color:var(--dim); font-size:14px; }
+  :focus-visible { outline:3px solid #ffb15c; outline-offset:3px; border-radius:12px; }
+  @media (min-width:600px) and (max-width:899px) { h1 { padding-right:130px; } }
+  @media (min-width:900px) { body { background-position:calc(50% + 500px) 20px; background-size:200px auto; } h1 { font-size:32px; } }
+  .linebox { border-color:rgba(12,156,73,.7); }
+  .linebox .link { margin:12px 0 8px; border-color:rgba(160,255,200,.45); background:linear-gradient(180deg,#0c9c49,#067c37); box-shadow:inset 0 1px 0 rgba(220,255,235,.4); }
+  .lineup { display:block; margin:0 0 22px; padding:12px 16px; border:1px solid rgba(12,156,73,.8); border-radius:14px; color:inherit; text-decoration:none; line-height:1.5; }
+  .lineup b { display:block; color:#6be3a0; }
+  .lineup span { font-size:14px; opacity:.85; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html#find">← 回到全部工具教學</a>
+  <h1>將近兩千檔台股，<b>三關刷完剩幾檔？</b></h1>
+  <p class="lead">這個網頁是我們做的，免費、不用登入。用的是證交所和櫃買中心的公開資料，三個門檻都能自己調。警語：<b>不是投資建議，過去績效不代表未來成效，僅供參考，本作品僅分享工具內容。</b></p>
+  <a class="lineup" data-line="ti/p/@662vkzls" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener"><b>不想自己盯盤？AI 每小時幫你掃一遍</b><span>加密貨幣、美股都看，現在免費。點這裡加 LINE，打「2」</span></a>
+
+  <section class="step">
+    <h2><span>1</span>手機打開網頁</h2>
+    <p>點下面的按鈕，或複製網址貼到瀏覽器。最上面的大數字是現在還剩幾檔。</p>
+    <div class="copy"><code>https://yu6896172-cell.github.io/assets/play/three-gates.html</code><button type="button">複製</button></div>
+  </section>
+  <section class="step">
+    <h2><span>2</span>第一關：近四季有賺錢</h2>
+    <p>打開開關，官方算不出本益比的會被刷掉（近四季每股純益合計是 0 或負的，也包含財報資料不全的）。</p>
+  </section>
+  <section class="step">
+    <h2><span>3</span>第二關：殖利率</h2>
+    <p>往右拉越嚴。殖利率＝每股股利÷股價，股價跌也會讓它變高，所以高不一定好，也不是保證拿得到。</p>
+  </section>
+  <section class="step">
+    <h2><span>4</span>第三關：股價淨值比</h2>
+    <p>低於 1，代表股價比每股淨值還低。低可能有原因，要自己查。</p>
+  </section>
+  <section class="step">
+    <h2><span>5</span>打代號查一檔</h2>
+    <p>打滿四碼就出結果，看它卡在哪一關。剩下的名單照代號排，不是排名。</p>
+  </section>
+  <section class="step linebox">
+    <h2>台股收盤後，晚上誰幫你看？</h2>
+    <p>我這邊有一個 <b>AI 看盤</b>：每小時掃一遍加密貨幣和美股，你有空再看結果就好，現在免費。</p>
+    <p>想先把線圖看懂，打「<b>講義</b>」，四本直接拿。</p>
+    <a class="link" data-line="ti/p/@662vkzls" href="https://line.me/R/ti/p/%40662vkzls" target="_blank" rel="noopener">加 LINE，打「2」開始</a>
+    <p class="note" style="margin:0">要先辦一個交易所帳號才能用，步驟在 LINE 裡一步一步寫。AI 也會看錯，不是投資建議。LINE 打不開就搜尋 ID：@662vkzls</p>
+  </section>
+
+
+  <a class="link" href="https://yu6896172-cell.github.io/assets/play/three-gates.html" target="_blank" rel="noopener">打開台股三關（點這裡）</a>
+  <p class="note">資料：臺灣證券交易所、證券櫃檯買賣中心，政府資料開放授權條款第 1 版，2026-12-29 讀。資料每天會變，數字以網頁為準。警語：<b>不是投資建議，過去績效不代表未來成效，僅供參考，本作品僅分享工具內容。</b></p>
+
+  <footer><a class="back" href="../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777｜每天一支影片，學會一個免費工具<p style="margin:14px 0 0;font-size:13px;line-height:1.7;text-align:left"><b>投資警語</b><br>這裡是工具教學和資訊分享，不是投資建議，也不是叫你買或賣。過往績效不代表未來表現。投資有風險，可能會虧損，買賣前請自己評估，並自行負責。數字以標示的日期為準，之後可能會變。</p></footer>
+</main>
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy button'), function (b) {
+    var label = b.textContent;
+    function show(ok) {
+      b.textContent = ok ? '已複製' : '請長按左邊的字複製';
+      setTimeout(function () { b.textContent = label; }, ok ? 1500 : 3000);
+    }
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(fallbackCopy(text)); });
+      } else {
+        show(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+<script>if(/Android/i.test(navigator.userAgent||""))[].forEach.call(document.querySelectorAll("[data-line]"),function(a){a.href="intent://"+a.getAttribute("data-line")+"#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url="+encodeURIComponent(a.href)+";end";a.removeAttribute("target")});</script>
+</body>
+</html>
