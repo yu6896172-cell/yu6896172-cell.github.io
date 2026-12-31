@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1,000 萬退休，哪一年退的山會光？</title>
+<meta name="description" content="挑一個退休年，看 1,000 萬每年領生活費，撐幾年、剩多少。用 1966 年起的美股歷史資料算。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="玉米 @eth_77777">
+<meta property="og:title" content="1,000 萬退休，哪一年退的山會光？">
+<meta property="og:description" content="挑一個退休年，看 1,000 萬撐幾年、剩多少。">
+<meta property="og:url" content="https://yu6896172-cell.github.io/assets/play/retire-year.html">
+<link rel="icon" href="../../assets/img/avatar.webp" type="image/webp">
+<style>
+  :root { --bg:#000; --card:#131114; --line:rgba(255,255,255,.14); --text:#f4f2ee; --dim:#e9dcc4; --hi:#ff7a1f; --ink:#140b05; --redt:#ff4d5e; --mute:#a8a39a; }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); color-scheme:dark; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; color:var(--text); font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:var(--bg); -webkit-font-smoothing:antialiased; }
+  main { max-width:560px; margin:0 auto; padding:0 14px 40px; }
+  .back { display:inline-flex; align-items:center; min-height:32px; font-size:14px; color:var(--dim); text-decoration:none; border-radius:8px; }
+  .top { display:flex; justify-content:flex-end; }
+  h1 { font-size:22px; line-height:1.35; margin:0 0 6px; color:var(--dim); }
+  h1 b { color:var(--hi); white-space:nowrap; }
+  p { margin:0; }
+  button, input { font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:rgba(255,122,31,.3); touch-action:manipulation; }
+  :focus-visible { outline:3px solid var(--dim); outline-offset:2px; }
+  .hill { background:#0b1030 !important; position:relative; height:190px; height:clamp(190px, calc(100vh - 500px), 340px); background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .hill canvas { display:block; width:100%; height:100%; }
+  .tag { text-shadow:0 1px 4px #000, 0 0 8px rgba(0,0,0,.7); color:#e9dcc4 !important; position:absolute; top:6px; font-size:13px; line-height:1.35; color:var(--mute); font-variant-numeric:tabular-nums; pointer-events:none; }
+  .tag b { display:block; font-size:22px; font-weight:900; color:var(--text); }
+  .tag.l { left:10px; }  .tag.r { right:10px; text-align:right; }
+  .res { min-height:62px; margin:6px 0 2px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:17px; font-weight:800; line-height:1.3; }
+  .res b { font-size:28px; color:var(--hi); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .res.dead b { color:var(--redt); }
+  .res small { font-size:13px; font-weight:400; color:var(--mute); }
+  .ctl { display:grid; gap:2px; padding:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:16px; }
+  .row { display:grid; grid-template-columns:86px minmax(0,1fr) 70px; align-items:center; gap:8px; min-height:38px; }
+  .row label { font-size:14px; font-weight:800; color:var(--dim); }
+  .row output { text-align:right; font-size:19px; font-weight:900; color:var(--hi); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; height:34px; margin:0; accent-color:#ff7a1f; background:transparent; }
+  .row.yr { grid-template-columns:60px 34px minmax(0,1fr) 34px 52px; gap:6px; }
+  .yr button { height:38px; border:2px solid var(--line); border-radius:10px; background:transparent; color:var(--dim); font-size:22px; font-weight:900; line-height:1; }
+  .count { margin:8px 0 5px; text-align:center; font-size:15px; font-weight:800; }
+  .count b { font-size:24px; color:var(--redt); font-variant-numeric:tabular-nums; }
+  .grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:3px; }
+  .grid button { height:28px; padding:0; border:2px solid transparent; border-radius:6px; background:var(--dim); color:var(--ink); font-size:12px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .grid button.dead { background:#34312f; color:#8d857a; }
+  .grid button.short:not(.dead) { background:#8a7f6a; }
+  .grid button[aria-pressed="true"] { border-color:var(--hi); box-shadow:0 0 0 1px var(--hi); }
+  .fine { margin-top:6px; text-align:center; font-size:11px; line-height:1.55; color:var(--mute); }
+  footer { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); color:#b9b3a8; font-size:13px; }
+  footer p { margin:0 0 8px; }
+  footer .warn { color:var(--dim); font-size:14px; }
+  footer .warn b { display:block; color:#fff; }
+  footer .end { text-align:center; }
+  @media (min-width:980px) {
+    main { max-width:1180px; padding:0 24px 40px; }
+    .head { display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .top { order:2; }
+    h1 { font-size:28px; margin:0; }
+    .app { display:grid; grid-template-columns:minmax(0,1fr) 500px; column-gap:24px; align-items:stretch; }
+    .hill { height:auto; min-height:clamp(480px, calc(100vh - 90px), 640px); }
+    .tag { font-size:15px; top:14px; }  .tag b { font-size:34px; }  .tag.l { left:18px; }  .tag.r { right:18px; }
+    .res { min-height:110px; margin:0 0 8px; font-size:23px; }
+    .res b { font-size:46px; }
+    .res small { font-size:17px; }
+    .ctl { padding:12px 16px; gap:10px; }
+    .row { grid-template-columns:104px minmax(0,1fr) 80px; min-height:46px; }
+    .row.yr { grid-template-columns:104px 40px minmax(0,1fr) 40px 66px; gap:8px; }
+    .row label { font-size:18px; }
+    .row output { font-size:24px; }
+    .count { margin:16px 0 10px; font-size:20px; }
+    .count b { font-size:32px; }
+    .grid { gap:5px; }
+    .grid button { height:40px; font-size:17px; }
+    .fine { margin-top:12px; font-size:15px; }
+    footer { max-width:760px; margin-left:auto; margin-right:auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div class="top"><a class="back" href="../../index.html#find">← 回到全部工具教學</a></div>
+    <h1>1,000 萬退休，<b>哪一年</b>退差很多</h1>
+  </div>
+  <noscript><p>這一頁要打開 JavaScript 才能用。</p></noscript>
+  <div class="app">
+    <div class="hill" id="hill">
+      <canvas id="cv" role="img" aria-label="一千棵樹疊成的山"></canvas>
+      <p class="tag l"><span id="when"></span><b id="step"></b></p>
+      <p class="tag r"><span id="price"></span><b id="trees"></b></p>
+    </div>
+    <div>
+      <p class="res" id="res" role="status" aria-live="polite"></p>
+      <div class="ctl">
+        <div class="row yr"><label for="y">退休那年</label>
+          <button type="button" id="prev" aria-label="早一年">‹</button><input type="range" id="y" aria-label="退休年" min="1966" max="2001" step="1" value="1970"><button type="button" id="next" aria-label="晚一年">›</button>
+          <output id="yo"></output></div>
+        <div class="row"><label for="w">第一年領</label><input type="range" id="w" min="30" max="60" step="5" value="50"><output id="wo"></output></div>
+        <div class="row"><label for="f">每年扣費用</label><input type="range" id="f" min="0" max="3" step="1" value="0"><output id="fo"></output></div>
+      </div>
+      <p class="count">36 個退休年，<b id="n"></b> 個山光掉（灰色）</p>
+      <div class="grid" id="grid"></div>
+      <p class="fine">沒算匯率和稅｜1997 年起退休的還不滿 30 年（深米色）<br>過去的結果，不代表之後</p>
+    </div>
+  </div>
+  <footer>
+    <p class="warn"><b>投資警語</b>不是投資建議，過去績效不代表未來成效，僅供參考，本作品僅分享工具內容</p>
+    <p>算法：退休那年 1 月 1 日手上 1,000 萬，全放 S&amp;P 500（含股息）。每年年初先領，第二年起照前一年的美國物價調整。費用：（1＋報酬）×（1－費用）。看 30 年，或看到 2025 年底。年初不夠領當年那一份，就算光掉。</p>
+    <p>樹：一棵＝一份含股息的 S&amp;P 500，退休那天一棵 1 萬、共 1,000 棵。樹變少是賣掉了，樹價會漲會跌。「約當年的」＝扣掉物價，換成退休那年的錢。</p>
+    <p>資料來源：NYU Damodaran 年報酬（S&amp;P 500 含股息）、美國 CPI（12 月對 12 月，usinflationcalculator.com 整理），2026-12-31 讀。</p>
+    <p class="end"><a class="back" href="../../index.html#find">← 回到全部工具教學</a><br>玉米 @eth_77777</p>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var D = {"sp":[-0.09970000000000001,0.23800000000000002,0.1081,-0.0824,0.0356,0.1422,0.18760000000000002,-0.1431,-0.259,0.37,0.23829999999999998,-0.0698,0.06509999999999999,0.1852,0.31739999999999996,-0.047,0.20420000000000002,0.2234,0.061500000000000006,0.3124,0.18489999999999998,0.0581,0.1654,0.3148,-0.030600000000000002,0.3023,0.07490000000000001,0.09970000000000001,0.013300000000000001,0.37200000000000005,0.2268,0.331,0.2834,0.2089,-0.09029999999999999,-0.1185,-0.21969999999999998,0.2836,0.1074,0.0483,0.1561,0.0548,-0.3655,0.2594,0.1482,0.021,0.1589,0.3215,0.1352,0.0138,0.1177,0.2161,-0.042300000000000004,0.3121,0.1802,0.2847,-0.1804,0.2606,0.2488,0.1778],"inf":[0.035,0.03,0.047,0.062,0.055999999999999994,0.033,0.034,0.087,0.12300000000000001,0.069,0.049,0.067,0.09,0.133,0.125,0.08900000000000001,0.038,0.038,0.039,0.038,0.011000000000000001,0.044000000000000004,0.044000000000000004,0.046,0.061,0.031,0.028999999999999998,0.027000000000000003,0.027000000000000003,0.025,0.033,0.017,0.016,0.027000000000000003,0.034,0.016,0.024,0.019,0.033,0.034,0.025,0.040999999999999995,0.001,0.027000000000000003,0.015,0.03,0.017,0.015,0.008,0.006999999999999999,0.021,0.021,0.019,0.023,0.013999999999999999,0.07,0.065,0.034,0.028999999999999998,0.027000000000000003]}, FEES = [0, 0.002, 0.005, 0.01];
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Y 年 1 月 1 日退休，1,000 萬；年初先領、剩下的放一年 */
+  function sim(start, W, fee) {
+    var end = Math.min(start + 29, 2025), stock = 1000, base = W, price = 1, cum = 1, full = 0, dead = null, years = [];
+    for (var y = start; y <= end; y++) {
+      if (y > start) base *= 1 + D.inf[y - 1 - 1966];
+      if (stock < base - 1e-9) { dead = y; years.push({ y: y, trees: 0, price: price }); break; }
+      stock -= base; full++;
+      years.push({ y: y, trees: stock / price, price: price });
+      var r = (1 + D.sp[y - 1966]) * (1 - fee) - 1;
+      stock *= 1 + r; price *= 1 + r; cum *= 1 + D.inf[y - 1966];
+    }
+    return { full: full, dead: dead, bal: stock, real: stock / cum, end: end, price: price, years: years };
+  }
+
+  /* 傍晚逆光的山：樹和背景先畫好，之後只用貼的 */
+  var cv = $("cv"), g = cv.getContext("2d"), box = $("hill"), cw = 0, ch = 0, dpr = 1;
+  function rnd(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function bump(u, c, w) { return Math.exp(-(u - c) * (u - c) / (w * w)); }
+  var RIDGE = [
+    function (u) { return .46 - .22 * bump(u, .34, .17) - .13 * bump(u, .79, .13) + .016 * Math.sin(u * 23) + .009 * Math.sin(u * 57); },
+    function (u) { return .645 - .16 * bump(u, .68, .20) - .10 * bump(u, .06, .16) + .014 * Math.sin(u * 19 + 1) + .008 * Math.sin(u * 47); },
+    function (u) { return .835 - .10 * bump(u, .28, .20) - .08 * bump(u, .97, .15) + .012 * Math.sin(u * 17 + 2) + .006 * Math.sin(u * 41); }
+  ];
+  var LAYER = [ { n: 290, h: .060, haze: .50 }, { n: 340, h: .083, haze: .24 }, { n: 370, h: .114, haze: 0 } ];
+
+  /* 1,000 棵的位置：三層山，前排大、後排小；越靠山脊越早被砍 */
+  var trees = [];
+  LAYER.forEach(function (L, k) {
+    for (var j = 0; j < L.n; j++) {
+      var id = trees.length;
+      var u = (j * .6180339887 + k * .37 + (rnd(id) - .5) * .03 + 1) % 1;
+      var v = (j + rnd(id + 5000)) / L.n;
+      trees.push({ k: k, u: u, v: v, type: Math.floor(rnd(id + 900) * 8), s: (.78 + .3 * v) * (.86 + .3 * rnd(id + 77)),
+                   key: v + rnd(id + 333) * .22, side: rnd(id + 41) < .5 ? -1 : 1 });
+    }
+  });
+  function place() {
+    trees.forEach(function (t) {
+      var u = -.01 + t.u * 1.02, top = RIDGE[t.k](u), bot = t.k < 2 ? RIDGE[t.k + 1](u) + .025 : 1.0;
+      t.x = u * cw; t.y = (top + .012 + (bot - top - .012) * t.v) * ch;
+      t.h = LAYER[t.k].h * ch * t.s;
+    });
+  }
+  var back = trees.slice().sort(function (a, b) { return a.k - b.k || (RIDGE[a.k](a.u) * (1 - a.v) + a.v) - (RIDGE[b.k](b.u) * (1 - b.v) + b.v); });
+  trees.slice().sort(function (a, b) { return a.key - b.key; }).forEach(function (t, i) { t.rank = i; });
+
+  function canvas(w, h) { var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  var TYPES = [ [.46, 4, 0], [.56, 3, 1], [.37, 4, 2], [.62, 4, 1], [.42, 3, 0], [.51, 4, 2], [.34, 3, 1], [.58, 3, 2] ];
+  var TONE = [ ["#0b1f18", "#36502c"], ["#122a1c", "#55602c"], ["#08191a", "#294732"] ];
+  var TW = 64, TH = 96;
+  function treeShape(c, type, dx) {
+    var T = TYPES[type], wide = T[0] * TH / 2, n = T[1], top = 3, foot = TH - 10, span = foot - top, seed = type * 13;
+    c.beginPath();
+    for (var i = 0; i < n; i++) {
+      var y0 = top + span * i / (n + .9), y1 = top + span * (i + 1.75) / (n + .75), half = wide * (.48 + .52 * (i + 1) / n);
+      var cx = TW / 2 + dx;
+      c.moveTo(cx, y0);
+      c.lineTo(cx + half * .42, y0 + (y1 - y0) * .55); c.lineTo(cx + half * .30, y0 + (y1 - y0) * .57);
+      c.lineTo(cx + half, y1 - rnd(seed + i) * 4);
+      c.lineTo(cx + half * .55, y1 - 4); c.lineTo(cx + half * .28, y1 + 1); c.lineTo(cx, y1 - 3);
+      c.lineTo(cx - half * .34, y1 + 1); c.lineTo(cx - half * .6, y1 - 4);
+      c.lineTo(cx - half * (.92 + .12 * rnd(seed + i + 9)), y1 - rnd(seed + i + 3) * 4);
+      c.lineTo(cx - half * .30, y0 + (y1 - y0) * .57); c.lineTo(cx - half * .40, y0 + (y1 - y0) * .55);
+      c.closePath();
+    }
+  }
+  function haze(c, a) {
+    if (!a) return;
+    c.globalCompositeOperation = "source-atop"; c.globalAlpha = a; c.fillStyle = "#8a5a63"; c.fillRect(0, 0, TW, TH);
+    c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+  }
+  function treeSprite(type, k) {
+    var px = LAYER[k].h * ch * 1.3 * dpr, f = px / TH, cn = canvas(TW * f, TH * f), c = cn.getContext("2d");
+    c.scale(f, f);
+    c.fillStyle = "#24160f"; c.fillRect(TW / 2 - 2.5, TH - 16, 5, 16);
+    treeShape(c, type, 0); c.fillStyle = k === 2 ? "#d47d38" : "#bd7a55"; c.fill();
+    c.save(); treeShape(c, type, 0); c.clip();
+    var tone = TONE[TYPES[type][2]], gr = c.createLinearGradient(12, 0, TW - 8, 0);
+    gr.addColorStop(0, tone[0]); gr.addColorStop(.48, tone[0]); gr.addColorStop(1, tone[1]);
+    treeShape(c, type, -1.25); c.fillStyle = gr; c.fill();
+    c.restore();
+    haze(c, LAYER[k].haze);
+    return cn;
+  }
+  function stumpSprite(k) {
+    var px = LAYER[k].h * ch * 1.3 * dpr, f = px / TH, cn = canvas(TW * f, TH * f), c = cn.getContext("2d");
+    c.scale(f, f);
+    var x = TW / 2, y = TH - 3;
+    c.fillStyle = "#8a6440"; c.beginPath(); c.moveTo(x - 10, y - 16); c.lineTo(x - 13, y); c.lineTo(x + 13, y); c.lineTo(x + 10, y - 16); c.closePath(); c.fill();
+    c.fillStyle = "#c99a63"; c.fillRect(x + 4, y - 16, 6, 15);
+    c.fillStyle = "#f3d3a0"; c.beginPath(); c.ellipse(x, y - 16, 10.5, 5.5, 0, 0, 7); c.fill();
+    c.fillStyle = "#fff3d4"; c.beginPath(); c.ellipse(x + 3, y - 17, 4.5, 2.4, 0, 0, 7); c.fill();
+    c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(30,18,24,.16)"; c.fillRect(0, 0, TW, TH); c.globalCompositeOperation = "source-over";
+    haze(c, LAYER[k].haze * .7);
+    return cn;
+  }
+
+  var sprites, stumps, lands, base;
+  function land(k) {
+    var cn = canvas(cw * dpr, ch * dpr), c = cn.getContext("2d");
+    c.scale(dpr, dpr);
+    if (k === 0) {                        /* 天空和山後那顆光 */
+      var sky = c.createLinearGradient(0, 0, 0, ch * .62);
+      sky.addColorStop(0, "#0b1030"); sky.addColorStop(.38, "#26234d"); sky.addColorStop(.68, "#7a3f4c"); sky.addColorStop(1, "#d0743a");
+      c.fillStyle = sky; c.fillRect(0, 0, cw, ch);
+      var sx = cw * .62, sy = ch * .39, r = Math.max(cw, ch) * .42;
+      var glow = c.createRadialGradient(sx, sy, 0, sx, sy, r);
+      glow.addColorStop(0, "rgba(255,236,190,.95)"); glow.addColorStop(.07, "rgba(255,200,120,.85)"); glow.addColorStop(.25, "rgba(255,140,60,.40)"); glow.addColorStop(1, "rgba(255,120,40,0)");
+      c.fillStyle = glow; c.fillRect(0, 0, cw, ch);
+    } else {                              /* 前一層腳下的薄霧 */
+      var mid = RIDGE[k](.5) * ch, mist = c.createLinearGradient(0, mid - ch * .2, 0, mid + ch * .08);
+      mist.addColorStop(0, "rgba(214,132,104,0)"); mist.addColorStop(.75, k === 1 ? "rgba(214,132,104,.34)" : "rgba(150,100,110,.24)"); mist.addColorStop(1, "rgba(214,132,104,0)");
+      c.fillStyle = mist; c.fillRect(0, mid - ch * .2, cw, ch * .3);
+    }
+    c.beginPath(); c.moveTo(0, ch);
+    for (var i = 0; i <= 90; i++) c.lineTo(i / 90 * cw, RIDGE[k](i / 90) * ch);
+    c.lineTo(cw, ch); c.closePath();
+    var top = [.26, .47, .73][k] * ch, fill = c.createLinearGradient(0, top, 0, ch);
+    var col = [["#6d4556", "#35283e"], ["#3b2c38", "#1b1822"], ["#231c20", "#0c0c10"]][k];
+    fill.addColorStop(0, col[0]); fill.addColorStop(1, col[1]);
+    c.fillStyle = fill; c.fill();
+    c.beginPath();
+    for (var j = 0; j <= 90; j++) c.lineTo(j / 90 * cw, RIDGE[k](j / 90) * ch);
+    c.strokeStyle = "rgba(255,170,90," + [.55, .38, .28][k] + ")"; c.lineWidth = 1.2; c.stroke();
+    return cn;
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = box.clientWidth; ch = box.clientHeight;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    place();
+    lands = [0, 1, 2].map(land);
+    sprites = [0, 1, 2].map(function (k) { return TYPES.map(function (_, i) { return treeSprite(i, k); }); });
+    stumps = [0, 1, 2].map(stumpSprite);
+    base = canvas(cv.width, cv.height);
+  }
+  function stamp(c, img, t) {
+    var h = t.h * 1.3 * dpr * .86, w = h * TW / TH;
+    c.drawImage(img, t.x * dpr - w / 2, t.y * dpr - h, w, h);
+  }
+  var cutNow = 0, falls = [], dimAt = 0, raf = 0, FALL = 300;
+  function compose() {                    /* 砍的數目變了才重貼一次整座山 */
+    var c = base.getContext("2d"), k = -1;
+    for (var i = 0; i < back.length; i++) {
+      var t = back[i];
+      while (k < t.k) c.drawImage(lands[++k], 0, 0);
+      stamp(c, t.rank < cutNow ? stumps[t.k] : sprites[t.k][t.type], t);
+    }
+  }
+  function paint(now) {
+    raf = 0;
+    g.globalAlpha = 1; g.drawImage(base, 0, 0);
+    falls = falls.filter(function (f) { return now - f.at < FALL; });
+    falls.forEach(function (f) {
+      var t = f.t, p = Math.max(0, (now - f.at) / FALL), h = t.h * 1.3 * dpr * .86, w = h * TW / TH;
+      g.save(); g.translate(t.x * dpr, t.y * dpr - h * .08); g.rotate(t.side * p * p * 1.45);
+      g.globalAlpha = 1 - p * p * p; g.drawImage(sprites[t.k][t.type], -w / 2, -h * .92, w, h); g.restore();
+    });
+    var d = dimAt ? Math.min(1, Math.max(0, (now - dimAt) / 250)) : 0;
+    if (d) { g.fillStyle = "rgba(4,5,18," + (.58 * d).toFixed(3) + ")"; g.fillRect(0, 0, cv.width, cv.height); }
+    if (falls.length || (dimAt && d < 1)) raf = requestAnimationFrame(paint);
+  }
+  function redraw() { if (raf) cancelAnimationFrame(raf); paint(performance.now()); }
+  function setCut(cut, animate) {
+    if (animate && cut > cutNow) {
+      var now = performance.now();
+      trees.forEach(function (t) { if (t.rank >= cutNow && t.rank < cut) falls.push({ t: t, at: now }); });
+    } else if (cut < cutNow || !animate) falls = [];
+    falls.sort(function (a, b) { return a.t.k - b.t.k || a.t.y - b.t.y; });
+    if (cut !== cutNow) { cutNow = cut; compose(); }
+  }
+
+  var R, timer = 0, reveal = 0;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function money(v) { return (v >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(1)) + " 萬"; }
+  function stop() { clearInterval(timer); clearTimeout(reveal); }
+  function frame(k, animate) {            /* k＝砍過第幾年；0＝退休那天 */
+    var now = k ? R.years[k - 1] : null, last = k === R.years.length;
+    var left = k ? Math.round(now.trees) : 1000;
+    var finished = last && !R.dead, gone = last && !!R.dead;
+    setCut(1000 - left, animate);
+    dimAt = gone ? performance.now() + (animate ? FALL : -1000) : 0;
+    $("when").textContent = !k ? "退休那天" : finished ? "到 " + R.end + " 年底" : now.y + " 年";
+    $("step").textContent = !k ? "第 0 年" : gone ? (animate ? "第 " + R.full + " 年" : "山光了") : "第 " + k + " 年";
+    $("price").textContent = "一棵 " + (finished ? R.price : k ? now.price : 1).toFixed(2) + " 萬";
+    $("trees").textContent = "剩 " + left.toLocaleString("en-US") + " 棵";
+    $("res").style.visibility = gone && animate ? "hidden" : "";
+    if (gone && animate) reveal = setTimeout(function () { $("res").style.visibility = ""; $("step").textContent = "山光了"; }, FALL + 250 + 600);
+    redraw();
+  }
+  function play() {
+    stop();
+    var n = R.years.length;
+    if (still) { frame(n, false); return; }
+    var k = 0; frame(0, false);
+    if (R.dead) $("res").style.visibility = "hidden";   /* 山光掉之前不先講 */
+    var hide = !!R.dead;
+    timer = setInterval(function () { frame(++k, true); if (hide && k < n) $("res").style.visibility = "hidden"; if (k >= n) clearInterval(timer); }, Math.max(70, 2600 / n));
+  }
+
+  var year = 1970, W = 50, fee = 0;
+  var cells = [];
+  for (var y = 1966; y <= 2001; y++) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = String(y).slice(2); b.dataset.y = y; b.setAttribute("aria-label", y + " 年退休");
+    $("grid").appendChild(b); cells.push(b);
+  }
+  function update(animate) {
+    R = sim(year, W, fee);
+    $("y").value = year; $("yo").textContent = year;
+    $("wo").textContent = W + " 萬";
+    $("fo").textContent = fee * 100 + "%";
+    var res = $("res");
+    res.className = R.dead ? "res dead" : "res";
+    if (R.dead) res.innerHTML = "<span>" + year + " 年退休：<b>撐 " + R.full + " 年</b></span><small>" + R.dead + " 年初不夠領，山光掉</small>";
+    else {
+      var span = R.end - year + 1;
+      res.innerHTML = "<span>" + year + " 年退休：" + (span >= 30 ? "30 年後" : "到 2025 年底") + "還剩 <b>" + money(R.bal) + "</b></span><small>約當年的 " + money(R.real) + (span >= 30 ? "" : "｜才 " + span + " 年，還不滿 30 年") + "</small>";
+    }
+    var dead = 0;
+    cells.forEach(function (c) {
+      var s = +c.dataset.y, r = sim(s, W, fee);
+      if (r.dead) dead++;
+      c.className = (r.dead ? "dead" : "") + (s >= 1997 ? " short" : "");
+      c.title = s + " 年退休：" + (r.dead ? "撐 " + r.full + " 年" : "還剩 " + money(r.bal));
+      c.setAttribute("aria-pressed", String(s === year));
+    });
+    $("n").textContent = dead;
+    if (animate) play(); else { stop(); frame(R.years.length, false); }
+  }
+  function setYear(v) { v = Math.max(1966, Math.min(2001, v)); if (v !== year) { year = v; update(true); } else play(); }
+  $("y").addEventListener("input", function () { setYear(+this.value); });
+  $("prev").addEventListener("click", function () { setYear(year - 1); });
+  $("next").addEventListener("click", function () { setYear(year + 1); });
+  $("grid").addEventListener("click", function (e) { var c = e.target.closest("button"); if (c) setYear(+c.dataset.y); });
+  $("w").addEventListener("input", function () { W = +this.value; update(false); });
+  $("f").addEventListener("input", function () { fee = FEES[+this.value]; update(false); });
+  $("hill").addEventListener("click", play);
+  window.addEventListener("resize", function () {
+    if (box.clientWidth === cw && box.clientHeight === ch) return;
+    stop(); size(); cutNow = -1; falls = []; frame(R.years.length, false);
+  });
+
+  window.RY = { show: function (k, p) { stop(); frame(k - 1, false); frame(k, true); clearInterval(timer); clearTimeout(reveal); if (raf) cancelAnimationFrame(raf); paint(performance.now() + 0); if (raf) cancelAnimationFrame(raf); raf = 0; falls.forEach(function (f) { f.at = performance.now() - p * FALL; }); paint(performance.now()); if (raf) cancelAnimationFrame(raf); raf = 0; },
+    calc: function (s, w, f) { var r = sim(s, w, f); return { full: r.full, dead: r.dead, bal: r.bal, real: r.real }; } };
+  size(); cutNow = -1; update(true);
+})();
+</script>
+</body>
+</html>
